@@ -13,13 +13,27 @@
   }
   if (!o || !o.token) return;                                  // only for the guest
   if (standalone) return;
-  try { if (localStorage.getItem(KEY) === new Date().toDateString()) return; } catch (e) {}
+  var hidden = false; try { hidden = localStorage.getItem(KEY) === new Date().toDateString(); } catch (e) {}
 
   var ua = navigator.userAgent || '';
   var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var inApp = /FBAN|FBAV|FB_IAB|Instagram|Messenger|Line\/|MicroMessenger|Snapchat|TikTok|Pinterest|LinkedInApp|GSA\//.test(ua);
+  var iosSafari = ios && !inApp && !/CriOS|FxiOS|EdgiOS|OPiOS|YaBrowser/.test(ua);
+  var iosVer = +((ua.match(/Version\/(\d+)/) || [])[1] || 0);  // Safari 26+ keeps Share behind the ••• button
   var deferred = null, shown = false;
-  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; if (!shown) setTimeout(show, 1200); });
-  if (ios) setTimeout(show, 2600);
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; pill(); if (!shown && !hidden) setTimeout(show, 1200); });
+  if (ios) { setTimeout(pill, 1200); if (!hidden) setTimeout(show, 2600); }
+  // a small button that stays on the facade, so the guest never has to look for it
+  function pill() {
+    if (document.getElementById('tdh-pill') || (!ios && !deferred)) return;
+    var b = document.createElement('button'); b.id = 'tdh-pill'; b.type = 'button';
+    b.style.cssText = 'position:fixed;right:12px;top:calc(env(safe-area-inset-top,0px) + 58px);z-index:2147483500;display:flex;align-items:center;gap:6px;padding:7px 12px 7px 8px;border-radius:999px;border:1px solid rgba(226,196,138,.75);background:rgba(28,8,16,.88);color:#f3d79a;font:600 12px "Noto Sans Georgian",system-ui,sans-serif;box-shadow:0 6px 16px rgba(0,0,0,.45);cursor:pointer';
+    b.innerHTML = '<img src="/icons/icon-192.png" alt="" width="22" height="22" style="border-radius:6px">' + T('Add to home screen', 'ეკრანზე დამატება');
+    b.onclick = function () { if (deferred) { install(); return; } shown = false; var c = document.querySelector('[data-tdh-card]'); if (c) c.remove(); show(); };
+    document.body.appendChild(b);
+    window.addEventListener('tdh-lang', function () { var x = document.getElementById('tdh-pill'); if (x) { x.remove(); pill(); } });
+  }
+  function install() { if (!deferred) return; deferred.prompt(); deferred.userChoice.finally(function () { deferred = null; var c = document.querySelector('[data-tdh-card]'); if (c) c.remove(); var x = document.getElementById('tdh-pill'); if (x) x.remove(); }); }
 
   function ka() { try { return (localStorage.getItem('tdh_ed') || 'en') === 'ka'; } catch (e) { return false; } }
   function T(en, k) { return ka() ? k : en; }
@@ -29,19 +43,35 @@
     var box = document.createElement('div'); box.setAttribute('data-tdh-card', '1');
     box.setAttribute('role', 'dialog');
     box.style.cssText = 'position:fixed;left:16px;right:16px;bottom:16px;z-index:2147483600;padding:18px 16px 14px;border-radius:18px;background:linear-gradient(180deg,rgba(44,12,22,.97),rgba(20,6,12,.98));border:1px solid rgba(226,196,138,.7);box-shadow:0 18px 40px rgba(0,0,0,.6);color:#f6efe2;font:400 14px/1.5 "Noto Sans Georgian",system-ui,sans-serif;text-align:center';
+    var arrow = '<div style="position:fixed;left:0;right:0;bottom:6px;display:flex;justify-content:' + (iosVer >= 26 ? 'flex-end;padding-right:26px' : 'center') + ';pointer-events:none;z-index:2147483601"><div style="font-size:30px;color:#f3d79a;animation:tdhb 1s ease-in-out infinite">⬇</div></div><style>@keyframes tdhb{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}</style>';
+    var ico = function (svg) { return ' <span style="display:inline-flex;vertical-align:-4px">' + svg + '</span> '; };
+    var shareI = ico('<svg width="16" height="18" viewBox="0 0 16 18"><path d="M8 1v11M4 5l4-4 4 4M2 9v8h12V9" fill="none" stroke="#f3d79a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+    var plusI = ico('<span style="display:inline-block;width:18px;height:18px;border:1.5px solid #f3d79a;border-radius:4px;text-align:center;line-height:15px;color:#f3d79a;font-weight:700">+</span>');
+    var row = function (n, h) { return '<div><b style="color:#f3d79a">' + n + '.</b> ' + h + '</div>'; };
+    var list = [];
+    if (ios && !iosSafari) {
+      list.push(row(1, inApp ? T('Tap <b>•••</b> (top or bottom corner) and choose <b>Open in Safari</b>', 'დააჭირე <b>•••</b>-ს (ზედა ან ქვედა კუთხეში) და აირჩიე <b>Open in Safari</b>') : T('Copy this page\'s address and open it in <b>Safari</b>', 'დააკოპირე ამ გვერდის მისამართი და გახსენი <b>Safari</b>-ში')));
+      list.push(row(2, T('There, this card will show you the rest ✦', 'იქ ეს ბარათი დანარჩენს გაჩვენებს ✦')));
+    } else if (ios && iosVer >= 26) {
+      list.push(row(1, T('Tap <b>•••</b> at the bottom right', 'დააჭირე <b>•••</b>-ს ქვემოთ მარჯვნივ')));
+      list.push(row(2, T('Tap <b>Share</b>', 'დააჭირე <b>Share</b>-ს') + shareI));
+      list.push(row(3, T('Choose <b>Add to Home Screen</b>', 'აირჩიე <b>Add to Home Screen</b>') + plusI + T('(scroll down if you don\'t see it)', '(თუ არ ჩანს, ჩამოსქროლე)')));
+    } else if (ios) {
+      list.push(row(1, T('Tap <b>Share</b> at the bottom of Safari', 'დააჭირე <b>Share</b>-ს Safari-ს ქვედა ზოლში') + shareI));
+      list.push(row(2, T('Choose <b>Add to Home Screen</b>', 'აირჩიე <b>Add to Home Screen</b>') + plusI + T('(scroll down if you don\'t see it)', '(თუ არ ჩანს, ჩამოსქროლე)')));
+    }
     var steps = ios
-      ? '<div style="display:flex;flex-direction:column;gap:8px;margin:12px 0 4px;text-align:left">'
-        + '<div><b style="color:#f3d79a">1.</b> ' + T('Tap <b>Share</b>', 'დააჭირე <b>Share</b>-ს') + ' <svg width="16" height="18" viewBox="0 0 16 18" style="vertical-align:-3px"><path d="M8 1v11M4 5l4-4 4 4M2 9v8h12V9" fill="none" stroke="#f3d79a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> ' + T('at the bottom of Safari', 'Safari-ს ქვედა ზოლში') + '</div>'
-        + '<div><b style="color:#f3d79a">2.</b> ' + T('Choose <b>Add to Home Screen</b>', 'აირჩიე <b>Add to Home Screen</b>') + ' <span style="display:inline-block;width:18px;height:18px;border:1.5px solid #f3d79a;border-radius:4px;text-align:center;line-height:15px;color:#f3d79a;font-weight:700">+</span></div></div>'
+      ? '<div style="display:flex;flex-direction:column;gap:8px;margin:12px 0 4px;text-align:left">' + list.join('') + '</div>' + (iosSafari ? arrow : '')
       : '<button id="tdh-inst-go" style="width:100%;min-height:48px;margin-top:12px;border:0;border-radius:12px;background:#e2c48a;color:#2a1018;font:600 15px \'Noto Sans Georgian\',system-ui,sans-serif;cursor:pointer">' + T('Add to home screen ✦', 'მთავარ ეკრანზე დამატება ✦') + '</button>';
     box.innerHTML = '<div style="display:flex;align-items:center;gap:12px;text-align:left"><img src="/icons/icon-192.png" alt="" width="52" height="52" style="flex:none;border-radius:12px;border:1px solid rgba(226,196,138,.5)">'
       + '<div><div style="font:600 15px \'Noto Serif Georgian\',Georgia,serif;color:#f3d79a">' + T('Keep the hotel on your phone', 'სასტუმრო ტელეფონზე დაიტოვე') + '</div>'
       + '<div style="font-size:13px;color:#e6d6cc">' + T('One tap on the icon each evening, like an app.', 'ყოველ საღამოს ერთი დაჭერა ხატულაზე, აპლიკაციასავით.') + '</div></div></div>'
       + steps
       + '<button id="tdh-inst-no" style="margin-top:8px;min-height:36px;border:0;background:transparent;color:#c9a462;font:600 13px system-ui,sans-serif;text-decoration:underline;cursor:pointer">' + T('Not now', 'ახლა არა') + '</button>';
+    if (ios && iosSafari) box.style.bottom = '58px';
     document.body.appendChild(box);
     var go = document.getElementById('tdh-inst-go');
-    if (go) go.onclick = function () { if (!deferred) return; deferred.prompt(); deferred.userChoice.finally(function () { deferred = null; box.remove(); }); };
+    if (go) go.onclick = install;
     document.getElementById('tdh-inst-no').onclick = function () { try { localStorage.setItem(KEY, new Date().toDateString()); } catch (e) {} box.remove(); };
   }
 
