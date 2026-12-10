@@ -33,6 +33,7 @@ export default {
   async scheduled(event, env, ctx) {
     const d = new Date(event.scheduledTime || Date.now());
     ctx.waitUntil(remind(env).catch((e) => console.error('remind', e)));           // every hour
+    if (d.getUTCHours() === 8) ctx.waitUntil(usageCheck(env, d.getUTCDay() === 1).catch((e) => console.error('usage', e)));  // daily; Mondays also when all is well
     if (d.getUTCHours() === 9) {
       ctx.waitUntil(cleanup(env).catch((e) => console.error('cleanup', e)));
       if (d.getUTCMonth() === 11 && d.getUTCDate() === 31) ctx.waitUntil(sendFutureLetters(env));
@@ -112,10 +113,17 @@ const ROUTES = {
     if (!opened) { opened = new Date().toISOString(); const tz = (url.searchParams.get('tz') || '').slice(0, 64); await db(env, 'PATCH', `orders?id=eq.${o.id}`, { opened_at: opened, guest_tz: tz || null }); }
     const sign = (p) => storage(env, 'POST', `object/sign/${BUCKET}/${o.id}/${p}`, { expiresIn: 3600 }).then((r) => env.SUPABASE_URL + '/storage/v1' + r.signedURL);
     const media = {}; for (const k of (o.files || [])) media[k] = await sign(k);
+    // the guest's browser downloads the whole folder now: add its size to this month's download total
+    try { const ls = await storage(env, 'POST', `object/list/${BUCKET}`, { prefix: o.id + '/', limit: 100 }); await bump(env, 0, (ls || []).reduce((a, x) => a + (+((x.metadata || {}).size) || 0), 0)); } catch (e) { console.error('usage', e); }
     return json({ order: await sign('order.json'), media, openedAt: opened, tz: o.guest_tz || null, lang: o.lang || 'en' });
   },
   // evening reminders: the public key for the browser, then the guest's subscription
   'GET vapid': async (req, env) => json({ key: (await vapid(env)).pub }),
+  // free-plan usage, for the owner: /api/usage?key=<PING_KEY>
+  'GET usage': async (req, env, url) => {
+    if (!env.PING_KEY || url.searchParams.get('key') !== env.PING_KEY) return json({ error: 'key' }, 403);
+    return json(await usage(env));
+  },
   'POST push-sub': async (req, env) => {
     const b = await body(req); const o = await guestOrder(env, b.token); if (!o) return json({ error: 'token' }, 403);
     const sub = b.sub || {}; if (!/^https:\/\//.test(sub.endpoint || '')) return json({ error: 'sub' }, 400);
@@ -204,6 +212,7 @@ async function mail(env, { to, subject, html, attachments }) {
   if (!env.RESEND_API_KEY) throw new Error('mail is not set up');
   const r = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { Authorization: 'Bearer ' + env.RESEND_API_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ from: env.MAIL_FROM, to: [to], subject, html, attachments }) });
   if (!r.ok) throw new Error('mail ' + r.status + ' ' + await r.text());
+  await bump(env, 1, 0);
 }
 function guestUrl(env, t) { return (env.SITE_URL || '').replace(/\/$/, '') + '/g/' + t; }
 async function mailBuyer(env, to, o) {
@@ -308,3 +317,34 @@ async function formOrJson(req) {
 }
 function token(n) { const a = new Uint8Array(n); crypto.getRandomValues(a); return btoa(String.fromCharCode(...a)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '').slice(0, Math.ceil(n * 4 / 3)); }
 function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+
+/* ---------- free-plan limits: counted here, checked once a day ---------- */
+const LIMITS = { storage: 1024 ** 3, egress: 5 * 1024 ** 3, db: 500 * 1024 ** 2, emailsDay: 100, emailsMonth: 3000 };
+async function bump(env, emails, egress) {
+  try { await db(env, 'POST', 'rpc/bump_usage', { p_emails: emails, p_egress: Math.round(egress) }); } catch (e) { console.error('bump', e); }
+}
+async function usage(env) {
+  const u = await db(env, 'POST', 'rpc/usage_stats', {}, 'return=representation');
+  const pct = (a, b) => Math.round((+a || 0) / b * 100);
+  const rows = [
+    ['ფაილების საცავი (Supabase)', u.storage, LIMITS.storage, 'Supabase Pro'],
+    ['გადმოწერა ამ თვეში (Supabase egress, ჩვენი შეფასება)', u.egress_month, LIMITS.egress, 'Supabase Pro'],
+    ['მონაცემთა ბაზა (Supabase)', u.db, LIMITS.db, 'Supabase Pro'],
+    ['წერილები ბოლო 24 საათში (Resend)', Math.max(+u.emails_today || 0, +u.emails_yesterday || 0), LIMITS.emailsDay, 'Resend Pro'],
+    ['წერილები ამ თვეში (Resend)', u.emails_month, LIMITS.emailsMonth, 'Resend Pro'],
+  ].map(([name, used, limit, fix]) => ({ name, used: +used || 0, limit, pct: pct(used, limit), fix }));
+  return { at: new Date().toISOString(), rows, paidToday: u.paid_today, paidMonth: u.paid_month };
+}
+async function usageCheck(env, weekly) {
+  const u = await usage(env), hot = u.rows.filter((r) => r.pct >= 70);
+  if (!hot.length && !weekly) return;
+  const size = (r) => /წერილ/.test(r.name) ? r.used + ' / ' + r.limit : (r.used / 1024 ** 2).toFixed(0) + ' MB / ' + (r.limit / 1024 ** 2).toFixed(0) + ' MB';
+  const line = (r) => `<tr><td style="padding:6px 10px">${r.name}</td><td style="padding:6px 10px">${size(r)}</td><td style="padding:6px 10px;font-weight:700;color:${r.pct >= 90 ? '#b3132a' : r.pct >= 70 ? '#b86e00' : '#1d7a49'}">${r.pct}%</td></tr>`;
+  const head = hot.length ? `დროა იყიდო: ${[...new Set(hot.map((r) => r.fix))].join(' და ')}` : 'ამ კვირას ყველა უფასო ლიმიტი რიგზეა';
+  const html = `<div style="font:15px/1.5 system-ui,sans-serif;color:#222"><h2 style="margin:0 0 6px">${head}</h2>`
+    + `<p style="margin:0 0 12px">გაყიდვები დღეს: ${u.paidToday || 0} · ამ თვეში: ${u.paidMonth || 0}</p>`
+    + `<table style="border-collapse:collapse;border:1px solid #ddd">${u.rows.map(line).join('')}</table>`
+    + (hot.length ? `<p>70% ან მეტი ნიშნავს, რომ უფასო ლიმიტს უახლოვდება. იყიდე 100%-მდე, თორემ ახალი საჩუქრები შეიძლება ვეღარ აიტვირთოს, ვეღარ გაიხსნას ან წერილი ვეღარ გაიგზავნოს.</p>` : '')
+    + `<p style="color:#777;font-size:13px">The December Hotel · ყოველდღიური შემოწმება, 09:00 მადრიდის დროით</p></div>`;
+  await mail(env, { to: env.ALERT_TO || 'hello@giftspell.shop', subject: (hot.length ? '⚠ ' : '✓ ') + head, html });
+}
