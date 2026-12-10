@@ -303,7 +303,7 @@ const NM = { 'ანა': 'Anna', 'ნინო': 'Nino' }; const nm = (n) => (w
 class Component extends DCLogic {
   later(ms, fn) { (this._tm || (this._tm = [])).push(setTimeout(fn, ms)); }
   clearAll() { (this._tm || []).forEach(clearTimeout); this._tm = []; cancelAnimationFrame(this._fraf); cancelAnimationFrame(this._mraf); this.stopMic(); }
-  componentWillUnmount() { this.clearAll(); this._dead = true; this.stopHall(); try { this._music && this._music.pause(); } catch (e) {} try { this._ac && this._ac.close(); } catch (e) {} }
+  componentWillUnmount() { this.clearAll(); this._dead = true; try { this._voice && this._voice.pause(); } catch (e) {} this.stopHall(); try { this._music && this._music.pause(); } catch (e) {} try { this._ac && this._ac.close(); } catch (e) {} }
   order() { return (this.state || {}).buyer ? { guest: 'ანა', from: 'ნინო', photo: B('cceda34851bf1b89f7e747614b661937'), letter: 'ჩემო ანა,\nეს შვიდი საღამო შენთვის ავაწყე, რომ ყოველ დღე ერთი პატარა სასწაული დაგხვედროდა. იმედი მაქვს, ბევრჯერ გაიღიმე.\nშენ ჩემი ყველაზე თბილი ზამთარი ხარ.\nგილოცავ ახალ წელს!\nნინო', voice: null, newYear: true } : ORDER; }
   // ---------- audio ----------
   audio() { try { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; const ac = this._ac || (this._ac = new AC()); if (ac.resume) ac.resume(); return ac; } catch (e) { return null; } }
@@ -376,7 +376,20 @@ class Component extends DCLogic {
   useKey() { const kh2 = [20 + 243 * 350 / 330, 214 + 155 * 244 / 230]; if ((this.state || {}).keyIn) return; this.setState({ keyIn: true }); this.later(1000, () => { this.sfx('unlock'); this.setState({ keyTurn: true }); }); this.later(1500, () => { this.setState({ chestOpen: true }); this.sparks(this._spk2, kh2[0], kh2[1], 50); }); this.later(3000, () => this.setState({ giftsOut: true })); }
   openLetter() { this.sfx('rustle'); this.setState({ letterOpen: true, sawLetter: true }); }
   async openCard() { this.sfx('starOn'); this.setState({ sawCard: true }); try { const u = await this.guestCard(); this.setState({ out: { url: u, kind: 'img', name: 'The-December-Hotel-guest-card.jpg', hint: 'შენი მუდმივი სტუმრის ბარათი ✦' } }); } catch (e) {} }
-  playVoice() { const v = this.order().voice; if (!v) return; try { (this._voice || (this._voice = new Audio(v))).play(); } catch (e) {} }
+  // the buyer's voice: all music goes quiet while it plays, and comes back when it ends
+  hush(on) {
+    const ac = this._ac, m = this._music;
+    if (on) { this._musWas = !!(m && !m.paused); try { m && m.pause(); } catch (e) {} try { if (this._hm && ac) this._hm.gain.setTargetAtTime(0.0001, ac.currentTime, 0.15); } catch (e) {} }
+    else { try { if (this._musWas && m) m.play().catch(() => {}); } catch (e) {} this._musWas = false; try { if (this._hm && ac) this._hm.gain.setTargetAtTime(0.38, ac.currentTime, 0.6); } catch (e) {} }
+  }
+  stopVoice() { const a = this._voice; if (a && !a.paused) { try { a.pause(); a.currentTime = 0; } catch (e) {} this.hush(false); } }
+  playVoice() {
+    const v = this.order().voice; if (!v) return;
+    const a = this._voice || (this._voice = new Audio(v));
+    if (!a.paused) { this.stopVoice(); return; }
+    this.hush(true); a.onended = () => this.hush(false); a.currentTime = 0;
+    a.play().catch(() => this.hush(false));
+  }
   // ---------- candle & mic ----------
   toCandle() { this.setState({ step: 'candle', blown: false, blowing: false }); this.hallVol(0.12, 1.5); }
   async startBlow() {
@@ -546,7 +559,7 @@ class Component extends DCLogic {
       showCandle: step === 'candle', candleDark: st.blown ? 0.92 : 0.45, flameOp: st.blown ? 0 : 1, candleBr: st.blown ? 0.45 : 1, candleTextOp: st.blown ? 0 : 1, candleHead: 'ჩაიფიქრე სურვილი და ჩააქრე სანთელი', candleBtns: !st.blown, meterDisp: st.blowing ? 'block' : 'none', blowLabel: st.blowing ? 'ჩაუბერე ტელეფონს… 🌬' : 'ჩაბერვა (მიკროფონით)', startBlow: () => this.startBlow(), fingerBlow: () => this.fingerBlow(),
       flameRef: this._flr || (this._flr = (el) => { if (el) this._flame = el; }), meterRef: this._mtr || (this._mtr = (el) => { if (el) this._meter = el; }), smokeRef: this._smr || (this._smr = (el) => { if (el) this._smoke = el; }),
       showFinale: step === 'finale' || step === 'end', finRef: this._fnr || (this._fnr = (el) => { if (el) this._fin = el; }),
-      showLetter: !!st.letterOpen, letterText: this.letterText(), hasVoice: !!o.voice, playVoice: () => this.playVoice(), saveLetter: () => this.show('letter'), closeLetter: () => this.setState({ letterOpen: false }),
+      showLetter: !!st.letterOpen, letterText: this.letterText(), hasVoice: !!o.voice, playVoice: () => this.playVoice(), saveLetter: () => this.show('letter'), closeLetter: () => { this.stopVoice(); this.setState({ letterOpen: false }); },
       showCard: !!card, hasKicker: !!(card && card.k), cardKicker: card && card.k || '', cardTitle: card ? card.t : '', hasText: !!(card && card.x), cardText: card && card.x || '', cardBtns: card && card.b || [],
       hasOut: !!st.out, outIsImg: !!st.out && st.out.kind === 'img', outIsVid: !!st.out && st.out.kind === 'vid', outSrc: st.out ? st.out.url : '', outHint: st.out ? st.out.hint : '', shareOut: () => this.shareOut(), closeOut: () => this.setState({ out: null }),
       busy: !!st.busy, toast: !!st.msg, toastText: st.msg || '',
