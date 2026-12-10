@@ -429,7 +429,6 @@ class Component extends DCLogic {
       else cover(L, 0, 0, 600, PH);
       cover(Rm, 600, 0, 600, PH);
       const sg = x.createLinearGradient(585, 0, 615, 0); sg.addColorStop(0, 'rgba(255,215,140,0)'); sg.addColorStop(0.5, 'rgba(255,225,160,.95)'); sg.addColorStop(1, 'rgba(255,215,140,0)'); x.fillStyle = sg; x.fillRect(585, 0, 30, PH);
-      this.hvDeco(x, E.deco, 600, 380);
       x.fillStyle = '#5e1a2a'; x.fillRect(0, PH, W, BAND); x.fillStyle = '#e2c48a'; x.fillRect(0, PH, W, 4);
       x.textAlign = 'center'; x.fillStyle = '#f3d79a'; x.font = "600 52px 'Noto Serif Georgian', Georgia, serif"; x.fillText(E.l + ' · ' + o.from + ' & ' + o.guest, 600, PH + 82);
       x.fillStyle = 'rgba(243,215,154,.75)'; x.font = "italic 600 34px 'Cormorant Garamond', Georgia, serif"; x.fillText('The December Hotel', 600, PH + 136);
