@@ -31,9 +31,12 @@ export default {
   },
   // daily: delete expired orders; on 31 December: send the letters to the future self
   async scheduled(event, env, ctx) {
-    ctx.waitUntil(cleanup(env).catch((e) => console.error('cleanup', e)));
     const d = new Date(event.scheduledTime || Date.now());
-    if (d.getUTCMonth() === 11 && d.getUTCDate() === 31) ctx.waitUntil(sendFutureLetters(env));
+    ctx.waitUntil(remind(env).catch((e) => console.error('remind', e)));           // every hour
+    if (d.getUTCHours() === 9) {
+      ctx.waitUntil(cleanup(env).catch((e) => console.error('cleanup', e)));
+      if (d.getUTCMonth() === 11 && d.getUTCDate() === 31) ctx.waitUntil(sendFutureLetters(env));
+    }
   },
 };
 
@@ -105,6 +108,16 @@ const ROUTES = {
     const sign = (p) => storage(env, 'POST', `object/sign/${BUCKET}/${o.id}/${p}`, { expiresIn: 3600 }).then((r) => env.SUPABASE_URL + '/storage/v1' + r.signedURL);
     const media = {}; for (const k of (o.files || [])) media[k] = await sign(k);
     return json({ order: await sign('order.json'), media, openedAt: opened, tz: o.guest_tz || null, lang: o.lang || 'en' });
+  },
+  // evening reminders: the public key for the browser, then the guest's subscription
+  'GET vapid': async (req, env) => json({ key: (await vapid(env)).pub }),
+  'POST push-sub': async (req, env) => {
+    const b = await body(req); const o = await guestOrder(env, b.token); if (!o) return json({ error: 'token' }, 403);
+    const sub = b.sub || {}; if (!/^https:\/\//.test(sub.endpoint || '')) return json({ error: 'sub' }, 400);
+    const list = (Array.isArray(o.push) ? o.push : []).filter((x) => x.endpoint !== sub.endpoint).slice(-4);
+    list.push({ endpoint: sub.endpoint, lang: b.lang === 'ka' ? 'ka' : 'en' });
+    await db(env, 'PATCH', `orders?id=eq.${o.id}`, { push: list });
+    return json({ ok: true });
   },
   // evening 4: the guest's postcard, sent by email to whoever they choose
   'POST send-card': async (req, env) => {
@@ -213,6 +226,49 @@ async function sendFutureLetters(env) {
       await mail(env, { to: l.email, subject: ka ? 'წერილი შენგან, The December Hotel-იდან ✦' : 'A letter from you, from The December Hotel ✦', html: letterHtml(ka ? 'ერთი წლის წინ შენ ეს დაწერე:' : 'A year ago, you wrote this:', esc(l.body).replace(/\n/g, '<br>')) });
       await db(env, 'PATCH', `future_letters?id=eq.${l.id}`, { sent_at: new Date().toISOString() });
     } catch (e) { console.error('future letter', l.id, e); }
+  }
+}
+
+/* ---------- evening reminders (Web Push without payload: the phone's service worker writes the text) ---------- */
+const REMIND_HOUR = 18;   // guest's local time
+const b64u = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+let VAPID = null;
+async function vapid(env) {
+  if (VAPID) return VAPID;
+  let k = await readJson(env, '_keys/vapid.json');
+  if (!k) {
+    const kp = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']);
+    k = { jwk: await crypto.subtle.exportKey('jwk', kp.privateKey), pub: b64u(await crypto.subtle.exportKey('raw', kp.publicKey)) };
+    const r = await fetch(`${env.SUPABASE_URL}/storage/v1/object/${BUCKET}/_keys/vapid.json`, { method: 'POST', headers: sbHeaders(env, { 'Content-Type': 'application/json', 'x-upsert': 'false' }), body: JSON.stringify(k) });
+    if (!r.ok) { const again = await readJson(env, '_keys/vapid.json'); if (again) k = again; }   // another request made them first
+  }
+  VAPID = { pub: k.pub, key: await crypto.subtle.importKey('jwk', k.jwk, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']) };
+  return VAPID;
+}
+async function pushTo(env, endpoint) {
+  const v = await vapid(env), aud = new URL(endpoint).origin, enc = new TextEncoder();
+  const head = b64u(enc.encode(JSON.stringify({ typ: 'JWT', alg: 'ES256' })));
+  const claims = b64u(enc.encode(JSON.stringify({ aud, exp: Math.floor(Date.now() / 1000) + 12 * 3600, sub: 'mailto:hello@giftspell.shop' })));
+  const sig = b64u(await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, v.key, enc.encode(head + '.' + claims)));
+  const r = await fetch(endpoint, { method: 'POST', headers: { TTL: '43200', Urgency: 'normal', Authorization: `vapid t=${head}.${claims}.${sig}, k=${v.pub}`, 'Content-Length': '0' } });
+  return r.status;
+}
+function localParts(tz, date) {
+  try {
+    const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: tz || 'UTC', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23' }).formatToParts(date).map((x) => [x.type, x.value]));
+    return { day: Date.UTC(+p.year, +p.month - 1, +p.day) / 864e5, hour: +p.hour };
+  } catch (e) { return localParts('UTC', date); }
+}
+async function remind(env) {
+  const rows = await db(env, 'GET', 'orders?status=eq.paid&push=not.is.null&opened_at=not.is.null&push_sent=lt.7&select=id,push,push_sent,opened_at,guest_tz&limit=500');
+  const now = new Date();
+  for (const o of rows || []) {
+    const a = localParts(o.guest_tz, new Date(o.opened_at)), n = localParts(o.guest_tz, now);
+    const evening = Math.min(7, n.day - a.day + 1);
+    if (evening <= (o.push_sent || 1) || n.hour < REMIND_HOUR) continue;
+    const keep = [];
+    for (const s of o.push || []) { const st = await pushTo(env, s.endpoint).catch(() => 0); if (st !== 404 && st !== 410) keep.push(s); }
+    await db(env, 'PATCH', `orders?id=eq.${o.id}`, { push_sent: evening, push: keep.length ? keep : null });
   }
 }
 

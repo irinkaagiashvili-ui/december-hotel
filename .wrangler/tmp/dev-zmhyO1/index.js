@@ -26,9 +26,12 @@ var worker_default = {
   },
   // daily: delete expired orders; on 31 December: send the letters to the future self
   async scheduled(event, env, ctx) {
-    ctx.waitUntil(cleanup(env).catch((e) => console.error("cleanup", e)));
     const d = new Date(event.scheduledTime || Date.now());
-    if (d.getUTCMonth() === 11 && d.getUTCDate() === 31) ctx.waitUntil(sendFutureLetters(env));
+    ctx.waitUntil(remind(env).catch((e) => console.error("remind", e)));
+    if (d.getUTCHours() === 9) {
+      ctx.waitUntil(cleanup(env).catch((e) => console.error("cleanup", e)));
+      if (d.getUTCMonth() === 11 && d.getUTCDate() === 31) ctx.waitUntil(sendFutureLetters(env));
+    }
   }
 };
 var ROUTES = {
@@ -131,6 +134,19 @@ var ROUTES = {
     for (const k of o.files || []) media[k] = await sign(k);
     return json({ order: await sign("order.json"), media, openedAt: opened, tz: o.guest_tz || null, lang: o.lang || "en" });
   }, "GET guest"),
+  // evening reminders: the public key for the browser, then the guest's subscription
+  "GET vapid": /* @__PURE__ */ __name(async (req, env) => json({ key: (await vapid(env)).pub }), "GET vapid"),
+  "POST push-sub": /* @__PURE__ */ __name(async (req, env) => {
+    const b = await body(req);
+    const o = await guestOrder(env, b.token);
+    if (!o) return json({ error: "token" }, 403);
+    const sub = b.sub || {};
+    if (!/^https:\/\//.test(sub.endpoint || "")) return json({ error: "sub" }, 400);
+    const list = (Array.isArray(o.push) ? o.push : []).filter((x) => x.endpoint !== sub.endpoint).slice(-4);
+    list.push({ endpoint: sub.endpoint, lang: b.lang === "ka" ? "ka" : "en" });
+    await db(env, "PATCH", `orders?id=eq.${o.id}`, { push: list });
+    return json({ ok: true });
+  }, "POST push-sub"),
   // evening 4: the guest's postcard, sent by email to whoever they choose
   "POST send-card": /* @__PURE__ */ __name(async (req, env) => {
     const b = await body(req, 6e6);
@@ -276,6 +292,59 @@ async function sendFutureLetters(env) {
   }
 }
 __name(sendFutureLetters, "sendFutureLetters");
+var REMIND_HOUR = 18;
+var b64u = /* @__PURE__ */ __name((buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""), "b64u");
+var VAPID = null;
+async function vapid(env) {
+  if (VAPID) return VAPID;
+  let k = await readJson(env, "_keys/vapid.json");
+  if (!k) {
+    const kp = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"]);
+    k = { jwk: await crypto.subtle.exportKey("jwk", kp.privateKey), pub: b64u(await crypto.subtle.exportKey("raw", kp.publicKey)) };
+    const r = await fetch(`${env.SUPABASE_URL}/storage/v1/object/${BUCKET}/_keys/vapid.json`, { method: "POST", headers: sbHeaders(env, { "Content-Type": "application/json", "x-upsert": "false" }), body: JSON.stringify(k) });
+    if (!r.ok) {
+      const again = await readJson(env, "_keys/vapid.json");
+      if (again) k = again;
+    }
+  }
+  VAPID = { pub: k.pub, key: await crypto.subtle.importKey("jwk", k.jwk, { name: "ECDSA", namedCurve: "P-256" }, false, ["sign"]) };
+  return VAPID;
+}
+__name(vapid, "vapid");
+async function pushTo(env, endpoint) {
+  const v = await vapid(env), aud = new URL(endpoint).origin, enc = new TextEncoder();
+  const head = b64u(enc.encode(JSON.stringify({ typ: "JWT", alg: "ES256" })));
+  const claims = b64u(enc.encode(JSON.stringify({ aud, exp: Math.floor(Date.now() / 1e3) + 12 * 3600, sub: "mailto:hello@giftspell.shop" })));
+  const sig = b64u(await crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, v.key, enc.encode(head + "." + claims)));
+  const r = await fetch(endpoint, { method: "POST", headers: { TTL: "43200", Urgency: "normal", Authorization: `vapid t=${head}.${claims}.${sig}, k=${v.pub}`, "Content-Length": "0" } });
+  return r.status;
+}
+__name(pushTo, "pushTo");
+function localParts(tz, date) {
+  try {
+    const p = Object.fromEntries(new Intl.DateTimeFormat("en-CA", { timeZone: tz || "UTC", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", hourCycle: "h23" }).formatToParts(date).map((x) => [x.type, x.value]));
+    return { day: Date.UTC(+p.year, +p.month - 1, +p.day) / 864e5, hour: +p.hour };
+  } catch (e) {
+    return localParts("UTC", date);
+  }
+}
+__name(localParts, "localParts");
+async function remind(env) {
+  const rows = await db(env, "GET", "orders?status=eq.paid&push=not.is.null&opened_at=not.is.null&push_sent=lt.7&select=id,push,push_sent,opened_at,guest_tz&limit=500");
+  const now = /* @__PURE__ */ new Date();
+  for (const o of rows || []) {
+    const a = localParts(o.guest_tz, new Date(o.opened_at)), n = localParts(o.guest_tz, now);
+    const evening = Math.min(7, n.day - a.day + 1);
+    if (evening <= (o.push_sent || 1) || n.hour < REMIND_HOUR) continue;
+    const keep = [];
+    for (const s of o.push || []) {
+      const st = await pushTo(env, s.endpoint).catch(() => 0);
+      if (st !== 404 && st !== 410) keep.push(s);
+    }
+    await db(env, "PATCH", `orders?id=eq.${o.id}`, { push_sent: evening, push: keep.length ? keep : null });
+  }
+}
+__name(remind, "remind");
 async function cleanup(env) {
   const now = Date.now(), iso = /* @__PURE__ */ __name((days) => new Date(now - days * 864e5).toISOString(), "iso");
   const old = [
@@ -343,6 +412,22 @@ var drainBody = /* @__PURE__ */ __name(async (request, env, _ctx, middlewareCtx)
 }, "drainBody");
 var middleware_ensure_req_body_drained_default = drainBody;
 
+// ../../../tmp/wr/node_modules/wrangler/templates/middleware/middleware-scheduled.ts
+var scheduled = /* @__PURE__ */ __name(async (request, env, _ctx, middlewareCtx) => {
+  const url = new URL(request.url);
+  if (url.pathname === "/__scheduled") {
+    const cron = url.searchParams.get("cron") ?? "";
+    await middlewareCtx.dispatch("scheduled", { cron });
+    return new Response("Ran scheduled event");
+  }
+  const resp = await middlewareCtx.next(request, env);
+  if (request.headers.get("referer")?.endsWith("/__scheduled") && url.pathname === "/favicon.ico" && resp.status === 500) {
+    return new Response(null, { status: 404 });
+  }
+  return resp;
+}, "scheduled");
+var middleware_scheduled_default = scheduled;
+
 // ../../../tmp/wr/node_modules/wrangler/templates/middleware/middleware-miniflare3-json-error.ts
 function reduceError(e) {
   return {
@@ -372,9 +457,10 @@ var jsonError = /* @__PURE__ */ __name(async (request, env, _ctx, middlewareCtx)
 }, "jsonError");
 var middleware_miniflare3_json_error_default = jsonError;
 
-// .wrangler/tmp/bundle-nTLOiN/middleware-insertion-facade.js
+// .wrangler/tmp/bundle-8MnreL/middleware-insertion-facade.js
 var __INTERNAL_WRANGLER_MIDDLEWARE__ = [
   middleware_ensure_req_body_drained_default,
+  middleware_scheduled_default,
   middleware_miniflare3_json_error_default
 ];
 var middleware_insertion_facade_default = worker_default;
@@ -404,7 +490,7 @@ function __facade_invoke__(request, env, ctx, dispatch, finalMiddleware) {
 }
 __name(__facade_invoke__, "__facade_invoke__");
 
-// .wrangler/tmp/bundle-nTLOiN/middleware-loader.entry.ts
+// .wrangler/tmp/bundle-8MnreL/middleware-loader.entry.ts
 var __Facade_ScheduledController__ = class ___Facade_ScheduledController__ {
   constructor(scheduledTime, cron, noRetry) {
     this.scheduledTime = scheduledTime;
