@@ -10,7 +10,7 @@ import json, re, pathlib, html
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC, OUT = ROOT / 'src', ROOT / 'site'
 
-PAGES = {'December': '/hotel', 'Order': '/create'}
+PAGES = {'December': '/hotel/', 'Order': '/create'}
 PAGES.update({f'Day{i}': f'/hotel/day{i}' for i in range(1, 11)})
 
 SITE_URL = 'https://giftspell.shop'
@@ -62,7 +62,7 @@ def page(name: str, src: str) -> str:
 def main():
     for name, route in PAGES.items():
         src = (SRC / f'{name}.dc.html').read_text(encoding='utf-8')
-        out = OUT / (route.lstrip('/') + ('/index.html' if name == 'December' else '.html'))
+        out = OUT / (route.strip('/') + ('/index.html' if name == 'December' else '.html'))
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(page(name, src), encoding='utf-8')
         print(f'{name:9s} -> {out.relative_to(ROOT)}')

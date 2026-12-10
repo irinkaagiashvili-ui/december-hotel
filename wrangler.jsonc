@@ -1,0 +1,9 @@
+{
+  // Cloudflare Workers: serves the static site in ./site
+  "name": "december-hotel",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./site",
+    "html_handling": "auto-trailing-slash"
+  }
+}
