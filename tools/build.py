@@ -96,6 +96,7 @@ def page(name: str, src: str) -> str:
 <script type="text/x-dc" id="dc-script"{props}>{js}</script>
 <script>dcBoot();</script>
 {'<script src="/js/install.js" defer></script>' if name == 'December' else ''}
+{'<script src="/js/preview.js" defer></script>' if name != 'Order' else ''}
 </body>
 </html>
 """

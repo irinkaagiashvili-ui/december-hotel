@@ -676,7 +676,12 @@ class Component extends DCLogic {
     const attach = () => {
       if (this._motionOn) return; this._motionOn = true;
       let prev = null;
-      this._onMotion = (e) => { const a = e.accelerationIncludingGravity || e.acceleration; if (!a) return; const v = [a.x || 0, a.y || 0, a.z || 0]; if (prev) { const d = Math.hypot(v[0] - prev[0], v[1] - prev[1], v[2] - prev[2]); if (d > 9) { this.gShake(Math.min(0.5, (d - 9) * 0.04)); this._gKick = [-(v[0] - prev[0]) * 0.05, (v[1] - prev[1]) * 0.05]; } } prev = v; };
+      // a shake = the phone's own movement (gravity taken away), not one big jump between two readings
+      this._onMotion = (e) => { const g = e.accelerationIncludingGravity, l = e.acceleration; let m = 0, v = null;
+        if (l && l.x != null) { v = [l.x || 0, l.y || 0, l.z || 0]; m = Math.hypot(v[0], v[1], v[2]); }
+        else if (g && g.x != null) { v = [g.x || 0, g.y || 0, g.z || 0]; m = Math.abs(Math.hypot(v[0], v[1], v[2]) - 9.81); if (prev) m = Math.max(m, Math.hypot(v[0] - prev[0], v[1] - prev[1], v[2] - prev[2]) * 0.6); prev = v; }
+        if (!v) return;
+        if (m > 3) { this.gShake(Math.min(0.5, (m - 3) * 0.05)); this._gKick = [-v[0] * 0.03, v[1] * 0.03]; } };
       this._onOrient = (e) => { if (e.gamma == null) return; this._gTiltT = [Math.max(-1, Math.min(1, e.gamma / 35)), Math.max(-1, Math.min(1, ((e.beta || 45) - 45) / 35))]; };
       window.addEventListener('devicemotion', this._onMotion); window.addEventListener('deviceorientation', this._onOrient);
     };
@@ -1236,10 +1241,11 @@ class Component extends DCLogic {
       testSteps: [['თავიდან', 'room0'], ['დერეფანი', 'corridor'], ['სახელოსნო', 'sleep'], ['გასაღები', 'key'], ['ფაქტები', 'facts'], ['კარუსელი', 'carousel'], ['ვაუ', 'wow'], ['მინის ოთახი', 'glass'], ['ბურთი', 'globe'], ['ბურთის შენახვა', 'gift'], ['ფიფქი', 'flake'], ['პასპორტი', 'box']].map((t) => ({ label: t[0], pick: () => this.jump(t[1]) }))
     };
   }
-  toGlobe() { this.sfx('chime'); this.setState({ glassZ: 2.2 }); this.later(1200, () => this.go('globe')); }
+  toGlobe() { this.enableMotion(); this.sfx('chime'); this.setState({ glassZ: 2.2, motionAsked: true }); this.later(1200, () => this.go('globe')); }
 }
 </script>
 <script>dcBoot();</script>
 
+<script src="/js/preview.js" defer></script>
 </body>
 </html>
