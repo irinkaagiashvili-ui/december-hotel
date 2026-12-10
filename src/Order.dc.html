@@ -339,8 +339,9 @@ const blank = () => ({ guest: '', from: '', lang: 'en', license: '', machineText
 
 class Component extends DCLogic {
   componentDidMount() {
-    let f = null; try { f = JSON.parse(localStorage.getItem('tdh_order') || 'null'); } catch (e) {}
-    const b = blank(); f = f ? Object.assign(b, f._form || {}) : b;
+    // the buyer's own draft; on a phone that also holds a gift received (tdh_order with a token), the draft lives in tdh_draft
+    let o = null, d = null; try { o = JSON.parse(localStorage.getItem('tdh_order') || 'null'); d = JSON.parse(localStorage.getItem('tdh_draft') || 'null'); } catch (e) {}
+    const b = blank(); let f = o && !o.token && o._form ? o._form : d; f = Object.assign(b, f || {});
     this.setState({ f, step: location.hash === '#review' ? 7 : 0 });
     this.checkPaid();
     ['voice', 'voice2', 'voiceDesk', 'video'].forEach((k) => { if (f[k]) this.idbGet(k).then((bl) => { if (bl) { const u = URL.createObjectURL(bl); this.setState({ [k + 'Url']: u }); } }); });
@@ -371,7 +372,7 @@ class Component extends DCLogic {
     };
   }
   save(f, ready) {
-    try { localStorage.setItem('tdh_order', JSON.stringify(this.order(f, ready))); return true; }
+    try { const o = this.order(f, ready); localStorage.setItem('tdh_order', JSON.stringify(o)); try { localStorage.setItem('tdh_draft', JSON.stringify(o._form || null)); } catch (e2) {} return true; }
     catch (e) { this.flash('ბრაუზერის მეხსიერება გაივსო: ერთი-ორი ფოტო წაშალე'); return false; }
   }
   upd(fn) { const f = JSON.parse(JSON.stringify(this.F())); fn(f); this.setState({ f, saved: false }); clearTimeout(this._sv); this._sv = setTimeout(() => this.save(f, false), 400); }
@@ -492,7 +493,7 @@ class Component extends DCLogic {
       notPaid: !st.paidUrl, paid: !!st.paidUrl, guestUrl: st.paidUrl || '', payLbl: st.paying ? 'იტვირთება… ' + st.paying : 'გადახდა · €14 ✦', pay: () => this.pay(), preview: () => this.preview(),
       shareLink: () => { const u = st.paidUrl; if (navigator.share) navigator.share({ title: 'The December Hotel', url: u }).catch(() => {}); else this.copy(u); }, copyLink: () => this.copy(st.paidUrl),
       notSaved: !st.saved, saved: !!st.saved, finalize: () => { this.recStop(true); if (!this.save(f, true)) return; try { localStorage.setItem('tdh_ed', f.lang); localStorage.removeItem('tdh_seen'); } catch (er) {} this.setState({ saved: true }); this.flash('საჩუქარი მზადაა ✓'); },
-      clearAll: () => { ['voice', 'voice2', 'voiceDesk', 'video'].forEach((k) => this.idbDel(k)); try { localStorage.removeItem('tdh_order'); localStorage.removeItem('tdh_srv'); } catch (er) {} this.setState({ f: blank(), step: 0, voiceUrl: '', voice2Url: '', voiceDeskUrl: '' }); this.flash('წაიშალა. სასტუმრო ისევ ნიმუშს აჩვენებს'); },
+      clearAll: () => { ['voice', 'voice2', 'voiceDesk', 'video'].forEach((k) => this.idbDel(k)); try { localStorage.removeItem('tdh_order'); localStorage.removeItem('tdh_srv'); localStorage.removeItem('tdh_draft'); } catch (er) {} this.setState({ f: blank(), step: 0, voiceUrl: '', voice2Url: '', voiceDeskUrl: '' }); this.flash('წაიშალა. სასტუმრო ისევ ნიმუშს აჩვენებს'); },
       canBack: step > 0, back: () => this.go(step - 1), canNext: step < 7, next: () => this.go(step + 1), nextT: step === 0 ? 'დავიწყოთ ✦' : step === 6 ? 'შემოწმება →' : 'შემდეგი →',
       camOn: !!st.camOn, camRef: this.camRef(), camKick: (ch ? CE.l : '') + ' · შენი ნახევარი', camHint: CE.me, camHands: (CE.hands || []).map((q) => ({ x: q[0], y: q[1] })), camFail: !!st.camFail,
       camShoot: () => this.camShoot(), camClose: () => this.camClose(), camFile: (e) => this.camFile(e), camRight: (window.__ED === 'en' ? 'Here ' + (f.guest || 'your guest') + ' will stand and complete the frame' : 'აქ ' + (f.guest || 'სტუმარი') + ' დადგება და კადრს დაასრულებს'),
