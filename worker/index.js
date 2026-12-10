@@ -85,8 +85,10 @@ const ROUTES = {
     const o = await getOrder(env, oid); if (!o) return json({ ok: true, note: 'unknown order' });
     if (o.status === 'paid') return json({ ok: true, note: 'already paid' });
     const g = token(16);
-    await db(env, 'PATCH', `orders?id=eq.${o.id}`, { status: 'paid', paid_at: new Date().toISOString(), guest_token: g, sale_id: f.sale_id || null, buyer_email: f.email || null });
-    if (f.email) await mailBuyer(env, f.email, { ...o, guest_token: g }).catch((e) => console.error('mail', e));
+    // if the buyer ticked Gumroad's own "Give as a gift", the sale's email is the recipient's: our link goes to whoever paid
+    const buyer = f.gifter_email || f.email || null;
+    await db(env, 'PATCH', `orders?id=eq.${o.id}`, { status: 'paid', paid_at: new Date().toISOString(), guest_token: g, sale_id: f.sale_id || null, buyer_email: buyer });
+    if (buyer) await mailBuyer(env, buyer, { ...o, guest_token: g }).catch((e) => console.error('mail', e));
     return json({ ok: true });
   },
 
