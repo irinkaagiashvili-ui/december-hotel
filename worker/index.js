@@ -67,6 +67,9 @@ const ROUTES = {
     if (o.status !== 'paid') await db(env, 'PATCH', `orders?id=eq.${o.id}`, { status: 'pending', lang: data.lang || 'en', guest_name: data.guest, from_name: data.from, files: MEDIA.filter((k) => data[k]) });
     if (!env.GUMROAD_URL) return json({ error: 'no_checkout' }, 503);
     const u = new URL(env.GUMROAD_URL); u.searchParams.set('order_id', o.id); u.searchParams.set('wanted', 'true');
+    // a friend's discount link (giftspell.shop/?code=XYZ) reaches Gumroad as /l/<product>/XYZ, which applies the code by itself
+    const code = String(b.code || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40);
+    if (code) u.pathname = u.pathname.replace(/\/$/, '') + '/' + code;
     return json({ checkout: u.href });
   },
   // has it been paid yet? (the order page asks after the buyer comes back)

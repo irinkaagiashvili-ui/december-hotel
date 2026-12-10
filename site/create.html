@@ -9,6 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="December Hotel">
 <link rel="apple-touch-icon" href="/icons/icon-180.png">
+<script>try { var _c = new URLSearchParams(location.search).get('code'); if (_c) localStorage.setItem('tdh_code', _c.replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40)); } catch (e) {}</script>
 <script>/* home-screen icon: one manifest, written before the browser reads any, that starts at this guest's own link (an iPhone home-screen app has its own empty storage) */
 (function () { var t = ''; try { var _o = JSON.parse(localStorage.getItem('tdh_order') || 'null'); t = (_o && _o.token) || ''; } catch (e) {}
   if (!t) { try { t = new URLSearchParams(location.search).get('g') || ''; } catch (e) {} }
@@ -417,7 +418,8 @@ class Component extends DCLogic {
         const r = await fetch(u.url, { method: 'PUT', headers: { 'Content-Type': bl.type || 'application/octet-stream', 'x-upsert': 'true' }, body: bl });
         if (!r.ok) throw new Error('upload:' + name);
       }
-      const done = await this.api('order/submit', s);
+      let code = ''; try { code = localStorage.getItem('tdh_code') || ''; } catch (e) {}
+      const done = await this.api('order/submit', { ...s, code });
       location.href = done.checkout;
     } catch (e) {
       this.setState({ paying: null });

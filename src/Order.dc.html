@@ -397,7 +397,8 @@ class Component extends DCLogic {
         const r = await fetch(u.url, { method: 'PUT', headers: { 'Content-Type': bl.type || 'application/octet-stream', 'x-upsert': 'true' }, body: bl });
         if (!r.ok) throw new Error('upload:' + name);
       }
-      const done = await this.api('order/submit', s);
+      let code = ''; try { code = localStorage.getItem('tdh_code') || ''; } catch (e) {}
+      const done = await this.api('order/submit', { ...s, code });
       location.href = done.checkout;
     } catch (e) {
       this.setState({ paying: null });
