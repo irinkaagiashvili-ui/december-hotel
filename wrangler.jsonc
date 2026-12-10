@@ -12,9 +12,8 @@
   "vars": {
     "SUPABASE_URL": "https://zmatvsklnfhuumzmcdzw.supabase.co",
     "SITE_URL": "https://giftspell.shop",
-    "MAIL_FROM": "The December Hotel <hotel@giftspell.shop>",
-    // the Gumroad product page, e.g. https://name.gumroad.com/l/december-hotel (empty = payments off)
-    "GUMROAD_URL": ""
+    "MAIL_FROM": "The December Hotel <hotel@giftspell.shop>"
+    // add "GUMROAD_URL": "https://<name>.gumroad.com/l/<product>" here to switch payments on
   },
   // letters to the future self go out on 31 December (the code waits for 2027)
   "triggers": { "crons": ["0 9 31 12 *"] }
