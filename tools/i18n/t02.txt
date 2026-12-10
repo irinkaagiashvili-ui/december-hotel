@@ -1,0 +1,120 @@
+240	Another photo
+241	Take a photo
+242	Your snowflake! There is no other exactly like it.
+243	The paper is already folded. "Cut out" shapes from the edges with your finger.
+244	Set this as your phone wallpaper.
+245	Three locks are open. Seven more evenings are waiting for you.
+246	The key fits the third lock.
+247	Ready! Save it or send it to someone.
+248	Corridor
+249	Workshop
+250	Key
+251	Facts
+252	Carousel
+253	Wow
+254	Glass room
+255	Globe
+256	Save the globe
+257	Snowflake
+258	The December Hotel · Day 4
+259	Open the drawer
+260	Pull out the drawer
+261	"Yesterday someone prepared a surprise for you. Today you can become someone's little miracle."
+262	Create a card
+263	Drawing card
+264	The December Hotel · Postcard
+265	Greeting
+266	Write a greeting…
+267	Photo stamp
+268	To:
+269	To
+270	Name
+271	Postmark
+272	Illustration
+273	Brush size
+274	Back
+275	Next: the back
+276	Selfie from Day 1
+277	← Front
+278	Put it in the envelope
+279	Save the card as an image
+280	Send ✦
+281	Open the fourth lock
+282	Card front
+283	Card back
+284	On your phone, press and hold the image to save it, or:
+285	Fir branch
+286	Bow
+287	Bell
+288	Berries
+289	Bird
+290	Heart
+291	Candle
+292	Hotel
+293	Draw it yourself
+294	Minu, the hotel's little mouse, is the postman today!
+295	12 decorations is enough
+296	Couldn't create the stamp
+297	I made this card for you at The December Hotel ✦
+298	Add a photo stamp first
+299	Evening №4 · The Post Room
+300	This room is full of old post boxes, envelopes, stamps and letters.
+301	Enter
+302	Light is coming from one of the drawers…
+303	Tap the glowing drawer.
+304	Your card is on its way ✦
+305	The golden bird will carry it exactly where it needs to go.
+306	Today you were someone's little miracle.
+307	Write a greeting and who it's for, then turn your photo into a postage stamp.
+308	Now press the postmark. It looks best on the edge of the stamp.
+309	The card is ready! You can still change the greeting.
+310	The card is ready to send
+311	Press and hold the seal until the wax melts
+312	The card is going into the envelope…
+313	There's an envelope inside. Tap to open it.
+314	Tap to pull out the drawer
+315	Your Christmas card
+316	Gold
+317	Red
+318	Green
+319	Blue
+320	Glitter
+321	Eraser
+322	Decorations · tap and place on your drawing
+323	Decorations · tap, then drag onto the card
+324	Small
+325	Large
+326	Rotate
+327	Delete
+328	Tap the card where you want the postmark
+329	Stamp the postmark
+330	Four locks are open. Six more evenings are waiting for you.
+331	The key fits the fourth lock.
+332	Room
+333	Drawer
+334	Card
+335	Front
+336	Back
+337	Envelope
+338	The December Hotel · Day 5
+339	Now showing
+340	Popcorn and coffee
+341	Cinema door
+342	Pause or continue
+343	Your seat
+344	Watch full screen
+345	Which film are you watching today?
+346	Choose one and turn the ticket over
+347	Guest ·
+348	Row 1 · 5
+349	Admit one · №05
+350	Make me laugh
+351	Something cosy
+352	Tear the ticket: swipe across the right-hand part ➜
+353	What are you taking into the cinema?
+354	Open the fifth lock
+355	Cinema ticket
+356	Minu · Episode One
+357	Our winter
+358	Our year
+359	Our film

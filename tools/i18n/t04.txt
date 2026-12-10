@@ -1,0 +1,120 @@
+480	Save the slideshow as video
+481	Watch the slideshow again
+482	Original
+483	Black & white
+484	Sepia
+485	Vintage colour
+486	I · Develop
+487	II · Stop
+488	III · Fix
+489	— Minu
+490	Turn over
+491	Someone sneaked into your photo!
+492	Minu's photo booth
+493	Take a selfie and see what comes out.
+494	The Polaroid is coming out…
+495	There's no escaping Minu ✦
+496	Shake your phone like a real Polaroid, or wiggle the photo with your finger.
+497	Shake it! ✦
+498	Start shaking
+499	Six locks are open. Four more evenings are waiting for you.
+500	The key fits the sixth lock.
+501	On your phone, press and hold, or tap "Save".
+502	Film
+503	Filter
+504	Enlarger
+505	Tray
+506	Polaroid
+507	Secret
+508	Light
+509	Version: buyer's photos
+510	Version: Minu's film
+511	The December Hotel · Day 7
+512	✕ Myth
+513	True ✓
+514	True or myth?
+515	← Myth
+516	True →
+517	Medal
+518	Open the seventh lock
+519	Result
+520	Share with friends: see who guesses more ✦
+521	Share / Save
+522	In Japan, many families eat KFC fried chicken for Christmas.
+523	After an advertising campaign in the 1970s it became a real tradition. People order weeks in advance.
+524	Santa's red outfit was invented by Coca-Cola.
+525	A red-suited Santa existed long before the 1931 advert. Coca-Cola only made him popular.
+526	The first song ever performed in space was "Jingle Bells".
+527	On 16 December 1965 the Gemini 6 astronauts played it on a harmonica and little sleigh bells.
+528	Germans hide a pickle in the Christmas tree.
+529	In a survey, 91% of Germans had never heard of this tradition. It's popular in America.
+530	In Norway, people hide all the brooms in the house on Christmas Eve.
+531	According to an old belief, witches fly on that night and steal brooms.
+532	Rudolph the Red-Nosed Reindeer is one of Santa's oldest reindeer.
+533	Rudolph was invented in 1939 in Chicago for a department store's giveaway booklet.
+534	In the 17th century, celebrating Christmas was banned in England.
+535	The Puritan government banned Christmas celebrations in the 1640s–50s.
+536	In Catalonia, children get presents from a log.
+537	For weeks children "feed" the Caga Tió and keep it warm with a blanket, then at Christmas they hit it with sticks and sing to ask for presents.
+538	Finns believe Santa lives at the North Pole.
+539	Finns are sure Santa lives in Lapland, on Korvatunturi fell. In Finnish he's called the "Christmas goat".
+540	Santa's reindeer are most likely female.
+541	Male reindeer shed their antlers in early December, while females keep theirs until spring.
+542	Nino once wrote a letter to Santa at the age of 30.
+543	And she got a reply! Some letters don't care about age ✦
+544	A true Christmas expert
+545	Magical knowledge
+546	A lover of discoveries
+547	You know almost every secret in the library!
+548	You solved lots of secrets, and some of them truly surprised you.
+549	You learned lots of new things tonight, and that's the best part!
+550	· "True or myth?"
+551	How many can you guess?
+552	I got
+553	right in "True or myth?" ✦ Can you beat me?
+554	Evening №7 · The Library
+555	Every book in this library keeps one secret.
+556	Some are true, some are just legends. Can you tell which?
+557	"True or myth?"
+558	books,
+559	Read the fact and swipe the book: right if it's true, left if it's a myth. Every right answer makes the book glow gold.
+560	First book
+561	Bonus question ·
+562	Correct! ✦
+563	Not this time
+564	True!
+565	Myth!
+566	See your result ✦
+567	Next book →
+568	Your result
+569	Save and share your result
+570	Play again
+571	Bonus ·
+572	Book №
+573	True
+574	Myth
+575	You guessed ✦
+576	You thought:
+577	Swipe the book or choose:
+578	Seven locks are open. Three more evenings are waiting for you.
+579	The key fits the seventh lock.
+580	Question
+581	Answer
+582	Finale
+583	Version: with buyer's bonus
+584	Version: without bonus
+585	The December Hotel · Day 8
+586	Moon button
+587	Roof door
+588	Telescope
+589	This year I'm grateful that…
+590	Gratitude 1
+591	Gratitude 2
+592	Gratitude 3
+593	Saved ✦
+594	My wishes for the coming year
+595	Wishes for 2027
+596	Opens 31 · XII · 2027
+597	Enter your email
+598	On 31 December 2027 you'll receive your wishes at this email, so you can see which came true. The gratitude sheet stays with you.
+599	Email

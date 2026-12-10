@@ -232,7 +232,7 @@ body{margin:0}
     out = pnEN(lead + out + trail); cache.set(s, out); return out;
   }
   function fix(s) { return LIVE === 'en' ? tr(s) : pnKA(s); }
-  window.__fix = fix; window.__tr = function (s) { return LIVE === 'en' ? tr(s) : s; };
+  window.__fix = fix; window.__fix = fix; window.__tr = function (s) { return LIVE === 'en' ? tr(s) : s; };
   var P = CanvasRenderingContext2D.prototype;
   ['fillText', 'strokeText', 'measureText'].forEach(function (f) { var o = P[f]; P[f] = function (t) { var a = Array.prototype.slice.call(arguments); a[0] = fix(t); return o.apply(this, a); }; });
   if (navigator.share) { var sh = navigator.share.bind(navigator); navigator.share = function (d) { d = Object.assign({}, d || {}); if (d.title) d.title = fix(d.title); if (d.text) d.text = fix(d.text); return sh(d); }; }

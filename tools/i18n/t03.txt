@@ -1,0 +1,120 @@
+360	The ticket is yours ✦ What will you watch the film with?
+361	Sounds best with headphones ✦
+362	Tap the screen to start the film ▶
+363	Directed by
+364	Starring
+365	Screening hosted by
+366	The End ✦
+367	Special guest
+368	Couldn't create the image, try again
+369	Preparing the video to save…
+370	Couldn't save the video, try again
+371	Evening №5 · Movie Night
+372	There's a small cinema in the hotel foyer.
+373	Today it opens for one guest only.
+374	Minu has brought you something…
+375	Tap Minu.
+376	What will you watch the film with?
+377	Tap the popcorn machine.
+378	The film is starting!
+379	Tap the door and go into the cinema.
+380	Minu will light your way to your seat with a lantern
+381	Follow Minu
+382	Your seat: Row 1, Seat 5
+383	Tap the seat with your name on it and sit down.
+384	Save the cinema video
+385	Save the ticket
+386	Save the film
+387	Watch again
+388	The film is over ✦
+389	Thank you for coming to our cinema
+390	Good choice! Today you get both ✦
+391	Guest:
+392	· Row 1, Seat 5 ·
+393	Fresh, hot popcorn ✦
+394	Hot chocolate with marshmallows ✦
+395	Golden sweets ✦
+396	Popcorn
+397	Sweets
+398	▶ Continue
+399	❚❚ Pause
+400	Five locks are open. Five more evenings are waiting for you.
+401	The key fits the fifth lock.
+402	Ticket
+403	Foyer
+404	Cinema
+405	Screening
+406	Credits
+407	The End
+408	Version: vertical video
+409	Version: buyer's video
+410	Version: Minu episode
+411	The December Hotel · Day 6
+412	Photo enlarger
+413	Film against the light
+414	The colours are reversed and you can't make anything out… Slide your finger over the film, then let's develop it.
+415	Let's develop!
+416	How should the photos look?
+417	Minu and me ✦ 27 · XII
+418	Take a selfie
+419	Hang it on the line
+420	Skip
+421	Open the sixth lock
+422	Just a moment, don't close the window
+423	My selfie. My nose took up the whole picture.
+424	I wanted to photograph the library… only my ears came out.
+425	I sneezed just as I took it. Achoo!
+426	This is my best photo: me, holding my photo.
+427	This is the evening we first walked into the hotel.
+428	Remember how we laughed like children on the carousel?
+429	Our winter. The warmest one.
+430	This is you on the first evening, at reception. I liked you straight away ✦
+431	Your snow globe. It's still snowing inside!
+432	Your snowflake. There is no other exactly like it.
+433	Your card, before the golden bird carried it away.
+434	Tomorrow every book in this room will tell you its secret…
+435	Preparing the photo paper…
+436	You found her! Minu tries to sneak into every photo ✦
+437	I sneaked into the photo booth. Sorry… no, I'm not sorry ✦ — Minu
+438	My photos
+439	The December Hotel · Darkroom
+440	Preparing the photo wall…
+441	Your photo wall ✦
+442	Photo with caption ✦
+443	Video creation isn't supported in this browser
+444	Preparing the video…
+445	sec
+446	Your photos, with music ✦
+447	Couldn't create the video, try again
+448	The secret negative is only in the version without photos
+449	Evening №6 · The Darkroom
+450	A red light glows in this room: this is where photos are born.
+451	"Shall we develop the film?"
+452	I've been secretly taking photos all week… look what came out!
+453	Someone left this film especially for you…
+454	Look at the film
+455	Tap the enlarger
+456	The light will transfer the frame onto photo paper.
+457	Photo №
+458	Tap the enlarger.
+459	Put the paper into the first tray
+460	Drag it with your finger.
+461	Watch it appear…
+462	Rock the tray with your finger: the photo will appear faster.
+463	Did you see someone in the photo?
+464	The photo has appeared ✦
+465	Find her and tap.
+466	Stop and pin it up ➜
+467	Minu's photo booth ✦
+468	One photo for you too!
+469	Take a selfie and it will appear on a Polaroid.
+470	Go into the photo booth
+471	There's one frame left on the film…
+472	It's hard to tell what it is. Shall we develop it?
+473	Let's develop it
+474	All the photos are on the line ✦
+475	Now let's turn on the light and look together.
+476	Turn on the light
+477	The photos are ready ✦
+478	Tap any photo on the line to see it close up and save it.
+479	Save the photo wall

@@ -1,0 +1,120 @@
+0	Day 2 · The December Hotel
+1	Pick up the newspaper
+2	See the photo
+3	Pick up the receiver
+4	Go to the window
+5	Good night,
+6	Tomorrow another room will open.
+7	Reception is speaking…
+8	↻ Listen again
+9	Recording video…
+10	Your fireworks are ready. Save them or send them to someone.
+11	Save video
+12	Close
+13	Turn the photo over
+14	Save photo
+15	Back to the wall
+16	A chest with 10 locks
+17	Open the second lock
+18	Price: one smile
+19	BREAKING NEWS · Top story
+20	A very special guest has arrived at the hotel!
+21	Pictured: the hotel's guest of honour on the day of arrival.
+22	T
+23	A letter from the editor
+24	— The editors of The December Times
+25	Your personal weather forecast
+26	This evening expect sudden smiles, rising warmth and heavy falls of small miracles.
+27	✦ Personal notice ✦
+28	✦ Coupon №1 ✦
+29	Valid all December. Never expires.
+30	Slide the scissors along the line to cut out the coupon
+31	There was a coupon here. Now it's in the chest ✂
+32	Today the stars are talking about one person only
+33	Lucky object:
+34	A window
+35	Lucky colour:
+36	The one you chose yourself
+37	Advice:
+38	Keep your phone's sound on today.
+39	A history of small miracles
+40	Tap a question to read the answer
+41	Society news
+42	Hotel chocolate supplies suspiciously low
+43	The management confirms that chocolate has disappeared from one of the rooms. No investigation has been opened, as such behaviour is fully permitted in December.
+44	Unknown guest changes the hotel lighting
+45	Today an unusual colour of light appeared in one of the hotel rooms. Experts say the guest brought the colour in from the real world.
+46	Small ads
+47	✦ Secret notice ✦
+48	Night train. Destination: unknown.
+49	Save
+50	Fold
+51	Preparing the image…
+52	The December Times, front page
+53	On your phone, press and hold the image to save it
+54	Save as photo
+55	Test
+56	Continue
+57	Upload the giver's photo
+58	Without a photo there is no frame on the wall, and the phone rings right after the newspaper.
+59	The coupon dropped into the chest
+60	Abc Abc
+61	December special edition • №001
+62	's special edition
+63	Couldn't create the image
+64	Tonight the sky shines for you too
+65	Video recording isn't supported in this browser
+66	Couldn't start recording
+67	Anna
+68	Do you remember what happened five minutes after this photo was taken?
+69	Nino
+70	Couldn't save the photo
+71	Dear guest, we apologise for the disturbance. We left one more surprise in your room. Please come to the window.
+72	Evening №2
+73	Room №2. The fire is already lit.
+74	The hotel is quiet… for now.
+75	Enter the room
+76	Someone slid a newspaper under the door.
+77	A knock at the door…
+78	A photo has appeared on the wall that wasn't here yesterday.
+79	The phone is ringing…
+80	Reception is calling
+81	Hello?
+82	Tonight your name was written in the sky.
+83	A second lock is shining on the chest.
+84	Go to the chest
+85	Save fireworks as video
+86	Tap to see the photo again
+87	Tap the photo to turn it over
+88	Two locks are open. Eight more evenings are waiting for you.
+89	The key fits the second lock.
+90	Good night
+91	Turn the key
+92	Start over
+93	Knock
+94	Photo
+95	Phone
+96	Chest
+97	When was the world's first text message sent?
+98	On 3 December 1992, Neil Papworth sent the world's first SMS. It had just two words: "Merry Christmas".
+99	Who lit the first electric lights on a Christmas tree?
+100	In 1882 Edward Hibberd Johnson decorated a tree with 80 red, white and blue electric bulbs. Before that, people lit Christmas trees with real candles.
+101	Which letter changed newspaper history?
+102	In 1897, eight-year-old Virginia O
+103	Hanlon wrote to the New York Sun to ask whether Santa Claus was real. The editor's reply, about love, generosity and imagination, became one of the most famous Christmas newspaper letters ever printed.
+104	oday a very special guest,
+105	, arrived at The December Hotel. According to the management, 10 days have been prepared for them, full of unexpected discoveries, secret letters and small miracles. Reporters tried several times to learn more, but the management confirmed only one thing: the most exciting news is still to come.
+106	Newspapers print countless stories every day. But sometimes the most important stories are so small that nobody writes about them.
+107	For example, that someone thought of you, chose a gift for you and wanted this December to be a little more special.
+108	So we decided to dedicate today's entire edition to you.
+109	Magic snow
+110	Warmth of heart
+111	A magical day
+112	With love,
+113	This edition is dedicated to someone who deserves a little more warmth, a few more smiles and a December to remember for a long time.
+114	23 December
+115	Page 2 • Small miracles and secrets
+116	Lost
+117	One hour of free time. If found, please return it to yourself.
+118	Hot chocolate
+119	Available with or without an excuse. On offer all December.

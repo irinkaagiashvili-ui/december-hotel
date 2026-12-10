@@ -1,0 +1,120 @@
+120	Urgent sale
+121	Every unnecessary worry. Price: one deep breath.
+122	The Star Workshop
+123	We repair faded dreams. Opening hours: from sunset to dawn.
+124	This evening strange sounds came from the hotel's third floor: a few piano notes, a little bell and someone's quiet laughter. The night porter found tiny snowy footprints in the corridor. The staff are saying nothing. The only thing we know:
+125	, listen closely tomorrow evening. And don't forget your lantern.
+126	This coupon is worth one hot chocolate.
+127	from
+128	, the December sky is turned towards you today. The stars promise an unexpected call, an old memory and a surprise where you least expect it.
+129	Turn the page →
+130	← Front page
+131	— The editors of The December Times
+132	The December Hotel · Day 3
+133	Open the door
+134	Minu
+135	Your carousel
+136	Choose 4 figures · chosen
+137	Start the carousel
+138	Pick up the glass globe
+139	Shake ❄
+140	My snow globe is ready
+141	Turn on phone shaking
+142	A gift from the workshop
+143	Your snow globe is ready.
+144	Save it as your phone wallpaper or as an animated greeting and send it to someone.
+145	As wallpaper
+146	Animated greeting
+147	Next: your snowflake
+148	Unfold the paper
+149	Save the snowflake
+150	Printable template
+151	New
+152	Back to the chest
+153	Open the third lock
+154	Minu! The hotel's little secret resident.
+155	Horse
+156	Deer
+157	Swan
+158	Fox
+159	Rabbit
+160	Sleigh
+161	Choose 4 figures
+162	Anna's snowflake
+163	Your snowflake. There is no other exactly like it.
+164	Your snowflake
+165	The December Hotel · Toy Workshop
+166	1. Fold a square sheet along the diagonal to make a triangle.
+167	2. Fold the triangle in half.
+168	3. Fold it in thirds: one side forward, the other back.
+169	4. Trim off the uneven top.
+170	5. Lay the template on it: ★ corner = centre of the paper.
+171	6. Cut out the grey areas through all layers at once and unfold carefully.
+172	This is how it will look unfolded →
+173	Print on A4 at 100% scale.
+174	Couldn't create the template
+175	Nutcracker
+176	Around 1870 in Seiffen, in Germany's Ore Mountains, the craftsman Wilhelm Füchtner began making nutcrackers on a lathe. His workshop still makes them today, now in the sixth generation of the family.
+177	Music box
+178	In 1796 the Geneva watchmaker Antoine Favre replaced bells and hammers with a steel "comb". That was the birth of the music box. The first ones were hidden inside pocket watches and snuff boxes.
+179	Glass ornament
+180	Grigol Kobakhidze from Racha, Georgia, became famous in America as George Coby. His company, Coby Glass, first made Christmas tree bulbs and then hand-made glass ornaments, some decorated with vine leaves and grapes. His slogan "Christmas is Coby" became part of American Christmas. (The very first glass ornaments were made in Lauscha, Germany, from 1847.)
+181	Toy train
+182	In 1891, at the Leipzig fair, the German company Märklin presented a clockwork train on a figure-of-eight track. For the first time you could build a railway piece by piece.
+183	Evening №3
+184	Your room is waiting for you to come back.
+185	There's a noise somewhere in the hotel…
+186	Somewhere a music box is playing, a clockwork is ticking and… someone is quietly laughing.
+187	Follow the sound
+188	Warm light is coming from under a door.
+189	The ticking is coming from in there.
+190	The corridor is dark.
+191	Slide your finger across the screen to light the lantern and follow the footprints.
+192	The Secret Toy Workshop
+193	Everything here has stopped.
+194	The carousel, the music box, the clockwork toys… as if they're waiting for someone. An old key lies on the table.
+195	Start the mechanism
+196	Meet Minu
+197	That was Minu, the hotel's little secret resident.
+198	A curious mouse who loves surprises more than anything. Every evening she hides somewhere, so look carefully!
+199	Look around the workshop
+200	Did you know?
+201	OK
+202	Every toy has its own story.
+203	Tap the golden markers to find out. (
+204	And now the main thing: the workshop is missing your carousel.
+205	Build the carousel
+206	Your carousel has brought the workshop to life!
+207	The train is running, the toys are dancing.
+208	There's one more door in the workshop…
+209	A glass room was hidden at the back of the workshop.
+210	Empty glass globes of every size stand on the shelves. Did you know? Glass Christmas ornaments were born in the 19th century in the glassblowers' workshops of Lauscha, a small town in Germany.
+211	Take a globe
+212	Colour 1
+213	Colour 2
+214	Snow
+215	Light
+216	Medium
+217	Blizzard
+218	Lighting
+219	Warm
+220	Cool
+221	Your colour
+222	Magic
+223	Decorations
+224	Christmas tree
+225	House
+226	Lantern
+227	Star
+228	Gift
+229	Music
+230	Off
+231	Workshop melody
+232	Carousel waltz
+233	The mechanism has started!
+234	More… (
+235	/2 turns)
+236	Turn the key in a circle with your finger
+237	Your snow globe is ready
+238	Shake your phone or swipe the globe
+239	Take a photo of the view from your window or a favourite thing
