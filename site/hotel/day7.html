@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#07060d">
+<title>The December Hotel · დღე 7</title>
+<style id="dc-frame">
+html{height:100%;overflow:hidden;background:#07060d}
+body{margin:0;width:390px;height:844px;overflow:hidden;position:relative;transform-origin:0 0;background:#07060d;-webkit-text-size-adjust:100%;touch-action:manipulation}
+#dc-root{position:absolute;inset:0;overflow:hidden}
+button[style*="dashed rgba(255, 255, 255, 0.4)"]{display:none!important}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&amp;family=Noto+Sans+Georgian:wght@400;600;700&amp;family=Noto+Serif+Georgian:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+@keyframes ppStampIn{0%{transform:scale(2.6);opacity:0}55%{transform:scale(.92);opacity:1}75%{transform:scale(1.05)}100%{transform:scale(1)}}
+.ppStamp{animation:ppStampIn .55s cubic-bezier(.3,1.3,.5,1) both}
+
+body{margin:0}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}.fadeIn{animation:fadeIn .6s ease both}
+@keyframes cardIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}.cardIn{animation:cardIn .5s ease both}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}.pulse{animation:pulse 1.8s ease-in-out infinite}
+@keyframes bookIn{from{opacity:0;transform:scale(.55) rotate(-6deg)}to{opacity:1;transform:none}}.bookIn{animation:bookIn .6s cubic-bezier(.3,1.2,.5,1) both}
+@keyframes verdictIn{0%{opacity:0;transform:scale(1.8) rotate(-12deg)}60%{opacity:1;transform:scale(.92) rotate(-6deg)}100%{opacity:1;transform:rotate(-6deg)}}.verdictIn{animation:verdictIn .5s cubic-bezier(.3,1.3,.5,1) both}
+@keyframes ambBreath{0%,100%{opacity:.45}50%{opacity:.9}}.ambGlow{position:absolute;border-radius:50%;mix-blend-mode:screen;pointer-events:none;animation:ambBreath 3.6s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1.3)}}.tw{position:absolute;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:radial-gradient(circle,#fffbe6 0%,rgba(255,214,120,.85) 35%,rgba(255,190,90,0) 70%);mix-blend-mode:screen;animation:tw ease-in-out infinite;pointer-events:none}
+.snow{position:absolute;top:-6px;border-radius:50%;background:#fff;opacity:.85;animation:fall linear infinite}
+@keyframes fall{from{transform:translate3d(0,-8px,0)}to{transform:translate3d(10px,280px,0)}}
+@keyframes page{0%{transform:translate(0,-20px) rotate(0);opacity:0}10%{opacity:.95}100%{transform:translate(var(--dx),900px) rotate(var(--r));opacity:.8}}.leaf{position:absolute;top:-30px;width:14px;height:18px;background:linear-gradient(135deg,#fbf3dc,#e8d6a8);box-shadow:0 1px 2px rgba(0,0,0,.25);animation:page linear infinite;pointer-events:none}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}.spin{animation:spin 40s linear infinite}
+@keyframes medalIn{0%{opacity:0;transform:translateY(-60px) scale(.4)}70%{opacity:1;transform:translateY(6px) scale(1.04)}100%{opacity:1;transform:none}}.medalIn{animation:medalIn .9s cubic-bezier(.3,1.2,.5,1) both}
+@keyframes swing{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}.swing{animation:swing 3s ease-in-out infinite;transform-origin:50% 0}
+@media (prefers-reduced-motion:reduce){.tw,.snow,.leaf,.spin,.ambGlow,.swing{animation:none}}
+</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #140906; font-family: 'Noto Sans Georgian', system-ui, sans-serif; color: #f6efe2">
+
+<div style="position: absolute; inset: 0; overflow: hidden; z-index: 0">
+<img src="/_blob/4e36315c1e1dd6d4f9d9462395a7e5f3" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<div style="position: absolute; left: 216px; top: 28px; width: 118px; height: 268px; overflow: hidden; border-radius: 60px 60px 0 0; pointer-events: none">
+<sc-for list="{{snow}}" as="f" hint-placeholder-count="20"><span class="snow" style="left: {{f.l}}%; width: {{f.s}}px; height: {{f.s}}px; animation-duration: {{f.d}}s; animation-delay: {{f.dl}}s"></span></sc-for>
+</div>
+<div class="ambGlow" style="left: 34px; top: 118px; width: 70px; height: 70px; background: radial-gradient(circle, rgba(255,215,140,.55), rgba(255,170,70,0) 70%)"></div>
+<div class="ambGlow" style="left: 322px; top: 150px; width: 70px; height: 70px; background: radial-gradient(circle, rgba(255,215,140,.55), rgba(255,170,70,0) 70%); animation-delay: -1.5s"></div>
+<div class="ambGlow" style="left: 60px; top: 250px; width: 66px; height: 66px; background: radial-gradient(circle, rgba(255,215,140,.6), rgba(255,170,70,0) 70%); animation-delay: -2.6s"></div>
+<sc-for list="{{tws}}" as="t" hint-placeholder-count="20"><span class="tw" style="left: {{t.x}}px; top: {{t.y}}px; animation-duration: {{t.d}}s; animation-delay: {{t.dl}}s"></span></sc-for>
+<div style="position: absolute; inset: 0; background: rgba(10, 4, 2, {{dim}}); transition: background .8s ease; pointer-events: none"></div>
+<sc-if value="{{pullOn}}" hint-placeholder-val="{{false}}"><div style="position: absolute; left: 0; top: 0; width: 14px; height: 58px; margin: -29px 0 0 -7px; transform: {{pullT}}; opacity: {{pullOp}}; transition: transform .9s cubic-bezier(.5,0,.3,1), opacity .35s ease .6s; filter: drop-shadow(0 0 6px rgba(255,215,130,.9)); pointer-events: none"><img src="{{pullSrc}}" alt="" style="width: 100%; height: 100%"></div></sc-if>
+</div>
+
+<div style="position: absolute; top: 14px; right: 12px; display: flex; gap: 6px; align-items: flex-end; z-index: 2; pointer-events: none">
+<sc-for list="{{hud}}" as="h" hint-placeholder-count="10"><span style="display: block; width: 10px; height: 40px; position: relative"><img src="{{h.src}}" alt="" style="width: 100%; height: 100%; filter: {{h.f}}; transition: filter .6s ease"></span></sc-for>
+</div>
+
+<sc-if value="{{showSw}}" hint-placeholder-val="{{false}}"><div ref="{{ swLRef }}" style="position: absolute; left: 16px; top: 300px; display: flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 999px; background: #7a1626; border: 1.5px solid #f2a7a0; color: #fff3ee; font: 700 16px 'Noto Sans Georgian', system-ui, sans-serif; box-shadow: 0 6px 16px rgba(0,0,0,.45); transform-origin: 0 50%; transition: transform .12s ease, box-shadow .12s ease; pointer-events: none; z-index: 2">✕ მითია</div><div ref="{{ swRRef }}" style="position: absolute; right: 16px; top: 300px; display: flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 999px; background: #1f5a2e; border: 1.5px solid #a8e6a0; color: #f2fff0; font: 700 16px 'Noto Sans Georgian', system-ui, sans-serif; box-shadow: 0 6px 16px rgba(0,0,0,.45); transform-origin: 100% 50%; transition: transform .12s ease, box-shadow .12s ease; pointer-events: none; z-index: 2">სიმართლეა ✓</div></sc-if>
+<sc-if value="{{showBook}}" hint-placeholder-val="{{false}}"><div ref="{{ bookRef }}" class="bookIn" style="position: absolute; left: 2px; top: 352px; width: 386px; height: 225px; touch-action: none; cursor: grab; z-index: 1">
+<img src="/_blob/11c8862857e483cb29af36d1ea6e448d" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 14px 16px rgba(0,0,0,.55))">
+<div style="position: absolute; left: 39px; top: 18px; width: 142px; height: 166px; display: flex; flex-direction: column; justify-content: center; gap: 8px; text-align: center; color: #3a2414">
+<span style="font: italic 600 12px 'Cormorant Garamond', Georgia, serif; color: #8a5a2a; letter-spacing: 1px">{{qKicker}}</span>
+<span style="font: 600 {{qSize}}px/1.4 'Noto Serif Georgian', Georgia, serif">{{qText}}</span>
+</div>
+<div style="position: absolute; left: 205px; top: 18px; width: 142px; height: 166px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center">
+<sc-if value="{{noAns}}" hint-placeholder-val="{{true}}"><span style="font: 700 54px Georgia, serif; color: rgba(138, 90, 42, 0.35)">?</span><span style="font: italic 600 13px 'Cormorant Garamond', Georgia, serif; color: #8a5a2a">სიმართლეა თუ მითი?</span></sc-if>
+<sc-if value="{{hasAns}}" hint-placeholder-val="{{false}}"><div class="verdictIn" style="padding: 8px 12px; border: 3px double {{vColor}}; border-radius: 8px; color: {{vColor}}; font: 700 20px 'Noto Serif Georgian', Georgia, serif; opacity: .9">{{vText}}</div><span style="margin-top: 8px; font: 600 12px 'Noto Sans Georgian', sans-serif; color: {{rColor}}">{{rText}}</span></sc-if>
+</div>
+
+</div></sc-if>
+
+<sc-if value="{{showAsk}}" hint-placeholder-val="{{false}}"><div class="cardIn" style="position: absolute; left: 14px; right: 14px; bottom: 18px; display: flex; flex-direction: column; gap: 10px">
+<span style="text-align: center; font-size: 13px; color: #ead9dd; text-shadow: 0 1px 4px #000">{{askHint}}</span>
+<div style="display: flex; gap: 10px"><button onClick="{{ ansMyth }}" style="flex: 1; min-height: 56px; border: 1px solid rgba(255, 170, 150, 0.6); border-radius: 14px; background: rgba(60, 14, 14, 0.85); color: #ffd6cc; font: 700 17px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">← მითია</button><button onClick="{{ ansTrue }}" style="flex: 1; min-height: 56px; border: 0; border-radius: 14px; background: #e2c48a; color: #2a1018; font: 700 17px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">სიმართლეა →</button></div>
+</div></sc-if>
+
+<sc-if value="{{showFinale}}" hint-placeholder-val="{{false}}"><div class="fadeIn" style="position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 38%, rgba(60, 30, 10, 0.55), rgba(10, 4, 2, 0.9) 70%); z-index: 3; pointer-events: none">
+<sc-for list="{{leaves}}" as="l" hint-placeholder-count="14"><span class="leaf" style="left: {{l.x}}%; --dx: {{l.dx}}px; --r: {{l.r}}deg; animation-duration: {{l.d}}s; animation-delay: {{l.dl}}s"></span></sc-for>
+<div style="position: absolute; left: 195px; top: 330px; width: 0; height: 0"><div class="spin" style="position: absolute; left: 0; top: 0; width: 0; height: 0">
+<sc-for list="{{star}}" as="s" hint-placeholder-count="8"><div style="position: absolute; left: 0; top: 0; width: 24px; height: 100px; margin: -50px 0 0 -12px; transform: {{s.t}}; opacity: {{s.o}}; transition: transform 1.2s cubic-bezier(.3,1.1,.4,1) {{s.dl}}s, opacity .6s ease {{s.dl}}s; filter: drop-shadow(0 0 10px rgba(255,210,120,.9))"><img src="{{s.src}}" alt="" style="width: 100%; height: 100%"></div></sc-for>
+</div></div>
+<sc-if value="{{medalOn}}" hint-placeholder-val="{{false}}"><div class="medalIn" style="position: absolute; left: 123px; top: 214px; width: 144px; height: 228px"><img src="/_blob/a946858558f4315559e369aec289e2eb" alt="მედალი" class="swing" style="width: 100%; height: 100%; filter: drop-shadow(0 10px 20px rgba(0,0,0,.6))"></div></sc-if>
+</div></sc-if>
+
+<sc-if value="{{showCard}}" hint-placeholder-val="{{true}}"><div class="cardIn" style="position: absolute; left: 14px; right: 14px; bottom: 18px; box-sizing: border-box; padding: 16px 18px; border-radius: 18px; background: rgba(30, 14, 8, 0.93); border: 1px solid rgba(226, 196, 138, 0.45); box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5); display: flex; flex-direction: column; gap: 9px; z-index: 4">
+<sc-if value="{{hasKicker}}" hint-placeholder-val="{{false}}"><span style="font-size: 13px; color: #e2c48a">{{cardKicker}}</span></sc-if>
+<span style="font-family: 'Noto Serif Georgian', Georgia, serif; font-size: 19px; line-height: 1.35; color: #f3d79a">{{cardTitle}}</span>
+<sc-if value="{{hasText}}" hint-placeholder-val="{{false}}"><span style="font-size: 14px; line-height: 1.55; color: #ead9dd">{{cardText}}</span></sc-if>
+<sc-for list="{{cardBtns}}" as="b" hint-placeholder-count="1"><button onClick="{{b.act}}" style="min-height: 48px; border: {{b.border}}; border-radius: 12px; background: {{b.bg}}; color: {{b.color}}; font: 600 15px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">{{b.t}}</button></sc-for>
+</div></sc-if>
+
+<sc-if value="{{memOn}}" hint-placeholder-val="{{false}}"><div class="fadeIn" style="position: absolute; inset: 0; z-index: 30; background: rgba(12, 6, 4, 0.55); display: flex; align-items: center; justify-content: center; padding: 70px 18px 24px; box-sizing: border-box; font-family: 'Noto Sans Georgian', system-ui, sans-serif">
+<div class="cardIn" style="width: 100%; display: flex; flex-direction: column; gap: 12px; text-align: center">
+<span style="font-size: 13px; color: #e2c48a">{{memKick}}</span>
+<span style="font-family: 'Noto Serif Georgian', Georgia, serif; font-size: 22px; line-height: 1.35; color: #f8e5b8">{{memQ}}</span>
+<sc-if value="{{memAsk}}" hint-placeholder-val="{{true}}"><div style="display: flex; flex-direction: column; gap: 8px; margin-top: 4px">
+<sc-for list="{{memOpts}}" as="o" hint-placeholder-count="3"><button onClick="{{o.pick}}" style="min-height: 50px; border: 1px solid rgba(226, 196, 138, 0.7); border-radius: 12px; background: {{o.bg}}; color: {{o.col}}; text-decoration: {{o.dec}}; font: 600 15px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">{{o.t}}</button></sc-for>
+</div></sc-if>
+<sc-if value="{{memShow}}" hint-placeholder-val="{{false}}"><div class="fadeIn" style="display: flex; flex-direction: column; align-items: center; gap: 12px">
+<span style="font-size: 14px; letter-spacing: .1em; color: #9fd39a">სწორია ✦</span>
+<sc-if value="{{memHasPhoto}}" hint-placeholder-val="{{false}}"><div style="padding: 8px 8px 22px; background: #f7f2e7; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5); transform: rotate(-2deg)"><img src="{{memPhoto}}" alt="" style="display: block; width: 200px; height: 200px; object-fit: cover"></div></sc-if>
+<sc-if value="{{memHasNote}}" hint-placeholder-val="{{true}}"><span style="font-family: 'Noto Serif Georgian', Georgia, serif; font-style: italic; font-size: 16px; line-height: 1.55; color: #ead9dd; padding: 4px 6px">„{{memNote}}“</span></sc-if>
+<button onClick="{{ memNext }}" style="min-height: 50px; width: 100%; border: 0; border-radius: 12px; background: #e2c48a; color: #2a1018; font: 600 15px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">{{memNextT}}</button>
+</div></sc-if>
+</div>
+</div></sc-if>
+
+<sc-if value="{{boxOpen}}" hint-placeholder-val="{{false}}"><div class="fadeIn" style="position: absolute; inset: 0; z-index: 40; background: rgba(8, 4, 14, 0.82); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 26px; text-align: center; font-family: 'Noto Sans Georgian', system-ui, sans-serif">
+<span style="font-size: 12px; letter-spacing: .14em; color: #c9a462">{{nextKick}}</span>
+<span style="font-family: 'Noto Serif Georgian', Georgia, serif; font-size: 24px; line-height: 1.3; color: #f3d79a">{{nextTitle}}</span>
+<span style="font-size: 15px; line-height: 1.55; color: #ead9dd; max-width: 300px">{{nextText}}</span>
+<a href="{{nextHref}}" style="margin-top: 8px; min-width: 250px; min-height: 52px; display: flex; align-items: center; justify-content: center; border-radius: 14px; background: linear-gradient(180deg, #f6e2ab 0%, #e0bc72 45%, #bf9246 100%); border: 1px solid #f9ebc2; box-shadow: inset 0 1px 0 rgba(255,255,255,.65), inset 0 -2px 5px rgba(100,60,15,.35), 0 6px 16px rgba(0,0,0,.45); color: #2a1018; font: 600 15px 'Noto Sans Georgian', system-ui, sans-serif; text-decoration: none">{{nextBtn}}</a>
+</div></sc-if>
+
+<sc-if value="{{showNight}}" hint-placeholder-val="{{false}}"><div class="fadeIn" style="position: absolute; inset: 0; background: rgba(8, 4, 14, 0.8); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; padding: 20px; z-index: 5">
+<span style="font-family: 'Noto Serif Georgian', Georgia, serif; font-size: 24px; color: #f3d79a">ღამე მშვიდობისა, {{name}} ✦</span>
+<span style="font-size: 15px; color: #ead9dd">ხვალ კიდევ ერთი ოთახი გაიღება.</span>
+<a href="December.dc.html" style="margin-top: 16px; pointer-events: auto; min-width: 240px; min-height: 50px; display: flex; align-items: center; justify-content: center; border-radius: 14px; background: linear-gradient(180deg, #f6e2ab 0%, #e0bc72 45%, #bf9246 100%); border: 1px solid #f9ebc2; box-shadow: inset 0 1px 0 rgba(255,255,255,.65), inset 0 -2px 5px rgba(100,60,15,.35), 0 6px 16px rgba(0,0,0,.45); color: #2a1018; font: 600 15px 'Noto Sans Georgian', system-ui, sans-serif; text-decoration: none">სასტუმროში დაბრუნება</a>
+</div></sc-if>
+
+<sc-if value="{{hasOut}}" hint-placeholder-val="{{false}}"><div class="fadeIn" style="position: absolute; inset: 0; background: rgba(8, 4, 8, 0.94); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 20px; z-index: 6">
+<img src="{{outSrc}}" alt="შედეგი" style="max-width: 320px; max-height: 520px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6)">
+<span style="font-size: 13px; color: #cfc0a8; text-align: center">გაუზიარე მეგობრებს: ნახე, ვინ გამოიცნობს მეტს ✦</span>
+<div style="display: flex; gap: 8px; width: 100%"><button onClick="{{ shareOut }}" style="flex: 1; min-height: 48px; border: 0; border-radius: 12px; background: #e2c48a; color: #2a1018; font: 600 15px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">გაზიარება / შენახვა</button><button onClick="{{ closeOut }}" style="min-height: 48px; padding: 0 18px; border: 1px solid rgba(226, 196, 138, 0.6); border-radius: 12px; background: transparent; color: #f6efe2; font: 400 15px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">დახურვა</button></div>
+</div></sc-if>
+
+<sc-if value="{{toast}}" hint-placeholder-val="{{false}}"><div role="status" style="position: absolute; top: 62px; left: 16px; right: 16px; text-align: center; padding: 10px 16px; border-radius: 16px; background: rgba(31, 18, 12, 0.94); font: 400 13px/1.45 'Noto Sans Georgian', system-ui, sans-serif; z-index: 7">{{toastText}}</div></sc-if>
+
+<a href="December.dc.html" aria-label="სასტუმროში დაბრუნება" style="position: absolute; top: 10px; left: 10px; z-index: 60; height: 34px; padding: 0 13px 0 10px; display: flex; align-items: center; gap: 5px; border-radius: 999px; border: 1px solid rgba(226, 196, 138, 0.55); background: rgba(16, 6, 10, 0.55); color: #f3d79a; font: 600 12px 'Noto Sans Georgian', system-ui, sans-serif; text-decoration: none; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px)">‹ სასტუმრო</a>
+<button onClick="{{ toggleTest }}" style="position: absolute; top: 12px; left: 12px; min-height: 32px; padding: 0 12px; border-radius: 999px; background: rgba(10, 8, 20, 0.7); border: 1px dashed rgba(255, 255, 255, 0.4); color: #f6efe2; font: 600 12px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer; z-index: 8">ტესტი</button>
+<sc-if value="{{testOpen}}" hint-placeholder-val="{{false}}"><div style="position: absolute; top: 50px; left: 12px; right: 12px; padding: 12px; border-radius: 14px; background: rgba(10, 8, 20, 0.94); display: flex; flex-wrap: wrap; gap: 6px; z-index: 8"><sc-for list="{{testSteps}}" as="t" hint-placeholder-count="6"><button onClick="{{t.pick}}" style="min-height: 32px; padding: 0 12px; border: 0; border-radius: 999px; background: {{t.bg}}; color: #f6efe2; font: 600 12px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">{{t.label}}</button></sc-for></div></sc-if>
+</div>
+</template>
+<script>window.DC_PAGES={"December": "/hotel", "Order": "/create", "Day1": "/hotel/day1", "Day2": "/hotel/day2", "Day3": "/hotel/day3", "Day4": "/hotel/day4", "Day5": "/hotel/day5", "Day6": "/hotel/day6", "Day7": "/hotel/day7", "Day8": "/hotel/day8", "Day9": "/hotel/day9", "Day10": "/hotel/day10"};</script>
+<script src="/js/dc.js"></script>
+<script type="text/x-dc" id="dc-script" data-props='{"$preview":{"width":390,"height":844}}'>
+/*I18N-START*/
+(function () {
+  var ED = 'en'; try { var _o = JSON.parse(localStorage.getItem('tdh_order') || 'null'); ED = localStorage.getItem('tdh_ed') || (_o && _o.ready && _o.lang) || 'en'; } catch (e) {}
+  window.__ED = ED;
+  window.__setED = function (v) { try { localStorage.setItem('tdh_ed', v); } catch (e) {} window.__ED = v; if (window.__relang) window.__relang(v); var pb = document.getElementById('tdh-ed'); if (pb) pb.textContent = v === 'en' ? 'EN · ქართ' : 'ქართ · EN'; };
+  function onReady(f) { if (document.body) f(); else document.addEventListener('DOMContentLoaded', f); }
+  onReady(function () {
+    if (document.getElementById('tdh-ed')) return;
+    var b = document.createElement('button'); b.id = 'tdh-ed';
+    b.textContent = ED === 'en' ? 'EN · ქართ' : 'ქართ · EN';
+    b.setAttribute('style', 'position:fixed;top:12px;right:12px;z-index:2147483000;min-height:32px;padding:0 12px;border-radius:999px;background:rgba(10,8,20,.7);border:1px dashed rgba(226,196,138,.6);color:#f3d79a;font:600 12px system-ui,sans-serif;cursor:pointer');
+    b.onclick = function (e) { e.stopPropagation(); window.__setED(window.__ED === 'en' ? 'ka' : 'en'); };
+    document.body.appendChild(b);
+  });
+
+  /* ---------- UI kit ---------- */
+  var DAY = 5; window.__EV = DAY;
+  var CLEAN = false, MUTE = false; try { CLEAN = localStorage.getItem('tdh_clean') === '1'; MUTE = localStorage.getItem('tdh_mute') === '1'; } catch (e) {}
+  var oc = AudioNode.prototype.connect;
+  AudioNode.prototype.connect = function (t) {
+    if (t && typeof AudioDestinationNode !== 'undefined' && t instanceof AudioDestinationNode) {
+      var c = t.context; if (!c.__m) { c.__m = c.createGain(); oc.call(c.__m, t); c.__m.gain.value = MUTE ? 0 : 1; (window.__ctxs = window.__ctxs || []).push(c); }
+      var a = Array.prototype.slice.call(arguments); a[0] = c.__m; return oc.apply(this, a);
+    }
+    return oc.apply(this, arguments);
+  };
+  var op = HTMLMediaElement.prototype.play;
+  HTMLMediaElement.prototype.play = function () { if (MUTE) this.muted = true; return op.apply(this, arguments); };
+  function setMute(m) { MUTE = m; try { localStorage.setItem('tdh_mute', m ? '1' : '0'); } catch (e) {} (window.__ctxs || []).forEach(function (c) { try { c.__m.gain.setTargetAtTime(m ? 0 : 1, c.currentTime, 0.05); } catch (e) {} }); document.querySelectorAll('video,audio').forEach(function (v) { if (m) v.muted = true; else if (!v.hasAttribute('muted')) v.muted = false; }); }
+  var bellCtx = null;
+  function bell() {
+    if (MUTE) return; try {
+      bellCtx = bellCtx || new (window.AudioContext || window.webkitAudioContext)(); var c = bellCtx, t = c.currentTime + 0.01, out = c.createGain(); out.gain.value = 0.07; out.connect(c.destination);
+      [[1, 1], [2.76, 0.45], [5.4, 0.25], [8.93, 0.12]].forEach(function (p) { var o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.value = 1318 * p[0]; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(p[1], t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.1 / p[0] + 0.25); o.connect(g); g.connect(out); o.start(t); o.stop(t + 1.5); });
+    } catch (e) {}
+  }
+  if (navigator.vibrate) {} 
+  var CSS = ''
+  + '.cardIn{background:linear-gradient(180deg,rgba(44,12,22,.94),rgba(20,6,12,.96))!important;border:1px solid rgba(226,196,138,.62)!important;box-shadow:0 0 0 4px rgba(16,5,10,.55),0 0 0 5px rgba(226,196,138,.22),0 22px 48px rgba(0,0,0,.6)!important;border-radius:20px!important;padding:22px 20px 18px!important;text-align:center;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}'
+  + '.cardIn::before{content:"✦";position:absolute;top:-12px;left:50%;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:#1c070e;border:1px solid rgba(226,196,138,.7);color:#e9c983;font-size:11px;line-height:22px;text-align:center;box-shadow:0 0 12px rgba(255,200,120,.35)}'
+  + '.cardIn>span:first-child,.cardIn>sc-if:first-child>span,.cardIn span[style^="font-size: 13px; color: #e2c48a"]{font-family:"Noto Serif Georgian",Georgia,serif!important;font-size:12px!important;letter-spacing:.12em;color:#c9a462!important;text-transform:uppercase}'
+  + '.cardIn span[style*="font-size: 13px; color: #e2c48a"]::before,.cardIn span[style*="font-size: 13px; color: #e2c48a"]::after{content:"";display:inline-block;width:20px;height:1px;background:currentColor;opacity:.55;vertical-align:middle;margin:0 10px}'
+  + '.cardIn span[style*="font-size: 19px"],.cardIn span[style*="font-size: 18px"],.cardIn span[style*="font-size: 20px"]{font-size:20px!important;line-height:1.35!important;color:#f8e5b8!important;text-shadow:0 0 18px rgba(255,196,110,.22)}'
+  + '.cardIn span[style*="font-size: 14px"]{color:#e6d6cc!important;line-height:1.55!important}'
+  + 'button[style*="background: #e2c48a"],button[style*="background:#e2c48a"],a[style*="background: #e2c48a"]{background:linear-gradient(180deg,#f6e2ab 0%,#e0bc72 45%,#bf9246 100%)!important;color:#2a1018!important;border:1px solid #f9ebc2!important;border-radius:14px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -2px 5px rgba(100,60,15,.35),0 6px 16px rgba(0,0,0,.45),0 0 18px rgba(255,200,120,.18)!important;letter-spacing:.02em;min-height:50px!important;transition:transform .12s ease,filter .12s ease;text-shadow:0 1px 0 rgba(255,240,210,.5)}'
+  + 'button[style*="background: transparent"][style*="226, 196, 138"],button[style*="background: rgba(0, 0, 0, 0)"][style*="226, 196, 138"]{border:1px solid rgba(226,196,138,.6)!important;color:#f3d79a!important;border-radius:14px!important;background:rgba(20,6,12,.35)!important}'
+  + 'button:active{transform:scale(.97);filter:brightness(1.08)}button{-webkit-tap-highlight-color:transparent}'
+  + '#tdh-bar{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:2147482990;pointer-events:none;font:600 11px "Noto Serif Georgian",Georgia,serif;letter-spacing:.16em;color:rgba(243,215,154,.92);text-shadow:0 1px 6px rgba(0,0,0,.85);white-space:nowrap}'
+  + '#tdh-snd{position:fixed;top:10px;right:10px;z-index:2147483001;width:34px;height:34px;border-radius:50%;border:1px solid rgba(226,196,138,.55);background:rgba(16,6,10,.55);color:#f3d79a;font:14px system-ui;display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}'
+  + '#tdh-ed{right:52px!important;top:11px!important}'
+  + 'button[style*="dashed rgba(255, 255, 255, 0.4)"]{top:52px!important}'
+  + 'html.tdh-clean #tdh-ed,html.tdh-clean button[style*="dashed rgba(255, 255, 255, 0.4)"]{display:none!important}';
+  if (DAY) { try { var sn = JSON.parse(localStorage.getItem('tdh_seen') || '[]'); if (sn.indexOf(+DAY) < 0) { sn.push(+DAY); localStorage.setItem('tdh_seen', JSON.stringify(sn)); } } catch (e) {} }
+  function ui() {
+    if (document.getElementById('tdh-css')) return;
+    var st = document.createElement('style'); st.id = 'tdh-css'; st.textContent = CSS; document.head.appendChild(st);
+    if (CLEAN) document.documentElement.classList.add('tdh-clean');
+    if (DAY) { var bar = document.createElement('div'); bar.id = 'tdh-bar'; bar.textContent = (ED === 'en' ? 'EVENING ' : 'საღამო ') + DAY + ' / 7'; document.body.appendChild(bar);
+      var taps = 0, tt = 0; bar.style.pointerEvents = 'auto'; bar.addEventListener('click', function () { var n = Date.now(); taps = n - tt < 500 ? taps + 1 : 1; tt = n; if (taps >= 4) { taps = 0; CLEAN = !CLEAN; try { localStorage.setItem('tdh_clean', CLEAN ? '1' : '0'); } catch (e) {} document.documentElement.classList.toggle('tdh-clean', CLEAN); } }); }
+    var sb = document.createElement('button'); sb.id = 'tdh-snd'; sb.setAttribute('aria-label', 'sound'); var ic = function () { sb.textContent = MUTE ? '🔇' : '♪'; }; ic();
+    sb.onclick = function (e) { e.stopPropagation(); setMute(!MUTE); ic(); }; document.body.appendChild(sb);
+    document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.cardIn button'); if (b) { bell(); if (navigator.vibrate) try { navigator.vibrate(8); } catch (x) {} } }, true);
+  }
+  onReady(ui);
+  // ---- buyer order (prototype: saved by the order form in this browser; real site: loaded by the guest link) ----
+  var O = null; try { O = JSON.parse(localStorage.getItem('tdh_order') || 'null'); } catch (e) {}
+  if (O && !O.ready) O = null;
+  window.__O = O;
+  window.__media = function (ref) { return new Promise(function (res) { if (!ref || String(ref).indexOf('idb:') !== 0) return res(ref || null); try { var rq = indexedDB.open('tdh', 1); rq.onupgradeneeded = function () { rq.result.createObjectStore('m'); }; rq.onsuccess = function () { try { var g = rq.result.transaction('m', 'readonly').objectStore('m').get(String(ref).slice(4)); g.onsuccess = function () { res(g.result ? URL.createObjectURL(g.result) : null); }; g.onerror = function () { res(null); }; } catch (e) { res(null); } }; rq.onerror = function () { res(null); }; } catch (e) { res(null); } }); };
+  var GN = O && O.guest ? String(O.guest).trim() : '', FN = O && O.from ? String(O.from).trim() : '';
+  var GE = /[Ⴀ-ჿ]/, GL = 'Ⴀ-ჿ';
+  var SUF = '(ს|სთვის|სგან|მ|ზე|სა|სი|ო)?';
+  var RGN = new RegExp('(^|[^' + GL + '])ანა' + SUF + '(?![' + GL + '])', 'g'), RFN = new RegExp('(^|[^' + GL + '])ნინო' + SUF + '(?![' + GL + '])', 'g');
+  function pnKA(s) { if (typeof s !== 'string') return s; if (GN && s.indexOf('ანა') >= 0) s = s.replace(RGN, function (m, p, x) { return p + GN + (x || ''); }); if (FN && s.indexOf('ნინო') >= 0) s = s.replace(RFN, function (m, p, x) { return p + FN + (x || ''); }); return s; }
+  function pnEN(s) { if (typeof s !== 'string') return s; if (GN) s = s.replace(/\bAnn?a\b/g, GN); if (FN) s = s.replace(/\bNino\b/g, FN); return s; }
+  var LIVE = ED;
+  var D = {"ღამე მშვიდობისა,": "Good night,", "ხვალ კიდევ ერთი ოთახი გაიღება.": "Tomorrow another room will open.", "დახურვა": "Close", "დ": "T", "შენახვა": "Save", "ტესტი": "Test", "გადასვლა": "Continue", "აბგ Abc": "Abc Abc", "ანა": "Anna", "ნინო": "Nino", "ღამე მშვიდობისა": "Good night", "თავიდან": "Start over", "ცხელი შოკოლადი": "Hot chocolate", "სგან": "from", "ახალი": "New", "ირემი": "Deer", "ცოტა": "Light", "თბილი": "Warm", "ჯადოსნური": "Magic", "ნაძვის ხე": "Christmas tree", "ვის": "To", "ზარი": "Bell", "სასტუმრო": "Hotel", "შესვლა": "Enter", "ოქრო": "Gold", "წითელი": "Red", "ლურჯი": "Blue", "პატარა": "Small", "დიდი": "Large", "ოთახი": "Room", "კინოდარბაზის კარი": "Cinema door", "გამაცინე": "Make me laugh", "სურათი ვერ შეიქმნა, სცადე თავიდან": "Couldn't create the image, try again", "ბილეთი": "Ticket", "დარბაზი": "Cinema", "საიდუმლო": "Secret", "The December Hotel · დღე 7": "The December Hotel · Day 7", "✕ მითია": "✕ Myth", "სიმართლეა ✓": "True ✓", "სიმართლეა თუ მითი?": "True or myth?", "← მითია": "← Myth", "სიმართლეა →": "True →", "მედალი": "Medal", "შედეგი": "Result", "გაუზიარე მეგობრებს: ნახე, ვინ გამოიცნობს მეტს ✦": "Share with friends: see who guesses more ✦", "გაზიარება / შენახვა": "Share / Save", "სანტას წითელი ტანსაცმელი Coca-Cola-მ მოიგონა.": "Santa's red outfit was invented by Coca-Cola.", "წითელტანსაცმლიანი სანტა 1931 წლის რეკლამამდე დიდი ხნით ადრე არსებობდა. Coca-Cola-მ ის მხოლოდ გააპოპულარულა.": "A red-suited Santa existed long before the 1931 advert. Coca-Cola only made him popular.", "გერმანელები ნაძვის ხეზე მწნილის კიტრს მალავენ.": "Germans hide a pickle in the Christmas tree.", "გამოკითხვით, გერმანელების 91%-ს ამ ტრადიციის შესახებ არც სმენია. ის ამერიკაშია გავრცელებული.": "In a survey, 91% of Germans had never heard of this tradition. It is popular in America.", "ნინოს ერთხელ სანტასთვის წერილი 30 წლის ასაკშიც მიუწერია.": "Nino once wrote a letter to Santa at the age of 30.", "და პასუხიც მიიღო! ზოგი წერილი ასაკს არ ცნობს ✦": "And she got a reply! Some letters don't care about age ✦", "ნამდვილი საშობაო ექსპერტი": "A true Christmas expert", "ჯადოსნური ცოდნა": "Magical knowledge", "აღმოჩენების მოყვარული": "A lover of discoveries", "შენ ბიბლიოთეკის თითქმის ყველა საიდუმლო იცი!": "You know almost every secret in the library!", "ბევრი საიდუმლო ამოხსენი, ზოგმა კი ნამდვილად გაგაოცა.": "You solved lots of secrets, and some of them truly surprised you.", "ამაღამ ბევრი ახალი რამ გაიგე და ეს ყველაზე საინტერესოა!": "You learned lots of new things tonight, and that's the best part!", "· „სიმართლეა თუ მითი?“": "· \"True or myth?\"", "შენ რამდენს გამოიცნობ?": "How many can you guess?", "მე": "Me", "გამოვიცანი „სიმართლეა თუ მითი?“-ში ✦ შენ შეძლებ?": "right in \"True or myth?\" ✦ Can you beat me?", "ამ ბიბლიოთეკაში ყველა წიგნი ერთ საიდუმლოს ინახავს.": "Every book in this library keeps one secret.", "ზოგი მართალია, ზოგი კი მხოლოდ ლეგენდა. გამოიცნობ?": "Some are true, some are just legends. Can you tell which?", "„სიმართლეა თუ მითი?“": "\"True or myth?\"", "წიგნი,": "books,", "წაიკითხე ფაქტი და წიგნს გადაუსვი: მარჯვნივ, თუ სიმართლეა, მარცხნივ, თუ მითია. ყოველი სწორი პასუხი წიგნს ოქროსფრად აანთებს.": "Read the fact and swipe the book: right if it's true, left if it's a myth. Every right answer makes the book glow gold.", "პირველი წიგნი": "First book", "ბონუს კითხვა ·": "Bonus question ·", "სწორია! ✦": "Correct! ✦", "ამჯერად ვერა": "Not this time", "სიმართლეა!": "True!", "მითია!": "Myth!", "შედეგის ნახვა ✦": "See your result ✦", "შემდეგი წიგნი →": "Next book →", "შენი შედეგი": "Your result", "შედეგის შენახვა და გაზიარება": "Save and share your result", "თავიდან თამაში": "Play again", "ბონუსი ·": "Bonus ·", "წიგნი №": "Book №", "სიმართლეა": "True", "მითია": "Myth", "შენ გამოიცანი ✦": "You guessed ✦", "შენ ფიქრობდი:": "You thought:", "წიგნს გადაუსვი ან აირჩიე:": "Swipe the book or choose:", "კითხვა": "Question", "პასუხი": "Answer", "ფინალი": "Finale", "ვერსია: მყიდველის ბონუსით": "Version: with buyer's bonus", "ვერსია: ბონუსის გარეშე": "Version: without bonus", "აბგ": "Abc", "გაგრძელება": "Continue", "კარი": "Door", "წერილი": "Letter", "ნათურები": "Lights", "ციგურები": "Skates", "შემდეგი": "Next", "შეეხე პასპორტს და დღის ბეჭედი დაარტყი.": "Tap the passport to stamp today's seal.", "ბეჭდის დარტყმა": "Stamp it", "პასპორტი": "Passport", "პასპორტში უკვე შვიდი ბეჭედია. კიდევ სამი საღამო გელოდება.": "Seven stamps in your passport. Three more evenings are waiting for you.", "‹ სასტუმრო": "‹ Hotel", "სასტუმროში დაბრუნება": "Back to the hotel", "ვენესუელის დედაქალაქ კარაკასში შობის დილის წირვაზე ბევრი გორგოლაჭებიანი ციგურებით მიდის.": "In Caracas, Venezuela, many people roller-skate to Christmas morning mass.", "ქუჩებს დილით მანქანებისთვის კეტავენ, რომ ხალხმა უსაფრთხოდ იცურაოს. ტრადიცია ათწლეულებს ითვლის.": "Some streets are closed to cars in the morning so people can skate safely. The tradition goes back decades.", "ისლანდიაში ამბობენ, რომ საშობაო კატა ჭამს მათ, ვინც შობამდე ახალი ტანსაცმელი არ მიიღო.": "In Iceland they say the Yule Cat eats anyone who hasn't received new clothes before Christmas.", "იულის კატა ისლანდიური ფოლკლორის პერსონაჟია. ამიტომ იქ შობაზე ერთი თბილი ტანსაცმლის ჩუქება მაინც აუცილებელია.": "The Yule Cat is a creature of Icelandic folklore, which is why at least one warm piece of clothing is a must as a Christmas gift there.", "შვედეთის ქალაქ იევლეში ყოველ წელს ჩალის უზარმაზარ თხას დგამენ, და მას ხშირად ცეცხლს უკიდებენ.": "Every year the Swedish town of Gävle builds a giant straw goat, and people often try to set it on fire.", "იევლეს თხა 1966 წლიდან დგას და ათეულობით ჯერ დაიწვა. ახლა მას დღე და ღამე დარაჯობენ.": "The Gävle goat has stood since 1966 and has burned dozens of times. Now it is guarded day and night.", "უკრაინაში ნაძვის ხეს ობობის ქსელით რთავენ, იღბლისთვის.": "In Ukraine, people decorate the Christmas tree with spider webs for luck.", "ლეგენდის თანახმად, ღარიბი ოჯახის ხე შობის დილას ობობას ქსელმა მორთო, რომელიც მზეზე ოქროდ და ვერცხლად იქცა.": "Legend says a poor family's tree was decorated by a spider on Christmas morning, and in the sunlight the webs turned to gold and silver.", "პირველი ელექტრონათურები ნაძვის ხეზე თომას ედისონმა აანთო.": "Thomas Edison put the first electric lights on a Christmas tree.", "ეს ედისონის თანამშრომელმა, ედვარდ ჯონსონმა გააკეთა 1882 წელს: 80 წითელი, თეთრი და ლურჯი ნათურა.": "It was Edison's colleague, Edward Johnson, in 1882: 80 red, white and blue bulbs.", "ერთ დროს ბოსტონში შობის აღნიშვნა აკრძალული იყო და 5 შილინგით ჯარიმდებოდა.": "Celebrating Christmas was once banned in Boston, with a fine of five shillings.", "მასაჩუსეტსის კოლონიაში აკრძალვა 1659-დან 1681 წლამდე მოქმედებდა.": "In the Massachusetts colony the ban lasted from 1659 to 1681.", "წითელცხვირა ირემი რუდოლფი Coca-Cola-ს რეკლამისთვის შექმნეს.": "Rudolph the Red-Nosed Reindeer was created for a Coca-Cola advert.", "რუდოლფი 1939 წელს ჩიკაგოში, უნივერმაღ Montgomery Ward-ის საჩუქარ-წიგნაკისთვის მოიგონეს.": "Rudolph was invented in 1939 in Chicago for a giveaway booklet from the Montgomery Ward department store.", "საქართველოში საახალწლო ჩიჩილაკს თხილის ან კაკლის ხის თხელი ბურბუშელისგან ამზადებენ.": "In Georgia, the New Year chichilaki is made from thin shavings of hazel or walnut wood.", "ჩიჩილაკი წვერიან პატარა ხეს ჰგავს და, ამბობენ, წმინდა ბასილის წვერს განასახიერებს. ახალი წლის შემდეგ მას წვავენ, რომ ძველი წლის უბედურებებიც თან გაიყოლოს.": "The chichilaki looks like a small bearded tree and is said to represent St Basil's beard. After the New Year it is burned to take the old year's troubles with it.", "საღამო №5": "Evening No. 5", "საღამო №5 · ბიბლიოთეკა": "Evening No. 5 · The library", "The December Hotel · საღამო №5": "The December Hotel · Evening No. 5", "საღამო №5 · გაგრძელება": "Evening No. 5 · to be continued", "სეანსი იწყება ✦": "The show is about to start ✦", "ზარი რეკავს: კინოდარბაზის კარი იღება და ბილეთი უკვე გელოდება.": "The bell is ringing: the cinema doors are opening and your ticket is waiting.", "კინოში გადასვლა ✦": "Go to the cinema ✦", "გაგრძელება ✦": "Continue ✦", "სეანსამდე ცოტა დრო გვაქვს. ზოგი მართალია, ზოგი კი მხოლოდ ლეგენდა. გამოიცნობ?": "We have a little time before the show. Some are true, some are just legends. Can you tell which?", "საკმარისია, კინოში წავიდეთ →": "That's enough, let's go to the cinema →", "სად შევხვდით პირველად?": "Where did we first meet?", "ბიბლიოთეკაში": "In a library", "ზღვაზე": "By the sea", "მეგობრის დაბადების დღეზე": "At a friend's birthday party", "შენ მთელი საღამო იცინოდი და მეც გამაცინე. მაშინვე მივხვდი, რომ მეგობრები ვიქნებოდით.": "You laughed all evening and made me laugh too. I knew right away we'd be friends.", "რა გვიყვარს ორივეს ყველაზე მეტად?": "What do we both love most?", "ღამის ფილმები": "Late-night films", "ორივე ერთად": "Both together", "პლედი, ფილმი და ორი ჭიქა შოკოლადი. ჩვენი იდეალური საღამო.": "A blanket, a film and two cups of chocolate. Our perfect evening.", "ვინ გაიცინა პირველმა ყველაზე უხერხულ მომენტში?": "Who laughed first at the most awkward moment?", "შენ": "You", "ორივემ ერთად": "Both of us", "შენ, რა თქმა უნდა! და ეგ არის შენი ყველაზე ლამაზი თვისება.": "You, of course! And that's your loveliest trait.", "არა… კიდევ სცადე ✦": "Not quite… try again ✦", "ჩვენი ამბავი · ": "Our story · ", "სწორია ✦": "Correct ✦", "შემდეგი გვერდი →": "Next page →", "ახლა თამაში: სიმართლეა თუ მითი? ✦": "Now the game: true or myth? ✦", " კითხვა": " questions", "ახსნა": "Explanation", "კითხვა ": "Question ", "პასუხი ": "Answer ", "სწორი პასუხი": "Correct answer", "ჩვენი ამბავი": "Our story", "აქ ": "Here "};
+  var NAMES = { 'ანა': 'Anna', 'ნინო': 'Nino' };
+  var KEYS = Object.keys(D).sort(function (a, b) { return b.length - a.length; });
+  var esc = function (s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); };
+  var RX = {}; KEYS.forEach(function (k) { if (k.length < 6) RX[k] = new RegExp('(^|[^' + GL + '])' + esc(k) + '(?![' + GL + '])', 'g'); });
+  var cache = new Map();
+  function tr(s) {
+    if (typeof s !== 'string') return s; if (!GE.test(s)) return (GN || FN) ? pnEN(s) : s;
+    if (cache.has(s)) return cache.get(s);
+    var lead = s.match(/^\s*/)[0], trail = s.match(/\s*$/)[0], out = s.trim();
+    if (D[out] != null) out = D[out];
+    else {
+      for (var n in NAMES) { out = out.replace(new RegExp(esc(n) + 'სგან', 'g'), 'from ' + NAMES[n]); out = out.replace(new RegExp('(^|[^' + GL + '])' + esc(n) + '-?ს(?![' + GL + '])', 'g'), function (m, p) { return p + NAMES[n] + "'s"; }); }
+      for (var i = 0; i < KEYS.length && GE.test(out); i++) {
+        var k = KEYS[i]; if (out.indexOf(k) < 0) continue;
+        if (RX[k]) out = out.replace(RX[k], function (m, p) { return p + D[k]; }); else out = out.split(k).join(D[k]);
+      }
+    }
+    out = pnEN(lead + out + trail); cache.set(s, out); return out;
+  }
+  function fix(s) { return LIVE === 'en' ? tr(s) : pnKA(s); }
+  window.__fix = fix; window.__tr = function (s) { return LIVE === 'en' ? tr(s) : s; };
+  var P = CanvasRenderingContext2D.prototype;
+  ['fillText', 'strokeText', 'measureText'].forEach(function (f) { var o = P[f]; P[f] = function (t) { var a = Array.prototype.slice.call(arguments); a[0] = fix(t); return o.apply(this, a); }; });
+  if (navigator.share) { var sh = navigator.share.bind(navigator); navigator.share = function (d) { d = Object.assign({}, d || {}); if (d.title) d.title = fix(d.title); if (d.text) d.text = fix(d.text); return sh(d); }; }
+  var ATTRS = ['placeholder', 'aria-label', 'title', 'alt'];
+  var ORIG = new WeakMap(), AORIG = new WeakMap();
+  var NEED = function (v) { return GE.test(v) || ((GN || FN) && /Ann?a|Nino/.test(v)); };
+  function walk() {
+    var root = document.body; if (!root) return;
+    var tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n;
+    while ((n = tw.nextNode())) {
+      var p = n.parentNode; if (p && /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.tagName)) continue;
+      var v = n.nodeValue, rec = ORIG.get(n);
+      if (rec && v === rec.t) { var want = LIVE === 'en' ? tr(rec.o) : pnKA(rec.o); if (want !== v) { rec.t = want; n.nodeValue = want; } continue; }
+      if (!NEED(v)) continue;
+      var t = fix(v); if (t !== v) { ORIG.set(n, { o: v, t: t }); n.nodeValue = t; }
+    }
+    root.querySelectorAll('[placeholder],[aria-label],[title],[alt]').forEach(function (el) {
+      var m = AORIG.get(el); if (!m) { m = {}; AORIG.set(el, m); }
+      ATTRS.forEach(function (a) { var v = el.getAttribute(a); if (!v) return; var r = m[a]; if (r && v === r.t) { var w = LIVE === 'en' ? tr(r.o) : pnKA(r.o); if (w !== v) { r.t = w; el.setAttribute(a, w); } return; } if (!NEED(v)) return; var t = fix(v); if (t !== v) { m[a] = { o: v, t: t }; el.setAttribute(a, t); } });
+    });
+    if (!document.__tdhTitle) document.__tdhTitle = document.title;
+    document.title = fix(document.__tdhTitle);
+  }
+  var q = false; function sched() { if (q) return; q = true; requestAnimationFrame(function () { q = false; walk(); }); }
+  window.__relang = function (v) { LIVE = v; var bar = document.getElementById('tdh-bar'); if (bar && DAY) bar.textContent = (v === 'en' ? 'EVENING ' : 'საღამო ') + DAY + ' / 7'; document.documentElement.setAttribute('lang', v === 'en' ? 'en' : 'ka'); walk(); try { window.dispatchEvent(new CustomEvent('tdh-lang', { detail: v })); } catch (e) {} };
+  onReady(function () { document.documentElement.setAttribute('lang', LIVE === 'en' ? 'en' : 'ka'); walk(); new MutationObserver(sched).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTRS }); });
+})();
+/*I18N-END*/
+const B = (id) => '/_blob/' + id;
+const SPINES = ['cee1efab33a6ec5ef41a6fb116ddec4b', 'dab26d2753f5691d28812fc707c6b63b', '08bcf2120ac567eac73e44b645a09e1a', '0c939daec508cc55150b23fe1898eca5', '4baf623e1883553fdcc1ea954e5318e7'];
+const LIB = '4e36315c1e1dd6d4f9d9462395a7e5f3', MEDAL = 'a946858558f4315559e369aec289e2eb';
+const FACTS = [
+  ["ვენესუელის დედაქალაქ კარაკასში შობის დილის წირვაზე ბევრი გორგოლაჭებიანი ციგურებით მიდის.", true, "ქუჩებს დილით მანქანებისთვის კეტავენ, რომ ხალხმა უსაფრთხოდ იცურაოს. ტრადიცია ათწლეულებს ითვლის."],
+  ["ისლანდიაში ამბობენ, რომ საშობაო კატა ჭამს მათ, ვინც შობამდე ახალი ტანსაცმელი არ მიიღო.", true, "იულის კატა ისლანდიური ფოლკლორის პერსონაჟია. ამიტომ იქ შობაზე ერთი თბილი ტანსაცმლის ჩუქება მაინც აუცილებელია."],
+  ["სანტას წითელი ტანსაცმელი Coca-Cola-მ მოიგონა.", false, "წითელტანსაცმლიანი სანტა 1931 წლის რეკლამამდე დიდი ხნით ადრე არსებობდა. Coca-Cola-მ ის მხოლოდ გააპოპულარულა."],
+  ["შვედეთის ქალაქ იევლეში ყოველ წელს ჩალის უზარმაზარ თხას დგამენ, და მას ხშირად ცეცხლს უკიდებენ.", true, "იევლეს თხა 1966 წლიდან დგას და ათეულობით ჯერ დაიწვა. ახლა მას დღე და ღამე დარაჯობენ."],
+  ["გერმანელები ნაძვის ხეზე მწნილის კიტრს მალავენ.", false, "გამოკითხვით, გერმანელების 91%-ს ამ ტრადიციის შესახებ არც სმენია. ის ამერიკაშია გავრცელებული."],
+  ["უკრაინაში ნაძვის ხეს ობობის ქსელით რთავენ, იღბლისთვის.", true, "ლეგენდის თანახმად, ღარიბი ოჯახის ხე შობის დილას ობობას ქსელმა მორთო, რომელიც მზეზე ოქროდ და ვერცხლად იქცა."],
+  ["პირველი ელექტრონათურები ნაძვის ხეზე თომას ედისონმა აანთო.", false, "ეს ედისონის თანამშრომელმა, ედვარდ ჯონსონმა გააკეთა 1882 წელს: 80 წითელი, თეთრი და ლურჯი ნათურა."],
+  ["ერთ დროს ბოსტონში შობის აღნიშვნა აკრძალული იყო და 5 შილინგით ჯარიმდებოდა.", true, "მასაჩუსეტსის კოლონიაში აკრძალვა 1659-დან 1681 წლამდე მოქმედებდა."],
+  ["წითელცხვირა ირემი რუდოლფი Coca-Cola-ს რეკლამისთვის შექმნეს.", false, "რუდოლფი 1939 წელს ჩიკაგოში, უნივერმაღ Montgomery Ward-ის საჩუქარ-წიგნაკისთვის მოიგონეს."],
+  ["საქართველოში საახალწლო ჩიჩილაკს თხილის ან კაკლის ხის თხელი ბურბუშელისგან ამზადებენ.", true, "ჩიჩილაკი წვერიან პატარა ხეს ჰგავს და, ამბობენ, წმინდა ბასილის წვერს განასახიერებს. ახალი წლის შემდეგ მას წვავენ, რომ ძველი წლის უბედურებებიც თან გაიყოლოს."]
+];
+// In the real product: buyer's own statements (optional). Empty = no bonus.
+// "Our story": up to 3 questions from the buyer about shared memories; each correct answer opens a note and/or photo
+const MEM_DEMO = [
+  { q: 'სად შევხვდით პირველად?', a: ['ბიბლიოთეკაში', 'ზღვაზე', 'მეგობრის დაბადების დღეზე'], ok: 2, note: 'შენ მთელი საღამო იცინოდი და მეც გამაცინე. მაშინვე მივხვდი, რომ მეგობრები ვიქნებოდით.', photo: null },
+  { q: 'რა გვიყვარს ორივეს ყველაზე მეტად?', a: ['ცხელი შოკოლადი', 'ღამის ფილმები', 'ორივე ერთად'], ok: 2, note: 'პლედი, ფილმი და ორი ჭიქა შოკოლადი. ჩვენი იდეალური საღამო.', photo: '/_blob/cceda34851bf1b89f7e747614b661937' },
+  { q: 'ვინ გაიცინა პირველმა ყველაზე უხერხულ მომენტში?', a: ['შენ', 'მე', 'ორივემ ერთად'], ok: 0, note: 'შენ, რა თქმა უნდა! და ეგ არის შენი ყველაზე ლამაზი თვისება.', photo: null }
+];
+const ORDER = { guest: 'ანა', from: 'ნინო', bonus: [] };
+(function () { const O = window.__O; if (!O) return; ORDER.bonus = (O.statements || []).filter((b) => b && b[0]).slice(0, 5); ORDER.memory = (O.memory || []).filter((m) => m && m.q).slice(0, 3); })(); // მყიდველის 5-მდე საკუთარი დებულება: [ტექსტი, true/false, ახსნა]
+const SPOTS = [[80, 64], [130, 124], [160, 183], [95, 247], [150, 64], [70, 183], [120, 304], [165, 247], [100, 124], [140, 304], [110, 183], [75, 304], [155, 124]];
+const TWS = [[38.2, 7.8], [381.5, 20.1], [82.2, 31.6], [95.6, 45.8], [369.9, 52.9], [361.2, 59.7], [288.4, 288.6], [222, 289.5], [302.6, 294.1], [261.6, 295.7], [274, 297.1], [249.9, 302.1], [238.5, 303.7], [310.1, 304.9], [325.7, 305.3], [221.1, 306.5], [234.8, 312.4], [214, 313.1], [140, 20], [180, 40]];
+
+class Component extends DCLogic {
+  later(ms, fn) { (this._tm || (this._tm = [])).push(setTimeout(fn, ms)); }
+  clearAll() { (this._tm || []).forEach(clearTimeout); this._tm = []; }
+  componentWillUnmount() { this.clearAll(); try { this._ac && this._ac.close(); } catch (e) {} }
+  order() { return (this.state || {}).buyer ? { guest: 'ანა', from: 'ნინო', bonus: [['ნინოს ერთხელ სანტასთვის წერილი 30 წლის ასაკშიც მიუწერია.', true, 'და პასუხიც მიიღო! ზოგი წერილი ასაკს არ ცნობს ✦']] } : ORDER; }
+  memList() { if (window.__O) return (ORDER.memory || []).filter((m) => m && m.q && m.a && m.a.filter(Boolean).length >= 2); return MEM_DEMO; }
+  enterLib() { if (this.memList().length) { this.sfx('open'); this.setState({ step: 'mem', mi: 0, mOk: false, mBad: [] }); } else this.start(); }
+  memPick(k) { const st = this.state || {}, m = this.memList()[st.mi || 0]; if (!m || st.mOk) return; if (k === +m.ok) { this.sfx('right'); this.setState({ mOk: true }); } else { this.sfx('wrong'); this.setState({ mBad: (st.mBad || []).concat([k]) }); this.flash('არა… კიდევ სცადე ✦'); } }
+  memNext() { const st = this.state || {}, n = this.memList().length, i = (st.mi || 0) + 1; if (i < n) this.setState({ mi: i, mOk: false, mBad: [] }); else { this.setState({ memDone: true }); this.start(); } }
+  memVals() {
+    const st = this.state || {}, list = this.memList(), n = list.length, i = st.mi || 0, m = list[i] || { q: '', a: [] }, o = this.order(), bad = st.mBad || [];
+    return {
+      memOn: (st.step || 'start') === 'mem' && !st.testOpen, memKick: 'ჩვენი ამბავი · ' + o.from + 'სგან · ' + (i + 1) + ' / ' + n, memQ: m.q,
+      memAsk: !st.mOk, memShow: !!st.mOk, memNote: m.note || '', memHasNote: !!m.note, memHasPhoto: !!m.photo, memPhoto: m.photo || '',
+      memOpts: (m.a || []).filter(Boolean).map((t, k) => ({ t, pick: () => this.memPick(k), bg: bad.includes(k) ? 'rgba(155, 35, 53, 0.25)' : '#f6ecd8', col: bad.includes(k) ? '#9b8a7a' : '#2a1018', dec: bad.includes(k) ? 'line-through' : 'none' })),
+      memNextT: i + 1 < n ? 'შემდეგი გვერდი →' : 'ახლა თამაში: სიმართლეა თუ მითი? ✦', memNext: () => this.memNext()
+    };
+  }
+  qs() { const o = this.order(), mine = (o.bonus || []).slice(0, 5).map((b) => ({ t: b[0], a: !!b[1], x: b[2] || '', bonus: true })), ours = FACTS.slice(0, 10 - mine.length).map((f) => ({ t: f[0], a: f[1], x: f[2], bonus: false })), out = []; for (let i = 0; i < 10; i++) { const m = i % 2 === 1 ? mine.shift() : null; out.push(m || ours.shift() || mine.shift()); } return out.filter(Boolean); }
+  audio() { try { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; const ac = this._ac || (this._ac = new AC()); if (ac.resume) ac.resume(); return ac; } catch (e) { return null; } }
+  sfx(kind) {
+    try {
+      const ac = this.audio(); if (!ac) return; const out = ac.destination, now = ac.currentTime;
+      const tone = (f, t, d, g, type, f2) => { const o = ac.createOscillator(), v = ac.createGain(); o.type = type || 'sine'; o.frequency.setValueAtTime(f, now + t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, now + t + d); v.gain.setValueAtTime(0.0001, now + t); v.gain.exponentialRampToValueAtTime(g, now + t + 0.008); v.gain.exponentialRampToValueAtTime(0.0001, now + t + d); o.connect(v); v.connect(out); o.start(now + t); o.stop(now + t + d + 0.05); };
+      const noise = (t, d, g, fq, type) => { const len = Math.floor(ac.sampleRate * d), b = ac.createBuffer(1, len, ac.sampleRate), ch = b.getChannelData(0); for (let i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2); const src = ac.createBufferSource(); src.buffer = b; const f = ac.createBiquadFilter(); f.type = type || 'bandpass'; f.frequency.value = fq; const v = ac.createGain(); v.gain.value = g; src.connect(f); f.connect(v); v.connect(out); src.start(now + t); };
+      if (kind === 'slide') { noise(0, 0.35, 0.25, 900, 'lowpass'); noise(0.3, 0.08, 0.3, 1800); }
+      if (kind === 'open') { noise(0, 0.2, 0.25, 2200, 'highpass'); noise(0.12, 0.25, 0.2, 1600); }
+      if (kind === 'flip') { for (let k = 0; k < 3; k++) noise(k * 0.06, 0.12, 0.2, 2600 + k * 400, 'highpass'); }
+      if (kind === 'right') { [1046.5, 1318.5, 1568, 2093].forEach((f, i) => tone(f, i * 0.08, 0.9, 0.06)); }
+      if (kind === 'wrong') { tone(330, 0, 0.25, 0.08, 'triangle', 250); tone(262, 0.2, 0.4, 0.08, 'triangle', 200); }
+      if (kind === 'stamp') { tone(110, 0, 0.18, 0.3, 'sine', 60); noise(0, 0.08, 0.4, 600, 'lowpass'); }
+      if (kind === 'chime') { [1318.5, 1568, 2093].forEach((f, i) => tone(f, i * 0.1, 1.2, 0.07)); }
+      if (kind === 'fanfare') { [523.3, 659.3, 784, 1046.5, 784, 1046.5].forEach((f, i) => tone(f, i * 0.13, 0.5, 0.08, 'triangle')); for (let k = 0; k < 10; k++) tone(1800 + Math.random() * 1600, 0.8 + k * 0.07, 0.4, 0.03); }
+      if (kind === 'whoosh') { noise(0, 0.6, 0.18, 700, 'bandpass'); }
+      if (kind === 'unlock') { noise(0, 0.05, 0.7, 2200); tone(880, 0.12, 0.25, 0.08, 'triangle'); [1318.5, 1760].forEach((f, i) => tone(f, 0.3 + i * 0.12, 1.2, 0.07)); }
+    } catch (e) {}
+  }
+  flash(msg) { clearTimeout(this._ft); this.setState({ msg }); this._ft = setTimeout(() => this.setState({ msg: null }), 3000); }
+  start() { this.audio(); this.sfx('chime'); this.setState({ step: 'rules' }); }
+  nextQ(i) {
+    const n = this.qs().length; if (i >= n) { this.finale(); return; }
+    this.sfx('slide'); this.setState({ step: 'pull', q: i, ans: null, pulled: false });
+    this.later(60, () => this.setState({ pulled: true }));
+    this.later(1000, () => { this.sfx('open'); this.setState({ step: 'ask' }); });
+  }
+  answer(pick) {
+    const st = this.state || {}; if (st.step !== 'ask' || st.ans) return; const q = this.qs()[st.q], ok = pick === q.a;
+    const res = (st.res || []).slice(); res[st.q] = ok; this.sfx('stamp'); this.setState({ ans: { pick, ok }, res, step: 'answered' }); this.later(250, () => this.sfx(ok ? 'right' : 'wrong'));
+  }
+  bindBook(el) {
+    if (!el || el._b) return; el._b = true; let sx = null, dx = 0;
+    el.addEventListener('pointerdown', (e) => { if ((this.state || {}).step !== 'ask') return; sx = e.clientX; dx = 0; el.style.transition = 'none'; el.setPointerCapture && el.setPointerCapture(e.pointerId); });
+    el.addEventListener('pointermove', (e) => { if (sx == null) return; const r = el.getBoundingClientRect(), k = r.width / 386 || 1; dx = (e.clientX - sx) / k; el.style.transform = 'translateX(' + dx + 'px) rotate(' + (dx * 0.04) + 'deg)'; this._swipe = dx; this.swGlow(dx); });
+    const up = () => { if (sx == null) return; sx = null; el.style.transition = 'transform .35s cubic-bezier(.3,1.2,.5,1)'; el.style.transform = ''; this.swGlow(0); if (dx > 70) this.answer(true); else if (dx < -70) this.answer(false); dx = 0; };
+    el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+  }
+  swGlow(dx) { const L = this._swL, Rr = this._swR, u = Math.min(1, Math.abs(dx) / 70);
+    if (L) { const on = dx < 0 ? u : 0; L.style.transform = 'scale(' + (1 + 0.28 * on) + ')'; L.style.boxShadow = on ? '0 0 ' + (10 + 22 * on) + 'px rgba(255,120,110,' + (0.5 + 0.4 * on) + ')' : '0 6px 16px rgba(0,0,0,.45)'; L.style.opacity = dx > 0 ? 1 - 0.6 * u : 1; }
+    if (Rr) { const on = dx > 0 ? u : 0; Rr.style.transform = 'scale(' + (1 + 0.28 * on) + ')'; Rr.style.boxShadow = on ? '0 0 ' + (10 + 22 * on) + 'px rgba(140,240,130,' + (0.5 + 0.4 * on) + ')' : '0 6px 16px rgba(0,0,0,.45)'; Rr.style.opacity = dx < 0 ? 1 - 0.6 * u : 1; } }
+  finale() {
+    this.sfx('whoosh'); this.setState({ step: 'finale', starOn: false, medalOn: false });
+    this.later(80, () => this.setState({ starOn: true }));
+    this.later(1700, () => { this.setState({ medalOn: true }); this.sfx('fanfare'); });
+    this.later(3400, () => this.setState({ step: 'result' }));
+  }
+  score() { const r = (this.state || {}).res || []; return r.filter(Boolean).length; }
+  title(s, n) { const f = s / n; return f >= 0.9 ? 'ნამდვილი საშობაო ექსპერტი' : f >= 0.6 ? 'ჯადოსნური ცოდნა' : 'აღმოჩენების მოყვარული'; }
+  sub(s, n) { const f = s / n; return f >= 0.9 ? 'შენ ბიბლიოთეკის თითქმის ყველა საიდუმლო იცი!' : f >= 0.6 ? 'ბევრი საიდუმლო ამოხსენი, ზოგმა კი ნამდვილად გაგაოცა.' : 'ამაღამ ბევრი ახალი რამ გაიგე და ეს ყველაზე საინტერესოა!'; }
+  loadImg(src) { return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; }); }
+  async resultImage() {
+    const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'), o = this.order(), n = this.qs().length, s = this.score();
+    try { await Promise.all(["700 120px 'Noto Serif Georgian'", "600 48px 'Noto Serif Georgian'", "italic 600 40px 'Cormorant Garamond'", "400 36px 'Noto Sans Georgian'"].map((f) => document.fonts.load(f, 'აბგ Abc'))); } catch (e) {}
+    try { const bg = await this.loadImg(B(LIB)); const sc = Math.max(W / bg.width, H / bg.height); x.drawImage(bg, (W - bg.width * sc) / 2, 0, bg.width * sc, bg.height * sc); } catch (e) {}
+    const g = x.createRadialGradient(W / 2, 430, 100, W / 2, 600, 900); g.addColorStop(0, 'rgba(40,20,8,.55)'); g.addColorStop(1, 'rgba(8,3,1,.92)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    try { const m = await this.loadImg(B(MEDAL)); const mh = 560, mw = mh * m.width / m.height; x.shadowColor = 'rgba(0,0,0,.6)'; x.shadowBlur = 40; x.drawImage(m, (W - mw) / 2, 70, mw, mh); x.shadowBlur = 0; } catch (e) {}
+    x.textAlign = 'center'; x.fillStyle = '#ffe3a3'; x.shadowColor = 'rgba(255,200,120,.6)'; x.shadowBlur = 24; x.font = "700 150px 'Noto Serif Georgian', Georgia, serif"; x.fillText(s + '/' + n, W / 2, 800); x.shadowBlur = 0;
+    x.fillStyle = '#f3d79a'; x.font = "600 54px 'Noto Serif Georgian', Georgia, serif"; x.fillText(this.title(s, n), W / 2, 890);
+    x.fillStyle = '#ead9dd'; x.font = "400 38px 'Noto Sans Georgian', sans-serif"; x.fillText(o.guest + ' · „სიმართლეა თუ მითი?“', W / 2, 960);
+    x.fillStyle = '#ffffff'; x.font = "600 46px 'Noto Serif Georgian', Georgia, serif"; x.fillText('შენ რამდენს გამოიცნობ?', W / 2, 1110);
+    x.fillStyle = '#e2c48a'; x.font = "italic 600 40px 'Cormorant Garamond', Georgia, serif"; x.fillText('The December Hotel · საღამო №5', W / 2, 1270);
+    return c.toDataURL('image/jpeg', 0.92);
+  }
+  async saveResult() { try { const u = await this.resultImage(); this.setState({ out: u }); } catch (e) { this.flash('სურათი ვერ შეიქმნა, სცადე თავიდან'); } }
+  async shareOut() {
+    const url = (this.state || {}).out; if (!url) return; const n = this.qs().length, s = this.score(), text = 'მე ' + s + '/' + n + ' გამოვიცანი „სიმართლეა თუ მითი?“-ში ✦ შენ შეძლებ?';
+    try { const blob = await (await fetch(url)).blob(), file = new File([blob], 'The-December-Hotel-quiz.jpg', { type: 'image/jpeg' }); if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text, title: 'The December Hotel ✦' }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+    const a = document.createElement('a'); a.href = url; a.download = 'The-December-Hotel-quiz.jpg'; document.body.appendChild(a); a.click(); a.remove();
+  }
+  restart() { this.setState({ res: [], step: 'rules', ans: null, starOn: false, medalOn: false }); }
+  jump(step) {
+    this.clearAll(); const base = { step, testOpen: false, ans: null, res: [], starOn: false, medalOn: false, boxOpen: false, lock7: false, out: null, pulled: false };
+    if (step === 'ask') { this.setState(Object.assign(base, { step: 'ask', q: 0 })); return; }
+    if (step === 'answered') { this.setState(Object.assign(base, { step: 'answered', q: 1, res: [true, false], ans: { pick: true, ok: false } })); return; }
+    if (step === 'finale' || step === 'result' || step === 'box') { const res = this.qs().map((q, i) => i % 4 !== 3); this.setState(Object.assign(base, { res, q: res.length - 1 })); if (step === 'finale') this.finale(); else this.setState({ step: 'result', starOn: true, medalOn: true, boxOpen: step === 'box' }); return; }
+    this.setState(base);
+  }
+  renderVals() {
+    const st = this.state || {}, step = st.step || 'start', o = this.order(), name = o.guest, Q = this.qs(), n = Q.length, qi = st.q || 0, q = Q[qi] || Q[0], res = st.res || [];
+    const P = (t, a) => ({ t, act: a, bg: '#e2c48a', color: '#2a1018', border: '0' }), S = (t, a) => ({ t, act: a, bg: 'transparent', color: '#f6efe2', border: '1px solid rgba(226,196,138,.6)' });
+    let card = null;
+    if (step === 'start') card = { k: 'საღამო №5 · ბიბლიოთეკა', t: 'ამ ბიბლიოთეკაში ყველა წიგნი ერთ საიდუმლოს ინახავს.', x: 'სეანსამდე ცოტა დრო გვაქვს. ზოგი მართალია, ზოგი კი მხოლოდ ლეგენდა. გამოიცნობ?', b: [P('შესვლა', () => this.enterLib())] };
+    else if (step === 'rules') card = { k: '„სიმართლეა თუ მითი?“', t: n + ' წიგნი, ' + n + ' საიდუმლო', x: 'წაიკითხე ფაქტი და წიგნს გადაუსვი: მარჯვნივ, თუ სიმართლეა, მარცხნივ, თუ მითია. ყოველი სწორი პასუხი წიგნს ოქროსფრად აანთებს.', b: [P('პირველი წიგნი', () => this.nextQ(0))] };
+    else if (step === 'answered') card = { k: q.bonus ? 'ბონუს კითხვა · ' + o.from + 'სგან' : (st.ans && st.ans.ok ? 'სწორია! ✦' : 'ამჯერად ვერა'), t: q.a ? 'სიმართლეა!' : 'მითია!', x: q.x, b: [P(qi + 1 >= n ? 'შედეგის ნახვა ✦' : 'შემდეგი წიგნი →', () => this.nextQ(qi + 1))].concat(qi + 1 >= n ? [] : [S('საკმარისია, კინოში წავიდეთ →', () => this.setState({ boxOpen: true }))]) };
+    else if (step === 'result') { const s = this.score(); card = { k: 'შენი შედეგი', t: s + '/' + n + ' · ' + this.title(s, n), x: this.sub(s, n), b: [P('შედეგის შენახვა და გაზიარება', () => this.saveResult()), S('თავიდან თამაში', () => this.restart()), S('გაგრძელება ✦', () => this.setState({ boxOpen: true }))] }; }
+    if (st.boxOpen || st.out || st.testOpen || step === 'night') card = null;
+    const spine = (i) => B(SPINES[i % 5]);
+    const sp = SPOTS[qi % SPOTS.length];
+    const hud = Q.map((x, i) => ({ src: spine(i), f: res[i] === true ? 'drop-shadow(0 0 5px rgba(255,215,120,1)) brightness(1.15)' : res[i] === false ? 'grayscale(.8) brightness(.45)' : i === qi && (step === 'ask' || step === 'pull') ? 'brightness(.9)' : 'grayscale(.3) brightness(.7)' }));
+    const wins = res.map((r, i) => r ? i : -1).filter((i) => i >= 0), k = Math.max(1, wins.length);
+    const star = wins.map((i, j) => ({ src: spine(i), t: st.starOn ? 'rotate(' + (j * 360 / k) + 'deg) translateY(-150px)' : 'translate(' + (-195 + 380 - (n - i) * 16) + 'px, -300px) scale(.4)', o: st.starOn ? 1 : 0, dl: (j * 0.08).toFixed(2) }));
+    if (!this._snow) { this._snow = []; for (let i = 0; i < 20; i++) this._snow.push({ l: Math.round(Math.random() * 95), s: (1.2 + Math.random() * 2.2).toFixed(1), d: (5 + Math.random() * 5).toFixed(1), dl: (-Math.random() * 10).toFixed(1) }); }
+    if (!this._leaves) { this._leaves = []; for (let i = 0; i < 14; i++) this._leaves.push({ x: Math.round(Math.random() * 95), dx: Math.round(-80 + Math.random() * 160), r: Math.round(-360 + Math.random() * 720), d: (5 + Math.random() * 4).toFixed(1), dl: (-Math.random() * 8).toFixed(1) }); }
+    const ans = st.ans, opened = st.lock7 ? 7 : 6, locks = []; for (let i = 0; i < 7; i++) { const row = i < 5 ? 0 : 1, col = i % 5; locks.push({ x: 45 + col * 60, y: 118 + row * 52, c: i < opened ? '#ffe3a3' : '#b8913f', px: [[52,84],[122,84],[52,140],[122,140],[208,84],[278,84],[243,155]][i][0], py: [[52,84],[122,84],[52,140],[122,140],[208,84],[278,84],[243,155]][i][1], on: i < opened ? 1 : 0, off: i < opened ? 0 : 1, n: i + 1, ink: ['#8a1c2b', '#1f3a6b', '#2f5a3a', '#7a3b12', '#5a1f5f'][i % 5], rot: ((i * 37) % 21) - 10, anim: i === opened - 1 ? 'ppStamp' : '', sh: i < opened ? 'translate(5px,-6px) rotate(18deg)' : 'none', cur: i === 6 && !st.lock7 }); }
+    const bookVisible = step === 'ask' || step === 'answered';
+    return {
+      name, snow: this._snow, tws: TWS.map((t, i) => ({ x: t[0], y: t[1], d: (1.6 + (i % 5) * 0.4).toFixed(1), dl: (-i * 0.37).toFixed(2) })),
+      dim: step === 'start' ? 0 : bookVisible || step === 'pull' ? 0.45 : step === 'finale' || step === 'result' ? 0.3 : 0.2,
+      pullOn: step === 'pull', pullSrc: spine(qi), pullT: st.pulled ? 'translate(195px, 465px) scale(5) rotate(90deg)' : 'translate(' + sp[0] + 'px,' + sp[1] + 'px)', pullOp: st.pulled ? 0 : 1,
+      hud,
+      showBook: bookVisible, bookRef: this._bkr || (this._bkr = (el) => this.bindBook(el)), showSw: step === 'ask', swLRef: this._slr || (this._slr = (el) => { this._swL = el; }), swRRef: this._srr || (this._srr = (el) => { this._swR = el; }),
+      qKicker: (q.bonus ? 'ბონუსი · ' : 'წიგნი №') + (q.bonus ? o.from : (qi + 1)), qText: q.t, qSize: q.t.length > 60 ? 12.5 : 14,
+      noAns: !ans, hasAns: !!ans, vText: q.a ? 'სიმართლეა' : 'მითია', vColor: q.a ? '#2f6a2e' : '#9b2335', rText: ans ? (ans.ok ? 'შენ გამოიცანი ✦' : 'შენ ფიქრობდი: ' + (ans.pick ? 'სიმართლეა' : 'მითია')) : '', rColor: ans && ans.ok ? '#8a6a20' : '#6a4a3a',
+      swL: step === 'ask' ? 0.55 : 0, swR: step === 'ask' ? 0.55 : 0,
+      showAsk: step === 'ask' && !st.testOpen, askHint: 'წიგნს გადაუსვი ან აირჩიე:', ansMyth: () => this.answer(false), ansTrue: () => this.answer(true),
+      showFinale: step === 'finale' || step === 'result', leaves: this._leaves, star, medalOn: !!st.medalOn,
+      showCard: !!card, hasKicker: !!(card && card.k), cardKicker: card && card.k || '', cardTitle: card ? card.t : '', hasText: !!(card && card.x), cardText: card && card.x || '', cardBtns: card && card.b || [],
+      ...this.memVals(), boxOpen: !!st.boxOpen, nextHref: 'Day5.dc.html', nextKick: 'საღამო №5 · გაგრძელება', nextTitle: 'სეანსი იწყება ✦', nextText: 'ზარი რეკავს: კინოდარბაზის კარი იღება და ბილეთი უკვე გელოდება.', nextBtn: 'კინოში გადასვლა ✦', locks, turnKey: () => { if (!(this.state || {}).lock7) { this.sfx('unlock'); this.setState({ lock7: true }); } },
+      boxText: st.lock7 ? 'პასპორტში უკვე შვიდი ბეჭედია. კიდევ სამი საღამო გელოდება.' : 'შეეხე პასპორტს და დღის ბეჭედი დაარტყი.', boxBtn: st.lock7 ? 'ღამე მშვიდობისა' : 'ბეჭდის დარტყმა',
+      boxAct: () => { const s = this.state || {}; if (!s.lock7) { this.sfx('unlock'); this.setState({ lock7: true }); } else this.setState({ boxOpen: false, step: 'night' }); },
+      showNight: step === 'night',
+      hasOut: !!st.out, outSrc: st.out || '', shareOut: () => this.shareOut(), closeOut: () => this.setState({ out: null }),
+      toast: !!st.msg, toastText: st.msg || '',
+      testOpen: !!st.testOpen, toggleTest: () => this.setState({ testOpen: !(this.state || {}).testOpen }),
+      testSteps: [['თავიდან', 'start'], ['კითხვა', 'ask'], ['პასუხი', 'answered'], ['ფინალი', 'finale'], ['შედეგი', 'result'], ['პასპორტი', 'box']].map((t) => ({ label: t[0], bg: '#3a3350', pick: () => this.jump(t[1]) }))
+        .concat([{ label: st.buyer ? 'ვერსია: მყიდველის ბონუსით' : 'ვერსია: ბონუსის გარეშე', bg: '#6a4a20', pick: () => this.setState({ buyer: !(this.state || {}).buyer }) }])
+    };
+  }
+}
+</script>
+<script>dcBoot();</script>
+</body>
+</html>

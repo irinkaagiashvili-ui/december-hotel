@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<title>The December Hotel · 7 საღამო</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&amp;family=Noto+Sans+Georgian:wght@400;600&amp;family=Noto+Serif+Georgian:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+@keyframes fall{from{transform:translate3d(0,-20px,0)}to{transform:translate3d(22px,870px,0)}}
+.flake{position:absolute;top:-12px;border-radius:50%;background:#fff;animation:fall linear infinite}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.3}}
+.tw{animation:tw 2.4s ease-in-out infinite}
+@keyframes rise{0%{transform:translate(0,0) scale(.5);opacity:0}25%{opacity:.5}100%{transform:translate(-22px,-90px) scale(2.2);opacity:0}}
+.smoke{transform-box:fill-box;transform-origin:center;animation:rise 7.5s ease-out infinite}
+@keyframes pulse{0%,100%{opacity:.25}50%{opacity:1}}.pulse{animation:pulse 2.2s ease-in-out infinite}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+.shake{transform-box:fill-box;animation:shake .45s ease-in-out}
+@keyframes swing{from{transform:scaleX(.1)}to{transform:scaleX(1)}}
+.swL{transform-box:fill-box;transform-origin:right center;animation:swing .6s ease-out}.swR{transform-box:fill-box;transform-origin:left center;animation:swing .6s ease-out}
+@keyframes sway{from{transform:skewX(-3deg)}to{transform:skewX(3deg)}}
+.sway{transform-box:fill-box;transform-origin:top center;animation:sway 3.6s ease-in-out infinite alternate}
+@keyframes flick{0%,100%{transform:scaleY(1);opacity:1}50%{transform:scaleY(.82);opacity:.85}}
+.flick{transform-box:fill-box;transform-origin:bottom center;animation:flick .5s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.rays{transform-box:view-box;transform-origin:62px 124px;animation:spin 90s linear infinite}
+@media (prefers-reduced-motion:reduce){.flake,.tw,.smoke,.pulse,.shake,.swL,.swR,.sway,.flick,.rays{animation:none}}
+@keyframes cam{from{transform:scale(1)}to{transform:scale(1.06)}}
+.cam{animation:cam 6s cubic-bezier(.25,.1,.25,1) both;transform-origin:195px 700px}
+@keyframes ring{0%,100%{box-shadow:0 0 0 2px rgba(243,215,154,.95),0 0 16px 4px rgba(255,200,110,.55)}50%{box-shadow:0 0 0 2px rgba(243,215,154,.5),0 0 26px 8px rgba(255,200,110,.85)}}
+.today{animation:ring 2s ease-in-out infinite}
+@keyframes glo{0%,100%{opacity:.55}50%{opacity:1}}.glo{animation:glo 3s ease-in-out infinite}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}.fadeIn{animation:fadeIn 1.2s ease both}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #1b1d3c; font-family: 'Noto Sans Georgian', system-ui, sans-serif; color: #f6efe2">
+<div class="cam" style="position: absolute; inset: 0">
+<img src="/_blob/2534a75bcbf5499ff9239405a99901ea" alt="The December Hotel" style="position: absolute; inset: 0; width: 390px; height: 845px; object-fit: cover">
+<sc-for list="{{lamps}}" as="l" hint-placeholder-count="6"><span class="glo" style="position: absolute; left: {{l.x}}px; top: {{l.y}}px; width: {{l.s}}px; height: {{l.s}}px; margin: -{{l.h}}px 0 0 -{{l.h}}px; border-radius: 50%; background: radial-gradient(circle, rgba(255,214,140,.55), rgba(255,200,120,0) 70%); animation-delay: {{l.d}}s; pointer-events: none"></span></sc-for>
+<sc-for list="{{panes}}" as="p" hint-placeholder-count="10"><span class="{{p.cls}}" style="position: absolute; left: {{p.x}}px; top: {{p.y}}px; width: {{p.w}}px; height: {{p.h}}px; border-radius: {{p.r}}; background: {{p.dim}}; transition: background .6s ease; pointer-events: none"></span></sc-for>
+<sc-for list="{{wins}}" as="w" hint-placeholder-count="7"><a href="{{w.href}}" aria-label="{{w.label}}" style="position: absolute; left: {{w.x}}px; top: {{w.y}}px; width: {{w.w}}px; height: {{w.h}}px; display: block; text-decoration: none; -webkit-tap-highlight-color: transparent">
+<span style="position: absolute; left: 50%; bottom: {{w.bb}}px; width: 22px; height: 22px; margin-left: -11px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: {{w.bbg}}; border: 1px solid #f3d79a; box-shadow: 0 2px 6px rgba(0,0,0,.5); color: {{w.bfg}}; font: 600 11px Georgia, serif">{{w.lbl}}</span>
+</a></sc-for>
+<sc-for list="{{flakes}}" as="f" hint-placeholder-count="40"><span class="flake" style="left: {{f.l}}%; width: {{f.s}}px; height: {{f.s}}px; opacity: {{f.o}}; animation-duration: {{f.d}}s; animation-delay: {{f.dl}}s; pointer-events: none"></span></sc-for>
+</div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 230px; background: linear-gradient(180deg, rgba(12,10,30,0), rgba(12,10,30,.6)); pointer-events: none"></div>
+<div class="fadeIn" style="position: absolute; left: 12px; right: 12px; bottom: 12px; padding: 14px 16px 16px; border-radius: 18px; background: rgba(42, 15, 24, 0.94); border: 1px solid rgba(226, 196, 138, 0.75); box-shadow: inset 0 0 0 4px rgba(42,15,24,.94), inset 0 0 0 5px rgba(226, 196, 138, 0.4), 0 12px 30px rgba(0, 0, 0, 0.35); display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 11px; letter-spacing: .12em; color: #c9a462; text-align: center">{{cardKick}}</span>
+<span style="font-family: 'Noto Serif Georgian', Georgia, serif; font-size: 16px; font-weight: 500; line-height: 1.35; color: #f3d79a; text-align: center">{{dayLabel}}</span>
+<a href="{{nextHref}}" style="min-height: 50px; display: flex; align-items: center; justify-content: center; border-radius: 14px; background: linear-gradient(180deg, #f6e2ab 0%, #e0bc72 45%, #bf9246 100%); border: 1px solid #f9ebc2; box-shadow: inset 0 1px 0 rgba(255,255,255,.65), inset 0 -2px 5px rgba(100,60,15,.35), 0 6px 16px rgba(0,0,0,.45); color: #2a1018; font: 600 15px 'Noto Sans Georgian', system-ui, sans-serif; text-decoration: none; cursor: pointer">{{mainLabel}}</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+/*I18N-START*/
+(function () {
+  var ED = 'en'; try { var _o = JSON.parse(localStorage.getItem('tdh_order') || 'null'); ED = localStorage.getItem('tdh_ed') || (_o && _o.ready && _o.lang) || 'en'; } catch (e) {}
+  window.__ED = ED;
+  window.__setED = function (v) { try { localStorage.setItem('tdh_ed', v); } catch (e) {} window.__ED = v; if (window.__relang) window.__relang(v); var pb = document.getElementById('tdh-ed'); if (pb) pb.textContent = v === 'en' ? 'EN · ქართ' : 'ქართ · EN'; };
+  function onReady(f) { if (document.body) f(); else document.addEventListener('DOMContentLoaded', f); }
+  onReady(function () {
+    if (document.getElementById('tdh-ed')) return;
+    var b = document.createElement('button'); b.id = 'tdh-ed';
+    b.textContent = ED === 'en' ? 'EN · ქართ' : 'ქართ · EN';
+    b.setAttribute('style', 'position:fixed;top:12px;right:12px;z-index:2147483000;min-height:32px;padding:0 12px;border-radius:999px;background:rgba(10,8,20,.7);border:1px dashed rgba(226,196,138,.6);color:#f3d79a;font:600 12px system-ui,sans-serif;cursor:pointer');
+    b.onclick = function (e) { e.stopPropagation(); window.__setED(window.__ED === 'en' ? 'ka' : 'en'); };
+    document.body.appendChild(b);
+  });
+
+  /* ---------- UI kit ---------- */
+  var DAY = 0; window.__EV = DAY;
+  var CLEAN = false, MUTE = false; try { CLEAN = localStorage.getItem('tdh_clean') === '1'; MUTE = localStorage.getItem('tdh_mute') === '1'; } catch (e) {}
+  var oc = AudioNode.prototype.connect;
+  AudioNode.prototype.connect = function (t) {
+    if (t && typeof AudioDestinationNode !== 'undefined' && t instanceof AudioDestinationNode) {
+      var c = t.context; if (!c.__m) { c.__m = c.createGain(); oc.call(c.__m, t); c.__m.gain.value = MUTE ? 0 : 1; (window.__ctxs = window.__ctxs || []).push(c); }
+      var a = Array.prototype.slice.call(arguments); a[0] = c.__m; return oc.apply(this, a);
+    }
+    return oc.apply(this, arguments);
+  };
+  var op = HTMLMediaElement.prototype.play;
+  HTMLMediaElement.prototype.play = function () { if (MUTE) this.muted = true; return op.apply(this, arguments); };
+  function setMute(m) { MUTE = m; try { localStorage.setItem('tdh_mute', m ? '1' : '0'); } catch (e) {} (window.__ctxs || []).forEach(function (c) { try { c.__m.gain.setTargetAtTime(m ? 0 : 1, c.currentTime, 0.05); } catch (e) {} }); document.querySelectorAll('video,audio').forEach(function (v) { if (m) v.muted = true; else if (!v.hasAttribute('muted')) v.muted = false; }); }
+  var bellCtx = null;
+  function bell() {
+    if (MUTE) return; try {
+      bellCtx = bellCtx || new (window.AudioContext || window.webkitAudioContext)(); var c = bellCtx, t = c.currentTime + 0.01, out = c.createGain(); out.gain.value = 0.07; out.connect(c.destination);
+      [[1, 1], [2.76, 0.45], [5.4, 0.25], [8.93, 0.12]].forEach(function (p) { var o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.value = 1318 * p[0]; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(p[1], t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.1 / p[0] + 0.25); o.connect(g); g.connect(out); o.start(t); o.stop(t + 1.5); });
+    } catch (e) {}
+  }
+  if (navigator.vibrate) {} 
+  var CSS = ''
+  + '.cardIn{background:linear-gradient(180deg,rgba(44,12,22,.94),rgba(20,6,12,.96))!important;border:1px solid rgba(226,196,138,.62)!important;box-shadow:0 0 0 4px rgba(16,5,10,.55),0 0 0 5px rgba(226,196,138,.22),0 22px 48px rgba(0,0,0,.6)!important;border-radius:20px!important;padding:22px 20px 18px!important;text-align:center;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}'
+  + '.cardIn::before{content:"✦";position:absolute;top:-12px;left:50%;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:#1c070e;border:1px solid rgba(226,196,138,.7);color:#e9c983;font-size:11px;line-height:22px;text-align:center;box-shadow:0 0 12px rgba(255,200,120,.35)}'
+  + '.cardIn>span:first-child,.cardIn>sc-if:first-child>span,.cardIn span[style^="font-size: 13px; color: #e2c48a"]{font-family:"Noto Serif Georgian",Georgia,serif!important;font-size:12px!important;letter-spacing:.12em;color:#c9a462!important;text-transform:uppercase}'
+  + '.cardIn span[style*="font-size: 13px; color: #e2c48a"]::before,.cardIn span[style*="font-size: 13px; color: #e2c48a"]::after{content:"";display:inline-block;width:20px;height:1px;background:currentColor;opacity:.55;vertical-align:middle;margin:0 10px}'
+  + '.cardIn span[style*="font-size: 19px"],.cardIn span[style*="font-size: 18px"],.cardIn span[style*="font-size: 20px"]{font-size:20px!important;line-height:1.35!important;color:#f8e5b8!important;text-shadow:0 0 18px rgba(255,196,110,.22)}'
+  + '.cardIn span[style*="font-size: 14px"]{color:#e6d6cc!important;line-height:1.55!important}'
+  + 'button[style*="background: #e2c48a"],button[style*="background:#e2c48a"],a[style*="background: #e2c48a"]{background:linear-gradient(180deg,#f6e2ab 0%,#e0bc72 45%,#bf9246 100%)!important;color:#2a1018!important;border:1px solid #f9ebc2!important;border-radius:14px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -2px 5px rgba(100,60,15,.35),0 6px 16px rgba(0,0,0,.45),0 0 18px rgba(255,200,120,.18)!important;letter-spacing:.02em;min-height:50px!important;transition:transform .12s ease,filter .12s ease;text-shadow:0 1px 0 rgba(255,240,210,.5)}'
+  + 'button[style*="background: transparent"][style*="226, 196, 138"],button[style*="background: rgba(0, 0, 0, 0)"][style*="226, 196, 138"]{border:1px solid rgba(226,196,138,.6)!important;color:#f3d79a!important;border-radius:14px!important;background:rgba(20,6,12,.35)!important}'
+  + 'button:active{transform:scale(.97);filter:brightness(1.08)}button{-webkit-tap-highlight-color:transparent}'
+  + '#tdh-bar{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:2147482990;pointer-events:none;font:600 11px "Noto Serif Georgian",Georgia,serif;letter-spacing:.16em;color:rgba(243,215,154,.92);text-shadow:0 1px 6px rgba(0,0,0,.85);white-space:nowrap}'
+  + '#tdh-snd{position:fixed;top:10px;right:10px;z-index:2147483001;width:34px;height:34px;border-radius:50%;border:1px solid rgba(226,196,138,.55);background:rgba(16,6,10,.55);color:#f3d79a;font:14px system-ui;display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}'
+  + '#tdh-ed{right:52px!important;top:11px!important}'
+  + 'button[style*="dashed rgba(255, 255, 255, 0.4)"]{top:52px!important}'
+  + 'html.tdh-clean #tdh-ed,html.tdh-clean button[style*="dashed rgba(255, 255, 255, 0.4)"]{display:none!important}';
+  if (DAY) { try { var sn = JSON.parse(localStorage.getItem('tdh_seen') || '[]'); if (sn.indexOf(+DAY) < 0) { sn.push(+DAY); localStorage.setItem('tdh_seen', JSON.stringify(sn)); } } catch (e) {} }
+  function ui() {
+    if (document.getElementById('tdh-css')) return;
+    var st = document.createElement('style'); st.id = 'tdh-css'; st.textContent = CSS; document.head.appendChild(st);
+    if (CLEAN) document.documentElement.classList.add('tdh-clean');
+    if (DAY) { var bar = document.createElement('div'); bar.id = 'tdh-bar'; bar.textContent = (ED === 'en' ? 'EVENING ' : 'საღამო ') + DAY + ' / 7'; document.body.appendChild(bar);
+      var taps = 0, tt = 0; bar.style.pointerEvents = 'auto'; bar.addEventListener('click', function () { var n = Date.now(); taps = n - tt < 500 ? taps + 1 : 1; tt = n; if (taps >= 4) { taps = 0; CLEAN = !CLEAN; try { localStorage.setItem('tdh_clean', CLEAN ? '1' : '0'); } catch (e) {} document.documentElement.classList.toggle('tdh-clean', CLEAN); } }); }
+    var sb = document.createElement('button'); sb.id = 'tdh-snd'; sb.setAttribute('aria-label', 'sound'); var ic = function () { sb.textContent = MUTE ? '🔇' : '♪'; }; ic();
+    sb.onclick = function (e) { e.stopPropagation(); setMute(!MUTE); ic(); }; document.body.appendChild(sb);
+    document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.cardIn button'); if (b) { bell(); if (navigator.vibrate) try { navigator.vibrate(8); } catch (x) {} } }, true);
+  }
+  onReady(ui);
+  // ---- buyer order (prototype: saved by the order form in this browser; real site: loaded by the guest link) ----
+  var O = null; try { O = JSON.parse(localStorage.getItem('tdh_order') || 'null'); } catch (e) {}
+  if (O && !O.ready) O = null;
+  window.__O = O;
+  window.__media = function (ref) { return new Promise(function (res) { if (!ref || String(ref).indexOf('idb:') !== 0) return res(ref || null); try { var rq = indexedDB.open('tdh', 1); rq.onupgradeneeded = function () { rq.result.createObjectStore('m'); }; rq.onsuccess = function () { try { var g = rq.result.transaction('m', 'readonly').objectStore('m').get(String(ref).slice(4)); g.onsuccess = function () { res(g.result ? URL.createObjectURL(g.result) : null); }; g.onerror = function () { res(null); }; } catch (e) { res(null); } }; rq.onerror = function () { res(null); }; } catch (e) { res(null); } }); };
+  var GN = O && O.guest ? String(O.guest).trim() : '', FN = O && O.from ? String(O.from).trim() : '';
+  var GE = /[Ⴀ-ჿ]/, GL = 'Ⴀ-ჿ';
+  var SUF = '(ს|სთვის|სგან|მ|ზე|სა|სი|ო)?';
+  var RGN = new RegExp('(^|[^' + GL + '])ანა' + SUF + '(?![' + GL + '])', 'g'), RFN = new RegExp('(^|[^' + GL + '])ნინო' + SUF + '(?![' + GL + '])', 'g');
+  function pnKA(s) { if (typeof s !== 'string') return s; if (GN && s.indexOf('ანა') >= 0) s = s.replace(RGN, function (m, p, x) { return p + GN + (x || ''); }); if (FN && s.indexOf('ნინო') >= 0) s = s.replace(RFN, function (m, p, x) { return p + FN + (x || ''); }); return s; }
+  function pnEN(s) { if (typeof s !== 'string') return s; if (GN) s = s.replace(/\bAnn?a\b/g, GN); if (FN) s = s.replace(/\bNino\b/g, FN); return s; }
+  var LIVE = ED;
+  var D = {"დ": "T", "ფანჯარა": "A window", "ანა": "Anna", "ნინო": "Nino", "თავიდან": "Start over", "შესვლა": "Enter", "შეეხე ფანჯარას ან შედი დღევანდელ ოთახში": "Tap a window or step into tonight's room", "შვიდივე საღამო შენია. დაბრუნდი, როცა გინდა ✦": "All seven evenings are yours. Come back any time ✦", "The December Hotel · 7 საღამო": "The December Hotel · 7 evenings", "შენ": "You"};
+  var NAMES = { 'ანა': 'Anna', 'ნინო': 'Nino' };
+  var KEYS = Object.keys(D).sort(function (a, b) { return b.length - a.length; });
+  var esc = function (s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); };
+  var RX = {}; KEYS.forEach(function (k) { if (k.length < 6) RX[k] = new RegExp('(^|[^' + GL + '])' + esc(k) + '(?![' + GL + '])', 'g'); });
+  var cache = new Map();
+  function tr(s) {
+    if (typeof s !== 'string') return s; if (!GE.test(s)) return (GN || FN) ? pnEN(s) : s;
+    if (cache.has(s)) return cache.get(s);
+    var lead = s.match(/^\s*/)[0], trail = s.match(/\s*$/)[0], out = s.trim();
+    if (D[out] != null) out = D[out];
+    else {
+      for (var n in NAMES) { out = out.replace(new RegExp(esc(n) + 'სგან', 'g'), 'from ' + NAMES[n]); out = out.replace(new RegExp('(^|[^' + GL + '])' + esc(n) + '-?ს(?![' + GL + '])', 'g'), function (m, p) { return p + NAMES[n] + "'s"; }); }
+      for (var i = 0; i < KEYS.length && GE.test(out); i++) {
+        var k = KEYS[i]; if (out.indexOf(k) < 0) continue;
+        if (RX[k]) out = out.replace(RX[k], function (m, p) { return p + D[k]; }); else out = out.split(k).join(D[k]);
+      }
+    }
+    out = pnEN(lead + out + trail); cache.set(s, out); return out;
+  }
+  function fix(s) { return LIVE === 'en' ? tr(s) : pnKA(s); }
+  window.__tr = function (s) { return LIVE === 'en' ? tr(s) : s; };
+  var P = CanvasRenderingContext2D.prototype;
+  ['fillText', 'strokeText', 'measureText'].forEach(function (f) { var o = P[f]; P[f] = function (t) { var a = Array.prototype.slice.call(arguments); a[0] = fix(t); return o.apply(this, a); }; });
+  if (navigator.share) { var sh = navigator.share.bind(navigator); navigator.share = function (d) { d = Object.assign({}, d || {}); if (d.title) d.title = fix(d.title); if (d.text) d.text = fix(d.text); return sh(d); }; }
+  var ATTRS = ['placeholder', 'aria-label', 'title', 'alt'];
+  var ORIG = new WeakMap(), AORIG = new WeakMap();
+  var NEED = function (v) { return GE.test(v) || ((GN || FN) && /Ann?a|Nino/.test(v)); };
+  function walk() {
+    var root = document.body; if (!root) return;
+    var tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n;
+    while ((n = tw.nextNode())) {
+      var p = n.parentNode; if (p && /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.tagName)) continue;
+      var v = n.nodeValue, rec = ORIG.get(n);
+      if (rec && v === rec.t) { var want = LIVE === 'en' ? tr(rec.o) : pnKA(rec.o); if (want !== v) { rec.t = want; n.nodeValue = want; } continue; }
+      if (!NEED(v)) continue;
+      var t = fix(v); if (t !== v) { ORIG.set(n, { o: v, t: t }); n.nodeValue = t; }
+    }
+    root.querySelectorAll('[placeholder],[aria-label],[title],[alt]').forEach(function (el) {
+      var m = AORIG.get(el); if (!m) { m = {}; AORIG.set(el, m); }
+      ATTRS.forEach(function (a) { var v = el.getAttribute(a); if (!v) return; var r = m[a]; if (r && v === r.t) { var w = LIVE === 'en' ? tr(r.o) : pnKA(r.o); if (w !== v) { r.t = w; el.setAttribute(a, w); } return; } if (!NEED(v)) return; var t = fix(v); if (t !== v) { m[a] = { o: v, t: t }; el.setAttribute(a, t); } });
+    });
+    if (!document.__tdhTitle) document.__tdhTitle = document.title;
+    document.title = fix(document.__tdhTitle);
+  }
+  var q = false; function sched() { if (q) return; q = true; requestAnimationFrame(function () { q = false; walk(); }); }
+  window.__relang = function (v) { LIVE = v; var bar = document.getElementById('tdh-bar'); if (bar && DAY) bar.textContent = (v === 'en' ? 'EVENING ' : 'საღამო ') + DAY + ' / 7'; document.documentElement.setAttribute('lang', v === 'en' ? 'en' : 'ka'); walk(); try { window.dispatchEvent(new CustomEvent('tdh-lang', { detail: v })); } catch (e) {} };
+  onReady(function () { document.documentElement.setAttribute('lang', LIVE === 'en' ? 'en' : 'ka'); walk(); new MutationObserver(sched).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTRS }); });
+})();
+/*I18N-END*/
+class Component extends DCLogic {
+  renderVals() {
+    const en = window.__ED === 'en';
+    let seen = []; try { seen = JSON.parse(localStorage.getItem('tdh_seen') || '[]'); } catch (e) {}
+    let nextN = 1; while (seen.includes(nextN) && nextN < 7) nextN++;
+    // window rects on the painted facade (days 1..10, bottom-left upwards, dormers last)
+    // evenings 1..6: the six windows of the lower three floors; evening 7: the whole top floor (2 windows + 2 dormers)
+    const P = [[[98, 499, 72, 62]], [[221, 499, 72, 62]], [[221, 396, 72, 62]], [[98, 396, 72, 62]], [[98, 293, 72, 62]], [[221, 293, 72, 62]], [[98, 190, 72, 62], [221, 190, 72, 62], [127, 93, 36, 44], [229, 93, 36, 44]]];
+    const HIT = [[98, 499, 72, 62], [221, 499, 72, 62], [221, 396, 72, 62], [98, 396, 72, 62], [98, 293, 72, 62], [221, 293, 72, 62], [98, 90, 195, 164]];
+    const HREF = ['Day1', 'Day2', 'Day3', 'Day6', 'Day7', 'Day9', 'Day10'];
+    const panes = [], wins = HIT.map((r, k) => { const i = k + 1, vis = seen.includes(i), today = i === nextN && !vis;
+      P[k].forEach((q) => { const dorm = q[2] < 50; panes.push({ x: q[0], y: q[1], w: q[2], h: q[3], r: dorm ? '18px 18px 2px 2px / 16px 16px 2px 2px' : '36px 36px 3px 3px / 26px 26px 3px 3px', dim: vis || today ? 'rgba(255,200,120,0)' : 'rgba(10,14,44,.5)', cls: today ? 'today' : '' }); });
+      return { x: r[0], y: r[1], w: r[2], h: r[3], href: HREF[k] + '.dc.html', lbl: String(i), label: (en ? 'Evening ' : 'საღამო ') + i, bb: -13, bbg: today ? '#f3d79a' : vis ? '#7a1f30' : '#2a0f18', bfg: today ? '#2a1018' : '#f3d79a' }; });
+    const lamps = [[195, 218, 46], [195, 320, 46], [195, 423, 46], [195, 526, 46], [100, 652, 54], [290, 652, 54]].map((l, k) => ({ x: l[0], y: l[1], s: l[2], h: l[2] / 2, d: (-k * 0.7).toFixed(1) }));
+    let seed = 7; const r = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    const flakes = Array.from({ length: 40 }, () => ({ l: (r() * 100).toFixed(1), s: (1.5 + r() * 3.2).toFixed(1), d: (8 + r() * 9).toFixed(1), dl: (-r() * 16).toFixed(1), o: (0.45 + r() * 0.5).toFixed(2) }));
+    return {
+      wins, panes, lamps, flakes,
+      cardKick: 'THE DECEMBER HOTEL · ' + seen.filter((n) => n <= 7).length + ' / 7',
+      dayLabel: seen.filter((n) => n <= 7).length >= 7 ? (en ? 'All seven evenings are yours. Come back any time ✦' : 'შვიდივე საღამო შენია. დაბრუნდი, როცა გინდა ✦') : (en ? 'Tap a window or step into tonight\'s room' : 'შეეხე ფანჯარას ან შედი დღევანდელ ოთახში'),
+      nextHref: seen.filter((n) => n <= 7).length >= 7 ? 'Day1.dc.html' : HREF[nextN - 1] + '.dc.html', mainLabel: seen.filter((n) => n <= 7).length >= 7 ? (en ? 'Start again from evening №1' : 'თავიდან, საღამო №1-დან') : (en ? 'Enter evening №' : 'საღამო №') + nextN + (en ? '' : '-ში შესვლა')
+    };
+  }
+}
+</script>
+</body>
+</html>

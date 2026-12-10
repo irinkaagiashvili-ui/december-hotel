@@ -1,0 +1,824 @@
+<!doctype html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<title>The December Hotel · დღე 1</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&amp;family=Noto+Sans+Georgian:wght@400;600&amp;family=Noto+Serif+Georgian:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+@keyframes ppStampIn{0%{transform:scale(2.6);opacity:0}55%{transform:scale(.92);opacity:1}75%{transform:scale(1.05)}100%{transform:scale(1)}}
+.ppStamp{animation:ppStampIn .55s cubic-bezier(.3,1.3,.5,1) both}
+
+.ambSnow{position:absolute;top:-6px;border-radius:50%;background:#fff;opacity:.85;animation:ambFall linear infinite}
+@keyframes ambFall{from{transform:translate3d(0,-8px,0)}to{transform:translate3d(10px,var(--h),0)}}
+.ambFire{position:absolute;border-radius:50%;background:radial-gradient(ellipse at 50% 65%,rgba(255,170,60,.55),rgba(255,110,30,0) 70%);mix-blend-mode:screen;animation:ambFlick 1.3s ease-in-out infinite}
+.ambFire2{position:absolute;border-radius:45% 45% 30% 30%;background:radial-gradient(ellipse at 50% 80%,rgba(255,230,140,.6),rgba(255,140,40,.25) 45%,rgba(255,90,20,0) 75%);mix-blend-mode:screen;transform-origin:50% 100%;animation:ambFlame .45s ease-in-out infinite alternate}
+@keyframes ambFlick{0%,100%{opacity:.8;transform:scale(1)}30%{opacity:1;transform:scale(1.06)}60%{opacity:.65;transform:scale(.96)}}
+@keyframes ambFlame{0%{transform:scaleY(1) skewX(-2deg);opacity:.85}100%{transform:scaleY(1.12) skewX(3deg);opacity:1}}
+.ambEmber{position:absolute;width:2.5px;height:2.5px;border-radius:50%;background:#ffcf6a;box-shadow:0 0 4px #ff9a30;animation:ambRise linear infinite}
+@keyframes ambRise{0%{transform:translate(0,0);opacity:0}15%{opacity:1}100%{transform:translate(var(--dx),-34px);opacity:0}}
+.ambTw{position:absolute;width:10px;height:10px;margin:-5px;border-radius:50%;background:radial-gradient(circle,rgba(255,246,210,1) 0%,rgba(255,210,120,.7) 35%,rgba(255,200,100,0) 70%);mix-blend-mode:screen;animation:ambTwk ease-in-out infinite}
+@keyframes ambTwk{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1.3)}}
+.ambCandle{position:absolute;width:12px;height:16px;margin:-10px 0 0 -6px;border-radius:50%;background:radial-gradient(ellipse at 50% 60%,rgba(255,240,180,.95),rgba(255,180,80,.4) 45%,rgba(255,150,50,0) 75%);mix-blend-mode:screen;transform-origin:50% 90%;animation:ambCan ease-in-out infinite alternate}
+@keyframes ambCan{from{transform:scale(1,1) skewX(-4deg);opacity:.8}to{transform:scale(.9,1.15) skewX(4deg);opacity:1}}
+.ambGlow{position:absolute;border-radius:50%;mix-blend-mode:screen;animation:ambBreath 3.6s ease-in-out infinite}
+@keyframes ambBreath{0%,100%{opacity:.45}50%{opacity:.85}}
+@media (prefers-reduced-motion:reduce){.ambSnow,.ambFire,.ambFire2,.ambEmber,.ambTw,.ambCandle,.ambGlow{animation:none}}
+body{margin:0}
+@keyframes fall{from{transform:translate3d(0,-20px,0)}to{transform:translate3d(22px,870px,0)}}
+.flake{position:absolute;top:-12px;border-radius:50%;background:#fff;animation:fall linear infinite}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.3}}
+.tw{animation:tw 2.4s ease-in-out infinite}
+@keyframes rise{0%{transform:translate(0,0) scale(.5);opacity:0}25%{opacity:.5}100%{transform:translate(-22px,-90px) scale(2.2);opacity:0}}
+.smoke{transform-box:fill-box;transform-origin:center;animation:rise 7.5s ease-out infinite}
+@keyframes pulse{0%,100%{opacity:.25}50%{opacity:1}}.pulse{animation:pulse 2.2s ease-in-out infinite}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+.shake{transform-box:fill-box;animation:shake .45s ease-in-out}
+@keyframes swing{from{transform:scaleX(.1)}to{transform:scaleX(1)}}
+.swL{transform-box:fill-box;transform-origin:right center;animation:swing .6s ease-out}.swR{transform-box:fill-box;transform-origin:left center;animation:swing .6s ease-out}
+@keyframes sway{from{transform:skewX(-3deg)}to{transform:skewX(3deg)}}
+.sway{transform-box:fill-box;transform-origin:top center;animation:sway 3.6s ease-in-out infinite alternate}
+@keyframes flick{0%,100%{transform:scaleY(1);opacity:1}50%{transform:scaleY(.82);opacity:.85}}
+.flick{transform-box:fill-box;transform-origin:bottom center;animation:flick .5s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.rays{transform-box:view-box;transform-origin:62px 124px;animation:spin 90s linear infinite}
+.bottlefill{-webkit-mask-image:url(/_blob/cbc824857274f27486c1172b2697124d);mask-image:url(/_blob/cbc824857274f27486c1172b2697124d);-webkit-mask-size:100% 100%;mask-size:100% 100%}
+@keyframes foil{to{background-position:200% 0}}
+@keyframes gpIn{0%{opacity:0;transform:perspective(900px) rotateY(80deg) scale(.55) rotate(-8deg)}60%{opacity:1;transform:perspective(900px) rotateY(-8deg) scale(1.04) rotate(-1deg)}100%{opacity:1;transform:perspective(900px) rotateY(0) scale(1) rotate(-1.5deg)}}
+@keyframes gpSheen{0%,55%{transform:translateX(-140%) rotate(18deg)}100%{transform:translateX(160%) rotate(18deg)}}
+@keyframes gpAura{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:.95;transform:scale(1.08)}}
+@keyframes gpDust{0%{transform:translate(0,0) scale(.4);opacity:0}20%{opacity:1}100%{transform:translate(var(--dx),-120px) scale(1);opacity:0}}
+@keyframes gpBurst{0%{transform:scale(.2);opacity:1}100%{transform:scale(2.4);opacity:0}}
+.gpcard{animation:gpIn 1.3s cubic-bezier(.2,.8,.25,1) both}
+.gpsheen{position:absolute;top:-30%;left:0;width:45%;height:160%;background:linear-gradient(90deg,transparent,rgba(255,236,190,.0) 20%,rgba(255,236,190,.22) 50%,rgba(255,236,190,0) 80%,transparent);mix-blend-mode:screen;animation:gpSheen 4.5s ease-in-out 1.2s infinite;pointer-events:none}
+.gpaura{position:absolute;width:420px;height:480px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,196,110,.38),rgba(160,40,70,.22) 55%,transparent);animation:gpAura 3.2s ease-in-out infinite;pointer-events:none}
+.gpdust{position:absolute;width:5px;height:5px;border-radius:50%;background:#ffe3a3;box-shadow:0 0 8px 2px rgba(255,210,120,.8);animation:gpDust 3.6s ease-out infinite;pointer-events:none}
+.gpburst{position:absolute;width:300px;height:300px;border-radius:50%;border:2px solid rgba(255,227,163,.9);box-shadow:0 0 30px rgba(255,210,120,.7);animation:gpBurst 1.1s ease-out .45s both;pointer-events:none}
+.foil{background:linear-gradient(90deg,#b8913f,#f6e3a8,#c9a35e,#fff1c4,#b8913f);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:foil 5s linear infinite}
+@keyframes sparkUp{0%{transform:translate(0,0);opacity:1}100%{transform:translate(var(--dx),-70px);opacity:0}}
+.spk{position:absolute;width:3px;height:3px;border-radius:50%;background:#ffb347;box-shadow:0 0 6px #ff9a3c;animation:sparkUp 1.4s ease-out forwards}
+@keyframes featherFloat{0%{transform:translate(0,0) rotate(0);opacity:0}15%{opacity:1}100%{transform:translate(var(--dx),-60px) rotate(var(--r));opacity:0}}
+.fth{position:absolute;width:8px;height:3px;border-radius:50%;background:#fff;animation:featherFloat 2.2s ease-out forwards}
+@keyframes ringOut{0%{transform:scale(.4);opacity:.9}100%{transform:scale(1.7);opacity:0}}
+.ringfx{position:absolute;border-radius:50%;border:2px solid #ffe3a3;box-shadow:0 0 10px #ffcf7a;animation:ringOut 1s ease-out forwards}
+@keyframes shk{0%,100%{transform:translate(0,0)}25%{transform:translate(0,1px)}75%{transform:translate(0,-1px)}}
+.shk{animation:shk .18s linear infinite}
+@keyframes ringshake{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+.ring{animation:ringshake .14s linear infinite}
+@media (prefers-reduced-motion:reduce){.flake,.tw,.smoke,.pulse,.shake,.swL,.swR,.sway,.flick,.rays{animation:none}}
+@keyframes vbar{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}.vbar{animation:vbar .7s ease-in-out infinite;transform-origin:50% 50%}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: {{skyTop}}; font-family: 'Noto Sans Georgian', system-ui, sans-serif; color: #f6efe2">
+<div style="position: absolute; inset: 0; transform: scale({{zoom}}); transform-origin: {{zoomOrigin}}; transition: transform 1.9s cubic-bezier(.7,0,.3,1)">
+<img src="/_blob/2534a75bcbf5499ff9239405a99901ea" alt="The December Hotel" style="position: absolute; inset: 0; width: 390px; height: 845px; object-fit: cover">
+<img src="/_blob/ce9217054baa65cd257a41534b54ddc1" alt="" style="position: absolute; inset: 0; width: 390px; height: 845px; object-fit: cover; opacity: 0">
+<div class="welcomeLit" style="position: absolute; left: 0; right: 0; top: 0; height: 845px; pointer-events: none; opacity: {{litOp}}; transition: opacity 2s ease 1.4s; background: radial-gradient(ellipse 60% 22% at 50% 82%, rgba(255,200,120,.28), rgba(255,200,120,0) 70%)"></div>
+<div style="position: absolute; inset: 0; pointer-events: none">
+<sc-for list="{{flakes}}" as="f" hint-placeholder-count="44"><div class="flake" style="left: {{f.l}}%; width: {{f.s}}px; height: {{f.s}}px; opacity: {{f.o}}; animation-duration: {{f.d}}s; animation-delay: {{f.dl}}s"></div></sc-for>
+</div>
+</div>
+<div style="position: absolute; left: 0; right: 0; top: 676px; text-align: center; pointer-events: none; font-family: {{welcomeFont}}; font-size: {{welcomeSize}}px; font-weight: 500; line-height: 1.2; color: #ffe3a3; text-shadow: 0 0 14px rgba(255, 190, 100, 0.95), 0 0 2px rgba(80, 20, 10, 0.6); opacity: {{welcomeOp}}; transition: opacity 1.2s ease {{welcomeDelay}}s">{{welcomeText}}</div>
+<div style="position: absolute; inset: 0; opacity: {{liftOp}}; pointer-events: {{liftPe}}; transition: opacity .8s ease; background: #24100b; overflow: hidden">
+<div class="{{liftShake}}" style="position: absolute; inset: 0; transform: scale({{liftZoom}}); transform-origin: 196px 374px; transition: transform 1.9s cubic-bezier(.7,0,.3,1)">
+<svg viewBox="0 0 390 844" width="390" height="844" style="position: absolute; inset: 0" aria-hidden="true">
+<defs>
+<linearGradient id="lbrass" x1="0" x2="1"><stop offset="0" stop-color="#7a5a24"></stop><stop offset=".3" stop-color="#e2c48a"></stop><stop offset=".55" stop-color="#b8913f"></stop><stop offset=".8" stop-color="#f3d79a"></stop><stop offset="1" stop-color="#7a5a24"></stop></linearGradient>
+<linearGradient id="lwood" x1="0" x2="1"><stop offset="0" stop-color="#3a1a12"></stop><stop offset=".5" stop-color="#4f2416"></stop><stop offset="1" stop-color="#3a1a12"></stop></linearGradient>
+<radialGradient id="lglow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd27a" stop-opacity=".7"></stop><stop offset="1" stop-color="#ffd27a" stop-opacity="0"></stop></radialGradient>
+<linearGradient id="lfloorfade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a0608" stop-opacity="0"></stop><stop offset="1" stop-color="#1a0608" stop-opacity=".55"></stop></linearGradient>
+<clipPath id="ldoorway"><rect x="60" y="222" width="270" height="460"></rect></clipPath>
+</defs>
+<rect width="390" height="844" fill="url(#lwood)"></rect>
+<path d="M30 0V844M360 0V844M0 200H390M0 700H390" stroke="#2a120c" stroke-width="3"></path>
+<path d="M14 210h20v470h-20zM356 210h20v470h-20z" fill="none" stroke="#b8913f" stroke-opacity=".5" stroke-width="1.5"></path>
+<ellipse cx="195" cy="40" rx="150" ry="40" fill="url(#lglow)"></ellipse><rect x="110" y="24" width="170" height="12" rx="6" fill="#ffe7b0"></rect>
+<path d="M125 150A70 70 0 0 1 265 150Z" fill="#f3e6c8" stroke="url(#lbrass)" stroke-width="5"></path>
+<g font-family="Georgia, serif" font-size="12" font-weight="700" fill="#3a1a12" text-anchor="middle"><text x="146" y="136">L</text><text x="165" y="111">1</text><text x="195" y="102">2</text><text x="225" y="111">3</text><text x="244" y="136">4</text></g>
+<path d="M195 150V108" stroke="#7a2638" stroke-width="3" stroke-linecap="round" style="transform: rotate({{needle}}deg); transform-origin: 195px 150px; transition: transform 2.7s cubic-bezier(.5,0,.3,1)"></path><circle cx="195" cy="150" r="6" fill="url(#lbrass)"></circle>
+<path d="M150 182l8-8 8 8M224 174l8 8 8-8" fill="none" stroke="{{arrowCol}}" stroke-width="2.5"></path>
+<rect x="52" y="214" width="286" height="476" fill="none" stroke="url(#lbrass)" stroke-width="8"></rect>
+<g clip-path="url(#ldoorway)">
+<image href="/_blob/463f5775a69e572dec9fa9eafd85b023" x="60" y="222" width="270" height="460" preserveAspectRatio="xMidYMid slice"></image>
+<rect x="60" y="560" width="270" height="122" fill="url(#lfloorfade)"></rect>
+<g transform="translate(116 492) scale(.58) translate(-99 -676)">
+<ellipse cx="99" cy="676" rx="34" ry="5" fill="#1a0608" opacity=".6"></ellipse>
+<rect x="72" y="598" width="54" height="76" rx="3" fill="#5e1a2a" stroke="#e2c48a" stroke-width="1.5"></rect>
+<rect x="78" y="606" width="42" height="22" rx="2" fill="#3a0f1b" stroke="#b8913f"></rect><rect x="94" y="612" width="10" height="3" rx="1.5" fill="#1a0608" stroke="#e2c48a" stroke-width=".8"></rect>
+<rect x="84" y="640" width="30" height="6" rx="2" fill="#1a0608" stroke="#b8913f" stroke-width=".8"></rect><rect x="80" y="656" width="38" height="12" rx="2" fill="#e2c48a"></rect>
+<rect x="76" y="528" width="46" height="72" rx="4" fill="#6e2334" stroke="#e2c48a" stroke-width="1.5"></rect>
+<rect x="82" y="536" width="34" height="54" rx="3" fill="#24080f"></rect>
+<circle cx="99" cy="561" r="16" fill="url(#lglow)" class="pulse"></circle>
+<path d="M99 551l2.6 5.4 6 .8-4.4 4 1.1 5.9-5.3-2.9-5.3 2.9 1.1-5.9-4.4-4 6-.8z" fill="#f3d79a"></path>
+<path d="M72 530Q72 496 99 494Q126 496 126 530Z" fill="#7a2638" stroke="#e2c48a" stroke-width="1.5"></path>
+<path d="M99 494V484" stroke="#e2c48a" stroke-width="2"></path><circle cx="99" cy="481" r="3.5" fill="#f3d79a" class="tw"></circle>
+<g fill="#ffd27a"><circle cx="79" cy="532" r="1.8" class="tw"></circle><circle cx="87" cy="508" r="1.8" class="tw" style="animation-delay: -.4s"></circle><circle cx="99" cy="502" r="1.8" class="tw" style="animation-delay: -.8s"></circle><circle cx="111" cy="508" r="1.8" class="tw" style="animation-delay: -1.2s"></circle><circle cx="119" cy="532" r="1.8" class="tw" style="animation-delay: -1.6s"></circle></g>
+</g>
+<ellipse cx="201" cy="376" rx="26" ry="44" fill="url(#lglow)" class="pulse"></ellipse>
+<g style="transform: translateX({{lx}}px); transition: transform 1.4s cubic-bezier(.6,0,.3,1)"><rect x="60" y="222" width="135" height="460" fill="url(#lbrass)"></rect><path d="M195 452L60 300M195 452L60 360M195 452L60 420M195 452L60 484M195 452L60 548M195 452L60 610M195 452L120 682M195 452L90 222M195 452L150 222" stroke="#7a5a24" stroke-width="1.6" opacity=".7"></path><rect x="72" y="234" width="111" height="436" fill="none" stroke="#7a5a24" stroke-width="2"></rect></g>
+<g style="transform: translateX({{rx}}px); transition: transform 1.4s cubic-bezier(.6,0,.3,1)"><rect x="195" y="222" width="135" height="460" fill="url(#lbrass)"></rect><path d="M195 452L330 300M195 452L330 360M195 452L330 420M195 452L330 484M195 452L330 548M195 452L330 610M195 452L270 682M195 452L300 222M195 452L240 222" stroke="#7a5a24" stroke-width="1.6" opacity=".7"></path><rect x="207" y="234" width="111" height="436" fill="none" stroke="#7a5a24" stroke-width="2"></rect></g>
+</g>
+<rect x="0" y="694" width="390" height="150" fill="#1a0c08"></rect>
+</svg>
+<sc-if value="{{doorRing}}" hint-placeholder-val="{{false}}"><div class="pulse" style="position: absolute; left: 116.0px; top: 435.2px; width: 48.7px; height: 121.8px; margin: -60.9px 0 0 -24.4px; border-radius: 40px 40px 8px 8px; border: 1.5px solid rgba(255, 227, 163, 0.8); box-shadow: 0 0 12px #ffcf7a; pointer-events: none"></div><button onClick="{{ openFortune }}" aria-label="{{LT.fortuneTitle}}" style="position: absolute; left: 87.4px; top: 367.7px; width: 57.2px; height: 133.8px; border: 0; padding: 0; background: transparent; cursor: pointer"></button><div class="pulse" style="position: absolute; left: 196px; top: 374px; width: 48px; height: 86px; margin: -43px 0 0 -24px; border-radius: 6px; border: 1.5px solid #ffe3a3; box-shadow: 0 0 12px #ffcf7a; pointer-events: none"></div><button onClick="{{ openDoor }}" aria-label="{{LT.open}}" style="position: absolute; left: 164px; top: 324px; width: 66px; height: 104px; border: 0; padding: 0; background: transparent; cursor: pointer"></button></sc-if>
+</div>
+<sc-if value="{{showLiftCard}}" hint-placeholder-val="{{false}}"><div style="position: absolute; left: 12px; right: 12px; bottom: 12px; padding: 16px 18px 18px; border-radius: 18px; background: #2a0f18; border: 1px solid rgba(226, 196, 138, 0.75); box-shadow: inset 0 0 0 4px #2a0f18, inset 0 0 0 5px rgba(226, 196, 138, 0.4); display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'Noto Serif Georgian', Georgia, serif; font-size: 20px; font-weight: 500; color: #f3d79a">{{liftTitle}}</span>
+<sc-if value="{{liftHasHint}}" hint-placeholder-val="{{true}}"><span style="font-size: 14px; line-height: 1.45; color: #ead9dd">{{liftHint}}</span></sc-if>
+<sc-if value="{{liftButtons}}" hint-placeholder-val="{{true}}"><div style="display: flex; justify-content: space-between; gap: 6px"><sc-for list="{{floors}}" as="fl" hint-placeholder-count="5"><button onClick="{{fl.pick}}" aria-label="{{fl.label}}" style="width: 52px; height: 52px; border-radius: 50%; border: 2px solid #b8913f; background: {{fl.bg}}; color: {{fl.fg}}; box-shadow: {{fl.shadow}}; font: 700 17px Georgia, serif; cursor: pointer">{{fl.label}}</button></sc-for></div></sc-if>
+<sc-if value="{{liftDoorBtn}}" hint-placeholder-val="{{false}}"><button onClick="{{ openDoor }}" style="min-height: 46px; border: 0; border-radius: 12px; background: #e2c48a; color: #2a1018; font: 600 15px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">{{LT.open}}</button></sc-if>
+</div></sc-if>
+</div>
+<div style="position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at 50% 50%, #ffe7b0 0%, #f3a85a 60%, #b8562e 100%); opacity: {{warmOp}}; transition: opacity {{warmDur}}s ease {{warmDelay}}s"></div>
+<div style="position: absolute; inset: 0; opacity: {{roomOp}}; pointer-events: {{roomPe}}; transition: opacity .9s ease">
+<div style="position: absolute; inset: 0; overflow: hidden">
+<div style="position: absolute; inset: 0; transform: scale({{rz}}); transform-origin: {{rox}}% {{roy}}%; transition: transform 1.4s cubic-bezier(.6,0,.3,1)">
+<img src="/_blob/807f67e9db69eabfa0a3fc111c6c78dc" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<div style="position: absolute; inset: 0; pointer-events: none">
+<div style="position: absolute; left: 68px; top: 122px; width: 104px; height: 180px; overflow: hidden; border-radius: 50% 50% 0 0 / 22% 22% 0 0">
+<span class="ambSnow" style="left: 54%; width: 1.7px; height: 1.7px; --h: 192px; animation-duration: 5.8s; animation-delay: -5.4s"></span>
+<span class="ambSnow" style="left: 7%; width: 2.6px; height: 2.6px; --h: 192px; animation-duration: 4.1s; animation-delay: -7.5s"></span>
+<span class="ambSnow" style="left: 23%; width: 1.8px; height: 1.8px; --h: 192px; animation-duration: 9.0s; animation-delay: -4.2s"></span>
+<span class="ambSnow" style="left: 48%; width: 3.0px; height: 3.0px; --h: 192px; animation-duration: 7.2s; animation-delay: -1.4s"></span>
+<span class="ambSnow" style="left: 87%; width: 2.6px; height: 2.6px; --h: 192px; animation-duration: 6.6s; animation-delay: -6.7s"></span>
+<span class="ambSnow" style="left: 6%; width: 2.7px; height: 2.7px; --h: 192px; animation-duration: 7.8s; animation-delay: -5.3s"></span>
+<span class="ambSnow" style="left: 3%; width: 1.9px; height: 1.9px; --h: 192px; animation-duration: 8.3s; animation-delay: -4.3s"></span>
+<span class="ambSnow" style="left: 88%; width: 2.8px; height: 2.8px; --h: 192px; animation-duration: 7.6s; animation-delay: -8.3s"></span>
+<span class="ambSnow" style="left: 80%; width: 2.1px; height: 2.1px; --h: 192px; animation-duration: 6.2s; animation-delay: -8.4s"></span>
+<span class="ambSnow" style="left: 10%; width: 3.1px; height: 3.1px; --h: 192px; animation-duration: 4.7s; animation-delay: -2.0s"></span>
+<span class="ambSnow" style="left: 44%; width: 3.3px; height: 3.3px; --h: 192px; animation-duration: 7.1s; animation-delay: -2.7s"></span>
+<span class="ambSnow" style="left: 39%; width: 2.3px; height: 2.3px; --h: 192px; animation-duration: 5.8s; animation-delay: -5.3s"></span>
+<span class="ambSnow" style="left: 90%; width: 2.5px; height: 2.5px; --h: 192px; animation-duration: 7.4s; animation-delay: -8.4s"></span>
+<span class="ambSnow" style="left: 99%; width: 3.1px; height: 3.1px; --h: 192px; animation-duration: 7.4s; animation-delay: -1.5s"></span>
+<span class="ambSnow" style="left: 96%; width: 3.1px; height: 3.1px; --h: 192px; animation-duration: 8.5s; animation-delay: -5.1s"></span>
+<span class="ambSnow" style="left: 21%; width: 2.8px; height: 2.8px; --h: 192px; animation-duration: 8.2s; animation-delay: -5.2s"></span>
+<span class="ambSnow" style="left: 6%; width: 1.8px; height: 1.8px; --h: 192px; animation-duration: 8.3s; animation-delay: -8.9s"></span>
+<span class="ambSnow" style="left: 80%; width: 1.4px; height: 1.4px; --h: 192px; animation-duration: 6.1s; animation-delay: -1.4s"></span>
+<span class="ambSnow" style="left: 77%; width: 1.8px; height: 1.8px; --h: 192px; animation-duration: 8.4s; animation-delay: -0.4s"></span>
+<span class="ambSnow" style="left: 4%; width: 2.6px; height: 2.6px; --h: 192px; animation-duration: 7.6s; animation-delay: -3.0s"></span>
+<span class="ambSnow" style="left: 98%; width: 3.1px; height: 3.1px; --h: 192px; animation-duration: 6.5s; animation-delay: -9.0s"></span>
+<span class="ambSnow" style="left: 8%; width: 1.9px; height: 1.9px; --h: 192px; animation-duration: 7.0s; animation-delay: -0.3s"></span>
+<span class="ambSnow" style="left: 41%; width: 1.6px; height: 1.6px; --h: 192px; animation-duration: 7.1s; animation-delay: -1.4s"></span>
+<span class="ambSnow" style="left: 87%; width: 1.3px; height: 1.3px; --h: 192px; animation-duration: 5.6s; animation-delay: -8.6s"></span>
+<span class="ambSnow" style="left: 38%; width: 3.2px; height: 3.2px; --h: 192px; animation-duration: 6.3s; animation-delay: -4.7s"></span>
+<span class="ambSnow" style="left: 60%; width: 2.6px; height: 2.6px; --h: 192px; animation-duration: 6.8s; animation-delay: -5.6s"></span>
+</div>
+<div class="ambFire" style="left: -12px; top: 319px; width: 54px; height: 94px"></div>
+<div class="ambFire2" style="left: 0px; top: 345px; width: 30px; height: 52px"></div>
+<span class="ambEmber" style="left: 23px; top: 374px; animation-delay: -1.5s; animation-duration: 2.5s; --dx: 4px"></span>
+<span class="ambEmber" style="left: 10px; top: 374px; animation-delay: -0.9s; animation-duration: 3.4s; --dx: 0px"></span>
+<span class="ambEmber" style="left: 16px; top: 374px; animation-delay: -0.0s; animation-duration: 2.5s; --dx: 1px"></span>
+<span class="ambEmber" style="left: 6px; top: 374px; animation-delay: -1.8s; animation-duration: 2.8s; --dx: -7px"></span>
+<span class="ambEmber" style="left: 17px; top: 374px; animation-delay: -1.4s; animation-duration: 2.9s; --dx: -2px"></span>
+<span class="ambEmber" style="left: 19px; top: 374px; animation-delay: -2.2s; animation-duration: 1.8s; --dx: -7px"></span>
+<span class="ambEmber" style="left: 18px; top: 374px; animation-delay: -2.9s; animation-duration: 2.2s; --dx: -1px"></span>
+<span class="ambTw" style="left: 184px; top: 89px; animation-duration: 2.7s; animation-delay: -1.0s"></span>
+<span class="ambTw" style="left: 184px; top: 101px; animation-duration: 2.2s; animation-delay: -0.9s"></span>
+<span class="ambTw" style="left: 201px; top: 101px; animation-duration: 2.2s; animation-delay: -1.8s"></span>
+<span class="ambTw" style="left: 142px; top: 111px; animation-duration: 2.1s; animation-delay: -1.1s"></span>
+<span class="ambTw" style="left: 179px; top: 129px; animation-duration: 3.1s; animation-delay: -0.1s"></span>
+<span class="ambTw" style="left: 340px; top: 163px; animation-duration: 2.7s; animation-delay: -2.2s"></span>
+<span class="ambTw" style="left: 304px; top: 181px; animation-duration: 2.1s; animation-delay: -0.7s"></span>
+<span class="ambTw" style="left: 304px; top: 191px; animation-duration: 3.2s; animation-delay: -0.7s"></span>
+<span class="ambCandle" style="left: 21px; top: 216px; animation-duration: 0.22s"></span>
+<span class="ambCandle" style="left: 19px; top: 225px; animation-duration: 0.27s"></span>
+<span class="ambCandle" style="left: 7px; top: 231px; animation-duration: 0.32s"></span>
+<span class="ambCandle" style="left: 36px; top: 233px; animation-duration: 0.20s"></span>
+<span class="ambCandle" style="left: 41px; top: 242px; animation-duration: 0.24s"></span>
+<span class="ambGlow" style="left: 141px; top: 11px; width: 128px; height: 128px; background: radial-gradient(circle, #ffd69099 0%, #ffd69000 70%); animation-delay: -1.0s"></span>
+<span class="ambGlow" style="left: 318px; top: 233px; width: 83px; height: 83px; background: radial-gradient(circle, #ffd69099 0%, #ffd69000 70%); animation-delay: -2.5s"></span>
+</div>
+<svg viewBox="0 0 60 34" style="position: absolute; left: 22.2%; top: 43.6%; width: 10.6%; height: 3.6%" aria-hidden="true"><rect x="3" y="12" width="54" height="20" rx="3" fill="#5e1a2a" stroke="#e2c48a" stroke-width="1.5"></rect><rect x="1" y="6" width="58" height="9" rx="3" fill="#6e2334" stroke="#e2c48a" stroke-width="1.5"></rect><g fill="#e2c48a"><rect x="8" y="19" width="3" height="4"></rect><rect x="14" y="19" width="3" height="4"></rect><rect x="20" y="19" width="3" height="4"></rect><rect x="26" y="19" width="3" height="4"></rect><rect x="32" y="19" width="3" height="4"></rect><rect x="38" y="19" width="3" height="4"></rect><rect x="44" y="19" width="3" height="4"></rect><rect x="8" y="25" width="3" height="4"></rect><rect x="14" y="25" width="3" height="4"></rect><rect x="20" y="25" width="3" height="4"></rect><rect x="26" y="25" width="3" height="4"></rect><rect x="32" y="25" width="3" height="4"></rect><rect x="38" y="25" width="3" height="4"></rect><rect x="44" y="25" width="3" height="4"></rect></g></svg>
+<div class="{{phoneShake}}" style="position: absolute; left: 37.5%; top: 44.5%; width: 9.15%; height: 3.52%; transform-origin: 50% 90%">
+<img src="/_blob/7446da56d407bbd2b69176519a1a8f0e" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%">
+<img src="/_blob/f9d1c7e35159aea6fcd7de9880a8ac75" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; transform: {{handsetT}}; opacity: {{handsetO}}; transition: transform .8s cubic-bezier(.4,0,.2,1), opacity .6s ease .35s">
+</div>
+<div class="bottlefill" style="position: absolute; left: 92.71%; top: 35.27%; width: 6.36%; height: 5.19%; background: {{liq}}; opacity: .85; clip-path: inset({{fillTop}}% 0 0 0); transition: clip-path 1.4s ease"></div>
+<img src="/_blob/cbc824857274f27486c1172b2697124d" alt="" style="position: absolute; left: 92.71%; top: 35.27%; width: 6.36%; height: 5.19%">
+<img src="/_blob/cd03d9af3fe957b3c232cb9ed20acc57" alt="" style="position: absolute; left: 94.26%; top: 34.69%; width: 3.26%; height: 1.22%; transform: {{corkT}}; transition: transform .7s cubic-bezier(.3,1.6,.5,1)">
+<img src="/_blob/668c86d63983b468e07f967f0888c219" alt="" style="position: absolute; left: 70.62%; top: 36.12%; width: 9.92%; height: 2.47%">
+<img src="/_blob/bdf3b46721e2bc5f63c6b75941111720" alt="" style="position: absolute; left: 72.56%; top: 35.98%; width: 6.36%; height: 1.86%; opacity: {{chocOp}}; transform: translateY({{chocY}}px); transition: opacity .6s ease, transform .6s ease">
+<div style="position: absolute; inset: 0; background: {{tint}}; mix-blend-mode: screen; opacity: {{tintOp}}; transition: opacity 1.6s ease; pointer-events: none"></div>
+<button onClick="{{ tFire }}" aria-label="fire" style="position: absolute; left: 0; top: 39%; width: 11%; height: 8%; border: 0; padding: 0; background: transparent; cursor: pointer"></button>
+<button onClick="{{ tWindow }}" aria-label="window" style="position: absolute; left: 17%; top: 16%; width: 27%; height: 19%; border: 0; padding: 0; background: transparent; cursor: pointer"></button>
+<button onClick="{{ tWreath }}" aria-label="wreath" style="position: absolute; left: 74%; top: 15%; width: 16%; height: 10%; border: 0; padding: 0; background: transparent; cursor: pointer"></button>
+<button onClick="{{ tLamp }}" aria-label="lamp" style="position: absolute; left: 44%; top: 1%; width: 17%; height: 13%; border: 0; padding: 0; background: transparent; cursor: pointer"></button>
+<button onClick="{{ tPillow }}" aria-label="pillow" style="position: absolute; left: 51%; top: 33%; width: 17%; height: 5%; border: 0; padding: 0; background: transparent; cursor: pointer"></button>
+<sc-if value="{{fxSpark}}" hint-placeholder-val="{{false}}"><div style="position: absolute; left: 1%; top: 41%; width: 9%; height: 5%; pointer-events: none"><sc-for list="{{sparks}}" as="sp" hint-placeholder-count="10"><span class="spk" style="left: {{sp.x}}%; bottom: {{sp.b}}%; --dx: {{sp.dx}}px; animation-delay: {{sp.dl}}s"></span></sc-for></div></sc-if>
+<sc-if value="{{fxSnow}}" hint-placeholder-val="{{false}}"><div style="position: absolute; left: 17.4%; top: 15.4%; width: 27.6%; height: 20%; overflow: hidden; border-radius: 40% 40% 0 0 / 18% 18% 0 0; pointer-events: none"><sc-for list="{{burst}}" as="bf" hint-placeholder-count="26"><div class="flake" style="left: {{bf.l}}%; width: {{bf.s}}px; height: {{bf.s}}px; animation-duration: {{bf.d}}s; animation-delay: {{bf.dl}}s"></div></sc-for></div></sc-if>
+<sc-if value="{{fxRing}}" hint-placeholder-val="{{false}}"><div class="ringfx" style="left: 82.3%; top: 20.5%; width: 64px; height: 64px; margin: -32px 0 0 -32px; pointer-events: none"></div><div class="ringfx" style="left: 82.3%; top: 20.5%; width: 64px; height: 64px; margin: -32px 0 0 -32px; animation-delay: .25s; pointer-events: none"></div></sc-if>
+<sc-if value="{{fxFeather}}" hint-placeholder-val="{{false}}"><div style="position: absolute; left: 52%; top: 34%; width: 15%; height: 3%; pointer-events: none"><sc-for list="{{feathers}}" as="ft" hint-placeholder-count="8"><span class="fth" style="left: {{ft.x}}%; top: 30%; --dx: {{ft.dx}}px; --r: {{ft.r}}deg; animation-delay: {{ft.dl}}s"></span></sc-for></div></sc-if>
+<div style="position: absolute; inset: 0; background: rgba(8, 4, 18, 0.55); opacity: {{darkRoom}}; transition: opacity .35s ease; pointer-events: none"></div>
+<sc-if value="{{showRing}}" hint-placeholder-val="{{false}}"><div class="pulse" style="position: absolute; left: {{ringX}}%; top: {{ringY}}%; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%; border: 1.5px solid #ffe3a3; box-shadow: 0 0 10px #ffcf7a; pointer-events: none"></div></sc-if>
+<sc-if value="{{hotChoc}}" hint-placeholder-val="{{false}}"><button onClick="{{ takeChoc }}" aria-label="{{R.chocBtn}}" style="position: absolute; left: 69%; top: 34.6%; width: 14%; height: 4.6%; border: 0; padding: 0; background: transparent; cursor: pointer"></button></sc-if>
+<sc-if value="{{hotBottle}}" hint-placeholder-val="{{false}}"><button onClick="{{ bottleTap }}" aria-label="{{R.camBtn}}" style="position: absolute; left: 89%; top: 33.6%; width: 11%; height: 8.6%; border: 0; padding: 0; background: transparent; cursor: pointer"></button></sc-if>
+<sc-if value="{{hotPhone}}" hint-placeholder-val="{{false}}"><button onClick="{{ answerPhone }}" aria-label="{{R.answer}}" style="position: absolute; left: 35%; top: 42.5%; width: 14%; height: 7%; border: 0; padding: 0; background: transparent; cursor: pointer"></button></sc-if>
+<sc-if value="{{hotBox}}" hint-placeholder-val="{{false}}"><button onClick="{{ openLock }}" aria-label="{{R.boxTitle}}" style="position: absolute; left: 18%; top: 43%; width: 20%; height: 6%; border: 0; padding: 0; background: transparent; cursor: pointer"></button></sc-if>
+</div>
+</div>
+</div>
+<a href="December.dc.html" aria-label="სასტუმროში დაბრუნება" style="position: absolute; top: 10px; left: 10px; z-index: 60; height: 34px; padding: 0 13px 0 10px; display: flex; align-items: center; gap: 5px; border-radius: 999px; border: 1px solid rgba(226, 196, 138, 0.55); background: rgba(16, 6, 10, 0.55); color: #f3d79a; font: 600 12px 'Noto Sans Georgian', system-ui, sans-serif; text-decoration: none; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px)">‹ სასტუმრო</a>
+<button onClick="{{ toggleTest }}" aria-expanded="{{ testOpenAttr }}" style="position: absolute; top: 12px; left: 12px; min-height: 34px; padding: 0 12px; border-radius: 999px; background: rgba(10, 8, 20, 0.75); border: 1px dashed rgba(255, 255, 255, 0.4); color: #f6efe2; font: 600 12px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">ტესტი</button>
+<sc-if value="{{testOpen}}" hint-placeholder-val="{{false}}"><div role="group" aria-label="ტესტის პარამეტრები" style="position: absolute; top: 52px; left: 12px; width: 236px; padding: 10px; border-radius: 16px; background: rgba(10, 8, 20, 0.9); border: 1px dashed rgba(255, 255, 255, 0.35); display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{testGroups}}" as="g" hint-placeholder-count="3"><div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 11px; color: #cfc6d8">{{g.title}}</span><div style="display: flex; flex-wrap: wrap; gap: 4px"><sc-for list="{{g.items}}" as="t" hint-placeholder-count="3"><button onClick="{{t.pick}}" aria-pressed="{{t.pressed}}" style="min-height: 32px; padding: 0 10px; border: 0; border-radius: 999px; background: {{t.bg}}; color: {{t.fg}}; font: 600 12px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">{{t.label}}</button></sc-for></div></div></sc-for>
+</div></sc-if>
+<sc-if value="{{showCard}}" hint-placeholder-val="{{true}}"><div style="position: absolute; left: 12px; right: 12px; bottom: 12px; padding: 16px 18px 18px; border-radius: 18px; background: #2a0f18; border: 1px solid rgba(226, 196, 138, 0.75); box-shadow: inset 0 0 0 4px #2a0f18, inset 0 0 0 5px rgba(226, 196, 138, 0.4), 0 12px 30px rgba(0, 0, 0, 0.35); display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'Noto Serif Georgian', Georgia, serif; font-size: 21px; font-weight: 500; line-height: 1.25; color: #f3d79a">{{cardTitle}}</span>
+<sc-if value="{{hasHint}}" hint-placeholder-val="{{false}}"><span style="font-size: 15px; line-height: 1.5; color: #ead9dd">{{cardHint}}</span></sc-if>
+</div>
+<sc-if value="{{hasMain}}" hint-placeholder-val="{{true}}"><button onClick="{{ mainAct }}" style="min-height: 48px; border: 0; border-radius: 12px; background: #e2c48a; color: #2a1018; display: flex; align-items: center; justify-content: center; gap: 8px; font: 600 15px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"></path><path d="M10 21h4M12 3v2"></path></svg>{{mainLabel}}</button></sc-if>
+<sc-if value="{{showDecorBtn}}" hint-placeholder-val="{{false}}"><button onClick="{{ toggleDecor }}" aria-pressed="{{ decorPressed }}" style="min-height: 46px; border: 1px solid rgba(226, 196, 138, 0.6); border-radius: 12px; background: {{ decorBg }}; color: #f6efe2; display: flex; align-items: center; justify-content: center; gap: 8px; font: 400 15px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"></path></svg>{{decorLabel}}</button></sc-if>
+</div></sc-if>
+<sc-if value="{{showBook}}" hint-placeholder-val="{{false}}"><div style="position: absolute; left: 22px; right: 22px; top: 150px; height: 404px; box-sizing: border-box; padding: 22px; border-radius: 6px 14px 14px 6px; background: linear-gradient(90deg, #e7d8b8 0%, #f6ecd8 6%, #f6ecd8 100%); border: 1px solid #c9a86a; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 6px 0 10px rgba(120, 80, 30, 0.18); display: flex; flex-direction: column; gap: 10px; color: #3a1520">
+<span style="height: 22px; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600; font-size: 18px; color: #7a2638; text-align: center">The December Hotel</span>
+<span style="height: 118px; font-family: {{bookFont}}; font-size: {{bookSize}}px; line-height: 1.55; white-space: pre-line; text-align: center; color: #2a1018; border-top: 1px solid rgba(122, 38, 56, 0.25); padding-top: 10px">{{bookShown}}</span>
+<span style="height: 64px"></span>
+<sc-if value="{{typedDone}}" hint-placeholder-val="{{false}}"><span style="text-align: center; font-size: 14px; color: #5a3a2a">{{GP.ask}}</span><label style="display: flex; align-items: center; justify-content: center; height: 46px; border-radius: 12px; background: #7a2638; color: #f6ecd8; font: 600 15px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer"><input type="file" accept="image/*" capture="user" onChange="{{ onSelfie }}" style="display: none">{{GP.shoot}}</label><button onClick="{{ skipSelfie }}" style="height: 30px; border: 0; background: transparent; color: #7a2638; font: 400 14px 'Noto Sans Georgian', system-ui, sans-serif; text-decoration: underline; cursor: pointer">{{GP.skip}}</button></sc-if>
+</div></sc-if>
+<sc-if value="{{showKey}}" hint-placeholder-val="{{false}}"><div style="position: absolute; left: {{keyX}}px; top: {{keyY}}px; width: 64px; height: 40px; transform: translate(-50%, -50%) scale({{keyS}}) rotate({{keyR}}deg); opacity: {{keyO}}; transition: left 1s cubic-bezier(.5,0,.3,1), top 1s cubic-bezier(.5,0,.3,1), transform 1s ease, opacity .5s ease .6s; pointer-events: none"><svg width="64" height="40" viewBox="0 0 64 40" aria-hidden="true"><circle cx="14" cy="20" r="10" fill="none" stroke="#c9a35e" stroke-width="5"></circle><path d="M24 20H54M46 20v8M52 20v6" stroke="#c9a35e" stroke-width="5" stroke-linecap="round"></path><path d="M10 8l-6-6" stroke="#7a2638" stroke-width="1.5"></path><rect x="-2" y="-2" width="12" height="9" rx="2" fill="#7a2638" transform="rotate(-40 4 3)"></rect></svg></div></sc-if>
+<sc-if value="{{showRoomCard}}" hint-placeholder-val="{{false}}"><div style="position: absolute; left: 12px; right: 12px; bottom: 12px; padding: 18px; border-radius: 18px; background: rgba(42, 15, 24, 0.95); border: 1px solid rgba(226, 196, 138, 0.75); box-shadow: inset 0 0 0 4px #2a0f18, inset 0 0 0 5px rgba(226, 196, 138, 0.4); display: flex; flex-direction: column; gap: 10px">
+<sc-if value="{{rsChoc}}" hint-placeholder-val="{{true}}">
+<span style="font-family: 'Noto Serif Georgian', Georgia, serif; font-size: 20px; font-weight: 500; line-height: 1.3; color: #f3d79a">{{R.title}}</span>
+<span style="font-size: 15px; line-height: 1.55; color: #ead9dd">{{R.text}}</span>
+<div style="display: flex; align-items: center; gap: 12px; margin-top: 4px"><svg width="54" height="34" viewBox="0 0 54 34" aria-hidden="true"><path d="M4 17l8-7v14z M50 17l-8-7v14z" fill="#c9a35e"></path><rect x="11" y="8" width="32" height="18" rx="4" fill="#e2c48a"></rect><rect x="11" y="8" width="32" height="18" rx="4" fill="none" stroke="#a8803f"></rect><path d="M27 8v18" stroke="#7a2638" stroke-width="3"></path></svg><span style="font-size: 14px; line-height: 1.45; color: #e2c48a">{{R.chocHint}}</span></div>
+<button onClick="{{ takeChoc }}" style="min-height: 46px; border: 0; border-radius: 12px; background: #e2c48a; color: #2a1018; font: 600 15px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">{{R.chocBtn}}</button>
+</sc-if>
+<sc-if value="{{rsNote}}" hint-placeholder-val="{{false}}">
+<span style="font-size: 13px; color: #e2c48a">{{R.noteKicker}}</span>
+<div style="padding: 16px 18px; border-radius: 6px; background: #f6ecd8; color: #2a1018; font-family: 'Noto Serif Georgian', Georgia, serif; font-size: 16px; line-height: 1.5; text-align: center; white-space: pre-line; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35)">{{R.note}}</div>
+<button onClick="{{ toBottle }}" style="min-height: 46px; border: 0; border-radius: 12px; background: #e2c48a; color: #2a1018; font: 600 15px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">{{R.next}}</button>
+</sc-if>
+<sc-if value="{{rsBottle}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; align-items: center; gap: 14px">
+
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Noto Serif Georgian', Georgia, serif; font-size: 17px; line-height: 1.45; color: #f3d79a">{{bottleTitle}}</span><span style="font-size: 14px; line-height: 1.5; color: #ead9dd">{{bottleText}}</span></div>
+</div>
+<sc-if value="{{bEmpty}}" hint-placeholder-val="{{true}}"><input ref="{{ colorRef }}" type="file" accept="image/*" capture="environment" onChange="{{ onColorPhoto }}" style="display: none"><button onClick="{{ pickPhoto }}" style="min-height: 46px; border: 0; border-radius: 12px; background: #e2c48a; color: #2a1018; font: 600 15px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">{{R.camBtn}}</button><button onClick="{{ openPick }}" style="min-height: 40px; border: 0; background: transparent; color: #e2c48a; font: 400 14px 'Noto Sans Georgian', system-ui, sans-serif; text-decoration: underline; cursor: pointer">{{R.pickLink}}</button></sc-if>
+<sc-if value="{{bFull}}" hint-placeholder-val="{{false}}"><button onClick="{{ openBottle }}" style="min-height: 46px; border: 0; border-radius: 12px; background: #e2c48a; color: #2a1018; font: 600 15px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">{{R.openBtn}}</button></sc-if>
+</sc-if>
+<sc-if value="{{rsBox}}" hint-placeholder-val="{{false}}">
+<span style="font-family: 'Noto Serif Georgian', Georgia, serif; font-size: 19px; color: #f3d79a">{{R.boxTitle}}</span>
+<span style="font-size: 14px; line-height: 1.5; color: #ead9dd">{{boxHint}}</span>
+<svg viewBox="0 0 330 230" width="100%" aria-hidden="true" style="overflow: visible">
+<defs><linearGradient id="ppg" x1="0" x2="1"><stop offset="0" stop-color="#f3e8cf"></stop><stop offset=".47" stop-color="#eee0c0"></stop><stop offset=".5" stop-color="#cdb98f"></stop><stop offset=".53" stop-color="#eee0c0"></stop><stop offset="1" stop-color="#f5ecd6"></stop></linearGradient>
+<pattern id="ppl" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 7L7 0" stroke="#bda57a" stroke-width=".35" opacity=".45"></path></pattern>
+<filter id="ppink" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="3"></feTurbulence><feDisplacementMap in="SourceGraphic" scale="1.8"></feDisplacementMap></filter></defs>
+<rect x="2" y="8" width="326" height="220" rx="12" fill="#5e1a2a" stroke="#e2c48a" stroke-width="1.5"></rect>
+<rect x="9" y="15" width="312" height="206" rx="6" fill="url(#ppg)"></rect><rect x="9" y="15" width="312" height="206" rx="6" fill="url(#ppl)"></rect>
+<rect x="15" y="21" width="300" height="194" rx="4" fill="none" stroke="#b89b62" stroke-width=".8" opacity=".7"></rect>
+<line x1="165" y1="18" x2="165" y2="218" stroke="#a98f60" stroke-width=".8" stroke-dasharray="2 3"></line>
+<text x="87" y="44" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-weight="600" font-size="12" fill="#6b4a22">The December Hotel</text>
+<text x="87" y="57" text-anchor="middle" font-family="'Noto Sans Georgian', system-ui, sans-serif" font-size="7.5" letter-spacing="1.2" fill="#8a6a3a">სტუმრის პასპორტი</text>
+<text x="243" y="44" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-weight="600" font-size="12" fill="#6b4a22">Visas · ბეჭდები</text>
+<text x="243" y="57" text-anchor="middle" font-family="'Noto Sans Georgian', system-ui, sans-serif" font-size="7.5" letter-spacing="1.2" fill="#8a6a3a">შვიდი საღამო · შვიდი ბეჭედი</text>
+<sc-for list="{{locks}}" as="lk" hint-placeholder-count="7"><g transform="translate({{lk.px}} {{lk.py}})">
+<circle r="21" fill="none" stroke="#a98f60" stroke-width="1" stroke-dasharray="2.5 3" opacity="{{lk.off}}"></circle>
+<text y="5" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#a98f60" opacity="{{lk.off}}">{{lk.n}}</text>
+<sc-if value="{{lk.cur}}" hint-placeholder-val="{{false}}"><circle r="25" fill="none" stroke="#c0392b" stroke-width="1.5" class="pulse"></circle></sc-if>
+<g opacity="{{lk.on}}"><g class="{{lk.anim}}" style="transform-box: fill-box; transform-origin: center"><g transform="rotate({{lk.rot}})" filter="url(#ppink)" style="mix-blend-mode: multiply">
+<circle r="22" fill="none" stroke="{{lk.ink}}" stroke-width="2.4"></circle><circle r="17.5" fill="none" stroke="{{lk.ink}}" stroke-width="1"></circle>
+<text y="-8" text-anchor="middle" font-family="Georgia, serif" font-size="4.3" letter-spacing=".3" fill="{{lk.ink}}">THE DECEMBER</text>
+<text y="9" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="17" fill="{{lk.ink}}">{{lk.n}}</text>
+<path d="M-15 1h5M10 1h5" stroke="{{lk.ink}}" stroke-width="1"></path><text y="17" text-anchor="middle" font-family="Georgia, serif" font-size="5.5" fill="{{lk.ink}}">✦ HOTEL ✦</text>
+</g></g></g>
+</g></sc-for>
+</svg>
+<sc-if value="{{boxClosed}}" hint-placeholder-val="{{true}}"><button onClick="{{ openLock }}" style="min-height: 46px; border: 0; border-radius: 12px; background: #e2c48a; color: #2a1018; font: 600 15px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">{{R.turnKey}}</button></sc-if>
+<sc-if value="{{boxOpened}}" hint-placeholder-val="{{false}}"><button onClick="{{ toPhone }}" style="min-height: 46px; border: 0; border-radius: 12px; background: #e2c48a; color: #2a1018; font: 600 15px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">{{R.next}}</button></sc-if>
+</sc-if>
+<sc-if value="{{rsPhone}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; align-items: center; gap: 14px">
+
+<span style="font-family: 'Noto Serif Georgian', Georgia, serif; font-size: 19px; line-height: 1.35; color: #f3d79a">{{phoneTitle}}</span>
+</div>
+<sc-if value="{{phoneRinging}}" hint-placeholder-val="{{true}}"><button onClick="{{ answerPhone }}" style="min-height: 46px; border: 0; border-radius: 12px; background: #e2c48a; color: #2a1018; font: 600 15px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">{{R.answer}}</button></sc-if>
+<sc-if value="{{phoneAnswered}}" hint-placeholder-val="{{false}}"><span style="font-size: 13px; color: #e2c48a">{{R.callKicker}}</span><sc-if value="{{speaking}}" hint-placeholder-val="{{true}}"><div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; background: rgba(246, 236, 216, 0.1); border: 1px solid rgba(226, 196, 138, 0.35)"><div style="display: flex; align-items: center; gap: 3px; height: 26px"><sc-for list="{{bars}}" as="bar" hint-placeholder-count="7"><span class="vbar" style="width: 4px; height: 100%; border-radius: 2px; background: #e2c48a; animation-delay: {{bar}}s"></span></sc-for></div><span style="font-family: 'Noto Serif Georgian', Georgia, serif; font-size: 16px; color: #f6efe2">{{R.speaking}}</span></div></sc-if><sc-if value="{{voiceFail}}" hint-placeholder-val="{{false}}"><div style="padding: 14px 16px; border-radius: 6px; background: #f6ecd8; color: #2a1018; font-family: 'Noto Serif Georgian', Georgia, serif; font-size: 16px; line-height: 1.55; text-align: center; white-space: pre-line">{{R.callText}}</div></sc-if><sc-if value="{{callDone}}" hint-placeholder-val="{{false}}"><span style="font-family: 'Noto Serif Georgian', Georgia, serif; font-size: 15px; line-height: 1.45; color: #f6efe2; text-align: center">{{R.tomorrow}}</span><sc-if value="{{canReplay}}" hint-placeholder-val="{{true}}"><button onClick="{{ playCall }}" style="min-height: 40px; border: 1px solid rgba(226, 196, 138, 0.6); border-radius: 12px; background: transparent; color: #f6efe2; font: 400 13px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">{{R.replay}}</button></sc-if><a href="{{voiceUrl}}" download="{{voiceFile}}" target="_blank" style="min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 6px; border: 1px solid rgba(226, 196, 138, 0.6); border-radius: 12px; background: rgba(20, 6, 12, 0.35); color: #f3d79a; font: 600 14px 'Noto Sans Georgian', system-ui, sans-serif; text-decoration: none">⤓ {{R.saveVoice}}</a><a href="December.dc.html" style="min-height: 50px; display: flex; align-items: center; justify-content: center; border-radius: 14px; background: #e2c48a; color: #2a1018; font: 600 15px 'Noto Sans Georgian', system-ui, sans-serif; text-decoration: none">{{R.back}}</a></sc-if></sc-if>
+</sc-if>
+</div></sc-if>
+<sc-if value="{{showCam}}" hint-placeholder-val="{{false}}"><div style="position: absolute; inset: 0; background: #000; overflow: hidden">
+<video ref="{{ videoRef }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></video>
+<div style="position: absolute; left: 50%; top: 46%; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 2000px rgba(0, 0, 0, 0.35)"></div>
+<span style="position: absolute; top: 48px; left: 24px; right: 24px; text-align: center; color: #fff; font-family: 'Noto Serif Georgian', Georgia, serif; font-size: 18px; line-height: 1.4; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6)">{{R.camHint}}</span>
+<div style="position: absolute; left: 16px; right: 16px; bottom: 24px; display: flex; gap: 8px"><button onClick="{{ stopCam }}" style="min-height: 50px; padding: 0 18px; border: 1px solid rgba(255, 255, 255, 0.5); border-radius: 14px; background: rgba(0, 0, 0, 0.4); color: #fff; font: 400 15px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">{{R.cancel}}</button><button onClick="{{ grabColor }}" style="flex: 1; min-height: 50px; border: 0; border-radius: 14px; background: #e2c48a; color: #2a1018; font: 600 15px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">{{R.grab}}</button></div>
+</div></sc-if>
+<sc-if value="{{showPick}}" hint-placeholder-val="{{false}}"><div style="position: absolute; inset: 0; background: rgba(8, 4, 14, 0.6); display: flex; align-items: flex-end; padding: 12px">
+<div role="dialog" aria-label="{{R.pickTitle}}" style="width: 100%; padding: 20px; border-radius: 18px; background: #2a0f18; border: 1px solid rgba(226, 196, 138, 0.75); display: flex; flex-direction: column; gap: 14px">
+<span style="font-family: 'Noto Serif Georgian', Georgia, serif; font-size: 18px; color: #f3d79a">{{R.pickTitle}}</span>
+<sc-if value="{{camFailed}}" hint-placeholder-val="{{false}}"><span style="font-size: 13px; line-height: 1.5; color: #ead9dd">{{R.camFail}}</span></sc-if>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px"><sc-for list="{{swatches}}" as="sw" hint-placeholder-count="8"><button onClick="{{sw.pick}}" aria-label="{{sw.c}}" style="height: 54px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.25); background: {{sw.c}}; box-shadow: 0 0 14px {{sw.c}}; cursor: pointer"></button></sc-for></div>
+</div></div></sc-if>
+<sc-if value="{{showPass}}" hint-placeholder-val="{{false}}"><div style="position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 45%, rgba(40, 8, 18, 0.78), rgba(6, 2, 10, 0.92)); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 16px; overflow: hidden">
+<div class="gpaura"></div><div class="gpburst"></div><i class="gpdust" style="left: 40px; top: 520px; --dx: -14px; animation-delay: 0.0s; width: 4px; height: 4px"></i><i class="gpdust" style="left: 78px; top: 600px; --dx: 10px; animation-delay: 0.7s; width: 5px; height: 5px"></i><i class="gpdust" style="left: 330px; top: 560px; --dx: 16px; animation-delay: 1.3s; width: 4px; height: 4px"></i><i class="gpdust" style="left: 350px; top: 470px; --dx: -10px; animation-delay: 2.1s; width: 5px; height: 5px"></i><i class="gpdust" style="left: 24px; top: 380px; --dx: 12px; animation-delay: 2.6s; width: 3px; height: 3px"></i><i class="gpdust" style="left: 366px; top: 330px; --dx: -12px; animation-delay: 0.4s; width: 3px; height: 3px"></i><i class="gpdust" style="left: 120px; top: 640px; --dx: -8px; animation-delay: 1.8s; width: 4px; height: 4px"></i><i class="gpdust" style="left: 270px; top: 630px; --dx: 10px; animation-delay: 2.9s; width: 5px; height: 5px"></i><i class="gpdust" style="left: 60px; top: 250px; --dx: 8px; animation-delay: 3.3s; width: 3px; height: 3px"></i><i class="gpdust" style="left: 330px; top: 240px; --dx: -6px; animation-delay: 1.1s; width: 4px; height: 4px"></i>
+<div class="gpcard" style="position: relative; width: 300px; height: 375px; box-sizing: border-box; border-radius: 16px; background: radial-gradient(120% 70% at 50% 18%, #7a2034 0%, #5a1626 38%, #3a0d19 72%, #22060e 100%); border: 1.5px solid #e2c48a; box-shadow: 0 0 0 4px rgba(34, 6, 14, 0.9), 0 0 0 5px rgba(226, 196, 138, 0.55), 0 0 40px rgba(255, 190, 110, 0.35), 0 28px 70px rgba(0, 0, 0, 0.7), inset 0 0 50px rgba(255, 190, 110, 0.12); transform: rotate(-1.5deg); overflow: hidden">
+<svg width="300" height="375" style="position: absolute; inset: 0; opacity: .16; pointer-events: none" aria-hidden="true"><defs><pattern id="gpdam" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M15 4l1.6 5.2 5.4.2-4.3 3.3 1.5 5.2L15 15l-4.2 2.9 1.5-5.2L8 9.4l5.4-.2z" fill="#e2c48a"></path><circle cx="0" cy="0" r="1.2" fill="#e2c48a"></circle><circle cx="30" cy="30" r="1.2" fill="#e2c48a"></circle></pattern></defs><rect width="300" height="375" fill="url(#gpdam)"></rect></svg>
+<div style="position: absolute; inset: 8px; border: 1px solid rgba(226, 196, 138, 0.55); border-radius: 10px"></div><div style="position: absolute; inset: 12px; border: 0.5px solid rgba(226, 196, 138, 0.3); border-radius: 8px"></div><div class="gpsheen"></div>
+<svg width="300" height="375" viewBox="0 0 300 375" style="position: absolute; inset: 0; pointer-events: none" aria-hidden="true"><g fill="#e2c48a"><path d="M16 16h10l-10 10zM284 16h-10l10 10zM16 359h10l-10-10zM284 359h-10l10-10z"></path><path d="M38 96l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z" class="tw"></path><path d="M262 118l1.2 3.2 3.2 1.2-3.2 1.2-1.2 3.2-1.2-3.2-3.2-1.2 3.2-1.2z" class="tw" style="animation-delay: -1s"></path><path d="M54 190l1 2.8 2.8 1-2.8 1-1 2.8-1-2.8-2.8-1 2.8-1z" class="tw" style="animation-delay: -.5s"></path><path d="M250 210l1.4 3.6 3.6 1.4-3.6 1.4-1.4 3.6-1.4-3.6-3.6-1.4 3.6-1.4z" class="tw" style="animation-delay: -1.6s"></path><path d="M30 300l1 2.6 2.6 1-2.6 1-1 2.6-1-2.6-2.6-1 2.6-1z" class="tw" style="animation-delay: -2s"></path><path d="M270 320l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2z" class="tw" style="animation-delay: -.8s"></path></g><g fill="#fff" opacity=".5"><circle cx="70" cy="40" r="1"></circle><circle cx="230" cy="60" r="1.2"></circle><circle cx="46" cy="150" r=".9"></circle><circle cx="268" cy="170" r="1"></circle><circle cx="80" cy="250" r=".8"></circle><circle cx="226" cy="280" r="1"></circle></g></svg>
+<div style="position: relative; display: flex; flex-direction: column; align-items: center; padding-top: 22px">
+<span class="foil" style="font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600; font-size: 27px; line-height: 1.05">The December Hotel</span>
+<span style="font-size: 14px; letter-spacing: .06em; color: #f0d595; margin-top: 4px">✦ {{GP.kind}} ✦</span>
+<div style="position: relative; margin-top: 12px; width: 132px; height: 158px">
+<div style="width: 132px; height: 158px; box-sizing: border-box; border-radius: 66px 66px 8px 8px; overflow: hidden; border: 3px solid #e2c48a; box-shadow: 0 0 0 1px #24080f, 0 0 22px rgba(255, 200, 110, 0.35); background: #5e1a2a; display: flex; align-items: center; justify-content: center">
+<sc-if value="{{hasSelfie}}" hint-placeholder-val="{{false}}"><img src="{{selfie}}" alt="" style="width: 100%; height: 100%; object-fit: cover"></sc-if>
+<sc-if value="{{noSelfie}}" hint-placeholder-val="{{true}}"><span style="font-family: 'Noto Serif Georgian', Georgia, serif; font-size: 52px; color: #e2c48a">{{GP.initial}}</span></sc-if>
+</div>
+<div style="position: absolute; right: -46px; bottom: -16px; width: 78px; height: 78px; transform: rotate(-14deg); opacity: .92">
+<svg width="78" height="78" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="gpring" d="M50 50m-36 0a36 36 0 1 1 72 0a36 36 0 1 1-72 0"></path></defs><circle cx="50" cy="50" r="46" fill="rgba(36, 8, 15, 0.55)" stroke="#e2c48a" stroke-width="3"></circle><circle cx="50" cy="50" r="41" fill="none" stroke="#e2c48a" stroke-width="1"></circle><circle cx="50" cy="50" r="25" fill="none" stroke="#e2c48a" stroke-width="1"></circle><text font-size="9" letter-spacing="1.4" fill="#e2c48a" font-family="Georgia, serif"><textPath href="#gpring">THE DECEMBER HOTEL ✦ CHECK-IN ✦</textPath></text></svg>
+<span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: Georgia, serif; font-size: 16px; font-weight: 700; letter-spacing: .05em; color: #f3d79a">{{GP.stamp}}</span>
+</div>
+</div>
+<span style="margin-top: 12px; font-family: 'Noto Serif Georgian', Georgia, serif; font-size: 30px; font-weight: 600; line-height: 1.1; color: #fff4dc; text-shadow: 0 0 16px rgba(255, 200, 120, 0.35)">{{GP.name}}</span>
+<div style="margin-top: 10px; display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 15px; line-height: 1.35; text-align: center">
+<sc-for list="{{GP.rows}}" as="gr" hint-placeholder-count="4"><span><span style="color: #e2c48a">{{gr.k}}: </span><span style="color: #f6efe2">{{gr.v}}</span></span></sc-for>
+</div>
+</div>
+</div>
+<div style="display: flex; gap: 8px; width: 300px">
+<button onClick="{{ savePass }}" style="min-height: 46px; padding: 0 16px; border: 1px solid rgba(226, 196, 138, 0.6); border-radius: 12px; background: transparent; color: #f6efe2; font: 400 15px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">{{GP.save}}</button>
+<button onClick="{{ takeKey }}" style="flex: 1; min-height: 46px; border: 0; border-radius: 12px; background: #e2c48a; color: #2a1018; font: 600 15px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">{{keyLabel}}</button>
+</div>
+</div></sc-if>
+<sc-if value="{{showFortune}}" hint-placeholder-val="{{false}}"><div style="position: absolute; inset: 0; background: rgba(8, 4, 14, 0.78); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px; gap: 0">
+<svg width="280" height="150" viewBox="0 0 280 150" style="display: block; position: relative; z-index: 2" aria-hidden="true"><defs><linearGradient id="fmb" x1="0" x2="1"><stop offset="0" stop-color="#7a5a24"></stop><stop offset=".5" stop-color="#e2c48a"></stop><stop offset="1" stop-color="#7a5a24"></stop></linearGradient></defs><path d="M30 150V60Q30 10 140 10Q250 10 250 60V150Z" fill="#5e1a2a" stroke="url(#fmb)" stroke-width="5"></path><path d="M60 64Q60 34 140 34Q220 34 220 64V100H60Z" fill="#2a0c14" stroke="#b8913f" stroke-width="2"></path><circle cx="140" cy="70" r="20" fill="url(#lglow)" class="pulse"></circle><path d="M140 56l3.6 8 8.4 1-6.2 5.6 1.8 8.4-7.6-4.4-7.6 4.4 1.8-8.4-6.2-5.6 8.4-1z" fill="#f3d79a"></path><g fill="#ffd27a"><circle cx="52" cy="58" r="3" class="tw"></circle><circle cx="80" cy="30" r="3" class="tw" style="animation-delay: -.4s"></circle><circle cx="140" cy="20" r="3" class="tw" style="animation-delay: -.8s"></circle><circle cx="200" cy="30" r="3" class="tw" style="animation-delay: -1.2s"></circle><circle cx="228" cy="58" r="3" class="tw" style="animation-delay: -1.6s"></circle></g><rect x="90" y="122" width="100" height="8" rx="4" fill="#1a0a10" stroke="#b8913f"></rect><rect x="196" y="110" width="22" height="30" rx="4" fill="url(#fmb)"></rect><rect x="204" y="116" width="6" height="16" rx="3" fill="#2a0c14"></rect></svg>
+<div style="position: relative; z-index: 1; margin-top: -24px; width: 240px; padding: 28px 18px 18px; border-radius: 4px; background: #f6ecd8; color: #2a1018; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5); text-align: center; display: flex; flex-direction: column; gap: 8px; transform: translateY({{ticketY}}px); opacity: {{ticketOp}}; transition: transform 1.3s cubic-bezier(.3,.8,.3,1), opacity .4s ease">
+<span style="font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600; font-size: 16px; color: #7a2638">The December Hotel</span>
+<span style="font-size: 12px; color: #8a6a3a">✦ {{LT.fortuneTitle}} ✦</span>
+<span style="font-family: 'Noto Serif Georgian', Georgia, serif; font-size: 17px; line-height: 1.5">{{fortuneText}}</span>
+</div>
+<div style="display: flex; gap: 8px; width: 280px; margin-top: 18px; opacity: {{ticketOp}}; transition: opacity .4s ease .8s">
+<button onClick="{{ savePass }}" style="min-height: 46px; padding: 0 16px; border: 1px solid rgba(226, 196, 138, 0.6); border-radius: 12px; background: transparent; color: #f6efe2; font: 400 15px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">{{GP.save}}</button>
+<button onClick="{{ closeFortune }}" style="flex: 1; min-height: 46px; border: 0; border-radius: 12px; background: #e2c48a; color: #2a1018; font: 600 15px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">{{LT.toDoor}}</button>
+</div>
+</div></sc-if>
+<sc-if value="{{toast}}" hint-placeholder-val="{{false}}"><div role="status" style="position: absolute; top: 64px; left: 50%; transform: translateX(-50%); white-space: nowrap; padding: 10px 16px; border-radius: 999px; background: rgba(42, 15, 24, 0.92); border: 1px solid rgba(226, 196, 138, 0.55); color: #f6efe2; font-size: 14px">{{toastText}}</div></sc-if>
+</div>
+</x-dc>
+
+<script type="text/x-dc" data-dc-script data-props='{"time":{"editor":"enum","options":["night","dusk","day"],"default":"night","section":"სცენა"},"bulbs":{"editor":"color","default":"#ffc860","options":["#ffc860","#ff8a7a","#9fd8ff","#c7a8ff"],"section":"სცენა"},"$preview":{"width":390,"height":844}}'>
+/*I18N-START*/
+(function () {
+  var ED = 'en'; try { var _o = JSON.parse(localStorage.getItem('tdh_order') || 'null'); ED = localStorage.getItem('tdh_ed') || (_o && _o.ready && _o.lang) || 'en'; } catch (e) {}
+  window.__ED = ED;
+  window.__setED = function (v) { try { localStorage.setItem('tdh_ed', v); } catch (e) {} window.__ED = v; if (window.__relang) window.__relang(v); var pb = document.getElementById('tdh-ed'); if (pb) pb.textContent = v === 'en' ? 'EN · ქართ' : 'ქართ · EN'; };
+  function onReady(f) { if (document.body) f(); else document.addEventListener('DOMContentLoaded', f); }
+  onReady(function () {
+    if (document.getElementById('tdh-ed')) return;
+    var b = document.createElement('button'); b.id = 'tdh-ed';
+    b.textContent = ED === 'en' ? 'EN · ქართ' : 'ქართ · EN';
+    b.setAttribute('style', 'position:fixed;top:12px;right:12px;z-index:2147483000;min-height:32px;padding:0 12px;border-radius:999px;background:rgba(10,8,20,.7);border:1px dashed rgba(226,196,138,.6);color:#f3d79a;font:600 12px system-ui,sans-serif;cursor:pointer');
+    b.onclick = function (e) { e.stopPropagation(); window.__setED(window.__ED === 'en' ? 'ka' : 'en'); };
+    document.body.appendChild(b);
+  });
+
+  /* ---------- UI kit ---------- */
+  var DAY = 1; window.__EV = DAY;
+  var CLEAN = false, MUTE = false; try { CLEAN = localStorage.getItem('tdh_clean') === '1'; MUTE = localStorage.getItem('tdh_mute') === '1'; } catch (e) {}
+  var oc = AudioNode.prototype.connect;
+  AudioNode.prototype.connect = function (t) {
+    if (t && typeof AudioDestinationNode !== 'undefined' && t instanceof AudioDestinationNode) {
+      var c = t.context; if (!c.__m) { c.__m = c.createGain(); oc.call(c.__m, t); c.__m.gain.value = MUTE ? 0 : 1; (window.__ctxs = window.__ctxs || []).push(c); }
+      var a = Array.prototype.slice.call(arguments); a[0] = c.__m; return oc.apply(this, a);
+    }
+    return oc.apply(this, arguments);
+  };
+  var op = HTMLMediaElement.prototype.play;
+  HTMLMediaElement.prototype.play = function () { if (MUTE) this.muted = true; return op.apply(this, arguments); };
+  function setMute(m) { MUTE = m; try { localStorage.setItem('tdh_mute', m ? '1' : '0'); } catch (e) {} (window.__ctxs || []).forEach(function (c) { try { c.__m.gain.setTargetAtTime(m ? 0 : 1, c.currentTime, 0.05); } catch (e) {} }); document.querySelectorAll('video,audio').forEach(function (v) { if (m) v.muted = true; else if (!v.hasAttribute('muted')) v.muted = false; }); }
+  var bellCtx = null;
+  function bell() {
+    if (MUTE) return; try {
+      bellCtx = bellCtx || new (window.AudioContext || window.webkitAudioContext)(); var c = bellCtx, t = c.currentTime + 0.01, out = c.createGain(); out.gain.value = 0.07; out.connect(c.destination);
+      [[1, 1], [2.76, 0.45], [5.4, 0.25], [8.93, 0.12]].forEach(function (p) { var o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.value = 1318 * p[0]; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(p[1], t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.1 / p[0] + 0.25); o.connect(g); g.connect(out); o.start(t); o.stop(t + 1.5); });
+    } catch (e) {}
+  }
+  if (navigator.vibrate) {} 
+  var CSS = ''
+  + '.cardIn{background:linear-gradient(180deg,rgba(44,12,22,.94),rgba(20,6,12,.96))!important;border:1px solid rgba(226,196,138,.62)!important;box-shadow:0 0 0 4px rgba(16,5,10,.55),0 0 0 5px rgba(226,196,138,.22),0 22px 48px rgba(0,0,0,.6)!important;border-radius:20px!important;padding:22px 20px 18px!important;text-align:center;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}'
+  + '.cardIn::before{content:"✦";position:absolute;top:-12px;left:50%;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:#1c070e;border:1px solid rgba(226,196,138,.7);color:#e9c983;font-size:11px;line-height:22px;text-align:center;box-shadow:0 0 12px rgba(255,200,120,.35)}'
+  + '.cardIn>span:first-child,.cardIn>sc-if:first-child>span,.cardIn span[style^="font-size: 13px; color: #e2c48a"]{font-family:"Noto Serif Georgian",Georgia,serif!important;font-size:12px!important;letter-spacing:.12em;color:#c9a462!important;text-transform:uppercase}'
+  + '.cardIn span[style*="font-size: 13px; color: #e2c48a"]::before,.cardIn span[style*="font-size: 13px; color: #e2c48a"]::after{content:"";display:inline-block;width:20px;height:1px;background:currentColor;opacity:.55;vertical-align:middle;margin:0 10px}'
+  + '.cardIn span[style*="font-size: 19px"],.cardIn span[style*="font-size: 18px"],.cardIn span[style*="font-size: 20px"]{font-size:20px!important;line-height:1.35!important;color:#f8e5b8!important;text-shadow:0 0 18px rgba(255,196,110,.22)}'
+  + '.cardIn span[style*="font-size: 14px"]{color:#e6d6cc!important;line-height:1.55!important}'
+  + 'button[style*="background: #e2c48a"],button[style*="background:#e2c48a"],a[style*="background: #e2c48a"]{background:linear-gradient(180deg,#f6e2ab 0%,#e0bc72 45%,#bf9246 100%)!important;color:#2a1018!important;border:1px solid #f9ebc2!important;border-radius:14px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -2px 5px rgba(100,60,15,.35),0 6px 16px rgba(0,0,0,.45),0 0 18px rgba(255,200,120,.18)!important;letter-spacing:.02em;min-height:50px!important;transition:transform .12s ease,filter .12s ease;text-shadow:0 1px 0 rgba(255,240,210,.5)}'
+  + 'button[style*="background: transparent"][style*="226, 196, 138"],button[style*="background: rgba(0, 0, 0, 0)"][style*="226, 196, 138"]{border:1px solid rgba(226,196,138,.6)!important;color:#f3d79a!important;border-radius:14px!important;background:rgba(20,6,12,.35)!important}'
+  + 'button:active{transform:scale(.97);filter:brightness(1.08)}button{-webkit-tap-highlight-color:transparent}'
+  + '#tdh-bar{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:2147482990;pointer-events:none;font:600 11px "Noto Serif Georgian",Georgia,serif;letter-spacing:.16em;color:rgba(243,215,154,.92);text-shadow:0 1px 6px rgba(0,0,0,.85);white-space:nowrap}'
+  + '#tdh-snd{position:fixed;top:10px;right:10px;z-index:2147483001;width:34px;height:34px;border-radius:50%;border:1px solid rgba(226,196,138,.55);background:rgba(16,6,10,.55);color:#f3d79a;font:14px system-ui;display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}'
+  + '#tdh-ed{right:52px!important;top:11px!important}'
+  + 'button[style*="dashed rgba(255, 255, 255, 0.4)"]{top:52px!important}'
+  + 'html.tdh-clean #tdh-ed,html.tdh-clean button[style*="dashed rgba(255, 255, 255, 0.4)"]{display:none!important}';
+  if (DAY) { try { var sn = JSON.parse(localStorage.getItem('tdh_seen') || '[]'); if (sn.indexOf(+DAY) < 0) { sn.push(+DAY); localStorage.setItem('tdh_seen', JSON.stringify(sn)); } } catch (e) {} }
+  function ui() {
+    if (document.getElementById('tdh-css')) return;
+    var st = document.createElement('style'); st.id = 'tdh-css'; st.textContent = CSS; document.head.appendChild(st);
+    if (CLEAN) document.documentElement.classList.add('tdh-clean');
+    if (DAY) { var bar = document.createElement('div'); bar.id = 'tdh-bar'; bar.textContent = (ED === 'en' ? 'EVENING ' : 'საღამო ') + DAY + ' / 7'; document.body.appendChild(bar);
+      var taps = 0, tt = 0; bar.style.pointerEvents = 'auto'; bar.addEventListener('click', function () { var n = Date.now(); taps = n - tt < 500 ? taps + 1 : 1; tt = n; if (taps >= 4) { taps = 0; CLEAN = !CLEAN; try { localStorage.setItem('tdh_clean', CLEAN ? '1' : '0'); } catch (e) {} document.documentElement.classList.toggle('tdh-clean', CLEAN); } }); }
+    var sb = document.createElement('button'); sb.id = 'tdh-snd'; sb.setAttribute('aria-label', 'sound'); var ic = function () { sb.textContent = MUTE ? '🔇' : '♪'; }; ic();
+    sb.onclick = function (e) { e.stopPropagation(); setMute(!MUTE); ic(); }; document.body.appendChild(sb);
+    document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.cardIn button'); if (b) { bell(); if (navigator.vibrate) try { navigator.vibrate(8); } catch (x) {} } }, true);
+  }
+  onReady(ui);
+  // ---- buyer order (prototype: saved by the order form in this browser; real site: loaded by the guest link) ----
+  var O = null; try { O = JSON.parse(localStorage.getItem('tdh_order') || 'null'); } catch (e) {}
+  if (O && !O.ready) O = null;
+  window.__O = O;
+  window.__media = function (ref) { return new Promise(function (res) { if (!ref || String(ref).indexOf('idb:') !== 0) return res(ref || null); try { var rq = indexedDB.open('tdh', 1); rq.onupgradeneeded = function () { rq.result.createObjectStore('m'); }; rq.onsuccess = function () { try { var g = rq.result.transaction('m', 'readonly').objectStore('m').get(String(ref).slice(4)); g.onsuccess = function () { res(g.result ? URL.createObjectURL(g.result) : null); }; g.onerror = function () { res(null); }; } catch (e) { res(null); } }; rq.onerror = function () { res(null); }; } catch (e) { res(null); } }); };
+  var GN = O && O.guest ? String(O.guest).trim() : '', FN = O && O.from ? String(O.from).trim() : '';
+  var GE = /[Ⴀ-ჿ]/, GL = 'Ⴀ-ჿ';
+  var SUF = '(ს|სთვის|სგან|მ|ზე|სა|სი|ო)?';
+  var RGN = new RegExp('(^|[^' + GL + '])ანა' + SUF + '(?![' + GL + '])', 'g'), RFN = new RegExp('(^|[^' + GL + '])ნინო' + SUF + '(?![' + GL + '])', 'g');
+  function pnKA(s) { if (typeof s !== 'string') return s; if (GN && s.indexOf('ანა') >= 0) s = s.replace(RGN, function (m, p, x) { return p + GN + (x || ''); }); if (FN && s.indexOf('ნინო') >= 0) s = s.replace(RFN, function (m, p, x) { return p + FN + (x || ''); }); return s; }
+  function pnEN(s) { if (typeof s !== 'string') return s; if (GN) s = s.replace(/\bAnn?a\b/g, GN); if (FN) s = s.replace(/\bNino\b/g, FN); return s; }
+  var LIVE = ED;
+  var D = {"ყურმილის აღება": "Pick up the receiver", "ხვალ კიდევ ერთი ოთახი გაიღება.": "Tomorrow another room will open.", "მიმღები გესაუბრება…": "Reception is speaking…", "↻ კიდევ ერთხელ მოსმენა": "↻ Listen again", "დახურვა": "Close", "დ": "T", "ფანჯარა": "A window", "შენახვა": "Save", "ტესტი": "Test", "ანა": "Anna", "ნინო": "Nino", "ოთახში შესვლა": "Enter the room", "ტელეფონი რეკავს…": "The phone is ringing…", "მიმღებიდან რეკავენ": "Reception is calling", "ალო?": "Hello?", "ღამე მშვიდობისა": "Good night", "თავიდან": "Start over", "ფოტო": "Photo", "ტელეფონი": "Phone", "კარის გაღება": "Open the door", "ახალი": "New", "მელია": "Fox", "თბილი": "Warm", "შენი ფერი": "Your colour", "გასაღები": "Key", "ვის": "To", "ზარი": "Bell", "სასტუმრო": "Hotel", "შესვლა": "Enter", "ოქრო": "Gold", "პატარა": "Small", "ოთახი": "Room", "ბარათი": "Card", "გამოტოვება": "Skip", "მე": "Me", "კარი": "Door", "გაუქმება": "Cancel", "წინა": "Previous", "სასტუმროს პასპორტი": "The hotel passport", "ბეჭდის დარტყმა": "Stamp it", "პასპორტი": "Passport", "სტუმრის პასპორტი": "Guest passport", "Visas · ბეჭდები": "Visas · Stamps", "‹ სასტუმრო": "‹ Hotel", "სასტუმროში დაბრუნება": "Back to the hotel", "შვიდი საღამო · შვიდი ბეჭედი": "Seven evenings · seven stamps", "სიცილი": "Laughter", "შენ": "You", "ახსნა": "Explanation", "გადაიღე": "Take it", "სტუმარი": "your guest", "ქართული": "ქართული", "აქ ": "Here ", "ბარათი შოკოლადის ქვეშ": "Card under the chocolate"};
+  var NAMES = { 'ანა': 'Anna', 'ნინო': 'Nino' };
+  var KEYS = Object.keys(D).sort(function (a, b) { return b.length - a.length; });
+  var esc = function (s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); };
+  var RX = {}; KEYS.forEach(function (k) { if (k.length < 6) RX[k] = new RegExp('(^|[^' + GL + '])' + esc(k) + '(?![' + GL + '])', 'g'); });
+  var cache = new Map();
+  function tr(s) {
+    if (typeof s !== 'string') return s; if (!GE.test(s)) return (GN || FN) ? pnEN(s) : s;
+    if (cache.has(s)) return cache.get(s);
+    var lead = s.match(/^\s*/)[0], trail = s.match(/\s*$/)[0], out = s.trim();
+    if (D[out] != null) out = D[out];
+    else {
+      for (var n in NAMES) { out = out.replace(new RegExp(esc(n) + 'სგან', 'g'), 'from ' + NAMES[n]); out = out.replace(new RegExp('(^|[^' + GL + '])' + esc(n) + '-?ს(?![' + GL + '])', 'g'), function (m, p) { return p + NAMES[n] + "'s"; }); }
+      for (var i = 0; i < KEYS.length && GE.test(out); i++) {
+        var k = KEYS[i]; if (out.indexOf(k) < 0) continue;
+        if (RX[k]) out = out.replace(RX[k], function (m, p) { return p + D[k]; }); else out = out.split(k).join(D[k]);
+      }
+    }
+    out = pnEN(lead + out + trail); cache.set(s, out); return out;
+  }
+  function fix(s) { return LIVE === 'en' ? tr(s) : pnKA(s); }
+  window.__tr = function (s) { return LIVE === 'en' ? tr(s) : s; };
+  var P = CanvasRenderingContext2D.prototype;
+  ['fillText', 'strokeText', 'measureText'].forEach(function (f) { var o = P[f]; P[f] = function (t) { var a = Array.prototype.slice.call(arguments); a[0] = fix(t); return o.apply(this, a); }; });
+  if (navigator.share) { var sh = navigator.share.bind(navigator); navigator.share = function (d) { d = Object.assign({}, d || {}); if (d.title) d.title = fix(d.title); if (d.text) d.text = fix(d.text); return sh(d); }; }
+  var ATTRS = ['placeholder', 'aria-label', 'title', 'alt'];
+  var ORIG = new WeakMap(), AORIG = new WeakMap();
+  var NEED = function (v) { return GE.test(v) || ((GN || FN) && /Ann?a|Nino/.test(v)); };
+  function walk() {
+    var root = document.body; if (!root) return;
+    var tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n;
+    while ((n = tw.nextNode())) {
+      var p = n.parentNode; if (p && /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.tagName)) continue;
+      var v = n.nodeValue, rec = ORIG.get(n);
+      if (rec && v === rec.t) { var want = LIVE === 'en' ? tr(rec.o) : pnKA(rec.o); if (want !== v) { rec.t = want; n.nodeValue = want; } continue; }
+      if (!NEED(v)) continue;
+      var t = fix(v); if (t !== v) { ORIG.set(n, { o: v, t: t }); n.nodeValue = t; }
+    }
+    root.querySelectorAll('[placeholder],[aria-label],[title],[alt]').forEach(function (el) {
+      var m = AORIG.get(el); if (!m) { m = {}; AORIG.set(el, m); }
+      ATTRS.forEach(function (a) { var v = el.getAttribute(a); if (!v) return; var r = m[a]; if (r && v === r.t) { var w = LIVE === 'en' ? tr(r.o) : pnKA(r.o); if (w !== v) { r.t = w; el.setAttribute(a, w); } return; } if (!NEED(v)) return; var t = fix(v); if (t !== v) { m[a] = { o: v, t: t }; el.setAttribute(a, t); } });
+    });
+    if (!document.__tdhTitle) document.__tdhTitle = document.title;
+    document.title = fix(document.__tdhTitle);
+  }
+  var q = false; function sched() { if (q) return; q = true; requestAnimationFrame(function () { q = false; walk(); }); }
+  window.__relang = function (v) { LIVE = v; var bar = document.getElementById('tdh-bar'); if (bar && DAY) bar.textContent = (v === 'en' ? 'EVENING ' : 'საღამო ') + DAY + ' / 7'; document.documentElement.setAttribute('lang', v === 'en' ? 'en' : 'ka'); walk(); try { window.dispatchEvent(new CustomEvent('tdh-lang', { detail: v })); } catch (e) {} };
+  onReady(function () { document.documentElement.setAttribute('lang', LIVE === 'en' ? 'en' : 'ka'); walk(); new MutationObserver(sched).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTRS }); });
+})();
+/*I18N-END*/
+function hx2rgb(h) { const n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+function rgb2hx(r, g, b) { return '#' + [r, g, b].map((v) => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join(''); }
+function rgb2hsl(r, g, b) { r /= 255; g /= 255; b /= 255; const mx = Math.max(r, g, b), mn = Math.min(r, g, b); let h = 0, s = 0; const l = (mx + mn) / 2; if (mx !== mn) { const d = mx - mn; s = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn); h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h /= 6; } return [h, s, l]; }
+function hsl2hx(h, s, l) { const f = (n) => { const k = (n + h * 12) % 12, a = s * Math.min(l, 1 - l); return 255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1))); }; return rgb2hx(f(0), f(8), f(4)); }
+function prettify(r, g, b) { const [h, s, l] = rgb2hsl(r, g, b); return hsl2hx(h, Math.max(s, 0.5), Math.min(Math.max(l, 0.55), 0.7)); }
+function shade(hex, dl) { const [r, g, b] = hx2rgb(hex); const [h, s, l] = rgb2hsl(r, g, b); return hsl2hx(h, s, Math.min(0.95, Math.max(0.1, l + dl))); }
+const SND = { music: 'eb16179f75fb3c8ff6a7afe34924a859', phone: '3bfcbedba53761a470f72fa9632551cd', ding: '828d1b9020ec83b3b9cd544ba782f791', paper: '6f87779a4ffbcdf8e2ec3051590cef9e', vKa: '54126b78d1fd8d3e6801f13b78968c3a', vEn: '065682c1a31a128a25154e877ffe333f', vDe: 'fc3253853ba9876c6664bda4217c85be' };
+// Real product: buyer's optional recorded message replaces the front-desk voice.
+const ORDER = { voice: null, machineText: null, chocNote: null };
+(function () { const O = window.__O; if (!O) return; if (O.machineText) ORDER.machineText = O.machineText; if (O.chocNote) ORDER.chocNote = O.chocNote; if (O.voice) window.__media(O.voice).then((u) => { if (u) ORDER.voice = u; }); })(); // ორივე არჩევითი: მყიდველის 1-ლი და მე-2 ტექსტი
+class Component extends DCLogic {
+  flash(d) {
+    clearTimeout(this._t1); clearTimeout(this._t2);
+    this.setState({ toast: d, shake: d });
+    this._t1 = setTimeout(() => this.setState({ shake: null }), 480);
+    this._t2 = setTimeout(() => this.setState({ toast: null }), 2200);
+  }
+  later(ms, fn) { (this._tm || (this._tm = [])).push(setTimeout(fn, ms)); }
+  clearAll() { (this._tm || []).forEach(clearTimeout); this._tm = []; clearInterval(this._typer); this.stopMusic(); }
+  componentDidMount() { [SND.music, SND.phone, SND.ding, SND.paper].forEach((id) => this.pre(id)); }
+  pre(id) { this._abs = this._abs || {}; if (!this._abs[id]) { this._abs[id] = fetch('/_blob/' + id).then((r) => { if (!r.ok) throw new Error('x'); return r.arrayBuffer(); }); this._abs[id].catch(() => { delete this._abs[id]; }); } return this._abs[id]; }
+  actx() { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; const ac = this._ac || (this._ac = new AC()); if (ac.resume) ac.resume(); return ac; }
+  buf(id) { const ac = this.actx(); if (!ac) return Promise.reject(new Error('no audio')); this._bufs = this._bufs || {}; if (!this._bufs[id]) { this._bufs[id] = this.pre(id).then((ab) => new Promise((res, rej) => ac.decodeAudioData(ab.slice(0), res, rej))); this._bufs[id].catch(() => { delete this._bufs[id]; }); } return this._bufs[id]; }
+  sample(id, gain, onEnd) { const ac = this.actx(); if (!ac) return Promise.resolve(null); return this.buf(id).then((b) => { const src = ac.createBufferSource(), g = ac.createGain(); src.buffer = b; g.gain.value = gain; src.connect(g); g.connect(ac.destination); if (onEnd) src.onended = onEnd; src.start(ac.currentTime + 0.01, 0.04); return src; }).catch(() => null); }
+  duck(v, t) { const g = this._mg, ac = this._ac; if (!g || !ac) return; try { const now = ac.currentTime; g.gain.cancelScheduledValues(now); g.gain.setValueAtTime(Math.max(0.0001, g.gain.value), now); g.gain.linearRampToValueAtTime(v, now + (t || 0.6)); } catch (e) {} }
+  playMusic(ac, delay) {
+    this.stopMusic(); const g = ac.createGain(); g.gain.setValueAtTime(0.0001, ac.currentTime); g.gain.exponentialRampToValueAtTime(0.42, ac.currentTime + delay + 2.5); g.connect(ac.destination); this._mg = g;
+    this.buf(SND.music).then((b) => { if (this._mg !== g) return; const src = ac.createBufferSource(); src.buffer = b; src.loop = true; src.loopStart = 0.05; src.loopEnd = b.duration - 0.03; src.connect(g); src.start(ac.currentTime + delay, 0.05); this._music = src; }).catch(() => {});
+  }
+  stopMusic() { try { this._music && this._music.stop(); } catch (e) {} this._music = null; try { this._mg && this._mg.disconnect(); } catch (e) {} this._mg = null; this.stopVoice(); }
+  stopVoice() { try { this._ringSrc && this._ringSrc.stop(); } catch (e) {} this._ringSrc = null; try { this._voiceSrc && this._voiceSrc.stop(); } catch (e) {} this._voiceSrc = null; try { this._voiceEl && this._voiceEl.pause(); } catch (e) {} }
+  componentWillUnmount() { this.clearAll(); this.stopCam(); clearTimeout(this._t1); clearTimeout(this._t2); try { this._ac && this._ac.close(); } catch (e) {} }
+  chime() {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+      const ac = this._ac || (this._ac = new AC()); if (ac.resume) ac.resume();
+      const now = ac.currentTime;
+      const tone = (f, t, d, g, type) => { const o = ac.createOscillator(), v = ac.createGain(); o.type = type || 'sine'; o.frequency.value = f; v.gain.setValueAtTime(0.0001, now + t); v.gain.exponentialRampToValueAtTime(g, now + t + 0.012); v.gain.exponentialRampToValueAtTime(0.0001, now + t + d); o.connect(v); v.connect(ac.destination); o.start(now + t); o.stop(now + t + d + 0.05); };
+      tone(1318.5, 0, 1.8, 0.22); tone(2637, 0, 0.9, 0.06); tone(1975.5, 0, 1.3, 0.05);
+      this.playMusic(ac, 0.9);
+    } catch (e) {}
+  }
+  ring() { this.clearAll(); this.chime(); this.setState({ phase: 'lighting', typed: 0 }); this.later(3600, () => this.startBook()); }
+  startBook() {
+    this.setState({ phase: 'book', typed: 0 });
+    clearInterval(this._typer);
+    this._typer = setInterval(() => { const n = ((this.state || {}).typed || 0) + 1; if (n >= (this._bookLen || 0)) clearInterval(this._typer); this.setState({ typed: n }); }, 45);
+  }
+  onSelfie(e) {
+    const f = e && e.target && e.target.files && e.target.files[0]; if (!f) return;
+    const url = URL.createObjectURL(f), img = new Image();
+    img.onload = () => {
+      try {
+        const W = 480, H = 600, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+        const sc = Math.max(W / img.width, H / img.height), dw = img.width * sc, dh = img.height * sc; x.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
+        try { localStorage.setItem('tdh_selfie', c.toDataURL('image/jpeg', 0.82)); } catch (e2) {}
+        const d = x.getImageData(0, 0, W, H), p = d.data;
+        for (let y = 0; y < H; y++) for (let xx = 0; xx < W; xx++) {
+          const i = (y * W + xx) * 4; let r = p[i], g = p[i + 1], b = p[i + 2];
+          const sr = 0.393 * r + 0.769 * g + 0.189 * b, sg = 0.349 * r + 0.686 * g + 0.168 * b, sb = 0.272 * r + 0.534 * g + 0.131 * b;
+          r = r * 0.66 + sr * 0.34; g = g * 0.66 + sg * 0.34; b = b * 0.66 + sb * 0.34;
+          r = (r - 128) * 0.9 + 138; g = (g - 128) * 0.9 + 132; b = (b - 128) * 0.9 + 122;
+          const dx = (xx - W / 2) / (W / 2), dy = (y - H / 2) / (H / 2), v = 1 - Math.min(0.22, Math.max(0, dx * dx + dy * dy - 0.35) * 0.25);
+          const n = (Math.random() - 0.5) * 14;
+          p[i] = Math.max(0, Math.min(255, r * v + n)); p[i + 1] = Math.max(0, Math.min(255, g * v + n)); p[i + 2] = Math.max(0, Math.min(255, b * v + n));
+        }
+        x.putImageData(d, 0, 0);
+        this.sample('5917fd69109fa6fed92adcb1316fb7ba', 0.9); this.setState({ selfie: c.toDataURL('image/jpeg', 0.86), phase: 'pass' });
+      } catch (err) { this.setState({ phase: 'pass' }); }
+      URL.revokeObjectURL(url);
+    };
+    img.src = url;
+  }
+  savePass() { clearTimeout(this._t3); const en = ((this.state || {}).ed || window.__ED) === 'en'; this.setState({ msg: en ? 'On the real site the pass downloads as an image' : 'ნამდვილ საიტზე ბარათი სურათად ჩამოიტვირთება' }); this._t3 = setTimeout(() => this.setState({ msg: null }), 2600); }
+  takeKey() { this.setState({ phase: 'key' }); this.later(1050, () => this.setState({ phase: 'open' })); this.later(2300, () => this.enterHotel()); }
+  enterHotel() { this.setState({ phase: 'enter', via: 'door' }); this.later(1900, () => this.setState({ phase: 'lift' })); }
+  pressFloor() { if ((this.state || {}).phase !== 'lift') return; this.sfx('hum'); this.setState({ phase: 'lifting' }); this.later(2900, () => { this.sample(SND.ding, 0.55); this.setState({ phase: 'liftOpen' }); }); }
+  openDoor() { if ((this.state || {}).phase !== 'liftOpen') return; this.sfx('click'); this.fadeMusic(); this.setState({ phase: 'door', focus: false }); this.later(2100, () => this.setState({ phase: 'room' })); this.later(3500, () => this.setState({ focus: true })); }
+  tease() { clearTimeout(this._t4); const en = ((this.state || {}).ed || window.__ED) === 'en'; this.setState({ msg: en ? 'That floor is for another evening' : 'ეს სართული სხვა საღამოსთვისაა' }); this._t4 = setTimeout(() => this.setState({ msg: null }), 2200); }
+  poke(k, ms) { const key = 'fx_' + k; if ((this.state || {})[key]) return; this.setState({ [key]: true }); this.later(ms, () => this.setState({ [key]: false })); }
+  sfx(kind) {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+      const ac = this._ac || (this._ac = new AC()); if (ac.resume) ac.resume();
+      const now = ac.currentTime;
+      const tone = (f, t, d, g, type) => { const o = ac.createOscillator(), v = ac.createGain(); o.type = type || 'sine'; o.frequency.value = f; v.gain.setValueAtTime(0.0001, now + t); v.gain.exponentialRampToValueAtTime(g, now + t + 0.012); v.gain.exponentialRampToValueAtTime(0.0001, now + t + d); o.connect(v); v.connect(ac.destination); o.start(now + t); o.stop(now + t + d + 0.05); };
+      const noise = (t, d, g, fq) => { const len = Math.floor(ac.sampleRate * d), b = ac.createBuffer(1, len, ac.sampleRate), ch = b.getChannelData(0); for (let i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * (1 - i / len); const src = ac.createBufferSource(); src.buffer = b; const f = ac.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = fq || 1200; const v = ac.createGain(); v.gain.value = g; src.connect(f); f.connect(v); v.connect(ac.destination); src.start(now + t); };
+      if (kind === 'ding') { tone(1046.5, 0, 1.4, 0.18); tone(1318.5, 0.2, 1.6, 0.16); }
+      if (kind === 'hum') { const o = ac.createOscillator(), v = ac.createGain(); o.type = 'sine'; o.frequency.value = 92; v.gain.setValueAtTime(0.0001, now); v.gain.exponentialRampToValueAtTime(0.09, now + 0.4); v.gain.exponentialRampToValueAtTime(0.0001, now + 2.8); o.connect(v); v.connect(ac.destination); o.start(now); o.stop(now + 2.9); }
+      if (kind === 'click') { noise(0, 0.06, 0.5, 2500); noise(0.09, 0.05, 0.3, 1800); }
+      if (kind === 'crackle') { for (let k = 0; k < 8; k++) noise(k * 0.09 + Math.random() * 0.05, 0.03, 0.6, 3000); }
+      if (kind === 'jingle') { [2093, 2637, 3136, 2349, 2794, 3136].forEach((f, i) => tone(f, i * 0.07, 0.5, 0.05)); }
+      if (kind === 'poof') noise(0, 0.35, 0.35, 600);
+      if (kind === 'ring') { for (let k = 0; k < 2; k++) for (let j = 0; j < 12; j++) { tone(440, k * 0.55 + j * 0.035, 0.03, 0.06, 'square'); tone(480, k * 0.55 + j * 0.035 + 0.017, 0.03, 0.05, 'square'); } }
+      if (kind === 'switch') noise(0, 0.03, 0.5, 4000);
+    } catch (e) {}
+  }
+  fadeMusic() { this.duck(0.0001, 1.6); this.later(1800, () => this.stopMusic()); }
+  goRoom() { this.fadeMusic(); this.setState({ phase: 'zoom', focus: false, via: 'window' }); this.later(2000, () => this.setState({ phase: 'room' })); this.later(3400, () => this.setState({ focus: true })); }
+  restart(ph) { this.clearAll(); this.stopCam(); this.setState({ phase: ph, typed: 0, selfie: null, via: null, lampOff: false, lock1: false, answered: false, fortune: null, rs: null, bstate: null, color: null, menuOpen: false, pick: false, camFailed: false }); }
+  async startCam() {
+    try {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('no');
+      const stream = await Promise.race([navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false }), new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 7000))]);
+      this._stream = stream; this.setState({ cam: true });
+      this.later(60, () => { const v = this._video; if (v) { v.muted = true; v.setAttribute('playsinline', ''); v.srcObject = stream; if (v.play) v.play().catch(() => {}); } });
+    } catch (e) { this.setState({ pick: true, camFailed: true }); }
+  }
+  stopCam() { try { if (this._stream) this._stream.getTracks().forEach((t) => t.stop()); } catch (e) {} this._stream = null; if ((this.state || {}).cam) this.setState({ cam: false }); }
+  grabColor() {
+    let hex = null;
+    try { const v = this._video, c = document.createElement('canvas'); c.width = 40; c.height = 40; const x = c.getContext('2d'); const vw = v.videoWidth, vh = v.videoHeight; x.drawImage(v, vw / 2 - 30, vh * 0.46 - 30, 60, 60, 0, 0, 40, 40); const d = x.getImageData(0, 0, 40, 40).data; let r = 0, g = 0, b = 0, n = 0; for (let i = 0; i < d.length; i += 4) { r += d[i]; g += d[i + 1]; b += d[i + 2]; n++; } if (n) hex = prettify(r / n, g / n, b / n); } catch (e) {}
+    this.stopCam();
+    if (hex) this.setColor(hex); else this.setState({ pick: true, camFailed: true });
+  }
+  setColor(hex) { try { localStorage.setItem('tdh_color', hex); } catch (e) {} this.setState({ color: hex, pick: false, bstate: 'filling' }); this.later(1500, () => this.setState({ bstate: 'full' })); }
+  pickPhoto() { try { if (this._colorIn) { this._colorIn.value = ''; this._colorIn.click(); return; } } catch (e) {} this.setState({ pick: true, camFailed: true }); }
+  onColorPhoto(e) {
+    const f = e && e.target && e.target.files && e.target.files[0]; if (!f) return;
+    const url = URL.createObjectURL(f), img = new Image();
+    img.onload = () => {
+      let hex = null;
+      try {
+        const N = 120, c = document.createElement('canvas'); c.width = N; c.height = N; const x = c.getContext('2d');
+        const side = Math.min(img.width, img.height) * 0.36; x.drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, N, N);
+        const d = x.getImageData(0, 0, N, N).data; let r = 0, g = 0, b = 0, wt = 0;
+        for (let i = 0; i < d.length; i += 4) { const hsl = rgb2hsl(d[i], d[i + 1], d[i + 2]); const w = hsl[1] * hsl[1] * Math.max(0.05, 1 - Math.abs(hsl[2] - 0.5) * 2) + 0.002; r += d[i] * w; g += d[i + 1] * w; b += d[i + 2] * w; wt += w; }
+        if (wt) hex = prettify(r / wt, g / wt, b / wt);
+      } catch (err) {}
+      URL.revokeObjectURL(url);
+      if (hex) this.setColor(hex); else this.setState({ pick: true, camFailed: true });
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); this.setState({ pick: true, camFailed: true }); };
+    img.src = url;
+  }
+  bottleTap() { const st = this.state || {}; if (!st.bstate) this.pickPhoto(); else if (st.bstate === 'full') this.openBottle(); }
+  openBottle() { this.setState({ bstate: 'open' }); this.later(1900, () => this.setState({ rs: 'box' })); }
+  openLock() { if ((this.state || {}).lock1) return; this.sfx('click'); this.setState({ lock1: true }); this.later(350, () => this.sfx('jingle')); }
+  toPhone() { this.setState({ rs: 'phone', answered: false, speaking: false, voiceFail: false }); this.duck(0.12, 1); const ring = (n) => { if (n <= 0 || (this.state || {}).answered) return; this.sample(SND.phone, 0.8).then((src) => { if ((this.state || {}).answered) { try { src && src.stop(); } catch (e) {} return; } this._ringSrc = src; }); this.later(9200, () => ring(n - 1)); }; this.later(500, () => ring(3)); }
+  answerPhone() { try { this._ringSrc && this._ringSrc.stop(); } catch (e) {} this._ringSrc = null; this.sfx('click'); this.setState({ answered: true }); this.later(700, () => this.playCall()); }
+  playCall() {
+    try { this._voiceSrc && this._voiceSrc.stop(); } catch (e) {} this.duck(0.08, 0.5); this.setState({ speaking: true, voiceFail: false });
+    const done = () => { this._voiceSrc = null; this.setState({ speaking: false }); this.duck(0.42, 2); };
+    if (ORDER.voice) { const el = this._voiceEl || (this._voiceEl = new Audio(ORDER.voice)); el.currentTime = 0; el.onended = done; el.play().catch(() => { this.setState({ speaking: false, voiceFail: true }); this.duck(0.42, 2); }); return; }
+    const ed = ((this.state || {}).ed || window.__ED), id = ed === 'en' ? SND.vEn : ed === 'de' ? SND.vDe : SND.vKa;
+    this.sample(id, 1, done).then((src) => { if (!src) { this.setState({ speaking: false, voiceFail: true }); this.duck(0.42, 2); return; } this._voiceSrc = src; });
+  }
+  openFortune() { this.sfx('click'); this.setState({ fortune: 'print', fortuneIdx: 0 }); this.later(200, () => this.sfx('hum')); this.later(700, () => this.sample(SND.paper, 0.8)); this.later(1100, () => { this.sfx('ding'); this.setState({ fortune: 'done' }); }); }
+  renderVals() {
+    const P = {
+      night: { skyTop: '#040920', skyMid: '#121a44', skyBot: '#2e1d44', nebula: 0.55, cloud: 0.05, hills: '#0d1230', far: '#141a3a', moon: 1, sun: 0, stars: 1, farLit: 0.9, wall: '#5e1a2a', wallShade: '#43121f', wallLight: '#6e2334', roof: '#151a33', roofEdge: '#2a3156', trim: '#e2c48a', dark: '#1a1730', shutter: '#1f4a3e', slat: '#2d6352', glow: 0.95, lampOn: 1, ground: '#d6dcf0', groundShade: '#a3add0', plate: '#e2c48a', dayFx: 0 },
+      dusk: { skyTop: '#211f58', skyMid: '#6f3f78', skyBot: '#e8967a', nebula: 0.25, cloud: 0.18, hills: '#2c2550', far: '#3a3060', moon: 0.5, sun: 0, stars: 0.3, farLit: 0.7, wall: '#7a2638', wallShade: '#5c1c2b', wallLight: '#8a2f43', roof: '#2c2b55', roofEdge: '#45437a', trim: '#ecd29a', dark: '#36325e', shutter: '#285a4a', slat: '#387260', glow: 0.75, lampOn: 0.85, ground: '#ece3f0', groundShade: '#c8bcd8', plate: '#ecd29a', dayFx: 0 },
+      day: { skyTop: '#5fa8e6', skyMid: '#bfe0f7', skyBot: '#ffe6d2', nebula: 0, cloud: 0.8, hills: '#c9d3ee', far: '#d3dcef', moon: 0, sun: 1, stars: 0, farLit: 0, wall: '#93304a', wallShade: '#76263b', wallLight: '#a53e56', roof: '#3f4f80', roofEdge: '#5b6c9e', trim: '#f4dca6', dark: '#a9cbe4', shutter: '#2f6a55', slat: '#46876d', glow: 0.4, lampOn: 0.45, ground: '#fbfcff', groundShade: '#dbe4f4', plate: '#f4dca6', dayFx: 1 },
+    };
+    const st = this.state || {};
+    const timeKey = st.time ?? this.props.time ?? 'night';
+    const p = P[timeKey] || P.night;
+    const decor = st.decor ?? true;
+    const phase = st.phase || 'dark';
+    const lit = !['wait', 'dark'].includes(phase);
+    const TODAY = 22;
+    const allOpen = false;
+    const doorOpen = ['open', 'zoom', 'room', 'hotel'].includes(phase);
+    const en = (st.ed || window.__ED) === 'en';
+    const off = en ? -7 : 0;
+    const T = en
+      ? { month: ' December', open: 'Open window', again: 'See it again', locked: (d) => 'This window opens on ' + d + ' December', kicker: 'Window opened', body: 'This evening\'s room will wait for you here. In this sample only the shutters open.', close: 'Close', lockedA: ', still locked' }
+      : { month: ' დეკემბერი', open: 'გახსენი ფანჯარა', again: 'ხელახლა ნახვა', locked: (d) => 'ეს ფანჯარა ' + d + ' დეკემბერს გაიღება', kicker: 'ფანჯარა გაიღო', body: 'აქ დაგხვდება ამ საღამოს ოთახი. ნიმუშში ჯერ მხოლოდ დარაბები იღება.', close: 'დახურვა', lockedA: ', ჯერ დაკეტილია' };
+    const lblOf = (d) => String(d + off);
+    const D1 = en
+      ? { waitTitle: 'Three more sleeps', waitHint: 'and the hotel will open its doors for you. Until then, watch the snow.', darkTitle: 'The hotel is waiting for you', bell: 'Ring the bell', welcome: 'Welcome, Ana', book: 'Room No. 1\nreserved for Ana\n7 evenings', keyLabel: 'Take your key', roomTitle: 'Room No. 1', roomText: '7 evenings. Adventures, laughter, memories and small miracles are waiting for you here.', back: 'Back to the hotel', hotelTitle: 'Evening No. 1', hotelBtn: 'Enter your room' }
+      : { waitTitle: 'კიდევ სამი ძილი', waitHint: 'და სასტუმრო კარს გაგიღებს. მანამდე თოვლს უყურე.', darkTitle: 'სასტუმრო გელოდება', bell: 'დარეკე ზარი', welcome: 'გელოდებოდით, ანა', book: 'ოთახი №1\nდაჯავშნილია ანასთვის\n7 საღამო', keyLabel: 'აიღე გასაღები', roomTitle: 'ოთახი №1', roomText: '7 საღამო. აქ გელოდება თავგადასავლები, სიცილი, მოგონებები და პატარა სასწაულები.', back: 'სასტუმროში დაბრუნება', hotelTitle: 'საღამო №1', hotelBtn: 'ოთახში შესვლა' };
+    let R = en
+      ? { title: 'Welcome to The December Hotel.', text: 'If you arrive late, don\'t worry: we always leave a light on for you.', chocHint: 'There is something on your pillow…', chocBtn: 'Take the chocolate', noteKicker: 'A card under the chocolate', note: 'Hotel Rule No. 1:\nIn December, chocolate has no calories.\nAt least not in our hotel.\n\nThey say small miracles here begin with chocolate.\nThe first one is already yours.\nThe rest are waiting ahead…', next: 'Next', bottleTitle: 'While you stay with us, we need one colour from your world.', bottleText: 'Take a close-up of a colour you love and keep it inside the circle.', camBtn: 'Open the camera', pickLink: 'or choose a colour', filling: 'Your colour is flowing into the bottle…', full: 'Your colour is in the bottle.', fullText: 'Open it and let the hotel share it.', spread: 'Your colour is spreading through the hotel…', openBtn: 'Open the bottle', camHint: 'Find a colour you love and put it in the circle', cancel: 'Cancel', grab: 'Take this colour', pickTitle: 'Choose a colour', camFail: 'The camera is not available here, so choose a colour by hand.', menuTitle: 'Menu of the evenings ahead', ev: 'Evening No. ', menuFirst: 'Check-in ✓', hints: ['Something warm…', 'Something that will make you laugh…', 'A small adventure…', 'Something from the sky…'], tomorrow: 'Tomorrow, another room will open.', speaking: 'The front desk is speaking…', replay: '↻ Listen again', saveVoice: 'Save the voice message', back: 'Good night', boxTitle: 'Your hotel passport', boxClosed: 'Reception has prepared your hotel passport. Stamp your first visa.', boxOpen: 'Your first stamp is in. Every evening adds a new one, and on the last night your passport gets a golden stamp.', turnKey: 'Stamp it', ringTitle: 'The phone on the bench is ringing…', answer: 'Pick up', answeredTitle: 'Hello?', callKicker: 'A call from the front desk', callText: 'Good evening! This is the front desk.\nWe just wanted to tell you: in this hotel, you are our most awaited guest.\nSix more evenings full of surprises are waiting for you.' }
+      : { title: 'კეთილი იყოს შენი მობრძანება The December Hotel-ში', text: 'თუ გვიან მოხვალ, არ ინერვიულო: შენთვის შუქს ყოველთვის ანთებულს ვტოვებთ.', chocHint: 'ბალიშზე რაღაც დევს…', chocBtn: 'აიღე შოკოლადი', noteKicker: 'ბარათი შოკოლადის ქვეშ', note: 'სასტუმროს წესი №1:\nდეკემბერში შოკოლადს კალორიები არ აქვს.\nყოველ შემთხვევაში, ჩვენს სასტუმროში.\n\nამბობენ, რომ აქ პატარა სასწაულები შოკოლადით იწყება.\nპირველი უკვე შენია.\nდანარჩენი წინ გელოდება…', next: 'შემდეგ', bottleTitle: 'სანამ სასტუმროში დარჩები, შენი სამყაროდან ერთი ფერი გვჭირდება.', bottleText: 'ახლოდან გადაიღე ფერი, რომელიც გიყვარს, და წრეში მოაქციე.', camBtn: 'კამერის გახსნა', pickLink: 'ან აირჩიე ფერი', filling: 'ფერი ბოთლში გადადის…', full: 'შენი ფერი ბოთლშია.', fullText: 'გახსენი და სასტუმრომ გაიზიაროს.', spread: 'შენი ფერი სასტუმროში ვრცელდება…', openBtn: 'გახსენი ბოთლი', camHint: 'იპოვე ფერი, რომელიც გიყვარს, და წრეში მოაქციე', cancel: 'გაუქმება', grab: 'აიღე ეს ფერი', pickTitle: 'აირჩიე ფერი', camFail: 'კამერა აქ მიუწვდომელია, ამიტომ ფერი ხელით აირჩიე.', menuTitle: 'მომდევნო საღამოების მენიუ', ev: 'საღამო №', menuFirst: 'შესვლა ✓', hints: ['რაღაც თბილი…', 'რაღაც, რაც გაგაცინებს…', 'პატარა თავგადასავალი…', 'რაღაც ციდან…'], tomorrow: 'ხვალ კიდევ ერთი ოთახი გაიღება.', speaking: 'მიმღები გესაუბრება…', replay: '↻ კიდევ ერთხელ მოსმენა', saveVoice: 'ხმოვანის შენახვა ტელეფონში', back: 'ღამე მშვიდობისა', boxTitle: 'სასტუმროს პასპორტი', boxClosed: 'მიმღებმა შენთვის სასტუმროს პასპორტი მოამზადა. პირველი ბეჭედი შენ დაარტყი.', boxOpen: 'პირველი ბეჭედი პასპორტშია. ყოველ საღამოს ახალი დაემატება, ბოლო ღამეს კი პასპორტი ოქროს ბეჭდით დასრულდება.', turnKey: 'ბეჭდის დარტყმა', ringTitle: 'სკამზე ტელეფონი რეკავს…', answer: 'ყურმილის აღება', answeredTitle: 'ალო?', callKicker: 'მიმღებიდან რეკავენ', callText: 'საღამო მშვიდობისა! მიმღებიდან გირეკავთ.\nუბრალოდ გვინდოდა გვეთქვა: ამ სასტუმროში შენ ყველაზე სასურველი სტუმარი ხარ.\nკიდევ 6 საღამო და ბევრი სიურპრიზი გელოდება.' };
+    if (ORDER.chocNote) R = Object.assign({}, R, { note: ORDER.chocNote });
+    const rs = st.rs || 'choc';
+    const bstate = st.bstate || null;
+    const color = st.color || null;
+    const cMain = color || '#ffcf7a';
+    const lightGlass = color ? 'url(#dcust)' : 'url(#dwarm)', lightHalo = color ? 'url(#dhaloC)' : 'url(#dhalo)';
+    const crgb = hx2rgb(cMain).join(', ');
+    const swatches = ['#ffcf7a', '#ff8a7a', '#f48fb1', '#b39ddb', '#7fb6f0', '#5fd3c6', '#8fd18a', '#ffb877'].map((c) => ({ c, pick: () => this.setColor(c) }));
+    const GP = en
+      ? { kind: 'Guest Pass', name: 'Ana', initial: 'A', rows: [{ k: 'Room', v: 'No. 1, with a fireplace' }, { k: 'Purpose of visit', v: 'Miracles' }], stamp: 'VIP', ask: 'We need one photo for your guest pass', shoot: 'Take a selfie', skip: 'Skip', save: 'Save' }
+      : { kind: 'სტუმრის ბარათი', name: 'ანა', initial: 'ა', rows: [{ k: 'ოთახი', v: '№1, ბუხრით' }, { k: 'ვიზიტის მიზანი', v: 'სასწაულები' }], stamp: 'VIP', ask: 'სტუმრის ბარათისთვის ერთი ფოტო გვჭირდება', shoot: 'გადაიღე სელფი', skip: 'გამოტოვება', save: 'შენახვა' };
+    const bookText = D1.book; this._bookLen = bookText.length;
+    const typed = st.typed || 0;
+    const opened = st.opened || {};
+    const dates = [22, 23, 25, 24, 26, 27, 29, 28, 30, 31];
+    const scene = { 22: 'Fire', 23: 'Letter', 24: 'Gifts', 25: 'Books', 26: 'Tree', 27: 'Lamp', 28: 'Candles', 29: 'Fire', 30: 'Globe', 31: 'Star' };
+    const balconies = [3, 4];
+    const cols = [110, 234], rows = [540, 450, 360, 270];
+    const wins = [];
+    for (let i = 1; i <= 10; i++) {
+      const dormer = i > 8;
+      const x = dormer ? (i === 9 ? 110 : 234) : cols[(i - 1) % 2];
+      const y = dormer ? 146 : rows[Math.floor((i - 1) / 2)];
+      const d = dates[i - 1];
+      const isOpen = d === 22 && doorOpen;
+      const today = d === 22 && (phase === 'book' || phase === 'key'), closed = !isOpen;
+      const sc = scene[d];
+      const tap = () => {
+        if ((this.state || {}).phase !== 'hotel') return;
+        if (d === 22) { this.goRoom(); return; }
+        this.flash(d);
+      };
+      wins.push({ n: d, lbl: String(i), tr: 'translate(' + x + ' ' + y + ')', glass: closed ? p.dark : (d === 22 ? lightGlass : 'url(#dwarm)'), haloFill: d === 22 ? lightHalo : 'url(#dhalo)', lit: isOpen, closed, opened: isOpen, today, dormer, facade: !dormer,
+        balcony: balconies.includes(i), mullion: isOpen ? 0.55 : 1,
+        sFire: sc === 'Fire', sTree: sc === 'Tree', sBooks: sc === 'Books', sLetter: sc === 'Letter', sLamp: sc === 'Lamp', sGifts: sc === 'Gifts', sCandles: sc === 'Candles', sGlobe: sc === 'Globe', sStar: sc === 'Star',
+        haloOp: !lit ? 0 : (isOpen ? p.glow : 0.45 * p.glow), leak: lit && closed ? 0.85 : 0, delay: lit ? ((dormer ? 4 : Math.floor((i - 1) / 3)) * 0.5 + ((i - 1) % 3) * 0.12).toFixed(2) : '0', numFill: today ? '#2a1018' : p.trim, plaqueBg: today ? '#f3d79a' : '#2a0f18', ny: closed ? 46 : 80, fs: closed ? 12 : 9.5, nc: closed ? (today ? '#2a1018' : p.trim) : '#3a1520', swag: decor && !dormer, cls: st.shake === d ? 'shake' : '',
+        bl: (19.5 + 0.9 * (x - 8)).toFixed(1), bt: (-8 + 0.9 * (y - 10)).toFixed(1), tap, label: (d + off) + T.month + (d > TODAY ? T.lockedA : '') });
+    }
+    const pts = [66, 152, 238, 324], bulbs = [], bows = [];
+    let garland = '';
+    for (let s = 0; s < 3; s++) {
+      const a = pts[s], b = pts[s + 1], m = (a + b) / 2;
+      garland += 'M' + a + ' 253Q' + m + ' 264 ' + b + ' 253';
+      for (let k = 1; k < 8; k++) {
+        const u = k / 8, x = (1 - u) * (1 - u) * a + 2 * u * (1 - u) * m + u * u * b, y = (1 - u) * (1 - u) * 253 + 2 * u * (1 - u) * 264 + u * u * 253;
+        bulbs.push({ x: x.toFixed(1), y: (y + 2).toFixed(1), dl: (-(s * 7 + k) * 0.14).toFixed(2) });
+      }
+    }
+    for (const x of pts) bows.push({ tr: 'translate(' + x + ' 252)' });
+    let crest = 'M96 120H294';
+    for (let x = 100; x <= 290; x += 10) { if (x > 168 && x < 222) continue; crest += 'M' + x + ' 120V113M' + (x - 2) + ' 115L' + x + ' 111L' + (x + 2) + ' 115'; }
+    let seed = 7;
+    const r = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    const flakes = Array.from({ length: 44 }, () => ({ l: (r() * 100).toFixed(1), s: (1.5 + r() * 3.5).toFixed(1), d: (7 + r() * 9).toFixed(1), dl: (-r() * 16).toFixed(1), o: (0.45 + r() * 0.5).toFixed(2) }));
+    const stars2 = Array.from({ length: 30 }, () => ({ x: (r() * 390).toFixed(0), y: (r() * 330).toFixed(0), r: (0.6 + r() * 1.1).toFixed(1), c: r() > 0.5 ? 'tw' : '', dl: (-r() * 3).toFixed(1) }));
+    const hillLights = Array.from({ length: 40 }, () => { const x = r() * 390; return { x: x.toFixed(0), y: (528 + r() * 90).toFixed(0), r: (0.7 + r() * 0.8).toFixed(1), c: r() > 0.7 ? 'tw' : '', dl: (-r() * 3).toFixed(1) }; });
+    const spark = (x, y, k) => 'M' + x + ' ' + (y - k) + 'L' + (x + k * 0.28) + ' ' + (y - k * 0.28) + 'L' + (x + k) + ' ' + y + 'L' + (x + k * 0.28) + ' ' + (y + k * 0.28) + 'L' + x + ' ' + (y + k) + 'L' + (x - k * 0.28) + ' ' + (y + k * 0.28) + 'L' + (x - k) + ' ' + y + 'L' + (x - k * 0.28) + ' ' + (y - k * 0.28) + 'Z';
+    const rays = Array.from({ length: 12 }, (_, i) => { const a = i * Math.PI / 6, b = a + 0.07, L = 260; return { d: 'M62 124L' + (62 + L * Math.cos(a)).toFixed(0) + ' ' + (124 + L * Math.sin(a)).toFixed(0) + 'L' + (62 + L * Math.cos(b)).toFixed(0) + ' ' + (124 + L * Math.sin(b)).toFixed(0) + 'Z' }; });
+    const dust = Array.from({ length: 24 }, () => ({ d: spark(+(r() * 390).toFixed(0), +(140 + r() * 460).toFixed(0), 1.5 + r() * 2.5), dl: (-r() * 3).toFixed(1) }));
+    const glints = Array.from({ length: 30 }, () => ({ d: spark(+(r() * 390).toFixed(0), +(652 + r() * 186).toFixed(0), 1.5 + r() * 2), dl: (-r() * 3).toFixed(1) }));
+    const roofBulbs = [];
+    const qp = (x0, y0, cx1, cy1, x1, y1, u) => [(1 - u) * (1 - u) * x0 + 2 * u * (1 - u) * cx1 + u * u * x1, (1 - u) * (1 - u) * y0 + 2 * u * (1 - u) * cy1 + u * u * y1];
+    for (let k = 0; k <= 9; k++) { const u = k / 9, a = qp(96, 120, 86, 214, 50, 242, u), b = qp(294, 120, 304, 214, 340, 242, u); roofBulbs.push({ x: a[0].toFixed(1), y: a[1].toFixed(1), dl: (-k * 0.2).toFixed(2) }, { x: b[0].toFixed(1), y: b[1].toFixed(1), dl: (-k * 0.2 - 0.1).toFixed(2) }); }
+    for (let x = 104; x <= 290; x += 12) { if (x > 166 && x < 224) continue; roofBulbs.push({ x: x, y: 121, dl: (-x * 0.01).toFixed(2) }); }
+    for (let x = 62; x <= 328; x += 14) roofBulbs.push({ x: x, y: 238, dl: (-x * 0.012).toFixed(2) });
+    const doorBulbs = Array.from({ length: 11 }, (_, k) => { const t = Math.PI + k * Math.PI / 10; return { x: (195 + 27 * Math.cos(t)).toFixed(1), y: (686 + 27 * Math.sin(t)).toFixed(1), dl: (-k * 0.18).toFixed(2) }; }).concat([{ x: 168, y: 700, dl: '-.3' }, { x: 168, y: 714, dl: '-.9' }, { x: 222, y: 700, dl: '-.6' }, { x: 222, y: 714, dl: '-1.2' }]);
+    const poleBulbs = Array.from({ length: 8 }, (_, k) => ({ x: k % 2 ? 33 : 27, y: 640 + k * 12, dl: (-k * 0.25).toFixed(2) }));
+    const todayOpen = allOpen || !!opened[TODAY];
+    const on = (x) => ({ pressed: x ? 'true' : 'false', bg: x ? '#e2c48a' : 'transparent', fg: x ? '#2a1018' : '#f6efe2' });
+    const reset = { opened: {}, sheet: null };
+    const testGroups = [
+      { title: 'დრო', items: [
+        { label: 'ღამე', pick: () => this.setState({ time: 'night' }), ...on(timeKey === 'night') },
+        { label: 'დაისი', pick: () => this.setState({ time: 'dusk' }), ...on(timeKey === 'dusk') },
+        { label: 'დღე', pick: () => this.setState({ time: 'day' }), ...on(timeKey === 'day') }] },
+      { title: 'ვერსია', items: [
+        { label: 'ქართული', pick: () => { window.__setED && window.__setED('ka'); this.setState({ ed: 'ka', ...reset }); }, ...on(!en) },
+        { label: 'English', pick: () => { window.__setED && window.__setED('en'); this.setState({ ed: 'en', ...reset }); }, ...on(en) }] },
+      { title: 'ეკრანი', items: [
+        { label: 'მოლოდინი', pick: () => this.restart('wait'), ...on(phase === 'wait') },
+        { label: 'თავიდან', pick: () => this.restart('dark'), ...on(false) }] }
+    ];
+    return {
+      ...p, plateInk: '#3a1520', testGroups, testOpen: !!st.testOpen, testOpenAttr: st.testOpen ? 'true' : 'false', toggleTest: () => this.setState({ testOpen: !st.testOpen }), rays, dust, glints, roofBulbs, doorBulbs, poleBulbs, wins, bulbs, bows, garland, crest, flakes, stars2, hillLights, decor,
+      bulb: color || (this.props.bulbs ?? '#ffc860'), cMain, cLight: shade(cMain, 0.22), cDark: shade(cMain, -0.18), lampHalo: p.lampOn * 0.85,
+      decorPressed: decor ? 'true' : 'false',
+      decorBg: decor ? 'rgba(226, 196, 138, 0.2)' : 'transparent',
+      toggleDecor: () => this.setState({ decor: !decor }),
+      dayLabel: en ? 'Evening No. 1' : 'საღამო №1',
+      decorLabel: en ? 'Decorate' : 'მორთე',
+      mainLabel: todayOpen ? T.again : T.open,
+      openToday: () => this.setState({ opened: { ...((this.state || {}).opened || {}), [TODAY]: true }, sheet: TODAY }),
+      toast: !!st.toast || !!st.msg, toastText: st.msg || (st.toast ? T.locked(st.toast + off) : ''),
+      sheet: !!st.sheet, sheetTitle: st.sheet ? (st.sheet + off) + T.month : '', sheetKicker: T.kicker, sheetBody: T.body, closeLabel: T.close,
+      closeSheet: () => this.setState({ sheet: null }),
+      lampOn: lit ? p.lampOn : 0, lampHalo: lit ? p.lampOn * 0.85 : 0,
+      zoom: ['enter', 'lift', 'lifting', 'liftOpen', 'door'].includes(phase) ? 10 : phase === 'zoom' ? 16 : phase === 'room' ? (st.via === 'door' ? 10 : 16) : 1,
+      zoomOrigin: st.via === 'door' ? '195px 700px' : '134px 530px',
+      warmOp: ['zoom', 'enter', 'door'].includes(phase) ? 1 : 0, warmDur: ['zoom', 'enter', 'door'].includes(phase) ? 0.8 : 0.9, warmDelay: ['zoom', 'enter', 'door'].includes(phase) ? 1.1 : 0,
+      ...(() => {
+        const inLift = ['lift', 'lifting', 'liftOpen', 'door'].includes(phase), up = ['lifting', 'liftOpen', 'door'].includes(phase), open = ['liftOpen', 'door'].includes(phase);
+        const LT = en ? { pick: 'Choose your floor', hint: 'Your room is on the 2nd floor', going: 'Going up…', arrived: 'Room No. 1', arrivedHint: 'Your room is at the end of the corridor. On the way, an old machine is twinkling…', open: 'Open the door', coin: 'An old machine stands in the corridor: drop a coin', fortuneTitle: 'Your December fortune', toDoor: 'To the door' } : { pick: 'აირჩიე სართული', hint: 'შენი ოთახი მე-2 სართულზეა', going: 'ადიხარ…', arrived: 'ოთახი №1', arrivedHint: 'შენი ოთახი დერეფნის ბოლოსაა. გზად ძველი ავტომატი ციმციმებს…', open: 'კარის გაღება', coin: 'დერეფანში ძველი ავტომატია: ჩააგდე მონეტა', fortuneTitle: 'შენი დეკემბრის წინასწარმეტყველება', toDoor: 'კარისკენ' };
+        const floors = ['L', '1', '2', '3', '4'].map((f) => ({ label: f, pick: f === '2' ? () => this.pressFloor() : () => this.tease(), bg: f === '2' && up ? '#f3d79a' : 'radial-gradient(circle at 40% 35%, #f3d79a, #b8913f)', fg: '#2a1018', shadow: f === '2' && !up ? '0 0 0 3px rgba(255, 227, 163, 0.35), 0 0 16px #ffcf7a' : '0 2px 6px rgba(0, 0, 0, 0.4)' }));
+        return { liftOp: inLift ? 1 : 0, liftPe: inLift ? 'auto' : 'none', liftZoom: phase === 'door' ? 12 : 1, liftShake: phase === 'lifting' ? 'shk' : '', needle: up ? 0 : -70, arrowCol: phase === 'lifting' ? '#7a2638' : '#b8913f',
+          lx: open ? -136 : 0, rx: open ? 136 : 0, doorS: phase === 'door' ? 0.05 : 1, doorRing: phase === 'liftOpen', openDoor: () => this.openDoor(), LT, floors,
+          showLiftCard: ['lift', 'lifting', 'liftOpen'].includes(phase), liftTitle: phase === 'lift' ? LT.pick : phase === 'lifting' ? LT.going : LT.arrived,
+          liftHasHint: phase !== 'lifting', liftHint: phase === 'lift' ? LT.hint : LT.arrivedHint, liftButtons: phase !== 'liftOpen', liftDoorBtn: phase === 'liftOpen' };
+      })(),
+      fxSpark: !!st.fx_spark, fxSnow: !!st.fx_snow, fxRing: !!st.fx_ring, fxFeather: !!st.fx_feather, darkRoom: st.lampOff ? 1 : 0,
+      tFire: () => { this.sfx('crackle'); this.poke('spark', 1700); }, tWindow: () => this.poke('snow', 4500), tWreath: () => { this.sfx('jingle'); this.poke('ring', 1300); },
+      tLamp: () => { this.sfx('switch'); this.setState({ lampOff: !(this.state || {}).lampOff }); }, tPillow: () => { this.sfx('poof'); this.poke('feather', 2400); },
+      sparks: Array.from({ length: 10 }, (_, k) => ({ x: (10 + (k * 37) % 80).toFixed(0), b: (k * 13) % 30, dx: ((k % 2 ? 1 : -1) * (4 + (k * 7) % 14)), dl: (k * 0.08).toFixed(2) })),
+      burst: Array.from({ length: 26 }, (_, k) => ({ l: ((k * 37) % 100).toFixed(0), s: (1.5 + (k % 4) * 0.8).toFixed(1), d: (1.6 + (k % 5) * 0.35).toFixed(2), dl: (-(k % 7) * 0.3).toFixed(2) })),
+      feathers: Array.from({ length: 8 }, (_, k) => ({ x: (8 + k * 11).toFixed(0), dx: ((k % 2 ? 1 : -1) * (10 + k * 4)), r: ((k % 2 ? 1 : -1) * (60 + k * 25)), dl: (k * 0.07).toFixed(2) })),
+      roomOp: phase === 'room' ? 1 : 0, roomPe: phase === 'room' ? 'auto' : 'none',
+      litOp: lit ? 1 : 0, darkOp: lit ? 0 : 1,
+      welcomeOp: phase === 'lighting' || phase === 'book' ? 1 : 0, welcomeDelay: phase === 'lighting' ? 2.4 : 0, welcomeText: D1.welcome,
+      welcomeFont: en ? "'Cormorant Garamond', Georgia, serif" : "'Noto Serif Georgian', Georgia, serif", welcomeSize: en ? 34 : 26,
+      showCard: ['wait', 'dark', 'hotel'].includes(phase),
+      cardTitle: phase === 'wait' ? D1.waitTitle : phase === 'dark' ? D1.darkTitle : D1.hotelTitle,
+      hasHint: phase === 'wait' || phase === 'hotel', cardHint: phase === 'wait' ? D1.waitHint : R.tomorrow, hasMain: phase === 'dark', showDecorBtn: phase === 'hotel',
+      mainLabel: phase === 'dark' ? D1.bell : D1.hotelBtn,
+      mainAct: phase === 'dark' ? () => this.ring() : () => this.goRoom(),
+      showBook: phase === 'book', bookShown: bookText.slice(0, Math.min(typed, bookText.length)), typedDone: typed >= bookText.length,
+      bookFont: en ? "'Cormorant Garamond', Georgia, serif" : "'Noto Serif Georgian', Georgia, serif", bookSize: en ? 22 : 17,
+      keyLabel: D1.keyLabel, takeKey: () => this.takeKey(), GP,
+      onSelfie: (e) => this.onSelfie(e), skipSelfie: () => this.setState({ phase: 'pass' }), savePass: () => this.savePass(),
+      showPass: phase === 'pass', hasSelfie: !!st.selfie, noSelfie: !st.selfie, selfie: st.selfie || '',
+      showKey: phase === 'book' || phase === 'key' || phase === 'open',
+      keyX: phase === 'book' ? 195 : 123, keyY: phase === 'book' ? 362 : 428, keyS: phase === 'book' ? 1 : 0.45, keyR: phase === 'book' ? 0 : -30, keyO: phase === 'open' ? 0 : 1,
+      ...(() => {
+        const done = rs === 'phone' && !!st.answered, focus = !!st.focus && !done && !(rs === 'bottle' && bstate === 'open');
+        const tgt = rs === 'bottle' ? [95, 37.8, 2.6] : rs === 'box' ? [27.6, 45.4, 2.4] : rs === 'phone' ? [42, 46.2, 2.3] : [76, 36.8, 2.3];
+        return { rz: focus ? tgt[2] : 1, rox: tgt[0], roy: tgt[1], ringX: tgt[0] - (rs === 'bottle' ? -0.9 : 0), ringY: tgt[1], showRing: focus && ((rs === 'choc') || (rs === 'bottle' && (!bstate || bstate === 'full')) || (rs === 'box' && !st.lock1) || (rs === 'phone' && !st.answered)) };
+      })(),
+      hotChoc: phase === 'room' && rs === 'choc', hotBottle: phase === 'room' && rs === 'bottle' && (!bstate || bstate === 'full'), hotBox: phase === 'room' && rs === 'box' && !st.lock1,
+      bottleTap: () => this.bottleTap(), fillTop: bstate ? 40 : 100,
+      corkT: bstate === 'open' ? 'translate(60%, -220%) rotate(40deg)' : 'none',
+      chocOp: rs === 'choc' ? 1 : 0, chocY: rs === 'choc' ? 0 : -14,
+      showRoomCard: phase === 'room', R, rsChoc: rs === 'choc', rsNote: rs === 'note', rsBottle: rs === 'bottle', rsMenu: rs === 'menu', ev1: R.ev + 1,
+      takeChoc: () => { this.sample(SND.paper, 0.7); this.setState({ rs: 'note' }); }, toBottle: () => this.setState({ rs: 'box' }),
+      liq: cMain, liqY: bstate ? 34 : 120, corkX: bstate === 'open' ? 22 : 0, corkY: bstate === 'open' ? -30 : 0, corkR: bstate === 'open' ? 40 : 0,
+      bottleTitle: !bstate ? R.bottleTitle : bstate === 'filling' ? R.filling : bstate === 'full' ? R.full : R.spread,
+      bottleText: !bstate ? R.bottleText : bstate === 'full' ? R.fullText : '',
+      bEmpty: !bstate, bFull: bstate === 'full',
+      startCam: () => this.startCam(), pickPhoto: () => this.pickPhoto(), onColorPhoto: (e) => this.onColorPhoto(e), colorRef: this._cref || (this._cref = (el) => { this._colorIn = el; }), stopCam: () => this.stopCam(), grabColor: () => this.grabColor(), openPick: () => this.setState({ pick: true, camFailed: false }),
+      openBottle: () => this.openBottle(), videoRef: this._vref || (this._vref = (el) => { this._video = el; }),
+      showCam: !!st.cam, showPick: !!st.pick, camFailed: !!st.camFailed, swatches,
+      rsBox: rs === 'box', rsPhone: rs === 'phone', boxHint: st.lock1 ? R.boxOpen : R.boxClosed, boxClosed: !st.lock1, boxOpened: !!st.lock1,
+      locks: Array.from({ length: 7 }, (_, k) => { const open = k === 0 && !!st.lock1; return { px: [[52,84],[122,84],[52,140],[122,140],[208,84],[278,84],[243,155]][k][0], py: [[52,84],[122,84],[52,140],[122,140],[208,84],[278,84],[243,155]][k][1], on: open ? 1 : 0, off: open ? 0 : 1, n: k + 1, ink: '#8a1c2b', rot: -6, anim: open ? 'ppStamp' : '', cur: k === 0 && !st.lock1 }; }),
+      openLock: () => this.openLock(), toPhone: () => this.toPhone(), answerPhone: () => this.answerPhone(),
+      phoneTitle: st.answered ? R.answeredTitle : R.ringTitle, phoneRinging: !st.answered, phoneAnswered: !!st.answered, speaking: !!st.speaking, voiceFail: !!st.voiceFail, callDone: !!st.answered && !st.speaking, canReplay: !st.voiceFail, playCall: () => this.playCall(), bars: [0, 0.15, 0.3, 0.1, 0.25, 0.05, 0.2], phoneShake: rs === 'phone' && !st.answered ? 'ring' : '', handsetT: rs === 'phone' && st.answered ? 'translate(-30%, -260%) rotate(-28deg) scale(1.3)' : 'none', handsetO: rs === 'phone' && st.answered ? 0 : 1, hotPhone: phase === 'room' && rs === 'phone' && !st.answered,
+      voiceUrl: ORDER.voice || ('/_blob/' + (((st.ed || window.__ED) === 'en') ? SND.vEn : SND.vKa)), voiceFile: 'The-December-Hotel-voice.m4a', showFortune: !!st.fortune, ticketY: st.fortune === 'done' ? 0 : -150, ticketOp: st.fortune === 'done' ? 1 : 0, fortuneText: ORDER.machineText || (en ? ['This December a little miracle will find you exactly where you least expect it. Pay attention: it may have already begun.'] : ['ამ დეკემბერში პატარა სასწაული ზუსტად იქ დაგხვდება, სადაც ყველაზე ნაკლებად ელი. ყურადღებით იყავი: შესაძლოა, უკვე დაიწყო.'])[st.fortuneIdx || 0],
+      openFortune: () => this.openFortune(), closeFortune: () => this.setState({ fortune: null }),
+      tint: 'radial-gradient(circle at 52.5% 11%, rgba(' + crgb + ', 0.6) 0%, rgba(' + crgb + ', 0.2) 20%, rgba(' + crgb + ', 0) 42%), radial-gradient(circle at 91.5% 34%, rgba(' + crgb + ', 0.5) 0%, rgba(' + crgb + ', 0) 16%), radial-gradient(ellipse 85% 40% at 50% 38%, rgba(' + crgb + ', 0.14) 0%, rgba(' + crgb + ', 0) 75%)', tintOp: color && (bstate === 'open' || rs === 'menu') ? 1 : 0,
+      backHotel: () => { this.sfx('switch'); this.setState({ lampOff: true }); this.later(900, () => this.setState({ phase: 'hotel', lampOff: false })); }
+    };
+  }
+}
+</script>
+</body>
+</html>

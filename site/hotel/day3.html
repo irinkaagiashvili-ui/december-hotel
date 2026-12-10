@@ -1,0 +1,1208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#07060d">
+<title>The December Hotel · დღე 3</title>
+<style id="dc-frame">
+html{height:100%;overflow:hidden;background:#07060d}
+body{margin:0;width:390px;height:844px;overflow:hidden;position:relative;transform-origin:0 0;background:#07060d;-webkit-text-size-adjust:100%;touch-action:manipulation}
+#dc-root{position:absolute;inset:0;overflow:hidden}
+button[style*="dashed rgba(255, 255, 255, 0.4)"]{display:none!important}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&amp;family=Noto+Sans+Georgian:wght@400;600;700&amp;family=Noto+Serif+Georgian:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+@keyframes ppStampIn{0%{transform:scale(2.6);opacity:0}55%{transform:scale(.92);opacity:1}75%{transform:scale(1.05)}100%{transform:scale(1)}}
+.ppStamp{animation:ppStampIn .55s cubic-bezier(.3,1.3,.5,1) both}
+
+.ambSnow{position:absolute;top:-6px;border-radius:50%;background:#fff;opacity:.85;animation:ambFall linear infinite}
+@keyframes ambFall{from{transform:translate3d(0,-8px,0)}to{transform:translate3d(10px,var(--h),0)}}
+.ambFire{position:absolute;border-radius:50%;background:radial-gradient(ellipse at 50% 65%,rgba(255,170,60,.55),rgba(255,110,30,0) 70%);mix-blend-mode:screen;animation:ambFlick 1.3s ease-in-out infinite}
+.ambFire2{position:absolute;border-radius:45% 45% 30% 30%;background:radial-gradient(ellipse at 50% 80%,rgba(255,230,140,.6),rgba(255,140,40,.25) 45%,rgba(255,90,20,0) 75%);mix-blend-mode:screen;transform-origin:50% 100%;animation:ambFlame .45s ease-in-out infinite alternate}
+@keyframes ambFlick{0%,100%{opacity:.8;transform:scale(1)}30%{opacity:1;transform:scale(1.06)}60%{opacity:.65;transform:scale(.96)}}
+@keyframes ambFlame{0%{transform:scaleY(1) skewX(-2deg);opacity:.85}100%{transform:scaleY(1.12) skewX(3deg);opacity:1}}
+.ambEmber{position:absolute;width:2.5px;height:2.5px;border-radius:50%;background:#ffcf6a;box-shadow:0 0 4px #ff9a30;animation:ambRise linear infinite}
+@keyframes ambRise{0%{transform:translate(0,0);opacity:0}15%{opacity:1}100%{transform:translate(var(--dx),-34px);opacity:0}}
+.ambTw{position:absolute;width:10px;height:10px;margin:-5px;border-radius:50%;background:radial-gradient(circle,rgba(255,246,210,1) 0%,rgba(255,210,120,.7) 35%,rgba(255,200,100,0) 70%);mix-blend-mode:screen;animation:ambTwk ease-in-out infinite}
+@keyframes ambTwk{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1.3)}}
+.ambCandle{position:absolute;width:12px;height:16px;margin:-10px 0 0 -6px;border-radius:50%;background:radial-gradient(ellipse at 50% 60%,rgba(255,240,180,.95),rgba(255,180,80,.4) 45%,rgba(255,150,50,0) 75%);mix-blend-mode:screen;transform-origin:50% 90%;animation:ambCan ease-in-out infinite alternate}
+@keyframes ambCan{from{transform:scale(1,1) skewX(-4deg);opacity:.8}to{transform:scale(.9,1.15) skewX(4deg);opacity:1}}
+.ambGlow{position:absolute;border-radius:50%;mix-blend-mode:screen;animation:ambBreath 3.6s ease-in-out infinite}
+@keyframes ambBreath{0%,100%{opacity:.45}50%{opacity:.85}}
+@media (prefers-reduced-motion:reduce){.ambSnow,.ambFire,.ambFire2,.ambEmber,.ambTw,.ambCandle,.ambGlow{animation:none}}
+body{margin:0}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}.fadeIn{animation:fadeIn .6s ease both}
+@keyframes cardIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}.cardIn{animation:cardIn .5s ease both}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}.pulse{animation:pulse 1.8s ease-in-out infinite}
+@keyframes wfall{from{transform:translate3d(0,-10px,0)}to{transform:translate3d(8px,150px,0)}}.wflake{position:absolute;top:-6px;border-radius:50%;background:#fff;opacity:.85;animation:wfall linear infinite}
+@keyframes noteUp{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translate(8px,-46px);opacity:0}}.note{position:absolute;top:30px;font-size:16px;color:#ffe3a3;text-shadow:0 0 6px rgba(255,210,120,.9);animation:noteUp 2.1s ease-out infinite}
+@keyframes sparkTw{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1)}}.spark{position:absolute;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:#fff6d0;box-shadow:0 0 8px 2px rgba(255,220,140,.9);animation:sparkTw 2s ease-in-out infinite}
+@keyframes hop{0%,100%{transform:none}35%{transform:translateY(-14px)}60%{transform:translateY(0) scaleY(.94)}}.hop{animation:hop .55s ease}
+@keyframes dance{0%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-8px) rotate(0)}100%{transform:translateY(0) rotate(5deg)}}.dance{animation:dance .6s ease-in-out infinite alternate}
+.dance2{animation:dance .55s ease-in-out infinite alternate-reverse}
+@keyframes rock{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}.rock{animation:rock .9s ease-in-out infinite alternate}
+@keyframes hum{0%,100%{transform:none}50%{transform:scale(1.03,0.97)}}.hum{animation:hum .5s ease-in-out infinite}
+@keyframes pop{0%{transform:scale(.6,.4)}60%{transform:scale(1.08,1.12)}100%{transform:none}}.pop{animation:pop .65s cubic-bezier(.3,1.6,.5,1)}
+@keyframes jackBob{from{transform:scaleY(1)}to{transform:scaleY(.9) translateY(2px)}}.jackBob{animation:jackBob .32s ease-in-out infinite alternate}
+@keyframes spinTop{0%{transform:rotate(-4deg) scaleX(1)}50%{transform:rotate(4deg) scaleX(.9)}100%{transform:rotate(-4deg) scaleX(1)}}.spinTop{animation:spinTop .26s linear infinite}
+@keyframes trainRun{from{transform:translateX(-170px)}to{transform:translateX(400px)}}.trainRun{animation:trainRun 7s linear infinite}
+@media (prefers-reduced-motion:reduce){.wflake,.note,.spark,.dance,.dance2,.rock,.hum,.jackBob,.spinTop,.trainRun{animation:none}}
+@keyframes gsway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}.gsway{animation:gsway 3.4s ease-in-out infinite}
+</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #12060a; font-family: 'Noto Sans Georgian', system-ui, sans-serif; color: #f6efe2">
+
+<sc-if value="{{showRoom}}" hint-placeholder-val="{{true}}"><div style="position: absolute; inset: 0; overflow: hidden">
+<img src="/_blob/eb4fc1ba954617ab1d323659e08a43b8" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale({{roomZ}}); transform-origin: 8% 30%; transition: transform 1.4s cubic-bezier(.6,0,.3,1)">
+<div style="position: absolute; inset: 0; transform: scale({{roomZ}}); transform-origin: 8% 30%; transition: transform 1.4s cubic-bezier(.6,0,.3,1); pointer-events: none"><div style="position: absolute; inset: 0; pointer-events: none">
+<div style="position: absolute; left: 233px; top: 127px; width: 104px; height: 146px; overflow: hidden; border-radius: 48% 48% 0 0 / 20% 20% 0 0">
+<span class="ambSnow" style="left: 54%; width: 1.7px; height: 1.7px; --h: 158px; animation-duration: 5.8s; animation-delay: -5.4s"></span>
+<span class="ambSnow" style="left: 7%; width: 2.6px; height: 2.6px; --h: 158px; animation-duration: 4.1s; animation-delay: -7.5s"></span>
+<span class="ambSnow" style="left: 23%; width: 1.8px; height: 1.8px; --h: 158px; animation-duration: 9.0s; animation-delay: -4.2s"></span>
+<span class="ambSnow" style="left: 48%; width: 3.0px; height: 3.0px; --h: 158px; animation-duration: 7.2s; animation-delay: -1.4s"></span>
+<span class="ambSnow" style="left: 87%; width: 2.6px; height: 2.6px; --h: 158px; animation-duration: 6.6s; animation-delay: -6.7s"></span>
+<span class="ambSnow" style="left: 6%; width: 2.7px; height: 2.7px; --h: 158px; animation-duration: 7.8s; animation-delay: -5.3s"></span>
+<span class="ambSnow" style="left: 3%; width: 1.9px; height: 1.9px; --h: 158px; animation-duration: 8.3s; animation-delay: -4.3s"></span>
+<span class="ambSnow" style="left: 88%; width: 2.8px; height: 2.8px; --h: 158px; animation-duration: 7.6s; animation-delay: -8.3s"></span>
+<span class="ambSnow" style="left: 80%; width: 2.1px; height: 2.1px; --h: 158px; animation-duration: 6.2s; animation-delay: -8.4s"></span>
+<span class="ambSnow" style="left: 10%; width: 3.1px; height: 3.1px; --h: 158px; animation-duration: 4.7s; animation-delay: -2.0s"></span>
+<span class="ambSnow" style="left: 44%; width: 3.3px; height: 3.3px; --h: 158px; animation-duration: 7.1s; animation-delay: -2.7s"></span>
+<span class="ambSnow" style="left: 39%; width: 2.3px; height: 2.3px; --h: 158px; animation-duration: 5.8s; animation-delay: -5.3s"></span>
+<span class="ambSnow" style="left: 90%; width: 2.5px; height: 2.5px; --h: 158px; animation-duration: 7.4s; animation-delay: -8.4s"></span>
+<span class="ambSnow" style="left: 99%; width: 3.1px; height: 3.1px; --h: 158px; animation-duration: 7.4s; animation-delay: -1.5s"></span>
+<span class="ambSnow" style="left: 96%; width: 3.1px; height: 3.1px; --h: 158px; animation-duration: 8.5s; animation-delay: -5.1s"></span>
+<span class="ambSnow" style="left: 21%; width: 2.8px; height: 2.8px; --h: 158px; animation-duration: 8.2s; animation-delay: -5.2s"></span>
+<span class="ambSnow" style="left: 6%; width: 1.8px; height: 1.8px; --h: 158px; animation-duration: 8.3s; animation-delay: -8.9s"></span>
+<span class="ambSnow" style="left: 80%; width: 1.4px; height: 1.4px; --h: 158px; animation-duration: 6.1s; animation-delay: -1.4s"></span>
+<span class="ambSnow" style="left: 77%; width: 1.8px; height: 1.8px; --h: 158px; animation-duration: 8.4s; animation-delay: -0.4s"></span>
+<span class="ambSnow" style="left: 4%; width: 2.6px; height: 2.6px; --h: 158px; animation-duration: 7.6s; animation-delay: -3.0s"></span>
+<span class="ambSnow" style="left: 98%; width: 3.1px; height: 3.1px; --h: 158px; animation-duration: 6.5s; animation-delay: -9.0s"></span>
+</div>
+<div class="ambFire" style="left: 112px; top: 278px; width: 61px; height: 72px"></div>
+<div class="ambFire2" style="left: 126px; top: 298px; width: 34px; height: 40px"></div>
+<span class="ambEmber" style="left: 139px; top: 320px; animation-delay: -0.2s; animation-duration: 2.8s; --dx: -7px"></span>
+<span class="ambEmber" style="left: 137px; top: 320px; animation-delay: -1.2s; animation-duration: 2.8s; --dx: -6px"></span>
+<span class="ambEmber" style="left: 134px; top: 320px; animation-delay: -2.6s; animation-duration: 2.3s; --dx: 7px"></span>
+<span class="ambEmber" style="left: 151px; top: 320px; animation-delay: -1.1s; animation-duration: 2.5s; --dx: 0px"></span>
+<span class="ambEmber" style="left: 146px; top: 320px; animation-delay: -1.8s; animation-duration: 2.7s; --dx: 2px"></span>
+<span class="ambEmber" style="left: 152px; top: 320px; animation-delay: -1.5s; animation-duration: 2.5s; --dx: 4px"></span>
+<span class="ambEmber" style="left: 138px; top: 320px; animation-delay: -0.9s; animation-duration: 3.4s; --dx: 0px"></span>
+<span class="ambTw" style="left: 204px; top: 91px; animation-duration: 2.6s; animation-delay: -0.0s"></span>
+<span class="ambTw" style="left: 218px; top: 92px; animation-duration: 2.3s; animation-delay: -1.7s"></span>
+<span class="ambTw" style="left: 356px; top: 98px; animation-duration: 1.4s; animation-delay: -1.8s"></span>
+<span class="ambTw" style="left: 210px; top: 99px; animation-duration: 2.8s; animation-delay: -0.2s"></span>
+<span class="ambTw" style="left: 319px; top: 105px; animation-duration: 2.8s; animation-delay: -1.4s"></span>
+<span class="ambTw" style="left: 296px; top: 107px; animation-duration: 2.9s; animation-delay: -1.1s"></span>
+<span class="ambTw" style="left: 335px; top: 108px; animation-duration: 3.0s; animation-delay: -2.2s"></span>
+<span class="ambTw" style="left: 260px; top: 114px; animation-duration: 1.4s; animation-delay: -0.2s"></span>
+<span class="ambTw" style="left: 242px; top: 117px; animation-duration: 2.9s; animation-delay: -2.9s"></span>
+<span class="ambTw" style="left: 252px; top: 121px; animation-duration: 2.0s; animation-delay: -1.4s"></span>
+<span class="ambTw" style="left: 225px; top: 122px; animation-duration: 2.7s; animation-delay: -1.0s"></span>
+<span class="ambTw" style="left: 222px; top: 132px; animation-duration: 2.2s; animation-delay: -0.9s"></span>
+<span class="ambTw" style="left: 107px; top: 245px; animation-duration: 2.2s; animation-delay: -1.8s"></span>
+<span class="ambGlow" style="left: 142px; top: 17px; width: 122px; height: 122px; background: radial-gradient(circle, #ffd69099 0%, #ffd69000 70%); animation-delay: -0.9s"></span>
+<span class="ambGlow" style="left: 327px; top: 217px; width: 77px; height: 77px; background: radial-gradient(circle, #ffd69099 0%, #ffd69000 70%); animation-delay: -1.1s"></span>
+</div></div>
+<div style="position: absolute; inset: 0; background: #000; opacity: {{roomFade}}; transition: opacity 1s ease"></div>
+</div></sc-if>
+
+<sc-if value="{{showCorr}}" hint-placeholder-val="{{false}}"><div style="position: absolute; inset: 0; overflow: hidden">
+<div style="position: absolute; inset: 0; transform: scale({{corrZ}}); transform-origin: 50% 37%; transition: transform 1.6s cubic-bezier(.6,0,.3,1)">
+<img src="/_blob/463f5775a69e572dec9fa9eafd85b023" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<div style="position: absolute; inset: 0; pointer-events: none">
+<div style="position: absolute; left: 22px; top: 148px; width: 52px; height: 190px; overflow: hidden; border-radius: 50% 50% 0 0 / 15% 15% 0 0">
+<span class="ambSnow" style="left: 54%; width: 1.7px; height: 1.7px; --h: 202px; animation-duration: 5.8s; animation-delay: -5.4s"></span>
+<span class="ambSnow" style="left: 7%; width: 2.6px; height: 2.6px; --h: 202px; animation-duration: 4.1s; animation-delay: -7.5s"></span>
+<span class="ambSnow" style="left: 23%; width: 1.8px; height: 1.8px; --h: 202px; animation-duration: 9.0s; animation-delay: -4.2s"></span>
+<span class="ambSnow" style="left: 48%; width: 3.0px; height: 3.0px; --h: 202px; animation-duration: 7.2s; animation-delay: -1.4s"></span>
+<span class="ambSnow" style="left: 87%; width: 2.6px; height: 2.6px; --h: 202px; animation-duration: 6.6s; animation-delay: -6.7s"></span>
+<span class="ambSnow" style="left: 6%; width: 2.7px; height: 2.7px; --h: 202px; animation-duration: 7.8s; animation-delay: -5.3s"></span>
+<span class="ambSnow" style="left: 3%; width: 1.9px; height: 1.9px; --h: 202px; animation-duration: 8.3s; animation-delay: -4.3s"></span>
+<span class="ambSnow" style="left: 88%; width: 2.8px; height: 2.8px; --h: 202px; animation-duration: 7.6s; animation-delay: -8.3s"></span>
+<span class="ambSnow" style="left: 80%; width: 2.1px; height: 2.1px; --h: 202px; animation-duration: 6.2s; animation-delay: -8.4s"></span>
+<span class="ambSnow" style="left: 10%; width: 3.1px; height: 3.1px; --h: 202px; animation-duration: 4.7s; animation-delay: -2.0s"></span>
+<span class="ambSnow" style="left: 44%; width: 3.3px; height: 3.3px; --h: 202px; animation-duration: 7.1s; animation-delay: -2.7s"></span>
+<span class="ambSnow" style="left: 39%; width: 2.3px; height: 2.3px; --h: 202px; animation-duration: 5.8s; animation-delay: -5.3s"></span>
+<span class="ambSnow" style="left: 90%; width: 2.5px; height: 2.5px; --h: 202px; animation-duration: 7.4s; animation-delay: -8.4s"></span>
+<span class="ambSnow" style="left: 99%; width: 3.1px; height: 3.1px; --h: 202px; animation-duration: 7.4s; animation-delay: -1.5s"></span>
+</div>
+<div style="position: absolute; left: 104px; top: 170px; width: 14px; height: 150px; overflow: hidden; border-radius: 50% 50% 0 0 / 10% 10% 0 0">
+<span class="ambSnow" style="left: 96%; width: 3.1px; height: 3.1px; --h: 162px; animation-duration: 8.5s; animation-delay: -5.1s"></span>
+<span class="ambSnow" style="left: 21%; width: 2.8px; height: 2.8px; --h: 162px; animation-duration: 8.2s; animation-delay: -5.2s"></span>
+<span class="ambSnow" style="left: 6%; width: 1.8px; height: 1.8px; --h: 162px; animation-duration: 8.3s; animation-delay: -8.9s"></span>
+<span class="ambSnow" style="left: 80%; width: 1.4px; height: 1.4px; --h: 162px; animation-duration: 6.1s; animation-delay: -1.4s"></span>
+<span class="ambSnow" style="left: 77%; width: 1.8px; height: 1.8px; --h: 162px; animation-duration: 8.4s; animation-delay: -0.4s"></span>
+<span class="ambSnow" style="left: 4%; width: 2.6px; height: 2.6px; --h: 162px; animation-duration: 7.6s; animation-delay: -3.0s"></span>
+<span class="ambSnow" style="left: 98%; width: 3.1px; height: 3.1px; --h: 162px; animation-duration: 6.5s; animation-delay: -9.0s"></span>
+<span class="ambSnow" style="left: 8%; width: 1.9px; height: 1.9px; --h: 162px; animation-duration: 7.0s; animation-delay: -0.3s"></span>
+</div>
+<span class="ambTw" style="left: 9px; top: 56px; animation-duration: 1.8s; animation-delay: -1.2s"></span>
+<span class="ambTw" style="left: 38px; top: 96px; animation-duration: 2.7s; animation-delay: -0.5s"></span>
+<span class="ambTw" style="left: 343px; top: 156px; animation-duration: 1.5s; animation-delay: -2.6s"></span>
+<span class="ambTw" style="left: 28px; top: 169px; animation-duration: 2.1s; animation-delay: -2.9s"></span>
+<span class="ambTw" style="left: 344px; top: 171px; animation-duration: 3.4s; animation-delay: -1.1s"></span>
+<span class="ambTw" style="left: 36px; top: 180px; animation-duration: 2.4s; animation-delay: -1.6s"></span>
+<span class="ambGlow" style="left: 131px; top: 6px; width: 128px; height: 128px; background: radial-gradient(circle, #ffd69099 0%, #ffd69000 70%); animation-delay: -1.9s"></span>
+<span class="ambGlow" style="left: 170px; top: 154px; width: 51px; height: 51px; background: radial-gradient(circle, #ffd69099 0%, #ffd69000 70%); animation-delay: -1.8s"></span>
+</div>
+<svg viewBox="0 0 390 844" width="390" height="844" style="position: absolute; inset: 0; pointer-events: none" aria-hidden="true"><g fill="#f3e6cc" opacity=".55"><sc-for list="{{prints}}" as="pr" hint-placeholder-count="14"><g transform="translate({{pr.x}} {{pr.y}}) scale({{pr.s}}) rotate({{pr.r}})"><ellipse cx="0" cy="0" rx="2.6" ry="3.6"></ellipse><circle cx="-3" cy="-4.8" r="1.1"></circle><circle cx="0" cy="-6" r="1.1"></circle><circle cx="3" cy="-4.8" r="1.1"></circle></g></sc-for></g></svg>
+<div ref="{{ darkRef }}" style="position: absolute; inset: 0; background: rgba(4, 2, 8, 0.95); -webkit-mask-image: radial-gradient(circle 120px at 195px 560px, transparent 0%, rgba(0,0,0,.35) 45%, #000 100%); mask-image: radial-gradient(circle 120px at 195px 560px, transparent 0%, rgba(0,0,0,.35) 45%, #000 100%); opacity: {{darkOp}}; transition: opacity 1.2s ease; touch-action: none"></div>
+<div class="pulse" style="position: absolute; left: 196px; top: 300px; width: 70px; height: 110px; margin-left: -10px; border-radius: 40%; background: radial-gradient(ellipse, rgba(255, 190, 100, 0.55), rgba(255, 190, 100, 0) 70%); pointer-events: none"></div>
+<button onClick="{{ toDoor }}" aria-label="კარის გაღება" style="position: absolute; left: 160px; top: 250px; width: 76px; height: 125px; border: 0; padding: 0; background: transparent; cursor: pointer"></button>
+</div>
+</div></sc-if>
+
+<sc-if value="{{showWs}}" hint-placeholder-val="{{false}}"><div style="position: absolute; inset: 0; overflow: hidden">
+<img src="/_blob/c9273172062d2e76a2059baf4aaee4f0" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<img src="/_blob/50989be9bb3f69fce9f0c54d91dcbc32" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: {{awakeOp}}; transition: opacity 2.2s ease">
+<div style="position: absolute; inset: 0; opacity: {{awakeOp}}; transition: opacity 2.2s ease; pointer-events: none"><div style="position: absolute; inset: 0; pointer-events: none">
+<span class="ambTw" style="left: 28px; top: 76px; animation-duration: 1.9s; animation-delay: -1.6s"></span>
+<span class="ambTw" style="left: 374px; top: 84px; animation-duration: 2.2s; animation-delay: -1.8s"></span>
+<span class="ambTw" style="left: 52px; top: 86px; animation-duration: 2.8s; animation-delay: -0.2s"></span>
+<span class="ambTw" style="left: 386px; top: 87px; animation-duration: 1.4s; animation-delay: -2.5s"></span>
+<span class="ambTw" style="left: 316px; top: 90px; animation-duration: 2.0s; animation-delay: -0.7s"></span>
+<span class="ambTw" style="left: 11px; top: 92px; animation-duration: 3.6s; animation-delay: -1.4s"></span>
+<span class="ambTw" style="left: 35px; top: 92px; animation-duration: 3.2s; animation-delay: -1.4s"></span>
+<span class="ambTw" style="left: 90px; top: 95px; animation-duration: 2.8s; animation-delay: -0.5s"></span>
+<span class="ambTw" style="left: 300px; top: 100px; animation-duration: 2.8s; animation-delay: -2.6s"></span>
+<span class="ambTw" style="left: 309px; top: 103px; animation-duration: 2.6s; animation-delay: -2.2s"></span>
+<span class="ambTw" style="left: 104px; top: 105px; animation-duration: 2.9s; animation-delay: -0.2s"></span>
+<span class="ambTw" style="left: 49px; top: 109px; animation-duration: 3.1s; animation-delay: -1.8s"></span>
+<span class="ambTw" style="left: 280px; top: 111px; animation-duration: 2.1s; animation-delay: -0.1s"></span>
+<span class="ambTw" style="left: 339px; top: 112px; animation-duration: 3.3s; animation-delay: -1.4s"></span>
+<span class="ambGlow" style="left: 133px; top: 8px; width: 128px; height: 128px; background: radial-gradient(circle, #ffd69099 0%, #ffd69000 70%); animation-delay: -2.2s"></span>
+</div></div>
+<div style="position: absolute; left: 152px; top: 128px; width: 88px; height: 140px; overflow: hidden; opacity: {{snowOp}}; transition: opacity 2s ease; pointer-events: none"><sc-for list="{{winSnow}}" as="ws" hint-placeholder-count="16"><span class="wflake" style="left: {{ws.l}}%; width: {{ws.s}}px; height: {{ws.s}}px; animation-duration: {{ws.d}}s; animation-delay: {{ws.dl}}s"></span></sc-for></div>
+<svg viewBox="0 0 390 844" width="390" height="844" style="position: absolute; inset: 0; pointer-events: none" aria-hidden="true"><g stroke="#3a2412" stroke-width="2"><path d="M0 696H390M0 704H390"></path></g><g fill="#2a1a10"><sc-for list="{{ties}}" as="ti" hint-placeholder-count="20"><rect x="{{ti}}" y="694" width="6" height="13" rx="1"></rect></sc-for></g><g stroke="#c9a24a" stroke-width="1.6"><path d="M0 697H390M0 703H390"></path></g></svg>
+<div class="{{horseAnim}}" style="position: absolute; left: 34px; top: 560px; width: 100px; height: 84px; transform-origin: 50% 100%"><img src="/_blob/8e4b3094c75531e8b3a10eb14dbbaf08" alt="" style="width: 100%; height: 100%"></div>
+<div class="{{nutAnim}}" style="position: absolute; left: 20px; top: 447px; width: 50px; height: 118px; transform-origin: 50% 100%"><img src="/_blob/40736d2e7b551bb3b111382235dd5ea1" alt="" style="width: 100%; height: 100%"></div>
+<div class="{{soldAnim}}" style="position: absolute; left: 80px; top: 475px; width: 33px; height: 90px; transform-origin: 50% 100%"><img src="{{soldSrc}}" alt="" style="position: absolute; left: 0; bottom: 0; height: 90px"></div>
+<div class="{{mboxAnim}}" style="position: absolute; left: 126px; top: 503px; width: 52px; height: 62px; transform-origin: 50% 100%"><img src="/_blob/05d62b12a69eecb291b5d1246c411bef" alt="" style="width: 100%; height: 100%"></div>
+<sc-if value="{{notesOn}}" hint-placeholder-val="{{false}}"><div style="position: absolute; left: 132px; top: 470px; width: 40px; height: 40px; pointer-events: none"><span class="note" style="left: 4px; animation-delay: 0s">♪</span><span class="note" style="left: 18px; animation-delay: .7s">♫</span><span class="note" style="left: 28px; animation-delay: 1.4s">♪</span></div></sc-if>
+<div style="position: absolute; left: 330px; top: 466px; width: 33px; height: 95px; overflow: hidden; pointer-events: {{minuPe}}"><img class="{{minuAnim}}" src="/_blob/2e8b27e010b945fda4bb7c0c79824015" alt="" style="position: absolute; left: 0; top: 0; width: 33px; height: 95px; transform: translateX({{minuX}}px); transition: transform .9s cubic-bezier(.3,1.3,.5,1)"><button onClick="{{ tapMinu }}" aria-label="მინუ" style="position: absolute; inset: 0; border: 0; padding: 0; background: transparent; cursor: pointer"></button></div>
+<sc-if value="{{jackClosed}}" hint-placeholder-val="{{true}}"><div class="{{jackAnim}}" style="position: absolute; left: 270px; top: 490px; width: 80px; height: 75px; transform-origin: 50% 100%"><img src="/_blob/c2aefbb4a71212502f18f860b257d51f" alt="" style="width: 100%; height: 100%"></div></sc-if>
+<sc-if value="{{jackOpen}}" hint-placeholder-val="{{false}}"><div class="{{jackAnim}}" style="position: absolute; left: 270px; top: 443px; width: 86px; height: 122px; transform-origin: 40% 100%"><img src="/_blob/edf44833a622281a0de4f881d55a6d38" alt="" style="width: 100%; height: 100%"></div></sc-if>
+<div class="gsway" style="position: absolute; left: 170px; top: 120px; width: 52px; height: 98px; transform-origin: 50% 0; pointer-events: none"><div style="position: absolute; left: 25px; top: 0; width: 1.5px; height: 30px; background: linear-gradient(#a8782a, #f3d38a)"></div><img src="/_blob/29ea15fb9baf9539dd64cd5195379ab4" alt="" style="position: absolute; left: 0; top: 28px; width: 52px; height: 69px; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.45))"></div>
+<div class="{{topAnim}}" style="position: absolute; left: 196px; top: 572px; width: 47px; height: 52px; transform-origin: 50% 90%"><img src="/_blob/438c06299c910ba71ae2c7ede5a5afbf" alt="" style="width: 100%; height: 100%"></div>
+<div class="{{trainAnim}}" style="position: absolute; left: 0; top: 654px; width: 160px; height: 47px; transform: translateX(-170px)"><img src="/_blob/a794027149e33894c4bdc36c16da79e3" alt="" style="width: 100%; height: 100%"></div>
+<sc-if value="{{sparkOn}}" hint-placeholder-val="{{false}}"><div style="position: absolute; inset: 0; pointer-events: none"><sc-for list="{{sparks}}" as="sp" hint-placeholder-count="24"><span class="spark" style="left: {{sp.x}}px; top: {{sp.y}}px; animation-delay: {{sp.d}}s; animation-duration: {{sp.du}}s"></span></sc-for></div></sc-if>
+<sc-if value="{{tagsOn}}" hint-placeholder-val="{{false}}"><sc-for list="{{tags}}" as="tg" hint-placeholder-count="4"><button onClick="{{tg.open}}" aria-label="{{tg.title}}" style="position: absolute; left: {{tg.x}}px; top: {{tg.y}}px; width: 34px; height: 34px; margin: -17px 0 0 -17px; border: 0; padding: 0; background: transparent; cursor: pointer"><span class="{{tg.cls}}" style="position: absolute; left: 9px; top: 9px; width: 16px; height: 16px; border-radius: 50%; background: {{tg.bg}}; box-shadow: 0 0 10px rgba(255, 210, 120, 0.9); display: flex; align-items: center; justify-content: center; font: 700 10px Georgia, serif; color: #3a1a08">{{tg.mark}}</span></button></sc-for></sc-if>
+</div></sc-if>
+
+<sc-if value="{{showKey}}" hint-placeholder-val="{{false}}"><div class="fadeIn" style="position: absolute; inset: 0; background: rgba(8, 4, 10, 0.55)">
+<div ref="{{ keyRef }}" style="position: absolute; left: 45px; top: 150px; width: 300px; height: 330px; touch-action: none; cursor: grab">
+<svg viewBox="0 0 300 330" width="300" height="330" style="position: absolute; inset: 0" aria-hidden="true">
+<defs><radialGradient id="plate" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#f6dc96"></stop><stop offset=".55" stop-color="#c99a45"></stop><stop offset="1" stop-color="#6a4a1a"></stop></radialGradient></defs>
+<circle cx="150" cy="250" r="64" fill="url(#plate)" stroke="#3a2410" stroke-width="2"></circle><circle cx="150" cy="250" r="52" fill="none" stroke="#7a5520" stroke-width="1.5"></circle>
+<g fill="#5a3a14"><circle cx="150" cy="200" r="3"></circle><circle cx="150" cy="300" r="3"></circle><circle cx="100" cy="250" r="3"></circle><circle cx="200" cy="250" r="3"></circle></g>
+<circle cx="150" cy="250" r="78" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="6"></circle>
+<circle cx="150" cy="250" r="78" fill="none" stroke="#ffe3a3" stroke-width="6" stroke-linecap="round" stroke-dasharray="{{keyDash}} 490" transform="rotate(-90 150 250)" style="filter: drop-shadow(0 0 6px rgba(255, 210, 120, 0.9))"></circle>
+</svg>
+<div style="position: absolute; left: 90px; top: 100px; width: 120px; height: 150px; perspective: 600px; pointer-events: none"><img src="/_blob/315d7722ec9cc8fe126eb47c792a8a15" alt="" style="position: absolute; left: 0; bottom: 0; width: 120px; height: 129px; transform: rotateY({{keyRot}}deg); transform-origin: 50% 100%; transition: {{keyTrans}}"></div>
+</div>
+<div style="position: absolute; left: 20px; right: 20px; top: 92px; text-align: center; font-family: 'Noto Serif Georgian', Georgia, serif; font-size: 18px; color: #f3d79a; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8)">{{keyHint}}</div>
+</div></sc-if>
+
+<sc-if value="{{showCar}}" hint-placeholder-val="{{false}}"><div style="position: absolute; inset: 0; background: rgba(10, 4, 8, 0.9); opacity: {{carBgOp}}; transition: opacity 1s ease; pointer-events: none"></div></sc-if>
+<sc-if value="{{carMounted}}" hint-placeholder-val="{{false}}"><canvas ref="{{ carRef }}" width="390" height="430" style="position: absolute; left: 0; top: 40px; width: 390px; height: 430px; transform: {{carT}}; transform-origin: 195px 355px; transition: transform 1.6s cubic-bezier(.6,0,.3,1); pointer-events: none"></canvas></sc-if>
+<sc-if value="{{showCarUI}}" hint-placeholder-val="{{false}}"><div class="fadeIn" style="position: absolute; left: 12px; right: 12px; bottom: 14px; padding: 14px; border-radius: 18px; background: rgba(30, 10, 16, 0.92); border: 1px solid rgba(226, 196, 138, 0.4); display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'Noto Serif Georgian', Georgia, serif; font-size: 18px; color: #f3d79a">შენი კარუსელი</span>
+<span style="font-size: 12px; color: #cfc0a8">აირჩიე 4 ფიგურა · არჩეულია {{figCount}}</span>
+<div style="display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none"><sc-for list="{{figs}}" as="fg" hint-placeholder-count="6"><button onClick="{{fg.pick}}" aria-pressed="{{fg.pressed}}" aria-label="{{fg.label}}" style="flex: none; width: 52px; height: 62px; border-radius: 10px; border: 2px solid {{fg.border}}; background: rgba(255, 255, 255, 0.06); padding: 2px; cursor: pointer"><img src="{{fg.src}}" alt="" style="width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%"></button></sc-for></div>
+<sc-for list="{{carRows}}" as="row" hint-placeholder-count="3"><div style="display: flex; align-items: center; gap: 6px"><span style="width: 62px; flex: none; font-size: 12px; color: #cfc0a8">{{row.label}}</span><div style="display: flex; flex-wrap: nowrap; gap: 6px; overflow-x: auto; scrollbar-width: none"><sc-for list="{{row.items}}" as="it" hint-placeholder-count="6"><button onClick="{{it.pick}}" aria-pressed="{{it.pressed}}" aria-label="{{it.label}}" style="flex: none; white-space: nowrap; min-width: 32px; height: 32px; padding: {{it.pad}}; border: 2px solid {{it.border}}; border-radius: 999px; background: {{it.bg}}; color: {{it.fg}}; font: 600 12px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">{{it.text}}</button></sc-for></div></div></sc-for>
+<button onClick="{{ startCar }}" style="min-height: 48px; border: 0; border-radius: 12px; background: #e2c48a; color: #2a1018; font: 600 15px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">კარუსელის გაშვება</button>
+</div></sc-if>
+
+<sc-if value="{{showGlass}}" hint-placeholder-val="{{false}}"><div class="fadeIn" style="position: absolute; inset: 0; overflow: hidden">
+<img src="/_blob/87760a4b3d10f99e0d4ca8bbf83cde86" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 52% 50%; transform: scale({{glassZ}}); transform-origin: 50% 45%; transition: transform 1.5s cubic-bezier(.6,0,.3,1)">
+<div style="position: absolute; inset: 0; transform: scale({{glassZ}}); transform-origin: 50% 45%; transition: transform 1.5s cubic-bezier(.6,0,.3,1); pointer-events: none"><div style="position: absolute; inset: 0; pointer-events: none">
+<div style="position: absolute; left: 70px; top: 10px; width: 250px; height: 300px; overflow: hidden; border-radius: 40% 40% 0 0 / 20% 20% 0 0">
+<span class="ambSnow" style="left: 54%; width: 1.7px; height: 1.7px; --h: 312px; animation-duration: 5.8s; animation-delay: -5.4s"></span>
+<span class="ambSnow" style="left: 7%; width: 2.6px; height: 2.6px; --h: 312px; animation-duration: 4.1s; animation-delay: -7.5s"></span>
+<span class="ambSnow" style="left: 23%; width: 1.8px; height: 1.8px; --h: 312px; animation-duration: 9.0s; animation-delay: -4.2s"></span>
+<span class="ambSnow" style="left: 48%; width: 3.0px; height: 3.0px; --h: 312px; animation-duration: 7.2s; animation-delay: -1.4s"></span>
+<span class="ambSnow" style="left: 87%; width: 2.6px; height: 2.6px; --h: 312px; animation-duration: 6.6s; animation-delay: -6.7s"></span>
+<span class="ambSnow" style="left: 6%; width: 2.7px; height: 2.7px; --h: 312px; animation-duration: 7.8s; animation-delay: -5.3s"></span>
+<span class="ambSnow" style="left: 3%; width: 1.9px; height: 1.9px; --h: 312px; animation-duration: 8.3s; animation-delay: -4.3s"></span>
+<span class="ambSnow" style="left: 88%; width: 2.8px; height: 2.8px; --h: 312px; animation-duration: 7.6s; animation-delay: -8.3s"></span>
+<span class="ambSnow" style="left: 80%; width: 2.1px; height: 2.1px; --h: 312px; animation-duration: 6.2s; animation-delay: -8.4s"></span>
+<span class="ambSnow" style="left: 10%; width: 3.1px; height: 3.1px; --h: 312px; animation-duration: 4.7s; animation-delay: -2.0s"></span>
+<span class="ambSnow" style="left: 44%; width: 3.3px; height: 3.3px; --h: 312px; animation-duration: 7.1s; animation-delay: -2.7s"></span>
+<span class="ambSnow" style="left: 39%; width: 2.3px; height: 2.3px; --h: 312px; animation-duration: 5.8s; animation-delay: -5.3s"></span>
+<span class="ambSnow" style="left: 90%; width: 2.5px; height: 2.5px; --h: 312px; animation-duration: 7.4s; animation-delay: -8.4s"></span>
+<span class="ambSnow" style="left: 99%; width: 3.1px; height: 3.1px; --h: 312px; animation-duration: 7.4s; animation-delay: -1.5s"></span>
+<span class="ambSnow" style="left: 96%; width: 3.1px; height: 3.1px; --h: 312px; animation-duration: 8.5s; animation-delay: -5.1s"></span>
+<span class="ambSnow" style="left: 21%; width: 2.8px; height: 2.8px; --h: 312px; animation-duration: 8.2s; animation-delay: -5.2s"></span>
+<span class="ambSnow" style="left: 6%; width: 1.8px; height: 1.8px; --h: 312px; animation-duration: 8.3s; animation-delay: -8.9s"></span>
+<span class="ambSnow" style="left: 80%; width: 1.4px; height: 1.4px; --h: 312px; animation-duration: 6.1s; animation-delay: -1.4s"></span>
+<span class="ambSnow" style="left: 77%; width: 1.8px; height: 1.8px; --h: 312px; animation-duration: 8.4s; animation-delay: -0.4s"></span>
+<span class="ambSnow" style="left: 4%; width: 2.6px; height: 2.6px; --h: 312px; animation-duration: 7.6s; animation-delay: -3.0s"></span>
+<span class="ambSnow" style="left: 98%; width: 3.1px; height: 3.1px; --h: 312px; animation-duration: 6.5s; animation-delay: -9.0s"></span>
+<span class="ambSnow" style="left: 8%; width: 1.9px; height: 1.9px; --h: 312px; animation-duration: 7.0s; animation-delay: -0.3s"></span>
+<span class="ambSnow" style="left: 41%; width: 1.6px; height: 1.6px; --h: 312px; animation-duration: 7.1s; animation-delay: -1.4s"></span>
+<span class="ambSnow" style="left: 87%; width: 1.3px; height: 1.3px; --h: 312px; animation-duration: 5.6s; animation-delay: -8.6s"></span>
+<span class="ambSnow" style="left: 38%; width: 3.2px; height: 3.2px; --h: 312px; animation-duration: 6.3s; animation-delay: -4.7s"></span>
+<span class="ambSnow" style="left: 60%; width: 2.6px; height: 2.6px; --h: 312px; animation-duration: 6.8s; animation-delay: -5.6s"></span>
+<span class="ambSnow" style="left: 51%; width: 3.3px; height: 3.3px; --h: 312px; animation-duration: 6.2s; animation-delay: -6.5s"></span>
+<span class="ambSnow" style="left: 30%; width: 1.7px; height: 1.7px; --h: 312px; animation-duration: 8.9s; animation-delay: -4.7s"></span>
+<span class="ambSnow" style="left: 1%; width: 2.4px; height: 2.4px; --h: 312px; animation-duration: 6.1s; animation-delay: -5.2s"></span>
+<span class="ambSnow" style="left: 62%; width: 1.2px; height: 1.2px; --h: 312px; animation-duration: 7.2s; animation-delay: -0.5s"></span>
+<span class="ambSnow" style="left: 47%; width: 2.6px; height: 2.6px; --h: 312px; animation-duration: 7.4s; animation-delay: -3.2s"></span>
+<span class="ambSnow" style="left: 74%; width: 2.8px; height: 2.8px; --h: 312px; animation-duration: 4.1s; animation-delay: -0.5s"></span>
+<span class="ambSnow" style="left: 96%; width: 2.7px; height: 2.7px; --h: 312px; animation-duration: 5.3s; animation-delay: -4.1s"></span>
+<span class="ambSnow" style="left: 32%; width: 2.5px; height: 2.5px; --h: 312px; animation-duration: 5.8s; animation-delay: -2.8s"></span>
+<span class="ambSnow" style="left: 60%; width: 2.0px; height: 2.0px; --h: 312px; animation-duration: 5.5s; animation-delay: -3.4s"></span>
+<span class="ambSnow" style="left: 3%; width: 2.9px; height: 2.9px; --h: 312px; animation-duration: 6.8s; animation-delay: -6.6s"></span>
+<span class="ambSnow" style="left: 22%; width: 1.9px; height: 1.9px; --h: 312px; animation-duration: 8.0s; animation-delay: -2.1s"></span>
+<span class="ambSnow" style="left: 44%; width: 1.6px; height: 1.6px; --h: 312px; animation-duration: 7.5s; animation-delay: -0.9s"></span>
+<span class="ambSnow" style="left: 33%; width: 1.9px; height: 1.9px; --h: 312px; animation-duration: 8.2s; animation-delay: -3.9s"></span>
+<span class="ambSnow" style="left: 17%; width: 3.1px; height: 3.1px; --h: 312px; animation-duration: 5.7s; animation-delay: -5.9s"></span>
+<span class="ambSnow" style="left: 45%; width: 3.1px; height: 3.1px; --h: 312px; animation-duration: 5.1s; animation-delay: -1.1s"></span>
+<span class="ambSnow" style="left: 19%; width: 2.4px; height: 2.4px; --h: 312px; animation-duration: 8.0s; animation-delay: -7.5s"></span>
+<span class="ambSnow" style="left: 28%; width: 1.6px; height: 1.6px; --h: 312px; animation-duration: 8.0s; animation-delay: -5.8s"></span>
+<span class="ambSnow" style="left: 35%; width: 3.0px; height: 3.0px; --h: 312px; animation-duration: 4.6s; animation-delay: -2.6s"></span>
+<span class="ambSnow" style="left: 27%; width: 2.9px; height: 2.9px; --h: 312px; animation-duration: 5.7s; animation-delay: -3.8s"></span>
+<span class="ambSnow" style="left: 41%; width: 2.1px; height: 2.1px; --h: 312px; animation-duration: 8.6s; animation-delay: -1.4s"></span>
+<span class="ambSnow" style="left: 94%; width: 1.2px; height: 1.2px; --h: 312px; animation-duration: 8.4s; animation-delay: -8.9s"></span>
+<span class="ambSnow" style="left: 95%; width: 2.2px; height: 2.2px; --h: 312px; animation-duration: 8.6s; animation-delay: -2.0s"></span>
+<span class="ambSnow" style="left: 84%; width: 2.8px; height: 2.8px; --h: 312px; animation-duration: 7.3s; animation-delay: -4.7s"></span>
+<span class="ambSnow" style="left: 34%; width: 1.8px; height: 1.8px; --h: 312px; animation-duration: 5.1s; animation-delay: -0.6s"></span>
+<span class="ambSnow" style="left: 29%; width: 2.5px; height: 2.5px; --h: 312px; animation-duration: 8.1s; animation-delay: -0.4s"></span>
+<span class="ambSnow" style="left: 69%; width: 3.2px; height: 3.2px; --h: 312px; animation-duration: 8.6s; animation-delay: -8.1s"></span>
+<span class="ambSnow" style="left: 58%; width: 3.2px; height: 3.2px; --h: 312px; animation-duration: 4.1s; animation-delay: -6.7s"></span>
+<span class="ambSnow" style="left: 30%; width: 1.6px; height: 1.6px; --h: 312px; animation-duration: 7.3s; animation-delay: -4.7s"></span>
+<span class="ambSnow" style="left: 94%; width: 2.1px; height: 2.1px; --h: 312px; animation-duration: 7.1s; animation-delay: -3.1s"></span>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<span class="ambGlow" style="left: 121px; top: 1px; width: 147px; height: 147px; background: radial-gradient(circle, #ffe9a899 0%, #ffe9a800 70%); animation-delay: -2.9s"></span>
+</div></div>
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(10,4,8,.85) 100%); pointer-events: none"></div>
+<button onClick="{{ toGlobe }}" aria-label="მინის ბურთის აღება" class="pulse" style="position: absolute; left: 150px; top: 330px; width: 90px; height: 90px; border-radius: 50%; border: 2px solid rgba(255, 227, 163, 0.9); background: radial-gradient(circle, rgba(255, 227, 163, 0.25), rgba(255, 227, 163, 0) 70%); cursor: pointer"></button>
+</div></sc-if>
+
+<sc-if value="{{showGlobe}}" hint-placeholder-val="{{false}}"><canvas ref="{{ globeRef }}" width="390" height="844" class="fadeIn" style="position: absolute; inset: 0; width: 390px; height: 844px; touch-action: none"></canvas></sc-if>
+<sc-if value="{{showGlobeTop}}" hint-placeholder-val="{{false}}"><div style="position: absolute; left: 16px; right: 16px; top: 84px; text-align: center; pointer-events: none"><span style="font-family: 'Noto Serif Georgian', Georgia, serif; font-size: 17px; line-height: 1.35; color: #f3d79a; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7)">{{globeHead}}</span></div></sc-if>
+<sc-if value="{{showGlobeUI}}" hint-placeholder-val="{{false}}"><div style="position: absolute; left: 12px; right: 12px; bottom: 14px; padding: 12px; border-radius: 18px; background: rgba(30, 10, 16, 0.9); border: 1px solid rgba(226, 196, 138, 0.4); display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; gap: 6px">
+<label style="flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; border-radius: 12px; background: {{photoBtnBg}}; color: {{photoBtnFg}}; font: 600 14px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer"><input type="file" accept="image/*" capture="environment" onChange="{{ onPhoto }}" style="display: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>{{photoBtn}}</label>
+<button onClick="{{ shake }}" style="flex: 1; min-height: 44px; border: 1px solid rgba(226, 196, 138, 0.6); border-radius: 12px; background: transparent; color: #f6efe2; font: 600 14px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">შენჯღრევა ❄</button>
+</div>
+<sc-if value="{{hasPhotoG}}" hint-placeholder-val="{{true}}"><sc-for list="{{gRows}}" as="row" hint-placeholder-count="4"><div style="display: flex; align-items: center; gap: 6px"><span style="width: 66px; flex: none; font-size: 12px; color: #cfc0a8">{{row.label}}</span><div style="display: flex; flex-wrap: nowrap; gap: 5px; overflow-x: auto; scrollbar-width: none"><sc-for list="{{row.items}}" as="it" hint-placeholder-count="5"><button onClick="{{it.pick}}" aria-pressed="{{it.pressed}}" style="flex: none; white-space: nowrap; min-height: 32px; padding: 0 10px; border: 0; border-radius: 999px; background: {{it.bg}}; color: {{it.fg}}; font: 600 12px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">{{it.label}}</button></sc-for></div></div></sc-for>
+<button onClick="{{ toGift }}" style="min-height: 46px; border: 0; border-radius: 12px; background: #e2c48a; color: #2a1018; font: 600 15px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">ჩემი თოვლის ბურთი მზადაა</button></sc-if>
+<sc-if value="{{showMotion}}" hint-placeholder-val="{{false}}"><button onClick="{{ motion }}" style="min-height: 30px; border: 0; background: transparent; color: #e2c48a; font: 400 12px 'Noto Sans Georgian', system-ui, sans-serif; text-decoration: underline; cursor: pointer">ტელეფონის შენჯღრევის ჩართვა</button></sc-if>
+</div></sc-if>
+
+<sc-if value="{{showGiftUI}}" hint-placeholder-val="{{false}}"><div class="cardIn" style="position: absolute; left: 12px; right: 12px; bottom: 14px; padding: 16px; border-radius: 18px; background: rgba(30, 10, 16, 0.92); border: 1px solid rgba(226, 196, 138, 0.45); display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 13px; color: #e2c48a">საჩუქარი სახელოსნოდან</span>
+<span style="font-family: 'Noto Serif Georgian', Georgia, serif; font-size: 19px; line-height: 1.35; color: #f3d79a">შენი თოვლის ბურთი მზადაა.</span><span style="font-size: 14px; line-height: 1.5; color: #ead9dd">შეინახე ტელეფონის ფონად ან ანიმაციურ მისალოცად და გაუგზავნე ვინმეს.</span>
+<div style="display: flex; gap: 6px"><button onClick="{{ saveWall }}" style="flex: 1; min-height: 46px; border: 1px solid rgba(226, 196, 138, 0.6); border-radius: 12px; background: transparent; color: #f6efe2; font: 400 14px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">ტელეფონის ფონად</button><button onClick="{{ saveGreet }}" style="flex: 1; min-height: 46px; border: 1px solid rgba(226, 196, 138, 0.6); border-radius: 12px; background: transparent; color: #f6efe2; font: 400 14px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">ანიმაციური მისალოცი</button></div>
+<button onClick="{{ toFlake }}" style="min-height: 48px; border: 0; border-radius: 12px; background: #e2c48a; color: #2a1018; font: 600 15px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">შემდეგ: შენი ფიფქი</button>
+</div></sc-if>
+
+<sc-if value="{{showFlake}}" hint-placeholder-val="{{false}}"><div class="fadeIn" style="position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 35%, #1d2a5a 0%, #0a0f26 75%)">
+<canvas ref="{{ flakeRef }}" width="390" height="600" style="position: absolute; left: 0; top: 40px; width: 390px; height: 600px; touch-action: none"></canvas>
+<div style="position: absolute; left: 20px; right: 20px; top: 22px; text-align: center; font-family: 'Noto Serif Georgian', Georgia, serif; font-size: 17px; line-height: 1.4; color: #f3d79a; pointer-events: none">{{flakeHead}}</div>
+<div style="position: absolute; left: 12px; right: 12px; bottom: 14px; display: flex; flex-direction: column; gap: 8px">
+<sc-if value="{{flakeCut}}" hint-placeholder-val="{{true}}"><div style="display: flex; gap: 6px"><button onClick="{{ flakeReset }}" style="min-height: 48px; padding: 0 16px; border: 1px solid rgba(226, 196, 138, 0.6); border-radius: 12px; background: transparent; color: #f6efe2; font: 400 14px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">თავიდან</button><button onClick="{{ unfold }}" style="flex: 1; min-height: 48px; border: 0; border-radius: 12px; background: #e2c48a; color: #2a1018; font: 600 15px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">ქაღალდის გაშლა</button></div></sc-if>
+<sc-if value="{{flakeDone}}" hint-placeholder-val="{{false}}"><div style="display: flex; gap: 6px"><button onClick="{{ saveFlake }}" style="flex: 1; min-height: 46px; border: 1px solid rgba(226, 196, 138, 0.6); border-radius: 12px; background: transparent; color: #f6efe2; font: 400 13px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">ფიფქის შენახვა</button><button onClick="{{ saveTemplate }}" style="flex: 1; min-height: 46px; border: 1px solid rgba(226, 196, 138, 0.6); border-radius: 12px; background: transparent; color: #f6efe2; font: 400 13px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">დასაბეჭდი შაბლონი</button><button onClick="{{ flakeReset }}" style="min-height: 46px; padding: 0 14px; border: 1px solid rgba(226, 196, 138, 0.6); border-radius: 12px; background: transparent; color: #f6efe2; font: 400 13px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">ახალი</button></div><button onClick="{{ toBox }}" style="min-height: 48px; border: 0; border-radius: 12px; background: #e2c48a; color: #2a1018; font: 600 15px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">პასპორტის გახსნა</button></sc-if>
+</div>
+</div></sc-if>
+
+<sc-if value="{{showNight}}" hint-placeholder-val="{{false}}"><div class="fadeIn" style="position: absolute; inset: 0; background: rgba(8, 4, 14, 0.75); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; padding: 20px">
+<span style="font-family: 'Noto Serif Georgian', Georgia, serif; font-size: 26px; color: #ffe3a3; text-shadow: 0 0 14px rgba(255, 190, 100, 0.9)">ღამე მშვიდობისა, {{name}}</span>
+<span style="font-size: 15px; color: #ead9dd">ხვალ კიდევ ერთი ოთახი გაიღება.</span>
+<a href="December.dc.html" style="margin-top: 16px; pointer-events: auto; min-width: 240px; min-height: 50px; display: flex; align-items: center; justify-content: center; border-radius: 14px; background: linear-gradient(180deg, #f6e2ab 0%, #e0bc72 45%, #bf9246 100%); border: 1px solid #f9ebc2; box-shadow: inset 0 1px 0 rgba(255,255,255,.65), inset 0 -2px 5px rgba(100,60,15,.35), 0 6px 16px rgba(0,0,0,.45); color: #2a1018; font: 600 15px 'Noto Sans Georgian', system-ui, sans-serif; text-decoration: none">სასტუმროში დაბრუნება</a>
+</div></sc-if>
+
+<sc-if value="{{showCard}}" hint-placeholder-val="{{true}}"><div class="cardIn" style="position: absolute; left: 14px; right: 14px; bottom: {{cardBottom}}; top: {{cardTop}}; box-sizing: border-box; padding: 16px 18px; border-radius: 18px; background: rgba(34, 10, 18, 0.9); border: 1px solid rgba(226, 196, 138, 0.45); box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5); display: flex; flex-direction: column; gap: 9px; color: #f6efe2">
+<sc-if value="{{hasKicker}}" hint-placeholder-val="{{false}}"><span style="font-size: 13px; color: #e2c48a">{{cardKicker}}</span></sc-if>
+<div style="display: flex; gap: 12px; align-items: flex-start"><sc-if value="{{hasCardImg}}" hint-placeholder-val="{{false}}"><img src="{{cardImg}}" alt="" style="flex: none; width: 64px; height: 74px; object-fit: contain"></sc-if><div style="display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Noto Serif Georgian', Georgia, serif; font-size: 19px; line-height: 1.35; color: #f3d79a">{{cardTitle}}</span><sc-if value="{{hasText}}" hint-placeholder-val="{{false}}"><span style="font-size: 14px; line-height: 1.55; color: #ead9dd">{{cardText}}</span></sc-if></div></div>
+<sc-if value="{{hasBtn2}}" hint-placeholder-val="{{false}}"><button onClick="{{ cardAct2 }}" style="min-height: 44px; border: 1px solid rgba(226, 196, 138, 0.6); border-radius: 12px; background: transparent; color: #f6efe2; font: 400 14px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">{{cardBtn2}}</button></sc-if>
+<sc-if value="{{hasBtn}}" hint-placeholder-val="{{true}}"><button onClick="{{ cardAct }}" style="min-height: 48px; border: 0; border-radius: 12px; background: #e2c48a; color: #2a1018; font: 600 15px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">{{cardBtn}}</button></sc-if>
+</div></sc-if>
+
+<sc-if value="{{boxOpen}}" hint-placeholder-val="{{false}}"><div class="fadeIn" style="position: absolute; inset: 0; background: rgba(8, 4, 14, 0.82); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 22px">
+<span style="font-family: 'Noto Serif Georgian', Georgia, serif; font-size: 21px; color: #f3d79a; text-align: center">სასტუმროს პასპორტი</span>
+<button onClick="{{ turnKey3 }}" aria-label="დღის ბეჭდის დარტყმა" style="width: 330px; border: 0; padding: 0; background: transparent; cursor: pointer">
+<svg viewBox="0 0 330 230" width="330" height="230" aria-hidden="true" style="overflow: visible">
+<defs><linearGradient id="ppg" x1="0" x2="1"><stop offset="0" stop-color="#f3e8cf"></stop><stop offset=".47" stop-color="#eee0c0"></stop><stop offset=".5" stop-color="#cdb98f"></stop><stop offset=".53" stop-color="#eee0c0"></stop><stop offset="1" stop-color="#f5ecd6"></stop></linearGradient>
+<pattern id="ppl" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 7L7 0" stroke="#bda57a" stroke-width=".35" opacity=".45"></path></pattern>
+<filter id="ppink" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="3"></feTurbulence><feDisplacementMap in="SourceGraphic" scale="1.8"></feDisplacementMap></filter></defs>
+<rect x="2" y="8" width="326" height="220" rx="12" fill="#5e1a2a" stroke="#e2c48a" stroke-width="1.5"></rect>
+<rect x="9" y="15" width="312" height="206" rx="6" fill="url(#ppg)"></rect><rect x="9" y="15" width="312" height="206" rx="6" fill="url(#ppl)"></rect>
+<rect x="15" y="21" width="300" height="194" rx="4" fill="none" stroke="#b89b62" stroke-width=".8" opacity=".7"></rect>
+<line x1="165" y1="18" x2="165" y2="218" stroke="#a98f60" stroke-width=".8" stroke-dasharray="2 3"></line>
+<text x="87" y="44" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-weight="600" font-size="12" fill="#6b4a22">The December Hotel</text>
+<text x="87" y="57" text-anchor="middle" font-family="'Noto Sans Georgian', system-ui, sans-serif" font-size="7.5" letter-spacing="1.2" fill="#8a6a3a">სტუმრის პასპორტი</text>
+<text x="243" y="44" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-weight="600" font-size="12" fill="#6b4a22">Visas · ბეჭდები</text>
+<text x="243" y="57" text-anchor="middle" font-family="'Noto Sans Georgian', system-ui, sans-serif" font-size="7.5" letter-spacing="1.2" fill="#8a6a3a">შვიდი საღამო · შვიდი ბეჭედი</text>
+<sc-for list="{{locks}}" as="lk" hint-placeholder-count="7"><g transform="translate({{lk.px}} {{lk.py}})">
+<circle r="21" fill="none" stroke="#a98f60" stroke-width="1" stroke-dasharray="2.5 3" opacity="{{lk.off}}"></circle>
+<text y="5" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#a98f60" opacity="{{lk.off}}">{{lk.n}}</text>
+<sc-if value="{{lk.cur}}" hint-placeholder-val="{{false}}"><circle r="25" fill="none" stroke="#c0392b" stroke-width="1.5" class="pulse"></circle></sc-if>
+<g opacity="{{lk.on}}"><g class="{{lk.anim}}" style="transform-box: fill-box; transform-origin: center"><g transform="rotate({{lk.rot}})" filter="url(#ppink)" style="mix-blend-mode: multiply">
+<circle r="22" fill="none" stroke="{{lk.ink}}" stroke-width="2.4"></circle><circle r="17.5" fill="none" stroke="{{lk.ink}}" stroke-width="1"></circle>
+<text y="-8" text-anchor="middle" font-family="Georgia, serif" font-size="4.3" letter-spacing=".3" fill="{{lk.ink}}">THE DECEMBER</text>
+<text y="9" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="17" fill="{{lk.ink}}">{{lk.n}}</text>
+<path d="M-15 1h5M10 1h5" stroke="{{lk.ink}}" stroke-width="1"></path><text y="17" text-anchor="middle" font-family="Georgia, serif" font-size="5.5" fill="{{lk.ink}}">✦ HOTEL ✦</text>
+</g></g></g>
+</g></sc-for>
+</svg>
+</button>
+<span style="font-size: 15px; line-height: 1.5; color: #ead9dd; text-align: center">{{boxText}}</span>
+<button onClick="{{ boxAct }}" style="min-width: 240px; min-height: 48px; border: 0; border-radius: 12px; background: #e2c48a; color: #2a1018; font: 600 15px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">{{boxBtn}}</button>
+</div></sc-if>
+
+<sc-if value="{{recOn}}" hint-placeholder-val="{{false}}"><div role="status" style="position: absolute; top: 14px; right: 14px; display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: rgba(10, 6, 14, 0.75); font: 600 13px 'Noto Sans Georgian', system-ui, sans-serif"><span class="pulse" style="width: 10px; height: 10px; border-radius: 50%; background: #ff4d5e"></span>ვიდეო იწერება…</div></sc-if>
+
+<sc-if value="{{hasOut}}" hint-placeholder-val="{{false}}"><div class="fadeIn" style="position: absolute; inset: 0; background: rgba(8, 4, 14, 0.9); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 20px">
+<sc-if value="{{outVideo}}" hint-placeholder-val="{{false}}"><video src="{{outUrl}}" autoplay loop playsinline controls style="width: 240px; max-height: 500px; border-radius: 12px; background: #000"></video></sc-if>
+<sc-if value="{{outImage}}" hint-placeholder-val="{{false}}"><img src="{{outUrl}}" alt="{{outAlt}}" style="max-width: 260px; max-height: 520px; border-radius: 8px; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.6)"></sc-if>
+<span style="font-size: 13px; color: #cfc0a8; text-align: center; line-height: 1.45">{{outHint}}</span>
+<div style="display: flex; gap: 8px; width: 100%"><button onClick="{{ share }}" style="flex: 1; min-height: 48px; border: 0; border-radius: 12px; background: #e2c48a; color: #2a1018; font: 600 15px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">შენახვა</button><button onClick="{{ closeOut }}" style="min-height: 48px; padding: 0 18px; border: 1px solid rgba(226, 196, 138, 0.6); border-radius: 12px; background: transparent; color: #f6efe2; font: 400 15px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">დახურვა</button></div>
+</div></sc-if>
+
+<sc-if value="{{toast}}" hint-placeholder-val="{{false}}"><div role="status" style="position: absolute; top: 60px; left: 50%; transform: translateX(-50%); white-space: nowrap; padding: 10px 16px; border-radius: 999px; background: rgba(31, 26, 20, 0.92); font: 400 13px 'Noto Sans Georgian', system-ui, sans-serif">{{toastText}}</div></sc-if>
+
+<a href="December.dc.html" aria-label="სასტუმროში დაბრუნება" style="position: absolute; top: 10px; left: 10px; z-index: 60; height: 34px; padding: 0 13px 0 10px; display: flex; align-items: center; gap: 5px; border-radius: 999px; border: 1px solid rgba(226, 196, 138, 0.55); background: rgba(16, 6, 10, 0.55); color: #f3d79a; font: 600 12px 'Noto Sans Georgian', system-ui, sans-serif; text-decoration: none; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px)">‹ სასტუმრო</a>
+<button onClick="{{ toggleTest }}" style="position: absolute; top: 12px; left: 12px; min-height: 32px; padding: 0 12px; border-radius: 999px; background: rgba(10, 8, 20, 0.7); border: 1px dashed rgba(255, 255, 255, 0.4); color: #f6efe2; font: 600 12px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">ტესტი</button>
+<sc-if value="{{testOpen}}" hint-placeholder-val="{{false}}"><div style="position: absolute; top: 50px; left: 12px; right: 12px; padding: 12px; border-radius: 14px; background: rgba(10, 8, 20, 0.94); display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{testSteps}}" as="t" hint-placeholder-count="8"><button onClick="{{t.pick}}" style="min-height: 32px; padding: 0 12px; border: 0; border-radius: 999px; background: #3a3350; color: #f6efe2; font: 600 12px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">{{t.label}}</button></sc-for></div></sc-if>
+</div>
+</template>
+<script>window.DC_PAGES={"December": "/hotel", "Order": "/create", "Day1": "/hotel/day1", "Day2": "/hotel/day2", "Day3": "/hotel/day3", "Day4": "/hotel/day4", "Day5": "/hotel/day5", "Day6": "/hotel/day6", "Day7": "/hotel/day7", "Day8": "/hotel/day8", "Day9": "/hotel/day9", "Day10": "/hotel/day10"};</script>
+<script src="/js/dc.js"></script>
+<script type="text/x-dc" id="dc-script" data-props='{"$preview":{"width":390,"height":844}}'>
+/*I18N-START*/
+(function () {
+  var ED = 'en'; try { var _o = JSON.parse(localStorage.getItem('tdh_order') || 'null'); ED = localStorage.getItem('tdh_ed') || (_o && _o.ready && _o.lang) || 'en'; } catch (e) {}
+  window.__ED = ED;
+  window.__setED = function (v) { try { localStorage.setItem('tdh_ed', v); } catch (e) {} window.__ED = v; if (window.__relang) window.__relang(v); var pb = document.getElementById('tdh-ed'); if (pb) pb.textContent = v === 'en' ? 'EN · ქართ' : 'ქართ · EN'; };
+  function onReady(f) { if (document.body) f(); else document.addEventListener('DOMContentLoaded', f); }
+  onReady(function () {
+    if (document.getElementById('tdh-ed')) return;
+    var b = document.createElement('button'); b.id = 'tdh-ed';
+    b.textContent = ED === 'en' ? 'EN · ქართ' : 'ქართ · EN';
+    b.setAttribute('style', 'position:fixed;top:12px;right:12px;z-index:2147483000;min-height:32px;padding:0 12px;border-radius:999px;background:rgba(10,8,20,.7);border:1px dashed rgba(226,196,138,.6);color:#f3d79a;font:600 12px system-ui,sans-serif;cursor:pointer');
+    b.onclick = function (e) { e.stopPropagation(); window.__setED(window.__ED === 'en' ? 'ka' : 'en'); };
+    document.body.appendChild(b);
+  });
+
+  /* ---------- UI kit ---------- */
+  var DAY = 3; window.__EV = DAY;
+  var CLEAN = false, MUTE = false; try { CLEAN = localStorage.getItem('tdh_clean') === '1'; MUTE = localStorage.getItem('tdh_mute') === '1'; } catch (e) {}
+  var oc = AudioNode.prototype.connect;
+  AudioNode.prototype.connect = function (t) {
+    if (t && typeof AudioDestinationNode !== 'undefined' && t instanceof AudioDestinationNode) {
+      var c = t.context; if (!c.__m) { c.__m = c.createGain(); oc.call(c.__m, t); c.__m.gain.value = MUTE ? 0 : 1; (window.__ctxs = window.__ctxs || []).push(c); }
+      var a = Array.prototype.slice.call(arguments); a[0] = c.__m; return oc.apply(this, a);
+    }
+    return oc.apply(this, arguments);
+  };
+  var op = HTMLMediaElement.prototype.play;
+  HTMLMediaElement.prototype.play = function () { if (MUTE) this.muted = true; return op.apply(this, arguments); };
+  function setMute(m) { MUTE = m; try { localStorage.setItem('tdh_mute', m ? '1' : '0'); } catch (e) {} (window.__ctxs || []).forEach(function (c) { try { c.__m.gain.setTargetAtTime(m ? 0 : 1, c.currentTime, 0.05); } catch (e) {} }); document.querySelectorAll('video,audio').forEach(function (v) { if (m) v.muted = true; else if (!v.hasAttribute('muted')) v.muted = false; }); }
+  var bellCtx = null;
+  function bell() {
+    if (MUTE) return; try {
+      bellCtx = bellCtx || new (window.AudioContext || window.webkitAudioContext)(); var c = bellCtx, t = c.currentTime + 0.01, out = c.createGain(); out.gain.value = 0.07; out.connect(c.destination);
+      [[1, 1], [2.76, 0.45], [5.4, 0.25], [8.93, 0.12]].forEach(function (p) { var o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.value = 1318 * p[0]; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(p[1], t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.1 / p[0] + 0.25); o.connect(g); g.connect(out); o.start(t); o.stop(t + 1.5); });
+    } catch (e) {}
+  }
+  if (navigator.vibrate) {} 
+  var CSS = ''
+  + '.cardIn{background:linear-gradient(180deg,rgba(44,12,22,.94),rgba(20,6,12,.96))!important;border:1px solid rgba(226,196,138,.62)!important;box-shadow:0 0 0 4px rgba(16,5,10,.55),0 0 0 5px rgba(226,196,138,.22),0 22px 48px rgba(0,0,0,.6)!important;border-radius:20px!important;padding:22px 20px 18px!important;text-align:center;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}'
+  + '.cardIn::before{content:"✦";position:absolute;top:-12px;left:50%;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:#1c070e;border:1px solid rgba(226,196,138,.7);color:#e9c983;font-size:11px;line-height:22px;text-align:center;box-shadow:0 0 12px rgba(255,200,120,.35)}'
+  + '.cardIn>span:first-child,.cardIn>sc-if:first-child>span,.cardIn span[style^="font-size: 13px; color: #e2c48a"]{font-family:"Noto Serif Georgian",Georgia,serif!important;font-size:12px!important;letter-spacing:.12em;color:#c9a462!important;text-transform:uppercase}'
+  + '.cardIn span[style*="font-size: 13px; color: #e2c48a"]::before,.cardIn span[style*="font-size: 13px; color: #e2c48a"]::after{content:"";display:inline-block;width:20px;height:1px;background:currentColor;opacity:.55;vertical-align:middle;margin:0 10px}'
+  + '.cardIn span[style*="font-size: 19px"],.cardIn span[style*="font-size: 18px"],.cardIn span[style*="font-size: 20px"]{font-size:20px!important;line-height:1.35!important;color:#f8e5b8!important;text-shadow:0 0 18px rgba(255,196,110,.22)}'
+  + '.cardIn span[style*="font-size: 14px"]{color:#e6d6cc!important;line-height:1.55!important}'
+  + 'button[style*="background: #e2c48a"],button[style*="background:#e2c48a"],a[style*="background: #e2c48a"]{background:linear-gradient(180deg,#f6e2ab 0%,#e0bc72 45%,#bf9246 100%)!important;color:#2a1018!important;border:1px solid #f9ebc2!important;border-radius:14px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -2px 5px rgba(100,60,15,.35),0 6px 16px rgba(0,0,0,.45),0 0 18px rgba(255,200,120,.18)!important;letter-spacing:.02em;min-height:50px!important;transition:transform .12s ease,filter .12s ease;text-shadow:0 1px 0 rgba(255,240,210,.5)}'
+  + 'button[style*="background: transparent"][style*="226, 196, 138"],button[style*="background: rgba(0, 0, 0, 0)"][style*="226, 196, 138"]{border:1px solid rgba(226,196,138,.6)!important;color:#f3d79a!important;border-radius:14px!important;background:rgba(20,6,12,.35)!important}'
+  + 'button:active{transform:scale(.97);filter:brightness(1.08)}button{-webkit-tap-highlight-color:transparent}'
+  + '#tdh-bar{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:2147482990;pointer-events:none;font:600 11px "Noto Serif Georgian",Georgia,serif;letter-spacing:.16em;color:rgba(243,215,154,.92);text-shadow:0 1px 6px rgba(0,0,0,.85);white-space:nowrap}'
+  + '#tdh-snd{position:fixed;top:10px;right:10px;z-index:2147483001;width:34px;height:34px;border-radius:50%;border:1px solid rgba(226,196,138,.55);background:rgba(16,6,10,.55);color:#f3d79a;font:14px system-ui;display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}'
+  + '#tdh-ed{right:52px!important;top:11px!important}'
+  + 'button[style*="dashed rgba(255, 255, 255, 0.4)"]{top:52px!important}'
+  + 'html.tdh-clean #tdh-ed,html.tdh-clean button[style*="dashed rgba(255, 255, 255, 0.4)"]{display:none!important}';
+  if (DAY) { try { var sn = JSON.parse(localStorage.getItem('tdh_seen') || '[]'); if (sn.indexOf(+DAY) < 0) { sn.push(+DAY); localStorage.setItem('tdh_seen', JSON.stringify(sn)); } } catch (e) {} }
+  function ui() {
+    if (document.getElementById('tdh-css')) return;
+    var st = document.createElement('style'); st.id = 'tdh-css'; st.textContent = CSS; document.head.appendChild(st);
+    if (CLEAN) document.documentElement.classList.add('tdh-clean');
+    if (DAY) { var bar = document.createElement('div'); bar.id = 'tdh-bar'; bar.textContent = (ED === 'en' ? 'EVENING ' : 'საღამო ') + DAY + ' / 7'; document.body.appendChild(bar);
+      var taps = 0, tt = 0; bar.style.pointerEvents = 'auto'; bar.addEventListener('click', function () { var n = Date.now(); taps = n - tt < 500 ? taps + 1 : 1; tt = n; if (taps >= 4) { taps = 0; CLEAN = !CLEAN; try { localStorage.setItem('tdh_clean', CLEAN ? '1' : '0'); } catch (e) {} document.documentElement.classList.toggle('tdh-clean', CLEAN); } }); }
+    var sb = document.createElement('button'); sb.id = 'tdh-snd'; sb.setAttribute('aria-label', 'sound'); var ic = function () { sb.textContent = MUTE ? '🔇' : '♪'; }; ic();
+    sb.onclick = function (e) { e.stopPropagation(); setMute(!MUTE); ic(); }; document.body.appendChild(sb);
+    document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.cardIn button'); if (b) { bell(); if (navigator.vibrate) try { navigator.vibrate(8); } catch (x) {} } }, true);
+  }
+  onReady(ui);
+  // ---- buyer order (prototype: saved by the order form in this browser; real site: loaded by the guest link) ----
+  var O = null; try { O = JSON.parse(localStorage.getItem('tdh_order') || 'null'); } catch (e) {}
+  if (O && !O.ready) O = null;
+  window.__O = O;
+  window.__media = function (ref) { return new Promise(function (res) { if (!ref || String(ref).indexOf('idb:') !== 0) return res(ref || null); try { var rq = indexedDB.open('tdh', 1); rq.onupgradeneeded = function () { rq.result.createObjectStore('m'); }; rq.onsuccess = function () { try { var g = rq.result.transaction('m', 'readonly').objectStore('m').get(String(ref).slice(4)); g.onsuccess = function () { res(g.result ? URL.createObjectURL(g.result) : null); }; g.onerror = function () { res(null); }; } catch (e) { res(null); } }; rq.onerror = function () { res(null); }; } catch (e) { res(null); } }); };
+  var GN = O && O.guest ? String(O.guest).trim() : '', FN = O && O.from ? String(O.from).trim() : '';
+  var GE = /[Ⴀ-ჿ]/, GL = 'Ⴀ-ჿ';
+  var SUF = '(ს|სთვის|სგან|მ|ზე|სა|სი|ო)?';
+  var RGN = new RegExp('(^|[^' + GL + '])ანა' + SUF + '(?![' + GL + '])', 'g'), RFN = new RegExp('(^|[^' + GL + '])ნინო' + SUF + '(?![' + GL + '])', 'g');
+  function pnKA(s) { if (typeof s !== 'string') return s; if (GN && s.indexOf('ანა') >= 0) s = s.replace(RGN, function (m, p, x) { return p + GN + (x || ''); }); if (FN && s.indexOf('ნინო') >= 0) s = s.replace(RFN, function (m, p, x) { return p + FN + (x || ''); }); return s; }
+  function pnEN(s) { if (typeof s !== 'string') return s; if (GN) s = s.replace(/\bAnn?a\b/g, GN); if (FN) s = s.replace(/\bNino\b/g, FN); return s; }
+  var LIVE = ED;
+  var D = {"ღამე მშვიდობისა,": "Good night,", "ხვალ კიდევ ერთი ოთახი გაიღება.": "Tomorrow another room will open.", "ვიდეო იწერება…": "Recording video…", "დახურვა": "Close", "დ": "T", "შენახვა": "Save", "ტესტი": "Test", "აბგ Abc": "Abc Abc", "სურათის შექმნა ვერ მოხერხდა": "Couldn't create the image", "ამ ბრაუზერში ვიდეოს ჩაწერა ვერ ხერხდება": "Video recording isn't supported in this browser", "ვიდეოს ჩაწერა ვერ დაიწყო": "Couldn't start recording", "ანა": "Anna", "ნინო": "Nino", "ოთახში შესვლა": "Enter the room", "ღამე მშვიდობისა": "Good night", "თავიდან": "Start over", "ფოტო": "Photo", "ტელეფონი": "Phone", "The December Hotel · დღე 3": "The December Hotel · Day 3", "კარის გაღება": "Open the door", "მინუ": "Minu", "შენი კარუსელი": "Your carousel", "აირჩიე 4 ფიგურა · არჩეულია": "Choose 4 figures · chosen", "კარუსელის გაშვება": "Start the carousel", "მინის ბურთის აღება": "Pick up the glass globe", "შენჯღრევა ❄": "Shake ❄", "ჩემი თოვლის ბურთი მზადაა": "My snow globe is ready", "ტელეფონის შენჯღრევის ჩართვა": "Turn on phone shaking", "საჩუქარი სახელოსნოდან": "A gift from the workshop", "შენი თოვლის ბურთი მზადაა.": "Your snow globe is ready.", "შეინახე ტელეფონის ფონად ან ანიმაციურ მისალოცად და გაუგზავნე ვინმეს.": "Save it as your phone wallpaper or as an animated greeting and send it to someone.", "ტელეფონის ფონად": "As wallpaper", "ანიმაციური მისალოცი": "Animated greeting", "შემდეგ: შენი ფიფქი": "Next: your snowflake", "ქაღალდის გაშლა": "Unfold the paper", "ფიფქის შენახვა": "Save the snowflake", "დასაბეჭდი შაბლონი": "Printable template", "ახალი": "New", "მინუ! სასტუმროს პატარა საიდუმლო მცხოვრები.": "Minu! The hotel's little secret resident.", "ცხენი": "Horse", "ირემი": "Deer", "გედი": "Swan", "მელია": "Fox", "კურდღელი": "Rabbit", "მარხილი": "Sleigh", "აირჩიე 4 ფიგურა": "Choose 4 figures", "ანას ფიფქი": "Anna's snowflake", "შენი ფიფქი. ზუსტად ასეთი არცერთი სხვა არ არსებობს.": "Your snowflake. There is no other exactly like it.", "შენი ფიფქი": "Your snowflake", "The December Hotel · სათამაშოების სახელოსნო": "The December Hotel · Toy Workshop", "1. კვადრატული ქაღალდი დიაგონალზე დაკეცე — მიიღებ სამკუთხედს.": "1. Fold a square sheet along the diagonal to make a triangle.", "2. სამკუთხედი შუაზე გადაკეცე.": "2. Fold the triangle in half.", "3. სამად დაკეცე: ერთი მხარე წინ, მეორე უკან.": "3. Fold it in thirds: one side forward, the other back.", "4. ზედა არათანაბარი ნაწილი მოჭერი.": "4. Trim off the uneven top.", "5. შაბლონი დაადე: ★ კუთხე = ქაღალდის ცენტრი.": "5. Lay the template on it: ★ corner = centre of the paper.", "6. ნაცრისფერი ადგილები ყველა ფენაში ერთად გამოჭერი და ფრთხილად გაშალე.": "6. Cut out the grey areas through all layers at once and unfold carefully.", "ასე გამოჩნდება გაშლის შემდეგ →": "This is how it will look unfolded →", "დაბეჭდე A4 ფორმატზე, 100% ზომით.": "Print on A4 at 100% scale.", "შაბლონის შექმნა ვერ მოხერხდა": "Couldn't create the template", "მაკნატუნა": "Nutcracker", "დაახლოებით 1870 წელს გერმანიაში, მადნის მთებში მდებარე ზეიფენში, ხელოსანმა ვილჰელმ ფიუხტნერმა მაკნატუნების დამზადება ხარატის დაზგაზე დაიწყო. მის სახელოსნოში მაკნატუნებს დღესაც ამზადებენ, უკვე ოჯახის მეექვსე თაობა.": "Around 1870 in Seiffen, in Germany's Ore Mountains, the craftsman Wilhelm Füchtner began making nutcrackers on a lathe. His workshop still makes them today, now in the sixth generation of the family.", "მუსიკალური ყუთი": "Music box", "1796 წელს ჟენეველმა საათების ოსტატმა ანტუან ფავრმა ზარები და ჩაქუჩები ფოლადის „სავარცხლით“ შეცვალა. ასე გაჩნდა მუსიკალური ყუთი. პირველები ჯიბის საათებსა და თამბაქოს კოლოფებში იმალებოდა.": "In 1796 the Geneva watchmaker Antoine Favre replaced bells and hammers with a steel \"comb\". That was the birth of the music box. The first ones were hidden inside pocket watches and snuff boxes.", "მინის სათამაშო": "Glass ornament", "რაჭველი გრიგოლ კობახიძე ამერიკაში George Coby-ის სახელით გახდა ცნობილი. მისი Coby Glass ჯერ ნაძვის ხის ნათურებს ამზადებდა, მერე კი ხელნაკეთ მინის სათამაშოებს, ზოგს ვაზის ფოთლითა და ყურძნით. მისი სლოგანი „Christmas is Coby“ ამერიკული შობის ნაწილად იქცა. (პირველი მინის სათამაშოები კი 1847 წლიდან გერმანიაში, ლაუშაში მზადდებოდა.)": "Grigol Kobakhidze from Racha, Georgia, became famous in America as George Coby. His company, Coby Glass, first made Christmas tree bulbs and then hand-made glass ornaments, some decorated with vine leaves and grapes. His slogan \"Christmas is Coby\" became part of American Christmas. (The very first glass ornaments were made in Lauscha, Germany, from 1847.)", "სათამაშო მატარებელი": "Toy train", "1891 წელს ლაიფციგის ბაზრობაზე გერმანულმა კომპანიამ „მერკლინმა“ საათის მექანიზმით მოძრავი მატარებელი რვიანის ფორმის ლიანდაგით წარადგინა. პირველად შეიძლებოდა რკინიგზის აწყობა ნაწილ-ნაწილ.": "In 1891, at the Leipzig fair, the German company Märklin presented a clockwork train on a figure-of-eight track. For the first time you could build a railway piece by piece.", "საღამო №3": "Evening No. 3", "ოთახი შენს დაბრუნებას ელოდება.": "Your room is waiting for you to come back.", "სასტუმროში რაღაც ხმაური ისმის…": "There's a noise somewhere in the hotel…", "სადღაც მუსიკალური ყუთი უკრავს, საათის მექანიზმი წიკწიკებს და… ვიღაც ჩუმად იცინის.": "Somewhere a music box is playing, a clockwork is ticking and… someone is quietly laughing.", "გაყევი ხმას": "Follow the sound", "კარის ქვეშ თბილი შუქი გამოდის.": "Warm light is coming from under a door.", "წიკწიკი სწორედ იქიდან ისმის.": "The ticking is coming from in there.", "დერეფანი ბნელია.": "The corridor is dark.", "თითი გაასრიალე ეკრანზე, ფარანი აანთე და ნაკვალევს გაჰყევი.": "Slide your finger across the screen to light the lantern and follow the footprints.", "საიდუმლო სათამაშოების სახელოსნო": "The Secret Toy Workshop", "აქ ყველაფერი გაჩერებულია.": "Everything here has stopped.", "კარუსელი, მუსიკალური ყუთი, მექანიკური სათამაშოები… თითქოს ვიღაცას ელოდებიან. მაგიდაზე ძველი გასაღები დევს.": "The carousel, the music box, the clockwork toys… as if they're waiting for someone. An old key lies on the table.", "მექანიზმის ამუშავება": "Start the mechanism", "გაიცანი მინუ": "Meet Minu", "ეს მინუ იყო, სასტუმროს პატარა საიდუმლო მცხოვრები.": "That was Minu, the hotel's little secret resident.", "ცნობისმოყვარე თაგვია, რომელსაც სიურპრიზები ყველაზე მეტად უყვარს. ყოველ საღამოს სადმე იმალება, ამიტომ კარგად დააკვირდი!": "A curious mouse who loves surprises more than anything. Every evening she hides somewhere, so look carefully!", "იცოდი?": "Did you know?", "კარგი": "OK", "ყოველ სათამაშოს თავისი ისტორია აქვს.": "Every toy has its own story.", "შეეხე ოქროსფერ ნიშნებს და გაიგე. (": "Tap the golden markers to find out. (", "ახლა კი მთავარი: სახელოსნოს შენი კარუსელი აკლია.": "And now the main thing: the workshop is missing your carousel.", "კარუსელის აწყობა": "Build the carousel", "შენმა კარუსელმა სახელოსნო გააცოცხლა!": "Your carousel has brought the workshop to life!", "მატარებელი დადის, სათამაშოები ცეკვავენ.": "The train is running, the toys are dancing.", "სახელოსნოში კიდევ ერთი კარია…": "There's one more door in the workshop…", "სახელოსნოს ბოლოს მინის ოთახი იმალებოდა.": "A glass room was hidden at the back of the workshop.", "თაროებზე სხვადასხვა ზომის ცარიელი მინის ბურთები დგას. იცი? მინის საშობაო სათამაშოები XIX საუკუნეში გერმანიის პატარა ქალაქ ლაუშაში, მინის ოსტატების სახელოსნოებში გაჩნდა.": "Empty glass globes of every size stand on the shelves. Did you know? Glass Christmas ornaments were born in the 19th century in the glassblowers' workshops of Lauscha, a small town in Germany.", "ერთი ბურთის აღება": "Take a globe", "ფერი 1": "Colour 1", "ფერი 2": "Colour 2", "თოვლი": "Snow", "ცოტა": "Light", "საშუალო": "Medium", "ქარბუქი": "Blizzard", "განათება": "Lighting", "თბილი": "Warm", "ცივი": "Cool", "შენი ფერი": "Your colour", "ჯადოსნური": "Magic", "მორთვა": "Decorations", "ნაძვის ხე": "Christmas tree", "სახლი": "House", "ფარანი": "Lantern", "ვარსკვლავი": "Star", "საჩუქარი": "Gift", "მუსიკა": "Music", "გამორთ.": "Off", "სახელოსნოს მელოდია": "Workshop melody", "კარუსელის ვალსი": "Carousel waltz", "მექანიზმი ამუშავდა!": "The mechanism has started!", "კიდევ… (": "More… (", "/2 ბრუნი)": "/2 turns)", "შენი თოვლის ბურთი მზადაა": "Your snow globe is ready", "შეანჯღრიე ტელეფონი ან ბურთს თითი გაუსვი": "Shake your phone or swipe the globe", "გადაიღე ხედი შენი ფანჯრიდან ან საყვარელი ნივთი": "Take a photo of the view from your window or a favourite thing", "სხვა ფოტო": "Another photo", "ფოტოს გადაღება": "Take a photo", "შენი ფიფქი! ზუსტად ასეთი არცერთი სხვა არ არსებობს.": "Your snowflake! There is no other exactly like it.", "ქაღალდი უკვე დაკეცილია. თითით „გამოჭერი“ ფორმები კიდეებიდან.": "The paper is already folded. \"Cut out\" shapes from the edges with your finger.", "ეს შენი ტელეფონის ფონად დააყენე.": "Set this as your phone wallpaper.", "მზადაა! შეინახე ან გაუგზავნე ვინმეს.": "Ready! Save it or send it to someone.", "დერეფანი": "Corridor", "სახელოსნო": "Workshop", "გასაღები": "Key", "ფაქტები": "Facts", "კარუსელი": "Carousel", "ვაუ": "Wow", "მინის ოთახი": "Glass room", "ბურთი": "Globe", "ბურთის შენახვა": "Save the globe", "ფიფქი": "Snowflake", "მისალოცი": "Greeting", "ვის": "To", "სახელი": "Name", "უკან": "Back", "სასტუმრო": "Hotel", "შესვლა": "Enter", "ოქრო": "Gold", "პატარა": "Small", "ოთახი": "Room", "საიდუმლო": "Secret", "შუქი": "Light", "მე": "Me", "აბგ": "Abc", "კარი": "Door", "ჩემი თოვლის ბურთი": "My snow globe", "სათამაშოების სახელოსნო": "The Toy Workshop", "მატარებელი": "Train", "მინის ბურთი": "Glass ball", "სასტუმროს პასპორტი": "The hotel passport", "დღის ბეჭდის დარტყმა": "Stamp today's visa", "შეეხე პასპორტს და დღის ბეჭედი დაარტყი.": "Tap the passport to stamp today's seal.", "ბეჭდის დარტყმა": "Stamp it", "პასპორტის გახსნა": "Open the passport", "პასპორტი": "Passport", "სტუმრის პასპორტი": "Guest passport", "Visas · ბეჭდები": "Visas · Stamps", "‹ სასტუმრო": "‹ Hotel", "სასტუმროში დაბრუნება": "Back to the hotel", "შეეხე გასაღებს და დაატრიალე": "Tap the key and turn it", "წერა": "Writing", "შვიდი საღამო · შვიდი ბეჭედი": "Seven evenings · seven stamps", "პასპორტში უკვე სამი ბეჭედია. კიდევ ოთხი საღამო გელოდება.": "Three stamps in your passport. Four more evenings are waiting for you.", "შენ": "You", "ახსნა": "Explanation", "გადაიღე": "Take it", "გადაღება": "Take photo", "ჩაწერა": "Record", "აქ ": "Here "};
+  var NAMES = { 'ანა': 'Anna', 'ნინო': 'Nino' };
+  var KEYS = Object.keys(D).sort(function (a, b) { return b.length - a.length; });
+  var esc = function (s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); };
+  var RX = {}; KEYS.forEach(function (k) { if (k.length < 6) RX[k] = new RegExp('(^|[^' + GL + '])' + esc(k) + '(?![' + GL + '])', 'g'); });
+  var cache = new Map();
+  function tr(s) {
+    if (typeof s !== 'string') return s; if (!GE.test(s)) return (GN || FN) ? pnEN(s) : s;
+    if (cache.has(s)) return cache.get(s);
+    var lead = s.match(/^\s*/)[0], trail = s.match(/\s*$/)[0], out = s.trim();
+    if (D[out] != null) out = D[out];
+    else {
+      for (var n in NAMES) { out = out.replace(new RegExp(esc(n) + 'სგან', 'g'), 'from ' + NAMES[n]); out = out.replace(new RegExp('(^|[^' + GL + '])' + esc(n) + '-?ს(?![' + GL + '])', 'g'), function (m, p) { return p + NAMES[n] + "'s"; }); }
+      for (var i = 0; i < KEYS.length && GE.test(out); i++) {
+        var k = KEYS[i]; if (out.indexOf(k) < 0) continue;
+        if (RX[k]) out = out.replace(RX[k], function (m, p) { return p + D[k]; }); else out = out.split(k).join(D[k]);
+      }
+    }
+    out = pnEN(lead + out + trail); cache.set(s, out); return out;
+  }
+  function fix(s) { return LIVE === 'en' ? tr(s) : pnKA(s); }
+  window.__fix = fix; window.__tr = function (s) { return LIVE === 'en' ? tr(s) : s; };
+  var P = CanvasRenderingContext2D.prototype;
+  ['fillText', 'strokeText', 'measureText'].forEach(function (f) { var o = P[f]; P[f] = function (t) { var a = Array.prototype.slice.call(arguments); a[0] = fix(t); return o.apply(this, a); }; });
+  if (navigator.share) { var sh = navigator.share.bind(navigator); navigator.share = function (d) { d = Object.assign({}, d || {}); if (d.title) d.title = fix(d.title); if (d.text) d.text = fix(d.text); return sh(d); }; }
+  var ATTRS = ['placeholder', 'aria-label', 'title', 'alt'];
+  var ORIG = new WeakMap(), AORIG = new WeakMap();
+  var NEED = function (v) { return GE.test(v) || ((GN || FN) && /Ann?a|Nino/.test(v)); };
+  function walk() {
+    var root = document.body; if (!root) return;
+    var tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n;
+    while ((n = tw.nextNode())) {
+      var p = n.parentNode; if (p && /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.tagName)) continue;
+      var v = n.nodeValue, rec = ORIG.get(n);
+      if (rec && v === rec.t) { var want = LIVE === 'en' ? tr(rec.o) : pnKA(rec.o); if (want !== v) { rec.t = want; n.nodeValue = want; } continue; }
+      if (!NEED(v)) continue;
+      var t = fix(v); if (t !== v) { ORIG.set(n, { o: v, t: t }); n.nodeValue = t; }
+    }
+    root.querySelectorAll('[placeholder],[aria-label],[title],[alt]').forEach(function (el) {
+      var m = AORIG.get(el); if (!m) { m = {}; AORIG.set(el, m); }
+      ATTRS.forEach(function (a) { var v = el.getAttribute(a); if (!v) return; var r = m[a]; if (r && v === r.t) { var w = LIVE === 'en' ? tr(r.o) : pnKA(r.o); if (w !== v) { r.t = w; el.setAttribute(a, w); } return; } if (!NEED(v)) return; var t = fix(v); if (t !== v) { m[a] = { o: v, t: t }; el.setAttribute(a, t); } });
+    });
+    if (!document.__tdhTitle) document.__tdhTitle = document.title;
+    document.title = fix(document.__tdhTitle);
+  }
+  var q = false; function sched() { if (q) return; q = true; requestAnimationFrame(function () { q = false; walk(); }); }
+  window.__relang = function (v) { LIVE = v; var bar = document.getElementById('tdh-bar'); if (bar && DAY) bar.textContent = (v === 'en' ? 'EVENING ' : 'საღამო ') + DAY + ' / 7'; document.documentElement.setAttribute('lang', v === 'en' ? 'en' : 'ka'); walk(); try { window.dispatchEvent(new CustomEvent('tdh-lang', { detail: v })); } catch (e) {} };
+  onReady(function () { document.documentElement.setAttribute('lang', LIVE === 'en' ? 'en' : 'ka'); walk(); new MutationObserver(sched).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTRS }); });
+})();
+/*I18N-END*/
+const TRK3 = { workshop: '39009cec0478b73c67037236034274fa', carousel: '55b876258839b309ef631c597f3e9fdb' };
+class Component extends DCLogic {
+  gAudio() { try { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; const ac = this._ac || (this._ac = new AC()); if (ac.resume) ac.resume(); return ac; } catch (e) { return null; } }
+  gMaster(ac) {
+    if (!this._master || this._masterAc !== ac) { this._master = ac.createGain(); this._master.connect(ac.destination); this._masterAc = ac; this._mConnected = false; }
+    if (this._recDest && !this._mConnected) { try { this._master.connect(this._recDest); this._mConnected = true; } catch (e) {} }
+    return this._master;
+  }
+  melodies() {
+    return {
+      jingle: { bpm: 200, n: [[64, 1], [64, 1], [64, 2], [64, 1], [64, 1], [64, 2], [64, 1], [67, 1], [60, 1.5], [62, 0.5], [64, 4], [65, 1], [65, 1], [65, 1.5], [65, 0.5], [65, 1], [64, 1], [64, 1], [64, 0.5], [64, 0.5], [64, 1], [62, 1], [62, 1], [64, 1], [62, 2], [67, 2]] },
+      silent: { bpm: 140, n: [[67, 1.5], [69, 0.5], [67, 1], [64, 3], [67, 1.5], [69, 0.5], [67, 1], [64, 3], [74, 2], [74, 1], [71, 3], [72, 2], [72, 1], [67, 3], [69, 2], [69, 1], [72, 1.5], [71, 0.5], [69, 1], [67, 1.5], [69, 0.5], [67, 1], [64, 3]] },
+      wish: { bpm: 170, n: [[62, 1], [67, 1], [67, 0.5], [69, 0.5], [67, 0.5], [66, 0.5], [64, 1], [64, 1], [64, 1], [69, 1], [69, 0.5], [71, 0.5], [69, 0.5], [67, 0.5], [66, 1], [62, 1], [62, 1], [71, 1], [71, 0.5], [72, 0.5], [71, 0.5], [69, 0.5], [67, 1], [64, 1], [62, 0.5], [62, 0.5], [64, 1], [69, 1], [66, 1], [67, 2]] },
+      bells: { bpm: 180, n: [[70, 1], [69, 0.5], [70, 0.5], [67, 1], [70, 1], [69, 0.5], [70, 0.5], [67, 1], [70, 1], [69, 0.5], [70, 0.5], [67, 1], [70, 1], [69, 0.5], [70, 0.5], [67, 1], [74, 1], [72, 0.5], [74, 0.5], [70, 1], [74, 1], [72, 0.5], [74, 0.5], [70, 1]] }
+    };
+  }
+  trackBuf(id, ac) { this._tbufs = this._tbufs || {}; if (!this._tbufs[id]) { this._tbufs[id] = fetch('/_blob/' + id).then((r) => r.arrayBuffer()).then((ab) => new Promise((res, rej) => ac.decodeAudioData(ab, res, rej))); this._tbufs[id].catch(() => { delete this._tbufs[id]; }); } return this._tbufs[id]; }
+  playMelody(key) {
+    if (TRK3[key] && this._melKey === key && this._melBus) return;
+    this.stopMelody(); if (!key || key === 'none') return;
+    const ac = this.gAudio(); if (!ac) return; const out = this.gMaster(ac);
+    if (TRK3[key]) {
+      const bus = ac.createGain(), vol = key === 'workshop' ? 0.42 : 0.62; bus.gain.setValueAtTime(0.0001, ac.currentTime); bus.gain.exponentialRampToValueAtTime(vol, ac.currentTime + 1.2); bus.connect(out); this._melBus = bus; this._melKey = key;
+      this.trackBuf(TRK3[key], ac).then((b) => { if (this._melBus !== bus) return; const src = ac.createBufferSource(); src.buffer = b; src.loop = true; src.loopStart = 0.05; src.loopEnd = b.duration - 0.03; src.connect(bus); src.start(ac.currentTime + 0.02, 0.05); bus._src = src; }).catch(() => {});
+      return;
+    }
+    const m = this.melodies()[key]; if (!m) return; const beat = 60 / m.bpm; let t = ac.currentTime + 0.08;
+    const bus = ac.createGain(); bus.gain.value = 0.5; bus.connect(out); this._melBus = bus;
+    const note = (midi, at) => { const f = 440 * Math.pow(2, (midi - 69) / 12) * 2; [[1, 0.5, 'sine'], [2.01, 0.18, 'sine'], [3, 0.07, 'triangle'], [5.04, 0.03, 'sine']].forEach((h) => { const o = ac.createOscillator(), v = ac.createGain(); o.type = h[2]; o.frequency.value = f * h[0]; v.gain.setValueAtTime(0.0001, at); v.gain.exponentialRampToValueAtTime(0.16 * h[1], at + 0.004); v.gain.exponentialRampToValueAtTime(0.0001, at + 1.6 / h[0] + 0.2); o.connect(v); v.connect(bus); o.start(at); o.stop(at + 2); }); };
+    const loopLen = m.n.reduce((a, x) => a + x[1], 0) * beat + 1.2;
+    const sched = (start) => { let tt = start; m.n.forEach((x) => { note(x[0], tt); tt += x[1] * beat; }); };
+    sched(t); this._melTimer = setInterval(() => { t += loopLen; if (t - ac.currentTime < 3) sched(t); }, 1000);
+    this._melKey = key;
+  }
+  stopMelody() { clearInterval(this._melTimer); this._melTimer = null; try { if (this._melBus) { const b = this._melBus; b.gain.setTargetAtTime(0.0001, b.context.currentTime, 0.08); setTimeout(() => { try { b._src && b._src.stop(); } catch (e) {} try { b.disconnect(); } catch (e) {} }, 400); } } catch (e) {} this._melBus = null; this._melKey = null; }
+  gSfx(kind) {
+    try { const ac = this.gAudio(); if (!ac) return; const out = this.gMaster(ac), now = ac.currentTime;
+      const noise = (t, d, g, fq, type) => { const len = Math.floor(ac.sampleRate * d), b = ac.createBuffer(1, len, ac.sampleRate), ch = b.getChannelData(0); for (let i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2); const src = ac.createBufferSource(); src.buffer = b; const f = ac.createBiquadFilter(); f.type = type || 'bandpass'; f.frequency.value = fq; const v = ac.createGain(); v.gain.value = g; src.connect(f); f.connect(v); v.connect(out); src.start(now + t); };
+      if (kind === 'slosh') { noise(0, 0.5, 0.35, 500, 'lowpass'); noise(0.12, 0.4, 0.15, 1400); }
+      if (kind === 'tink') { const o = ac.createOscillator(), v = ac.createGain(); o.frequency.value = 2900; v.gain.setValueAtTime(0.0001, now); v.gain.exponentialRampToValueAtTime(0.08, now + 0.004); v.gain.exponentialRampToValueAtTime(0.0001, now + 0.9); o.connect(v); v.connect(out); o.start(now); o.stop(now + 1); }
+    } catch (e) {}
+  }
+  globeInit(el) {
+    if (!el) { this._gOut = null; cancelAnimationFrame(this._gRaf); this._gRaf = null; return; }
+    if (el === this._gOut) return;
+    this._gOut = el; const dpr = Math.min(3, Math.max(2, window.devicePixelRatio || 2)); this._gDpr = dpr;
+    el.width = 390 * dpr; el.height = 844 * dpr; this._gx = el.getContext('2d');
+    const S = 640; this._sc = document.createElement('canvas'); this._sc.width = this._sc.height = S; this._sx = this._sc.getContext('2d');
+    this._GUI = { cx: 195, cy: 268, R: 130 }; this._GC = { cx: 195, cy: 392, R: 150 }; this._G = this._GUI;
+    this.glInit();
+    this.gSnow(this._snowN || 170);
+    this._gE = 0.9; this._gTilt = [0, 0]; this._gTiltT = [0, 0];
+    const bg = new Image(); bg.onload = () => { this._gBgImg = bg; this.gBuildBg(); }; bg.src = this._gBgSrc || '/_blob/eb4fc1ba954617ab1d323659e08a43b8';
+    this.gSetPhoto(this._gPhotoSrc || '/_blob/50989be9bb3f69fce9f0c54d91dcbc32');
+    this.gLoadDecor();
+    this.gBindInput(el);
+    this._gLast = performance.now(); cancelAnimationFrame(this._gRaf);
+    const loop = (now) => { this.gTick(now); this._gRaf = requestAnimationFrame(loop); }; this._gRaf = requestAnimationFrame(loop);
+  }
+  gStop() { cancelAnimationFrame(this._gRaf); this._gRaf = null; this.stopMelody(); }
+  gSetPhoto(src) { this._gPhotoSrc = src; const im = new Image(); im.onload = () => { this._gPhoto = im; this._gE = Math.max(this._gE || 0, 0.9); this.gSfx('slosh'); }; im.src = src; }
+  gSnow(n) {
+    this._snowN = n; let sd = 3; const r = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647; };
+    this._gP = Array.from({ length: n }, (_, i) => { const a = r() * 6.283, rr = Math.sqrt(r()) * 0.85; return { x: Math.cos(a) * rr, y: Math.sin(a) * rr, z: r() * 2 - 1, vx: 0, vy: 0, s: 0.0035 + r() * 0.0065, ph: r() * 6.28, lazy: i % 9 === 0, set: false, rot: r() * 6 }; });
+    const GC = ['#ffe29a', '#fff6d8', '#f6c35c', '#ffd1dc'];
+    this._gG = Array.from({ length: 70 }, () => { const a = r() * 6.283, rr = Math.sqrt(r()) * 0.8; return { x: Math.cos(a) * rr, y: Math.sin(a) * rr, vx: 0, vy: 0, ph: r() * 6.28, sp: 3 + r() * 5, sz: 0.006 + r() * 0.008, c: GC[Math.floor(r() * 4)], set: false }; });
+  }
+  gMound(x) { return 0.5 + 0.05 * Math.sin(3.1 * x + 1.2) + 0.03 * Math.sin(7.3 * x + 0.4) + 0.12 * x * x; }
+  gBindInput(el) {
+    if (el._gin) return; el._gin = true;
+    let last = null;
+    const inGlobe = (e) => { const r = el.getBoundingClientRect(), px = (e.clientX - r.left) * 390 / r.width, py = (e.clientY - r.top) * 844 / r.height, G = this._G; return { px, py, d: Math.hypot(px - G.cx, py - G.cy) / G.R }; };
+    el.addEventListener('pointerdown', (e) => { const q = inGlobe(e); if (q.d > 1.15) return; last = { x: q.px, y: q.py, t: performance.now() }; try { el.setPointerCapture(e.pointerId); } catch (er) {} });
+    el.addEventListener('pointermove', (e) => {
+      const q = inGlobe(e), G = this._G;
+      if (q.d < 1.3) this._gTiltT = [Math.max(-1, Math.min(1, (q.px - G.cx) / G.R)), Math.max(-1, Math.min(1, (q.py - G.cy) / G.R))];
+      if (!last) return; const now = performance.now(), dtm = Math.max(8, now - last.t), sp = Math.hypot(q.px - last.x, q.py - last.y) / dtm;
+      if (sp > 0.25) { this.gShake(Math.min(0.35, sp * 0.12)); this._gKick = [(q.px - last.x) / dtm * 0.6, (q.py - last.y) / dtm * 0.6]; }
+      last = { x: q.px, y: q.py, t: now };
+    });
+    const up = () => { last = null; }; el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up); el.addEventListener('pointerleave', () => { this._gTiltT = [0, 0]; });
+  }
+  enableMotion() {
+    const attach = () => {
+      if (this._motionOn) return; this._motionOn = true;
+      let prev = null;
+      this._onMotion = (e) => { const a = e.accelerationIncludingGravity || e.acceleration; if (!a) return; const v = [a.x || 0, a.y || 0, a.z || 0]; if (prev) { const d = Math.hypot(v[0] - prev[0], v[1] - prev[1], v[2] - prev[2]); if (d > 9) { this.gShake(Math.min(0.5, (d - 9) * 0.04)); this._gKick = [-(v[0] - prev[0]) * 0.05, (v[1] - prev[1]) * 0.05]; } } prev = v; };
+      this._onOrient = (e) => { if (e.gamma == null) return; this._gTiltT = [Math.max(-1, Math.min(1, e.gamma / 35)), Math.max(-1, Math.min(1, ((e.beta || 45) - 45) / 35))]; };
+      window.addEventListener('devicemotion', this._onMotion); window.addEventListener('deviceorientation', this._onOrient);
+    };
+    try {
+      if (window.DeviceMotionEvent && typeof DeviceMotionEvent.requestPermission === 'function') {
+        DeviceMotionEvent.requestPermission().then((r) => { if (r === 'granted') { attach(); try { if (window.DeviceOrientationEvent && DeviceOrientationEvent.requestPermission) DeviceOrientationEvent.requestPermission(); } catch (e) {} } }).catch(() => {});
+      } else attach();
+    } catch (e) {}
+  }
+  gShake(p) { this._gE = Math.min(1.2, (this._gE || 0) + p); this._gWob = Math.min(1, (this._gWob || 0) + p * 1.5); if (p > 0.2 && (!this._lastSlosh || performance.now() - this._lastSlosh > 500)) { this._lastSlosh = performance.now(); this.gSfx('slosh'); } if (p > 0.25 && (!this._gBurstT || performance.now() - this._gBurstT > 900)) this._gBurstT = performance.now(); for (const q of this._gG || []) if (q.set && Math.random() < p * 3) { q.set = false; q.vy = -0.4 - Math.random() * 0.6; q.vx = (Math.random() - 0.5) * 1; } for (const q of this._gP || []) if (q.set && Math.random() < p * 2.5) { q.set = false; q.vy = -0.3 - Math.random() * 0.6; q.vx = (Math.random() - 0.5) * 0.8; } }
+  gBuildBg() {
+    const dpr = this._gDpr, c = document.createElement('canvas'); c.width = 390 * dpr; c.height = 844 * dpr; const x = c.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const im = this._gBgImg;
+    if (im) { x.filter = 'blur(10px) brightness(.55) saturate(1.1)'; const sc = Math.max(390 / im.width, 844 / im.height) * 1.1; x.drawImage(im, (390 - im.width * sc) / 2, (844 - im.height * sc) / 2, im.width * sc, im.height * sc); x.filter = 'none'; }
+    else { x.fillStyle = '#2a1018'; x.fillRect(0, 0, 390, 844); }
+    const v = x.createRadialGradient(195, 380, 120, 195, 420, 560); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(10,3,6,.75)'); x.fillStyle = v; x.fillRect(0, 0, 390, 844);
+    this._gBg = c;
+    if (this._gl && im) { const e = document.createElement('canvas'); e.width = e.height = 256; const ex = e.getContext('2d'); ex.filter = 'blur(6px) brightness(1.25)'; const sc = Math.max(256 / im.width, 256 / im.height); ex.drawImage(im, (256 - im.width * sc) / 2, (256 - im.height * sc) / 2, im.width * sc, im.height * sc); this.glTex(this._gl.env, e); }
+  }
+  glInit() {
+    const dpr = this._gDpr, size = Math.round(150 * 2 * dpr);
+    const c = document.createElement('canvas'); c.width = c.height = size; this._glc = c;
+    const gl = c.getContext('webgl', { premultipliedAlpha: false, preserveDrawingBuffer: true, antialias: true }); if (!gl) { this._gl = null; return; }
+    const vs = 'attribute vec2 a;varying vec2 v;void main(){v=a;gl_Position=vec4(a,0.,1.);}';
+    const fs = [
+      'precision highp float;varying vec2 v;uniform sampler2D uS;uniform sampler2D uE;uniform vec2 uT;uniform float uTime;uniform vec3 uTint;',
+      'void main(){vec2 p=vec2(v.x,-v.y);float r2=dot(p,p);if(r2>1.0){gl_FragColor=vec4(0.);return;}',
+      'float r=sqrt(r2);float z=sqrt(1.0-r2);vec3 n=normalize(vec3(p.x+uT.x*0.06,p.y-uT.y*0.06,z));vec3 I=vec3(0.,0.,-1.);',
+      'vec3 t=refract(I,n,1.0/1.33);float s=(-0.02-z)/t.z;vec2 q=(p+t.xy*s)*1.04;',
+      'float ca=0.012*r2;vec3 col;col.r=texture2D(uS,(q*(1.0+ca))*0.5+0.5).r;col.g=texture2D(uS,q*0.5+0.5).g;col.b=texture2D(uS,(q*(1.0-ca))*0.5+0.5).b;',
+      'col*=mix(1.0,0.72,smoothstep(0.78,1.0,r));',
+      'float F=0.03+0.97*pow(1.0-z,4.0);vec3 R=reflect(I,n);vec3 env=texture2D(uE,vec2(R.x*0.5+0.5,0.5+R.y*0.5)).rgb;',
+      'col=mix(col,env,clamp(F*0.75,0.,0.85));',
+      'vec3 L1=normalize(vec3(-0.72,-0.78,0.42));vec3 H1=normalize(L1+vec3(0.,0.,1.));float d1=max(dot(n,H1),0.);',
+      'col+=vec3(1.0,0.97,0.9)*(pow(d1,300.0)*1.2+pow(d1,30.0)*0.1);vec2 wp=p-vec2(-0.5,-0.52);float wnd=smoothstep(0.16,0.1,abs(wp.x+wp.y*0.35))*smoothstep(0.28,0.18,abs(wp.y-wp.x*0.35))*smoothstep(0.7,0.86,r);col+=vec3(1.0,0.97,0.92)*wnd*0.28;',
+      'vec2 wq=(p-vec2(-0.46,0.5))*vec2(1.0,1.6);float win=smoothstep(0.3,0.0,length(wq))*smoothstep(0.62,0.9,r+0.25)*0.0;',
+      'float arc=smoothstep(0.03,0.0,abs(r-0.9))*smoothstep(0.15,0.75,(-p.x-p.y)*0.7)*0.55;col+=vec3(1.0,0.96,0.88)*arc;',
+      'float arc2=smoothstep(0.05,0.0,abs(r-0.93))*smoothstep(0.2,0.8,(p.x+p.y)*0.6)*0.25;col+=uTint*arc2;',
+      'float ang=atan(p.y,p.x);vec3 iri=0.5+0.5*cos(6.283*(ang*0.32+uTime*0.05+vec3(0.,0.33,0.67)));col+=iri*smoothstep(0.92,0.97,r)*(1.0-smoothstep(0.975,0.995,r))*0.12;',
+      'float L2=pow(max(dot(n,normalize(vec3(0.62,0.55,0.55))),0.),70.0)*0.3;col+=uTint*L2;',
+      'col+=vec3(1.0,0.95,0.85)*smoothstep(0.965,1.0,r)*0.35;',
+      'float a=1.0-smoothstep(0.988,1.0,r);gl_FragColor=vec4(col,a);}'
+    ].join('');
+    const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { this._glErr = gl.getShaderInfoLog(s); } return s; };
+    const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { this._glErr = (this._glErr || '') + gl.getProgramInfoLog(pr); this._gl = null; return; }
+    gl.useProgram(pr);
+    const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    const mk = (unit) => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([40, 20, 30, 255])); return { t, unit }; };
+    this._gl = { gl, pr, scene: mk(0), env: mk(1), uS: gl.getUniformLocation(pr, 'uS'), uE: gl.getUniformLocation(pr, 'uE'), uT: gl.getUniformLocation(pr, 'uT'), uTime: gl.getUniformLocation(pr, 'uTime'), uTint: gl.getUniformLocation(pr, 'uTint') };
+    gl.uniform1i(this._gl.uS, 0); gl.uniform1i(this._gl.uE, 1);
+  }
+  glTex(tx, src) { const gl = this._gl.gl; gl.activeTexture(gl.TEXTURE0 + tx.unit); gl.bindTexture(gl.TEXTURE_2D, tx.t); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src); }
+  gLight() {
+    const L = (this.state || {}).gLight || 'warm', col = (this.state || {}).color || '#7fb6f0';
+    const hex = (h) => [parseInt(h.slice(1, 3), 16) / 255, parseInt(h.slice(3, 5), 16) / 255, parseInt(h.slice(5, 7), 16) / 255];
+    if (L === 'cold') return { tint: [0.62, 0.78, 1], over: 'rgba(110,160,255,.22)', glow: 'rgba(170,210,255,.35)' };
+    if (L === 'color') { const c = hex(col); return { tint: c, over: col, overA: 0.22, glow: col }; }
+    if (L === 'magic') return { tint: [1, 0.7, 1], over: 'rgba(200,110,255,.2)', glow: 'rgba(255,170,230,.4)', magic: true };
+    return { tint: [1, 0.8, 0.55], over: 'rgba(255,160,70,.2)', glow: 'rgba(255,200,120,.45)' };
+  }
+  gTick(now) {
+    const dt = Math.min(0.05, Math.max(0, (now - this._gLast) / 1000)); this._gLast = now; const t = now / 1000;
+    this._gE = (this._gE || 0) * Math.exp(-dt * 0.55); this._gWob = (this._gWob || 0) * Math.exp(-dt * 4);
+    const idle = !this._motionOn && !(this._gTiltT[0] || this._gTiltT[1]);
+    const tt = idle ? [Math.sin(t * 0.35) * 0.35, Math.cos(t * 0.27) * 0.18] : this._gTiltT;
+    this._gTilt[0] += (tt[0] - this._gTilt[0]) * (1 - Math.exp(-dt * 3)); this._gTilt[1] += (tt[1] - this._gTilt[1]) * (1 - Math.exp(-dt * 3));
+    const E = this._gE, kick = this._gKick || [0, 0]; this._gKick = [kick[0] * Math.exp(-dt * 3), kick[1] * Math.exp(-dt * 3)];
+    for (const p of this._gP) {
+      if (p.set) continue;
+      const fall = 0.05 + p.s * 6, swx = -p.y * E * 1.1 + Math.sin(t * 0.9 + p.ph) * (0.02 + E * 0.5) + kick[0], swy = p.x * E * 1.1 + Math.cos(t * 1.3 + p.ph * 1.7) * E * 0.5 - E * 0.35 + kick[1];
+      const k = 1 - Math.exp(-dt * 2.2); p.vx += (swx - p.vx) * k; p.vy += (fall + swy - p.vy) * k;
+      p.x += p.vx * dt; p.y += p.vy * dt; p.rot += dt * (0.5 + E * 4);
+      const r = Math.hypot(p.x, p.y); if (r > 0.9) { p.x *= 0.9 / r; p.y *= 0.9 / r; p.vx *= -0.3; p.vy *= -0.3; }
+      const m = this.gMound(p.x) - 0.015;
+      if (p.y > m) { if (E < 0.12 && !p.lazy) { p.set = true; p.y = m + Math.random() * 0.02; } else if (p.lazy && E < 0.12) { p.y = -0.75 - Math.random() * 0.1; p.x = (Math.random() - 0.5) * 1.2; } else { p.y = m; p.vy = -Math.abs(p.vy) * 0.6; } }
+    }
+    for (const g of this._gG || []) {
+      if (g.set) continue;
+      const swx = -g.y * E * 1.4 + Math.sin(t * 0.7 + g.ph) * (0.015 + E * 0.6) + kick[0] * 1.2, swy = g.x * E * 1.4 + Math.cos(t * 1.1 + g.ph) * E * 0.6 - E * 0.4 + kick[1];
+      const k = 1 - Math.exp(-dt * 1.6); g.vx += (swx - g.vx) * k; g.vy += (0.035 + swy - g.vy) * k; g.x += g.vx * dt; g.y += g.vy * dt;
+      const r = Math.hypot(g.x, g.y); if (r > 0.88) { g.x *= 0.88 / r; g.y *= 0.88 / r; g.vx *= -0.3; g.vy *= -0.3; }
+      const m = this.gMound(g.x) - 0.01; if (g.y > m) { if (E < 0.1) { g.set = true; g.y = m + Math.random() * 0.03; } else { g.y = m; g.vy = -Math.abs(g.vy) * 0.5; } }
+    }
+    this.gDrawScene(t);
+    this.gComposite(t);
+  }
+  gDrawScene(t) {
+    const S = this._sc.width, x = this._sx, L = this.gLight(), T = this._gTilt, U = (u) => (u * 0.5 + 0.5) * S;
+    x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1;
+    x.fillStyle = '#2a1820'; x.fillRect(0, 0, S, S);
+    const ph = this._gPhoto;
+    if (ph) { const bx = -T[0] * 14, by = -T[1] * 8, sc = Math.max(S / ph.width, S / ph.height) * 1.08; x.drawImage(ph, (S - ph.width * sc) / 2 + bx, (S - ph.height * sc) / 2 + by - S * 0.04, ph.width * sc, ph.height * sc); }
+    x.globalCompositeOperation = 'soft-light'; x.globalAlpha = L.overA || 1; x.fillStyle = L.over; x.fillRect(0, 0, S, S); x.globalAlpha = 1;
+    x.globalCompositeOperation = 'screen'; const gg = x.createRadialGradient(S * 0.5, S * 0.15, 0, S * 0.5, S * 0.15, S * 0.7); gg.addColorStop(0, L.glow); gg.addColorStop(1, 'rgba(0,0,0,0)'); x.globalAlpha = 0.55; x.fillStyle = gg; x.fillRect(0, 0, S, S); x.globalAlpha = 1;
+    x.globalCompositeOperation = 'source-over';
+    const hz = x.createLinearGradient(0, S * 0.55, 0, S * 0.8); hz.addColorStop(0, 'rgba(230,236,250,0)'); hz.addColorStop(1, 'rgba(230,236,250,.35)'); x.fillStyle = hz; x.fillRect(0, S * 0.5, S, S * 0.5);
+    const flake = (p, front) => { const par = (p.z * 0.5 + 0.5), px = U(p.x + T[0] * 0.05 * p.z), py = U(p.y + T[1] * 0.03 * p.z), rr = S * p.s * (0.7 + par * 0.9); x.globalAlpha = front ? 0.95 : 0.55 + par * 0.3; if (front && p.z > 0.9) { const g = x.createRadialGradient(px, py, 0, px, py, rr * 2.2); g.addColorStop(0, 'rgba(255,255,255,.45)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.beginPath(); x.arc(px, py, rr * 2.2, 0, 6.283); x.fill(); } else { x.fillStyle = '#fff'; x.beginPath(); x.ellipse(px, py, rr, rr * (0.6 + 0.4 * Math.abs(Math.cos(p.rot))), p.rot, 0, 6.283); x.fill(); } };
+    for (const p of this._gP) if (p.z < 0 && !p.set) flake(p, false);
+    x.globalAlpha = 1;
+    const dec = (this.state || {}).gDecor || { tree: true, house: true, minu: true };
+    const mx = T[0] * 0.02, D = this._decImgs || {};
+    const put = (k, u, wFrac, hang) => { const im = D[k]; if (!im || !im.complete || !im.naturalWidth) return; const w = wFrac * S, h = w * im.naturalHeight / im.naturalWidth, X = U(u + mx); if (hang) { x.drawImage(im, X - w / 2, U(hang) - h / 2 + Math.sin(t * 1.1) * 3, w, h); return; } const B = U(this.gMound(u) + 0.035); x.drawImage(im, X - w / 2, B - h, w, h); };
+    if (false && this._flakeImg) { const fz = S * 0.2, fx = U(0.02 + T[0] * 0.03), fy = U(-0.42) + Math.sin(t * 0.9) * 6; x.save(); x.translate(fx, fy); x.rotate(Math.sin(t * 0.5) * 0.5); x.shadowColor = 'rgba(255,255,255,.8)'; x.shadowBlur = 12; x.drawImage(this._flakeImg, -fz / 2, -fz / 2, fz, fz); x.restore(); }
+    if (dec.star) put('star', 0.46, 0.13, -0.5);
+    if (dec.lamp) put('lamp', -0.66, 0.085);
+    if (dec.house) put('house', 0.36, 0.25);
+    if (dec.tree) put('tree', -0.34, 0.17);
+    if (dec.minu) put('minu', 0.04, 0.14);
+    if (dec.gift) put('gift', -0.08, 0.1);
+    x.beginPath(); x.moveTo(0, S); for (let i = 0; i <= 40; i++) { const u = -1 + i / 20; x.lineTo(U(u + T[0] * 0.04), U(this.gMound(u))); } x.lineTo(S, S); x.closePath();
+    const mg = x.createLinearGradient(0, U(0.42), 0, S); mg.addColorStop(0, '#ffffff'); mg.addColorStop(0.35, '#eef2fb'); mg.addColorStop(1, '#b8c2dc'); x.fillStyle = mg; x.fill();
+    x.save(); x.clip(); x.globalCompositeOperation = 'soft-light'; x.fillStyle = L.over; x.fillRect(0, 0, S, S); x.restore();
+    let sd = 21; const rn = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647; };
+    for (let k = 0; k < 40; k++) { const u = -0.9 + rn() * 1.8, v = this.gMound(u) + 0.02 + rn() * 0.3; const a = Math.max(0, Math.sin(t * (1.5 + rn() * 2) + k)); if (a < 0.6) continue; x.globalAlpha = (a - 0.6) * 2.5; x.fillStyle = '#fff'; x.beginPath(); x.arc(U(u), U(v), 1.6, 0, 6.283); x.fill(); }
+    x.globalAlpha = 1;
+    for (const p of this._gP) if (p.set) { x.globalAlpha = 0.9; x.fillStyle = '#fff'; x.beginPath(); x.arc(U(p.x), U(p.y), S * p.s * 0.9, 0, 6.283); x.fill(); }
+    if (L.magic) { for (let k = 0; k < 18; k++) { const a = t * 0.4 + k * 0.35, rr = 0.25 + 0.5 * ((k * 0.37) % 1); const px = U(Math.cos(a) * rr), py = U(Math.sin(a * 1.3) * rr * 0.6 - 0.1); x.globalAlpha = 0.5 + 0.5 * Math.sin(t * 4 + k); x.fillStyle = k % 2 ? '#ffd6f5' : '#d6e8ff'; x.beginPath(); x.arc(px, py, 2.2, 0, 6.283); x.fill(); } x.globalAlpha = 1; }
+    x.globalCompositeOperation = 'lighter';
+    for (const g of this._gG || []) { const f = Math.max(0, Math.sin(t * g.sp + g.ph)), mv = Math.min(1, Math.hypot(g.vx, g.vy) * 3); const a = g.set ? Math.pow(f, 6) : 0.25 + 0.75 * Math.pow(f, 3) * (0.5 + mv * 0.5); if (a < 0.05) continue; const X = U(g.x + T[0] * 0.04), Y = U(g.y), r0 = S * g.sz * (0.6 + a); x.globalAlpha = a; x.fillStyle = g.c; x.beginPath(); x.moveTo(X, Y - r0 * 2.2); x.lineTo(X + r0 * 0.45, Y - r0 * 0.45); x.lineTo(X + r0 * 2.2, Y); x.lineTo(X + r0 * 0.45, Y + r0 * 0.45); x.lineTo(X, Y + r0 * 2.2); x.lineTo(X - r0 * 0.45, Y + r0 * 0.45); x.lineTo(X - r0 * 2.2, Y); x.lineTo(X - r0 * 0.45, Y - r0 * 0.45); x.closePath(); x.fill(); }
+    x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1;
+    for (const p of this._gP) if (p.z >= 0 && !p.set) flake(p, true);
+    x.globalAlpha = 1;
+  }
+  gComposite(t) {
+    const x = this._gx; if (!x) return; const dpr = this._gDpr, G = this._G, L = this.gLight();
+    x.setTransform(dpr, 0, 0, dpr, 0, 0); x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1;
+    if (this._gBg) x.drawImage(this._gBg, 0, 0, 390, 844); else { x.fillStyle = '#1a0a10'; x.fillRect(0, 0, 390, 844); }
+    const wob = this._gWob || 0, ox = Math.sin(t * 34) * wob * 5, oy = Math.cos(t * 29) * wob * 3, cx = G.cx + ox, cy = G.cy + oy, R = G.R;
+    const by = cy + R * 0.84;
+    const sh = x.createRadialGradient(cx, by + 92, 10, cx, by + 92, 190); sh.addColorStop(0, 'rgba(0,0,0,.55)'); sh.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = sh; x.fillRect(cx - 200, by, 400, 200);
+    const gw = x.createRadialGradient(cx, cy, R * 0.6, cx, cy, R * 1.5); const gc = L.tint; gw.addColorStop(0, 'rgba(' + Math.round(gc[0] * 255) + ',' + Math.round(gc[1] * 255) + ',' + Math.round(gc[2] * 255) + ',' + (0.2 + Math.min(0.25, (this._gE || 0) * 0.25)).toFixed(3) + ')'); gw.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = gw; x.fillRect(cx - R * 1.6, cy - R * 1.6, R * 3.2, R * 3.2);
+    if (this._gBaseImg) { this.gCompositeImg(t, x, cx, cy, R, L); return; }
+    const bw = R * 1.62;
+    const wood = x.createLinearGradient(cx - bw / 2, 0, cx + bw / 2, 0); wood.addColorStop(0, '#2a0f0a'); wood.addColorStop(0.3, '#6b3320'); wood.addColorStop(0.55, '#8a4a2c'); wood.addColorStop(1, '#2a0f0a');
+    x.fillStyle = wood; x.beginPath(); x.moveTo(cx - bw * 0.42, by); x.lineTo(cx + bw * 0.42, by); x.quadraticCurveTo(cx + bw * 0.5, by + 62, cx + bw * 0.56, by + 84); x.lineTo(cx - bw * 0.56, by + 84); x.quadraticCurveTo(cx - bw * 0.5, by + 62, cx - bw * 0.42, by); x.closePath(); x.fill();
+    const gold = x.createLinearGradient(cx - bw / 2, 0, cx + bw / 2, 0); gold.addColorStop(0, '#7a5a22'); gold.addColorStop(0.35, '#f3d48a'); gold.addColorStop(0.5, '#fff0c0'); gold.addColorStop(0.7, '#c99a45'); gold.addColorStop(1, '#6a4a1a');
+    x.fillStyle = gold; x.beginPath(); x.ellipse(cx, by + 84, bw * 0.56, 9, 0, 0, Math.PI); x.lineTo(cx - bw * 0.56, by + 76); x.ellipse(cx, by + 76, bw * 0.56, 9, 0, Math.PI, 0, true); x.closePath(); x.fill();
+    x.fillStyle = gold; x.beginPath(); x.ellipse(cx, by + 2, bw * 0.43, 10, 0, 0, Math.PI * 2); x.fill();
+    const nm = this._gName || 'ანა'; const px = cx, py = by + 46;
+    x.fillStyle = gold; x.beginPath(); if (x.roundRect) x.roundRect(px - 58, py - 15, 116, 30, 6); else x.rect(px - 58, py - 15, 116, 30); x.fill();
+    x.fillStyle = '#4a2a10'; x.font = "600 15px 'Noto Serif Georgian', Georgia, serif"; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(nm + ' ✦', px, py + 1);
+    if (this._gl) {
+      const g = this._gl, gl = g.gl; this.glTex(g.scene, this._sc);
+      gl.viewport(0, 0, this._glc.width, this._glc.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      gl.uniform2f(g.uT, this._gTilt[0], this._gTilt[1]); gl.uniform1f(g.uTime, t); gl.uniform3f(g.uTint, L.tint[0], L.tint[1], L.tint[2]);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      x.drawImage(this._glc, cx - R, cy - R, R * 2, R * 2);
+    } else {
+      x.save(); x.beginPath(); x.arc(cx, cy, R, 0, 6.283); x.clip(); x.drawImage(this._sc, cx - R, cy - R, R * 2, R * 2); const hl = x.createRadialGradient(cx - R * 0.4, cy - R * 0.45, 0, cx - R * 0.4, cy - R * 0.45, R * 0.5); hl.addColorStop(0, 'rgba(255,255,255,.35)'); hl.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = hl; x.fillRect(cx - R, cy - R, R * 2, R * 2); x.restore();
+    }
+    x.fillStyle = gold; x.beginPath(); x.ellipse(cx, by + 4, bw * 0.43, 9, 0, 0, Math.PI); x.lineTo(cx - bw * 0.43, by - 2); x.ellipse(cx, by - 2, bw * 0.43, 7, 0, Math.PI, 0, true); x.closePath(); x.fill();
+    const cg = x.createRadialGradient(cx, by + 6, 2, cx, by + 6, bw * 0.4); cg.addColorStop(0, 'rgba(255,240,200,.35)'); cg.addColorStop(1, 'rgba(255,240,200,0)'); x.globalCompositeOperation = 'lighter'; x.fillStyle = cg; x.fillRect(cx - bw * 0.45, by - 10, bw * 0.9, 30); x.globalCompositeOperation = 'source-over';
+  }
+  gLoadDecor() {
+    if (this._decImgs) return; const src = { tree: '03ef8c6207287de34652f20d63e800df', house: 'f099c9cd653806e83362125ea539aefc', lamp: '1a112f2ab32185eb954c9323a0f07925', star: '476dbc68302c3d0d141acd92670ba470', gift: 'd3293bc9cfb6644a9d892c9efe9099f4', minu: '4cac3606d370afdb4c687a062608229d' };
+    this._decImgs = {}; Object.keys(src).forEach((k) => { const im = new Image(); im.src = '/_blob/' + src[k]; this._decImgs[k] = im; });
+    const b = new Image(); b.onload = () => { this._gBaseImg = b; }; b.src = '/_blob/f67fa1af49beaa425344653cc4969d26';
+  }
+  gCompositeImg(t, x, cx, cy, R, L) {
+    // walnut plinth: back layer under the globe, front layer (below the rim, outside the opening) over it
+    const b = this._gBaseImg, IW = b.naturalWidth, IH = b.naturalHeight, bw = R * 2.4, k = bw / IW, bh = IH * k;
+    const ocx = 0.5 * bw, ocy = (170 / 724) * bh, orx = (700 / 2172) * bw, ory = (72 / 724) * bh;
+    const rimY = cy + Math.sqrt(Math.max(0, R * R - orx * orx)), left = cx - bw / 2, top = rimY - ocy;
+    const sh = x.createRadialGradient(cx, top + bh * 0.92, 10, cx, top + bh * 0.92, bw * 0.6); sh.addColorStop(0, 'rgba(0,0,0,.5)'); sh.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = sh; x.fillRect(cx - bw * 0.7, top + bh * 0.5, bw * 1.4, bh);
+    x.drawImage(b, left, top, bw, bh);
+    if (this._gl) {
+      const g = this._gl, gl = g.gl; this.glTex(g.scene, this._sc);
+      gl.viewport(0, 0, this._glc.width, this._glc.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      gl.uniform2f(g.uT, this._gTilt[0], this._gTilt[1]); gl.uniform1f(g.uTime, t); gl.uniform3f(g.uTint, L.tint[0], L.tint[1], L.tint[2]);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); x.drawImage(this._glc, cx - R, cy - R, R * 2, R * 2);
+    } else { x.save(); x.beginPath(); x.arc(cx, cy, R, 0, 6.283); x.clip(); x.drawImage(this._sc, cx - R, cy - R, R * 2, R * 2); x.restore(); }
+    x.save(); x.beginPath(); x.moveTo(left - 2, top + ocy); x.lineTo(left + ocx - orx, top + ocy); x.ellipse(left + ocx, top + ocy, orx, ory, 0, Math.PI, 0, true); x.lineTo(left + bw + 2, top + ocy); x.lineTo(left + bw + 2, top + bh + 2); x.lineTo(left - 2, top + bh + 2); x.closePath(); x.clip();
+    x.drawImage(b, left, top, bw, bh); x.restore();
+    const ag = x.createRadialGradient(cx, top + ocy, 2, cx, top + ocy, orx * 1.1); ag.addColorStop(0, 'rgba(255,225,160,.22)'); ag.addColorStop(1, 'rgba(255,225,160,0)'); x.globalCompositeOperation = 'lighter'; x.fillStyle = ag; x.fillRect(cx - orx * 1.2, top + ocy - ory * 3, orx * 2.4, ory * 6); x.globalCompositeOperation = 'source-over';
+    this.gBurstDraw(x, cx, cy, R);
+  }
+  gBurstDraw(x, cx, cy, R) {
+    if (!this._gBurstT) return; const k = (performance.now() - this._gBurstT) / 900; if (k < 0 || k > 1) return;
+    x.save(); x.globalCompositeOperation = 'lighter';
+    const rg = x.createRadialGradient(cx, cy, R * 0.9, cx, cy, R * (1.05 + k * 0.4)); rg.addColorStop(0, 'rgba(255,225,160,0)'); rg.addColorStop(0.6, 'rgba(255,225,160,' + (0.35 * (1 - k)).toFixed(3) + ')'); rg.addColorStop(1, 'rgba(255,225,160,0)'); x.fillStyle = rg; x.fillRect(cx - R * 1.6, cy - R * 1.6, R * 3.2, R * 3.2);
+    for (let i = 0; i < 16; i++) { const a = i / 16 * 6.283 + (i % 2) * 0.2, d = R * (1.02 + k * (0.25 + (i % 3) * 0.08)), X = cx + Math.cos(a) * d, Y = cy + Math.sin(a) * d, r0 = (3 + (i % 3)) * (1 - k); if (Math.sin(a) > 0.75) continue; x.globalAlpha = 1 - k; x.fillStyle = i % 3 ? '#ffe7a8' : '#ffffff'; x.beginPath(); x.moveTo(X, Y - r0 * 2); x.lineTo(X + r0 * 0.4, Y - r0 * 0.4); x.lineTo(X + r0 * 2, Y); x.lineTo(X + r0 * 0.4, Y + r0 * 0.4); x.lineTo(X, Y + r0 * 2); x.lineTo(X - r0 * 0.4, Y + r0 * 0.4); x.lineTo(X - r0 * 2, Y); x.lineTo(X - r0 * 0.4, Y - r0 * 0.4); x.closePath(); x.fill(); }
+    x.restore();
+  }
+  gWallpaper() {
+    const W = 1170, H = 2532, c = document.createElement('canvas'); c.width = W; c.height = H;
+    const sv = [this._gx, this._gDpr, this._G, this._gWob]; this._gx = c.getContext('2d'); this._gDpr = 3; this._G = this._GC; this._gWob = 0;
+    try { this.gComposite(performance.now() / 1000); } finally { this._gx = sv[0]; this._gDpr = sv[1]; this._G = sv[2]; this._gWob = sv[3]; }
+    return c.toDataURL('image/jpeg', 0.93);
+  }
+  gRecord(sec) {
+    const cv = this._gOut;
+    if (!cv || !cv.captureStream || !window.MediaRecorder) { this.gMsg('ამ ბრაუზერში ვიდეოს ჩაწერა ვერ ხერხდება'); return; }
+    const types = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
+    const mime = types.find((ty) => { try { return MediaRecorder.isTypeSupported(ty); } catch (e) { return false; } }) || '';
+    let stream; try { stream = cv.captureStream(30); } catch (e) { this.gMsg('ვიდეოს ჩაწერა ვერ დაიწყო'); return; }
+    try { const ac = this.gAudio(); if (ac && ac.createMediaStreamDestination) { this._recDest = this._recDest || ac.createMediaStreamDestination(); this._mConnected = false; this.gMaster(ac); this._recDest.stream.getAudioTracks().forEach((tr) => stream.addTrack(tr)); } } catch (e) {}
+    let rec; try { rec = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: 8000000 } : undefined); } catch (e) { try { rec = new MediaRecorder(stream); } catch (e2) { this.gMsg('ვიდეოს ჩაწერა ვერ დაიწყო'); return; } }
+    const chunks = []; rec.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
+    rec.onstop = () => { this._G = this._GUI; const type = (rec.mimeType || mime || 'video/webm').split(';')[0]; const blob = new Blob(chunks, { type }); if (this._recUrl) URL.revokeObjectURL(this._recUrl); this._recUrl = URL.createObjectURL(blob); this._recBlob = blob; this.setState({ gRec: false, gOut: { kind: 'video', url: this._recUrl } }); };
+    this.setState({ gRec: true }); const mk = this._melKey || (this.state || {}).gMusic; if (mk && mk !== 'none') this.playMelody(mk);
+    this._G = this._GC; this.gShake(0.9); try { rec.start(500); } catch (e) { this._G = this._GUI; this.setState({ gRec: false }); return; }
+    setTimeout(() => { try { rec.state === 'recording' && rec.stop(); } catch (e) {} }, (sec || 9) * 1000);
+  }
+  async gShare(kind) {
+    const out = (this.state || {}).gOut; if (!out) return;
+    let blob, fname;
+    if (out.kind === 'video') { blob = this._recBlob; fname = (out.name || 'The-December-Hotel') + '.' + (blob && blob.type.indexOf('mp4') >= 0 ? 'mp4' : 'webm'); }
+    else { blob = await (await fetch(out.url)).blob(); fname = out.name || 'The-December-Hotel.jpg'; }
+    if (!blob) return;
+    try { const file = new File([blob], fname, { type: blob.type }); if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'The December Hotel' }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+    try { const a = document.createElement('a'); a.href = out.url; a.download = fname; document.body.appendChild(a); a.click(); a.remove(); } catch (e) {}
+  }
+  gMsg(msg) { clearTimeout(this._gmt); this.setState({ msg }); this._gmt = setTimeout(() => this.setState({ msg: null }), 2600); }
+  gOnPhoto(e) {
+    const f = e && e.target && e.target.files && e.target.files[0]; if (!f) return;
+    const url = URL.createObjectURL(f), img = new Image();
+    img.onload = () => { try { const W = 900, c = document.createElement('canvas'); c.width = W; c.height = W; const x = c.getContext('2d'); const sc = Math.max(W / img.width, W / img.height); x.drawImage(img, (W - img.width * sc) / 2, (W - img.height * sc) / 2, img.width * sc, img.height * sc); this.gSetPhoto(c.toDataURL('image/jpeg', 0.9)); this.gShake(0.9); } catch (er) {} URL.revokeObjectURL(url); };
+    img.src = url;
+  }
+
+  later(ms, fn) { (this._tm || (this._tm = [])).push(setTimeout(fn, ms)); }
+  clearAll() { (this._tm || []).forEach(clearTimeout); this._tm = []; clearInterval(this._soldTimer); clearInterval(this._minuTimer); }
+  sfx(kind) {
+    try {
+      const ac = this.gAudio(); if (!ac) return; const out = this.gMaster(ac), now = ac.currentTime;
+      const tone = (f, t, d, g, type, f2) => { const o = ac.createOscillator(), v = ac.createGain(); o.type = type || 'sine'; o.frequency.setValueAtTime(f, now + t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, now + t + d); v.gain.setValueAtTime(0.0001, now + t); v.gain.exponentialRampToValueAtTime(g, now + t + 0.008); v.gain.exponentialRampToValueAtTime(0.0001, now + t + d); o.connect(v); v.connect(out); o.start(now + t); o.stop(now + t + d + 0.05); };
+      const noise = (t, d, g, fq, type) => { const len = Math.floor(ac.sampleRate * d), b = ac.createBuffer(1, len, ac.sampleRate), ch = b.getChannelData(0); for (let i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2); const src = ac.createBufferSource(); src.buffer = b; const f = ac.createBiquadFilter(); f.type = type || 'bandpass'; f.frequency.value = fq; const v = ac.createGain(); v.gain.value = g; src.connect(f); f.connect(v); v.connect(out); src.start(now + t); };
+      if (kind === 'tick') { for (let k = 0; k < 8; k++) noise(k * 0.5, 0.02, 0.25, 3200); }
+      if (kind === 'click') { noise(0, 0.03, 0.5, 2600); }
+      if (kind === 'ratchet') { noise(0, 0.025, 0.45, 2200); tone(1200, 0, 0.04, 0.03, 'square'); }
+      if (kind === 'giggle') { [880, 1046, 932, 1175, 1046].forEach((f, i) => tone(f, i * 0.09, 0.09, 0.06, 'triangle', f * 1.15)); }
+      if (kind === 'boing') { tone(180, 0, 0.5, 0.25, 'sine', 620); tone(620, 0.12, 0.4, 0.08, 'triangle', 300); noise(0, 0.05, 0.4, 1800); }
+      if (kind === 'chime') { [1318.5, 1568, 2093].forEach((f, i) => tone(f, i * 0.1, 1.2, 0.07)); }
+      if (kind === 'sparkle') { for (let k = 0; k < 7; k++) tone(1800 + Math.random() * 1600, k * 0.06, 0.4, 0.035); }
+      if (kind === 'whistle') { tone(880, 0, 0.6, 0.06, 'square', 900); tone(1100, 0, 0.6, 0.05, 'square', 1120); noise(0, 0.7, 0.12, 2000); }
+      if (kind === 'chug') { for (let k = 0; k < 10; k++) noise(k * 0.22, 0.1, 0.25, 500, 'lowpass'); }
+      if (kind === 'door') { noise(0, 0.9, 0.12, 300, 'lowpass'); tone(140, 0, 0.8, 0.05, 'sawtooth', 90); }
+      if (kind === 'snip') { noise(0, 0.03, 0.4, 4200, 'highpass'); noise(0.04, 0.025, 0.3, 3600, 'highpass'); }
+      if (kind === 'paper') { for (let k = 0; k < 5; k++) noise(k * 0.08, 0.12, 0.2, 2400 + k * 300, 'highpass'); }
+      if (kind === 'unlock') { noise(0, 0.05, 0.7, 2200); tone(880, 0.12, 0.25, 0.08, 'triangle'); [1318.5, 1760].forEach((f, i) => tone(f, 0.3 + i * 0.12, 1.2, 0.07)); }
+      if (kind === 'hop') { tone(300, 0, 0.12, 0.08, 'triangle', 600); }
+    } catch (e) {}
+  }
+  go(step, extra) { this.setState({ step, ...(extra || {}) }); }
+  start() { this.go('room'); this.sfx('tick'); this.later(900, () => this.playMelody('workshop')); this.later(4200, () => { this.sfx('giggle'); }); }
+  toCorridor() { this.stopMelody(); this.setState({ roomZ: 1.25, roomFade: 1 }); this.later(900, () => { this._corrT = performance.now(); this.go('corridor', { corrZ: 1, darkOp: 1, doorFound: false }); this.sfx('tick'); }); this.later(12000, () => { if ((this.state || {}).step === 'corridor') this.setState({ doorFound: true }); }); }
+  bindDark(el) {
+    if (!el || el._dk) return; el._dk = true;
+    const set = (x, y) => { const m = 'radial-gradient(circle 120px at ' + x + 'px ' + y + 'px, transparent 0%, rgba(0,0,0,.35) 45%, #000 100%)'; el.style.webkitMaskImage = m; el.style.maskImage = m; };
+    const mv = (e) => { const r = el.getBoundingClientRect(), x = (e.clientX - r.left) * 390 / r.width, y = (e.clientY - r.top) * 844 / r.height; set(x, y); if (Math.hypot(x - 200, y - 320) < 110 && !(this.state || {}).doorFound && performance.now() - (this._corrT || 0) > 6000) { this.setState({ doorFound: true }); this.sfx('chime'); } };
+    el.addEventListener('pointermove', mv); el.addEventListener('pointerdown', mv);
+  }
+  toDoor() { if ((this.state || {}).step !== 'corridor') return; this.sfx('door'); this.setState({ darkOp: 0, corrZ: 3.4, doorFound: true, step: 'door' }); this.later(1500, () => this.go('sleep', { awake: 0 })); }
+  bindKey(el) {
+    if (!el || el._ky) return; el._ky = true;
+    let last = null, acc = 0, moved = 0;
+    const ang = (e) => { const r = el.getBoundingClientRect(), x = (e.clientX - r.left) * 300 / r.width - 150, y = (e.clientY - r.top) * 330 / r.height - 250; return Math.atan2(y, x) * 180 / Math.PI; };
+    const add = (d) => { if ((this.state || {}).keyDone) return; const before = acc; acc = Math.min(760, acc + d); if (Math.floor(acc / 45) !== Math.floor(before / 45)) this.sfx('ratchet'); this.setState({ keyAcc: acc }); if (acc >= 90) this.keyDone(); };
+    el.addEventListener('pointerdown', (e) => { last = ang(e); moved = 0; try { el.setPointerCapture(e.pointerId); } catch (er) {} this.gAudio(); });
+    el.addEventListener('pointermove', (e) => { if (last == null) return; const a = ang(e); let d = a - last; if (d > 180) d -= 360; if (d < -180) d += 360; last = a; moved += Math.abs(d); add(Math.abs(d)); });
+    el.addEventListener('pointerup', () => { if (last != null) add(120); last = null; });
+    el.addEventListener('pointercancel', () => { last = null; });
+  }
+  keyDone() {
+    this.setState({ keyDone: true, keySpin: true }); this.sfx('chime');
+    this.later(700, () => { this.go('waking', { keyDone: false, keySpin: false }); this.wake(); });
+  }
+  wake() {
+    const S = (o) => this.setState(o);
+    S({ awake: 0.35, sparkOn: true }); this.sfx('sparkle');
+    S({ notes: true }); this.playMelody('workshop');
+    this.later(150, () => { S({ sold: 2, soldHop: true }); this.sfx('hop'); });
+    this.later(350, () => { S({ nutHop: true }); this.sfx('hop'); });
+    this.later(550, () => { S({ topSpin: true }); this.sfx('ratchet'); });
+    this.later(750, () => { S({ jack: 'open', jackPop: true }); this.sfx('boing'); });
+    this.later(1600, () => this.minuPeek(true));
+    this.later(4200, () => { S({ sparkOn: false }); this.go('minuIntro'); });
+  }
+  minuPeek(first) {
+    this.setState({ minu: true }); this.sfx('giggle');
+    this.later(first ? 3200 : 2400, () => this.setState({ minu: false }));
+    if (first) { clearInterval(this._minuTimer); this._minuTimer = setInterval(() => { const st = this.state || {}; if ((st.step === 'facts' || st.step === 'wow') && !st.minu) { this.setState({ minu: true }); this.later(2400, () => this.setState({ minu: false })); } }, 11000); }
+  }
+  tapMinu() { if (!(this.state || {}).minu) return; this.sfx('giggle'); this.setState({ minu: false }); if (!(this.state || {}).minuMet) { this.setState({ minuMet: true }); this.flash('მინუ! სასტუმროს პატარა საიდუმლო მცხოვრები.'); } }
+  flash(msg) { clearTimeout(this._ft); this.setState({ msg }); this._ft = setTimeout(() => this.setState({ msg: null }), 2800); }
+  /* ---------- carousel ---------- */
+  carFigs() { return [['horse', '0ef5b2d34219bcab9366dcb45a1026ae', 0, 'ცხენი'], ['deer', '3562c05f45f087c4f352aba483848b0b', 0, 'ირემი'], ['swan', '2ac6cf1ffeae7240008cdcd3b3b35270', 0, 'გედი'], ['fox', '3077a18ed2a6f51ee4744ac4645743e8', 0, 'მელია'], ['rabbit', '4695732653c3576c17baab003816a9ce', 0, 'კურდღელი'], ['sleigh', 'b8ad24369d4381cb7475c5eccd48e78b', 0, 'მარხილი']]; }
+  carInit(el) {
+    if (!el) { cancelAnimationFrame(this._cRaf); this._cv = null; return; }
+    if (el === this._cv) return; this._cv = el;
+    const dpr = Math.min(3, Math.max(2, window.devicePixelRatio || 2)); this._cDpr = dpr; el.width = 390 * dpr; el.height = 430 * dpr; this._cx = el.getContext('2d');
+    if (!this._cImgs) {
+      const L = (id) => { const im = new Image(); im.src = '/_blob/' + id; return im; };
+      this._cImgs = { gold: L('b6b7ba6e6107e08345cc057fca8fd268'), masks: L('5990bd024cb1b4e7cb1b66003fc6af4f'), shade: L('02f34e572febfaef82d2cd5b7c372306'), bg: L('50989be9bb3f69fce9f0c54d91dcbc32'), figs: {} };
+      this.carFigs().forEach((f) => { this._cImgs.figs[f[0]] = L(f[1]); });
+      this._cImgs.masks.onload = () => this.carMasks(); this._cImgs.shade.onload = () => this.carTint();
+    }
+    this._car = this._car || { rot: 0.4, speed: 0, target: 0 };
+    this._cLast = performance.now(); cancelAnimationFrame(this._cRaf);
+    const loop = (now) => { this.carTick(now); this._cRaf = requestAnimationFrame(loop); }; this._cRaf = requestAnimationFrame(loop);
+  }
+  carMasks() {
+    try {
+      const im = this._cImgs.masks, W = im.naturalWidth, H = im.naturalHeight, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'); x.drawImage(im, 0, 0);
+      const d = x.getImageData(0, 0, W, H).data; this._cMask = [0, 1, 2].map((ch) => { const m = document.createElement('canvas'); m.width = W; m.height = H; const mx = m.getContext('2d'), md = mx.createImageData(W, H); for (let i = 0; i < W * H; i++) { md.data[i * 4] = 255; md.data[i * 4 + 1] = 255; md.data[i * 4 + 2] = 255; md.data[i * 4 + 3] = d[i * 4 + ch]; } mx.putImageData(md, 0, 0); return m; });
+      const u = document.createElement('canvas'); u.width = W; u.height = H; const ux = u.getContext('2d'); this._cMask.forEach((m) => ux.drawImage(m, 0, 0)); this._cUnion = u;
+      this.carTint();
+    } catch (e) {}
+  }
+  carTint() {
+    if (!this._cMask || !this._cImgs.shade.complete) return;
+    const st = this.state || {}, P = st.cP || '#8c1d2c', S = st.cS || '#f3e6cc';
+    const dk = (h) => { const n = parseInt(h.slice(1), 16); const f = (v) => Math.round(v * 0.62); return 'rgb(' + f(n >> 16 & 255) + ',' + f(n >> 8 & 255) + ',' + f(n & 255) + ')'; };
+    const W = this._cMask[0].width, H = this._cMask[0].height, t = document.createElement('canvas'); t.width = W; t.height = H; const x = t.getContext('2d');
+    [[0, P], [1, S], [2, dk(S)]].forEach((p) => { const tmp = document.createElement('canvas'); tmp.width = W; tmp.height = H; const tx = tmp.getContext('2d'); tx.drawImage(this._cMask[p[0]], 0, 0); tx.globalCompositeOperation = 'source-in'; tx.fillStyle = p[1]; tx.fillRect(0, 0, W, H); x.drawImage(tmp, 0, 0); });
+    x.globalCompositeOperation = 'multiply'; x.drawImage(this._cImgs.shade, 0, 0, W, H);
+    x.globalCompositeOperation = 'destination-in'; x.drawImage(this._cUnion, 0, 0);
+    this._cTint = t;
+  }
+  carTick(now) {
+    const x = this._cx; if (!x) return; const dt = Math.min(0.05, (now - this._cLast) / 1000); this._cLast = now; const t = now / 1000;
+    const C = this._car; C.speed += (C.target - C.speed) * (1 - Math.exp(-dt * 1.3)); C.rot += C.speed * dt;
+    const dpr = this._cDpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, 390, 430);
+    const I = this._cImgs;
+    if (this._carRec) { const b = I.bg; if (b.complete) { x.filter = 'blur(8px) brightness(.7)'; const sc = Math.max(390 / b.naturalWidth, 430 / b.naturalHeight) * 1.6; x.drawImage(b, (390 - b.naturalWidth * sc) / 2, -40, b.naturalWidth * sc, b.naturalHeight * sc); x.filter = 'none'; } else { x.fillStyle = '#2a1018'; x.fillRect(0, 0, 390, 430); } }
+    if (!I.gold.complete || !I.gold.naturalWidth) return;
+    const N = 878, k = 340 / N, ox = 25, oy = 22, split = 633;
+    const region = (img, sy, sh) => { if (img) x.drawImage(img, 0, sy, N, sh, ox, oy + sy * k, N * k, sh * k); };
+    const sel = (this.state || {}).cFigs || ['horse', 'deer', 'swan', 'sleigh'], figs = this.carFigs();
+    const items = sel.map((key, i) => { const f = figs.find((q) => q[0] === key); const th = -C.rot + i * Math.PI / 2; return { f, th, z: Math.cos(th), s: Math.sin(th), bob: (1 + Math.sin(th * 2 + i)) * 7 * Math.min(1, C.speed * 1.4) }; });
+    const drawFig = (it) => {
+      const im = I.figs[it.f[0]]; if (!im || !im.complete || !im.naturalWidth) return;
+      const persp = 0.84 + 0.16 * it.z, wN = 250 * persp, sc = wN / im.naturalWidth, hN = im.naturalHeight * sc;
+      const cxI = 439 + 232 * it.s, floorY = 668 + 30 * it.z, botY = floorY - 58 * persp - it.bob, topY = botY - hN, poleTop = 330 + 22 * it.z;
+      const X = ox + cxI * k, w = wN * k, h = hN * k, Y = oy + topY * k, pw = Math.max(2.4, 7 * persp * k);
+      x.save(); if (it.z >= 0) { x.beginPath(); x.rect(0, oy + 398 * k, 390, 430); x.clip(); }
+      const g = x.createLinearGradient(X - pw / 2, 0, X + pw / 2, 0); g.addColorStop(0, '#7a5414'); g.addColorStop(0.35, '#ffe9a6'); g.addColorStop(0.6, '#d9a640'); g.addColorStop(1, '#6e4a10');
+      x.globalAlpha = it.z < 0 ? 0.88 : 1; x.fillStyle = g; x.fillRect(X - pw / 2, oy + poleTop * k, pw, (floorY - poleTop) * k);
+      if (it.z < 0) { x.translate(X, Y); x.scale(-1, 1); x.drawImage(im, -w / 2, 0, w, h); } else x.drawImage(im, X - w / 2, Y, w, h);
+      x.restore();
+    };
+    region(this._cTint, split, N - split); region(I.gold, split, N - split);
+    items.filter((it) => it.z < 0).sort((a, b) => a.z - b.z).forEach(drawFig);
+    region(this._cTint, 0, split); region(I.gold, 0, split);
+    items.filter((it) => it.z >= 0).sort((a, b) => a.z - b.z).forEach(drawFig);
+    if (C.speed > 0.05) { x.globalCompositeOperation = 'lighter'; [[124, 359], [176, 346], [351, 342], [529, 342], [699, 346], [753, 359]].forEach((b, i) => { const a = 0.5 + 0.5 * Math.sin(t * 6 + i * 1.3); const g = x.createRadialGradient(ox + b[0] * k, oy + b[1] * k, 0, ox + b[0] * k, oy + b[1] * k, 16); g.addColorStop(0, 'rgba(255,220,140,' + (0.85 * a) + ')'); g.addColorStop(1, 'rgba(255,200,120,0)'); x.fillStyle = g; x.fillRect(ox + b[0] * k - 16, oy + b[1] * k - 16, 32, 32); }); x.globalCompositeOperation = 'source-over'; }
+  }
+  startCar() {
+    const st = this.state || {}; if ((st.cFigs || ['horse', 'deer', 'swan', 'sleigh']).length < 4) { this.flash('აირჩიე 4 ფიგურა'); return; }
+    this._car.target = 1.0; this.playMelody('carousel'); this.sfx('sparkle');
+    this.go('spinning');
+    this.later(2800, () => { this.go('wow', { awake: 1, carSmall: true, sparkOn: true, topSpin: true, jack: 'open', notes: true }); this.sfx('whistle'); this.later(400, () => this.sfx('chug')); clearInterval(this._soldTimer); this._soldTimer = setInterval(() => this.setState({ sold: ((this.state || {}).sold || 1) === 1 ? 2 : 1 }), 650); });
+  }
+  recordCanvas(cv, sec, name, before, after) {
+    if (!cv || !cv.captureStream || !window.MediaRecorder) { this.flash('ამ ბრაუზერში ვიდეოს ჩაწერა ვერ ხერხდება'); return; }
+    const types = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
+    const mime = types.find((ty) => { try { return MediaRecorder.isTypeSupported(ty); } catch (e) { return false; } }) || '';
+    let stream; try { stream = cv.captureStream(30); } catch (e) { this.flash('ვიდეოს ჩაწერა ვერ დაიწყო'); return; }
+    try { const ac = this.gAudio(); if (ac && ac.createMediaStreamDestination) { this._recDest = this._recDest || ac.createMediaStreamDestination(); this._mConnected = false; this.gMaster(ac); this._recDest.stream.getAudioTracks().forEach((tr) => stream.addTrack(tr)); } } catch (e) {}
+    let rec; try { rec = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: 8000000 } : undefined); } catch (e) { try { rec = new MediaRecorder(stream); } catch (e2) { this.flash('ვიდეოს ჩაწერა ვერ დაიწყო'); return; } }
+    const chunks = []; rec.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
+    rec.onstop = () => { if (after) after(); const type = (rec.mimeType || mime || 'video/webm').split(';')[0]; const blob = new Blob(chunks, { type }); if (this._recUrl) URL.revokeObjectURL(this._recUrl); this._recUrl = URL.createObjectURL(blob); this._recBlob = blob; this.setState({ gRec: false, gOut: { kind: 'video', url: this._recUrl, name } }); };
+    if (before) before(); this.setState({ gRec: true });
+    try { rec.start(500); } catch (e) { if (after) after(); this.setState({ gRec: false }); return; }
+    setTimeout(() => { try { rec.state === 'recording' && rec.stop(); } catch (e) {} }, sec * 1000);
+  }
+  recordCarousel() {
+    this.playMelody('carousel');
+    this.recordCanvas(this._cv, 8, 'The-December-Hotel-carousel', () => { this._carRec = true; this.setState({ carSmall: false, carRecView: true }); }, () => { this._carRec = false; this.setState({ carSmall: true, carRecView: false }); });
+  }
+  /* ---------- snowflake ---------- */
+  flakeInit(el) {
+    if (!el) { cancelAnimationFrame(this._fRaf); this._fv = null; return; }
+    if (el === this._fv) return; this._fv = el;
+    const dpr = Math.min(3, Math.max(2, window.devicePixelRatio || 2)); this._fDpr = dpr; el.width = 390 * dpr; el.height = 600 * dpr; this._fx = el.getContext('2d');
+    this._fR = 420; this._fA = [195, 560];
+    if (!this._wc) this.flakeNew();
+    if (!el._fb) { el._fb = true; let last = null, dist = 0;
+      const loc = (e) => { const r = el.getBoundingClientRect(); return [(e.clientX - r.left) * 390 / r.width, (e.clientY - r.top) * 600 / r.height]; };
+      const cut = (p, q) => { if ((this.state || {}).flakeStage !== 'cut') return; const w = this._wc, x = w.getContext('2d'), R = this._fR, W = w.width; const L = (pt) => [pt[0] - this._fA[0] + W / 2, pt[1] - this._fA[1] + R]; const a = L(p), b = L(q); x.globalCompositeOperation = 'destination-out'; x.lineCap = 'round'; x.lineWidth = 18; x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke(); x.globalCompositeOperation = 'source-over'; dist += Math.hypot(q[0] - p[0], q[1] - p[1]); if (dist > 26) { dist = 0; this.sfx('snip'); } this._fDirty = true; };
+      el.addEventListener('pointerdown', (e) => { last = loc(e); try { el.setPointerCapture(e.pointerId); } catch (er) {} cut(last, [last[0] + 0.1, last[1]]); });
+      el.addEventListener('pointermove', (e) => { if (!last) return; const p = loc(e); cut(last, p); last = p; });
+      const up = () => { last = null; }; el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+    }
+    cancelAnimationFrame(this._fRaf); const loop = (now) => { this.flakeDraw(now / 1000); this._fRaf = requestAnimationFrame(loop); }; this._fRaf = requestAnimationFrame(loop);
+  }
+  flakeNew() {
+    const R = this._fR || 420, W = Math.ceil(2 * R * Math.sin(Math.PI / 12 + 0.012)) + 8, H = R + 4, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+    x.fillStyle = '#fbfaf6'; x.beginPath(); x.moveTo(W / 2, R); x.arc(W / 2, R, R, -Math.PI / 2 - Math.PI / 12 - 0.012, -Math.PI / 2 + Math.PI / 12 + 0.012); x.closePath(); x.fill();
+    this._wc = c; this._fUnfold = null; this._flakeImg = null;
+  }
+  flakeRender(size) {
+    const c = document.createElement('canvas'); c.width = c.height = size; const x = c.getContext('2d'), R = this._fR, w = this._wc, s = (size / 2) / R;
+    x.translate(size / 2, size / 2); for (let k = 0; k < 12; k++) { x.save(); x.rotate(k * Math.PI / 6); if (k % 2) x.scale(-1, 1); x.scale(s, s); x.drawImage(w, -w.width / 2, -R); x.restore(); }
+    return c;
+  }
+  flakeDraw(t) {
+    const x = this._fx; if (!x) return; const dpr = this._fDpr, R = this._fR, A = this._fA, w = this._wc;
+    x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, 390, 600);
+    const stage = (this.state || {}).flakeStage || 'cut';
+    if (stage === 'cut') {
+      x.save(); x.shadowColor = 'rgba(0,0,0,.45)'; x.shadowBlur = 18; x.shadowOffsetY = 8; x.drawImage(w, A[0] - w.width / 2, A[1] - R); x.restore();
+      x.save(); x.globalCompositeOperation = 'source-atop'; x.restore();
+      x.strokeStyle = 'rgba(120,130,160,.35)'; x.lineWidth = 1; for (let k = 1; k <= 3; k++) { const a = -Math.PI / 2 - Math.PI / 12 + k * 0.012; x.beginPath(); x.moveTo(A[0], A[1]); x.lineTo(A[0] + Math.cos(a) * R * 0.98, A[1] + Math.sin(a) * R * 0.98); x.stroke(); }
+      x.fillStyle = 'rgba(255,227,163,.9)'; x.beginPath(); x.arc(A[0], A[1], 4, 0, 6.283); x.fill();
+      if (this._fDirty || !this._fPrev || t - (this._fPrevT || 0) > 0.25) { this._fPrev = this.flakeRender(180); this._fPrevT = t; this._fDirty = false; }
+      x.save(); x.globalAlpha = 0.95; x.beginPath(); x.arc(340, 515, 44, 0, 6.283); x.fillStyle = 'rgba(20,30,70,.85)'; x.fill(); x.strokeStyle = 'rgba(226,196,138,.6)'; x.stroke(); x.drawImage(this._fPrev, 340 - 40, 515 - 40, 80, 80); x.restore();
+      return;
+    }
+    const u = this._fUnfold; const p = Math.min(1, (performance.now() - u) / 1500), e = 1 - Math.pow(1 - p, 3);
+    const C = [195, 300], fr = 175 / R, s = 1 + (fr - 1) * e, cx = A[0] + (C[0] - A[0]) * e, cy = A[1] + (C[1] - A[1]) * e;
+    x.save(); x.translate(cx, cy); if (p >= 1) x.rotate(Math.sin(t * 0.4) * 0.08);
+    x.shadowColor = 'rgba(255,255,255,.55)'; x.shadowBlur = 16 * e;
+    for (let k = 0; k < 12; k++) { x.save(); x.rotate(k * Math.PI / 6 * e); if (k % 2) x.scale(-1, 1); x.scale(s, s); x.drawImage(w, -w.width / 2, -R); x.restore(); }
+    x.restore();
+    if (p >= 1) { const ta = Math.min(1, (performance.now() - u - 1500) / 1200); if (ta > 0) { x.globalAlpha = ta; x.textAlign = 'center'; x.shadowColor = 'rgba(255,210,130,.8)'; x.shadowBlur = 10; x.fillStyle = '#ffe3a3'; x.font = "500 22px 'Noto Serif Georgian', Georgia, serif"; x.fillText(this.flakeTitle(), 195, 524); x.shadowBlur = 0; x.fillStyle = '#e2c48a'; x.font = "italic 600 17px 'Cormorant Garamond', Georgia, serif"; x.fillText('The December Hotel · ' + this.flakeDate(), 195, 552); x.globalAlpha = 1; } }
+  }
+  keepShot(key, url, cy) { try { const im = new Image(); im.onload = () => { try { const S = 640, c = document.createElement('canvas'), x = c.getContext('2d'); if (cy != null) { c.width = c.height = S; const s = Math.min(im.width, im.height), sy = Math.max(0, Math.min(im.height - s, im.height * cy - s / 2)); x.drawImage(im, (im.width - s) / 2, sy, s, s, 0, 0, S, S); } else { const k = S / Math.max(im.width, im.height); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); x.drawImage(im, 0, 0, c.width, c.height); } localStorage.setItem(key, c.toDataURL('image/jpeg', 0.8)); } catch (e) {} }; im.src = url; } catch (e) {} }
+  flakeShot() { try { const W = 640, c = document.createElement('canvas'); c.width = W; c.height = W; const x = c.getContext('2d'); const g = x.createRadialGradient(W / 2, W * 0.42, 30, W / 2, W / 2, W * 0.75); g.addColorStop(0, '#24357a'); g.addColorStop(1, '#0a0f26'); x.fillStyle = g; x.fillRect(0, 0, W, W); const f = this.flakeRender(470); x.shadowColor = 'rgba(255,255,255,.6)'; x.shadowBlur = 20; x.drawImage(f, (W - 470) / 2, 40, 470, 470); x.shadowBlur = 0; x.textAlign = 'center'; x.fillStyle = '#ffe3a3'; x.font = "500 32px 'Noto Serif Georgian', Georgia, serif"; x.fillText(this.flakeTitle(), W / 2, 576); localStorage.setItem('tdh_flake', c.toDataURL('image/jpeg', 0.82)); } catch (e) {} }
+  unfold() { this.sfx('paper'); this._fUnfold = performance.now(); this.setState({ flakeStage: 'done' }); this.later(1500, () => this.sfx('sparkle')); this.later(2600, () => this.flakeShot()); }
+  flakeTitle() { return 'ანას ფიფქი'; }
+  flakeDate() { return 'საღამო №3'; }
+  saveFlake() {
+    try {
+      const W = 1080, c = document.createElement('canvas'); c.width = W; c.height = W; const x = c.getContext('2d');
+      const g = x.createRadialGradient(W / 2, W * 0.42, 40, W / 2, W / 2, W * 0.75); g.addColorStop(0, '#24357a'); g.addColorStop(1, '#0a0f26'); x.fillStyle = g; x.fillRect(0, 0, W, W);
+      const f = this.flakeRender(740); x.shadowColor = 'rgba(255,255,255,.6)'; x.shadowBlur = 30; x.drawImage(f, (W - 740) / 2, 70, 740, 740); x.shadowBlur = 0;
+      x.textAlign = 'center'; x.shadowColor = 'rgba(255,210,130,.8)'; x.shadowBlur = 18; x.fillStyle = '#ffe3a3'; x.font = "500 52px 'Noto Serif Georgian', Georgia, serif"; x.fillText(this.flakeTitle(), W / 2, 920); x.shadowBlur = 0;
+      x.strokeStyle = 'rgba(226,196,138,.7)'; x.lineWidth = 2; x.beginPath(); x.moveTo(W / 2 - 160, 960); x.lineTo(W / 2 - 24, 960); x.moveTo(W / 2 + 24, 960); x.lineTo(W / 2 + 160, 960); x.stroke(); x.fillStyle = '#e2c48a'; x.font = "28px Georgia, serif"; x.fillText('✦', W / 2, 970);
+      x.font = "italic 600 40px 'Cormorant Garamond', Georgia, serif"; x.fillText('The December Hotel · ' + this.flakeDate(), W / 2, 1030);
+      this.setState({ gOut: { kind: 'image', url: c.toDataURL('image/png'), name: 'The-December-Hotel-snowflake.png', hint: 'შენი ფიფქი. ზუსტად ასეთი არცერთი სხვა არ არსებობს.' } });
+    } catch (e) { this.flash('სურათის შექმნა ვერ მოხერხდა'); }
+  }
+  async saveTemplate() {
+    try {
+      try { await Promise.all(["500 52px 'Noto Serif Georgian'", "600 60px 'Noto Serif Georgian'", "400 40px 'Noto Sans Georgian'", "italic 600 40px 'Cormorant Garamond'"].map((f) => document.fonts.load(f, 'აბგ Abc'))); } catch (e) {}
+      const W = 2480, H = 3508, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+      x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); x.fillStyle = '#2a1a10'; x.textAlign = 'center';
+      x.font = "600 84px 'Noto Serif Georgian', Georgia, serif"; x.fillText('შენი ფიფქი', W / 2, 220);
+      x.font = "italic 600 52px 'Cormorant Garamond', Georgia, serif"; x.fillStyle = '#8a6a3a'; x.fillText('The December Hotel · სათამაშოების სახელოსნო', W / 2, 300);
+      const steps = ['1. კვადრატული ქაღალდი დიაგონალზე დაკეცე — მიიღებ სამკუთხედს.', '2. სამკუთხედი შუაზე გადაკეცე.', '3. სამად დაკეცე: ერთი მხარე წინ, მეორე უკან.', '4. ზედა არათანაბარი ნაწილი მოჭერი.', '5. შაბლონი დაადე: ★ კუთხე = ქაღალდის ცენტრი.', '6. ნაცრისფერი ადგილები ყველა ფენაში ერთად გამოჭერი და ფრთხილად გაშალე.'];
+      x.textAlign = 'left'; x.fillStyle = '#2a1a10'; x.font = "400 46px 'Noto Sans Georgian', system-ui, sans-serif"; steps.forEach((s, i) => x.fillText(s, 200, 450 + i * 78));
+      const R = 1063, ax = W / 2, ay = 1000 + R + 120, w = this._wc, s = R / this._fR;
+      x.save(); x.translate(ax, ay); x.fillStyle = '#d6d6d6'; x.beginPath(); x.moveTo(0, 0); x.arc(0, 0, R, -Math.PI / 2 - Math.PI / 12, -Math.PI / 2 + Math.PI / 12); x.closePath(); x.fill();
+      const dk = document.createElement('canvas'); dk.width = w.width; dk.height = w.height; const dx = dk.getContext('2d'); dx.drawImage(w, 0, 0); dx.globalCompositeOperation = 'source-in'; dx.fillStyle = '#444'; dx.fillRect(0, 0, dk.width, dk.height);
+      x.scale(s, s); [[-1.5, 0], [1.5, 0], [0, -1.5], [0, 1.5]].forEach((o) => x.drawImage(dk, -w.width / 2 + o[0], -this._fR + o[1])); x.drawImage(w, -w.width / 2, -this._fR); x.restore();
+      x.setLineDash([18, 14]); x.strokeStyle = '#888'; x.lineWidth = 4; x.beginPath(); x.moveTo(ax, ay); x.arc(ax, ay, R, -Math.PI / 2 - Math.PI / 12, -Math.PI / 2 + Math.PI / 12); x.closePath(); x.stroke(); x.setLineDash([]);
+      x.fillStyle = '#c9a24a'; x.font = "700 70px Georgia, serif"; x.textAlign = 'center'; x.fillText('★', ax, ay + 70);
+      const pv = this.flakeRender(520); x.fillStyle = '#1d2a5a'; x.beginPath(); x.arc(W - 420, 3060, 300, 0, 6.283); x.fill(); x.drawImage(pv, W - 680, 2800, 520, 520);
+      x.fillStyle = '#2a1a10'; x.font = "400 44px 'Noto Sans Georgian', system-ui, sans-serif"; x.textAlign = 'left'; x.fillText('ასე გამოჩნდება გაშლის შემდეგ →', 200, 3080);
+      this.setState({ gOut: { kind: 'image', url: c.toDataURL('image/png'), name: 'The-December-Hotel-snowflake-template.png', hint: 'დაბეჭდე A4 ფორმატზე, 100% ზომით.' } });
+    } catch (e) { this.flash('შაბლონის შექმნა ვერ მოხერხდა'); }
+  }
+  /* ---------- lifecycle ---------- */
+  componentDidMount() { try { const c = localStorage.getItem('tdh_color'); if (c) this.setState({ color: c }); } catch (e) {} }
+  componentWillUnmount() { this.clearAll(); this.gStop(); cancelAnimationFrame(this._cRaf); cancelAnimationFrame(this._fRaf); try { this._ac && this._ac.close(); } catch (e) {} }
+  jump(step) {
+    this.clearAll(); this.stopMelody(); if (this._car) { this._car.target = 0; this._car.speed = 0; }
+    const base = { step, roomZ: 1, roomFade: 0, corrZ: 1, darkOp: 1, doorFound: false, awake: 0, sold: 1, soldHop: false, nutHop: false, notes: false, topSpin: false, jack: 'closed', jackPop: false, minu: false, sparkOn: false, carSmall: false, keyAcc: 0, keyDone: false, keySpin: false, openFact: null, flakeStage: 'cut', boxOpen: false, lock3: false, gOut: null, testOpen: false };
+    if (step === 'facts' || step === 'carousel' || step === 'wow' || step === 'glass') Object.assign(base, { awake: 0.35, sold: 2, nutHop: true, notes: true, topSpin: true, jack: 'open' });
+    this.setState(base);
+    if (step === 'corridor') { this.setState({ step: 'room' }); this.toCorridor(); }
+    if (step === 'wow') { this.setState({ step: 'carousel' }); this.later(300, () => this.startCar()); }
+    if (step === 'flake') this.flakeNew();
+    if (step === 'box') { this.flakeNew(); this.setState({ step: 'flake', flakeStage: 'cut', boxOpen: true }); }
+  }
+  renderVals() {
+    const st = this.state || {}, step = st.step || 'room0', name = 'ანა';
+    const color = st.color || '#7fb6f0';
+    const inWs = ['sleep', 'key', 'waking', 'minuIntro', 'facts', 'carousel', 'spinning', 'wow'].indexOf(step) >= 0;
+    let sd = 7; const r = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647; };
+    const prints = Array.from({ length: 14 }, (_, i) => { const p = i / 13, y = 640 - p * 290, s = 1.15 - p * 0.75; return { x: (196 + (i % 2 ? 7 : -7) * s).toFixed(1), y: y.toFixed(1), s: s.toFixed(2), r: (i % 2 ? 8 : -8) }; });
+    const winSnow = Array.from({ length: 16 }, () => ({ l: (r() * 100).toFixed(0), s: (1.5 + r() * 2).toFixed(1), d: (4 + r() * 4).toFixed(1), dl: (-r() * 8).toFixed(1) }));
+    const sparks = Array.from({ length: 24 }, () => ({ x: (r() * 390).toFixed(0), y: (60 + r() * 560).toFixed(0), d: (r() * 3).toFixed(2), du: (1.6 + r() * 1.6).toFixed(2) }));
+    const ties = Array.from({ length: 20 }, (_, i) => i * 20 + 4);
+    const F = {
+      nut: { t: 'მაკნატუნა', x: 'დაახლოებით 1870 წელს გერმანიაში, მადნის მთებში მდებარე ზეიფენში, ხელოსანმა ვილჰელმ ფიუხტნერმა მაკნატუნების დამზადება ხარატის დაზგაზე დაიწყო. მის სახელოსნოში მაკნატუნებს დღესაც ამზადებენ, უკვე ოჯახის მეექვსე თაობა.', img: '/_blob/40736d2e7b551bb3b111382235dd5ea1', pos: [45, 440] },
+      mbox: { t: 'მუსიკალური ყუთი', x: '1796 წელს ჟენეველმა საათების ოსტატმა ანტუან ფავრმა ზარები და ჩაქუჩები ფოლადის „სავარცხლით“ შეცვალა. ასე გაჩნდა მუსიკალური ყუთი. პირველები ჯიბის საათებსა და თამბაქოს კოლოფებში იმალებოდა.', img: '/_blob/e8531c4be14c7451dc1f987459b5b625', pos: [152, 497] },
+      glass: { t: 'მინის სათამაშო', x: 'რაჭველი გრიგოლ კობახიძე ამერიკაში George Coby-ის სახელით გახდა ცნობილი. მისი Coby Glass ჯერ ნაძვის ხის ნათურებს ამზადებდა, მერე კი ხელნაკეთ მინის სათამაშოებს, ზოგს ვაზის ფოთლითა და ყურძნით. მისი სლოგანი „Christmas is Coby“ ამერიკული შობის ნაწილად იქცა. (პირველი მინის სათამაშოები კი 1847 წლიდან გერმანიაში, ლაუშაში მზადდებოდა.)', img: '/_blob/29ea15fb9baf9539dd64cd5195379ab4', pos: [218, 150] },
+      train: { t: 'სათამაშო მატარებელი', x: '1891 წელს ლაიფციგის ბაზრობაზე გერმანულმა კომპანიამ „მერკლინმა“ საათის მექანიზმით მოძრავი მატარებელი რვიანის ფორმის ლიანდაგით წარადგინა. პირველად შეიძლებოდა რკინიგზის აწყობა ნაწილ-ნაწილ.', img: '/_blob/a794027149e33894c4bdc36c16da79e3', pos: [178, 258] }
+    };
+    const seen = st.seen || {};
+    const tags = Object.keys(F).map((k) => ({ x: F[k].pos[0], y: F[k].pos[1], title: F[k].t, mark: seen[k] ? '✓' : 'i', bg: seen[k] ? '#c9b07a' : '#ffd98a', cls: seen[k] ? '' : 'pulse', open: () => { this.sfx('click'); this.setState({ openFact: k, seen: { ...((this.state || {}).seen || {}), [k]: true } }); } }));
+    const factLow = step === 'facts' && !!st.openFact && !!F[st.openFact] && F[st.openFact].pos[1] > 380;
+    let card = null;
+    if (step === 'room0') card = { k: 'საღამო №3', t: 'ოთახი შენს დაბრუნებას ელოდება.', b: 'ოთახში შესვლა', a: () => this.start() };
+    else if (step === 'room') card = { t: 'სასტუმროში რაღაც ხმაური ისმის…', x: 'სადღაც მუსიკალური ყუთი უკრავს, საათის მექანიზმი წიკწიკებს და… ვიღაც ჩუმად იცინის.', b: 'გაყევი ხმას', a: () => this.toCorridor() };
+    else if (step === 'corridor') card = st.doorFound ? { t: 'კარის ქვეშ თბილი შუქი გამოდის.', x: 'წიკწიკი სწორედ იქიდან ისმის.', b: 'კარის გაღება', a: () => this.toDoor() } : { t: 'დერეფანი ბნელია.', x: 'თითი გაასრიალე ეკრანზე, ფარანი აანთე და ნაკვალევს გაჰყევი.' };
+    else if (step === 'sleep') card = { k: 'საიდუმლო სათამაშოების სახელოსნო', t: 'აქ ყველაფერი გაჩერებულია.', x: 'კარუსელი, მუსიკალური ყუთი, მექანიკური სათამაშოები… თითქოს ვიღაცას ელოდებიან. მაგიდაზე ძველი გასაღები დევს.', b: 'მექანიზმის ამუშავება', a: () => this.go('key', { keyAcc: 0 }) };
+    else if (step === 'minuIntro') card = { k: 'გაიცანი მინუ', t: 'ეს მინუ იყო, სასტუმროს პატარა საიდუმლო მცხოვრები.', x: 'ცნობისმოყვარე თაგვია, რომელსაც სიურპრიზები ყველაზე მეტად უყვარს. ყოველ საღამოს სადმე იმალება, ამიტომ კარგად დააკვირდი!', img: '/_blob/cc028a2e6afe0bbc97effb6f4af4deb8', b: 'კარუსელის აწყობა', a: () => this.go('carousel', { cFigs: (this.state || {}).cFigs || ['horse', 'deer', 'swan', 'sleigh'] }) };
+    else if (step === 'facts' && st.openFact) { const f = F[st.openFact]; card = { k: 'იცოდი?', t: f.t, x: f.x, img: f.img, b: 'კარგი', a: () => this.setState({ openFact: null }) }; }
+    else if (step === 'facts') { const n = Object.keys(seen).length; card = { t: 'ყოველ სათამაშოს თავისი ისტორია აქვს.', x: n < 4 ? 'შეეხე ოქროსფერ ნიშნებს და გაიგე. (' + n + '/4)' : 'ახლა კი მთავარი: სახელოსნოს შენი კარუსელი აკლია.', b: 'კარუსელის აწყობა', a: () => this.go('carousel', { cFigs: (this.state || {}).cFigs || ['horse', 'deer', 'swan', 'sleigh'] }) }; }
+    else if (step === 'wow' && !st.carRecView) card = { k: 'შენმა კარუსელმა სახელოსნო გააცოცხლა!', t: 'მატარებელი დადის, სათამაშოები ცეკვავენ.', b: 'სახელოსნოში კიდევ ერთი კარია…', a: () => { this.stopMelody(); clearInterval(this._soldTimer); this.go('glass', { glassZ: 1 }); } };
+    else if (step === 'glass') card = { t: 'სახელოსნოს ბოლოს მინის ოთახი იმალებოდა.', x: 'თაროებზე სხვადასხვა ზომის ცარიელი მინის ბურთები დგას. იცი? მინის საშობაო სათამაშოები XIX საუკუნეში გერმანიის პატარა ქალაქ ლაუშაში, მინის ოსტატების სახელოსნოებში გაჩნდა.', b: 'ერთი ბურთის აღება', a: () => this.toGlobe() };
+    if (st.boxOpen || st.gOut || st.testOpen) card = null;
+    const figsAll = this.carFigs(), cSel = st.cFigs || ['horse', 'deer', 'swan', 'sleigh'];
+    const figs = figsAll.map((f) => { const on = cSel.indexOf(f[0]) >= 0; return { src: '/_blob/' + f[1], label: f[3], pressed: on ? 'true' : 'false', border: on ? '#ffe3a3' : 'rgba(255,255,255,0.15)', pick: () => { let s = [...((this.state || {}).cFigs || cSel)]; if (s.indexOf(f[0]) >= 0) s = s.filter((q) => q !== f[0]); else { s.push(f[0]); if (s.length > 4) s.shift(); } this.setState({ cFigs: s }); this.sfx('click'); } }; });
+    const pal = ['#8c1d2c', '#1f5a3a', '#203f7a', '#c2477a', '#6a3a8a', color], pal2 = ['#f3e6cc', '#ffffff', '#e8c46a', '#bfe0f0', '#f6d0d8'];
+    const sw = (c, on, key) => ({ text: '', pad: '0', bg: c, fg: '#000', border: on ? '#ffe3a3' : 'rgba(255,255,255,0.2)', pressed: on ? 'true' : 'false', label: c, pick: () => { this.setState({ [key]: c }); this.later(10, () => this.carTint()); } });
+    const mus = [['Jingle Bells', 'jingle'], ['Silent Night', 'silent'], ['We Wish You', 'wish'], ['Carol of the Bells', 'bells']];
+    const carRows = [
+      { label: 'ფერი 1', items: pal.map((c) => sw(c, (st.cP || '#8c1d2c') === c, 'cP')) },
+      { label: 'ფერი 2', items: pal2.map((c) => sw(c, (st.cS || '#f3e6cc') === c, 'cS')) }
+    ];
+    const gLight = st.gLight || 'warm', gSnowK = st.gSnowK || 'mid', gMusic = st.gMusic || 'none', dec = st.gDecor || { tree: true, house: true, minu: true };
+    const chip = (on) => ({ bg: on ? '#e2c48a' : 'rgba(255,255,255,0.1)', fg: on ? '#2a1018' : '#f6efe2', pressed: on ? 'true' : 'false' });
+    const gRows = [
+      { label: 'თოვლი', items: [['ცოტა', 'low', 90], ['საშუალო', 'mid', 170], ['ქარბუქი', 'high', 320]].map((o) => ({ label: o[0], ...chip(gSnowK === o[1]), pick: () => { this.setState({ gSnowK: o[1] }); this.gSnow(o[2]); this.gShake(0.8); } })) },
+      { label: 'განათება', items: [['თბილი', 'warm'], ['ცივი', 'cold'], ['შენი ფერი', 'color'], ['ჯადოსნური', 'magic']].map((o) => ({ label: o[0], ...chip(gLight === o[1]), pick: () => { this.setState({ gLight: o[1] }); this.gSfx('tink'); } })) },
+      { label: 'მორთვა', items: [['ნაძვის ხე', 'tree'], ['სახლი', 'house'], ['მინუ', 'minu'], ['ფარანი', 'lamp'], ['ვარსკვლავი', 'star'], ['საჩუქარი', 'gift']].map((o) => ({ label: o[0], ...chip(!!dec[o[1]]), pick: () => { const d = { ...((this.state || {}).gDecor || { tree: true, house: true, minu: true }) }; d[o[1]] = !d[o[1]]; this.setState({ gDecor: d }); this.gSfx('tink'); } })) },
+      { label: 'მუსიკა', items: [['გამორთ.', 'none'], ['სახელოსნოს მელოდია', 'workshop'], ['კარუსელის ვალსი', 'carousel']].map((o) => ({ label: o[0], ...chip(gMusic === o[1]), pick: () => { this.setState({ gMusic: o[1] }); if (o[1] === 'none') this.stopMelody(); else this.playMelody(o[1]); } })) }
+    ];
+    const opened = st.lock3 ? 3 : 2, locks = []; for (let i = 0; i < 7; i++) { const row = i < 5 ? 0 : 1, col = i % 5; locks.push({ x: 45 + col * 60, y: 118 + row * 52, c: i < opened ? '#ffe3a3' : '#b8913f', px: [[52,84],[122,84],[52,140],[122,140],[208,84],[278,84],[243,155]][i][0], py: [[52,84],[122,84],[52,140],[122,140],[208,84],[278,84],[243,155]][i][1], on: i < opened ? 1 : 0, off: i < opened ? 0 : 1, n: i + 1, ink: ['#8a1c2b', '#1f3a6b', '#2f5a3a', '#7a3b12', '#5a1f5f'][i % 5], rot: ((i * 37) % 21) - 10, anim: i === opened - 1 ? 'ppStamp' : '', sh: i < opened ? 'translate(5px,-6px) rotate(18deg)' : 'none', cur: i === 2 && !st.lock3 }); }
+    const out = st.gOut;
+    const keyAcc = st.keyAcc || 0;
+    const wowOn = step === 'wow';
+    return {
+      name,
+      showRoom: step === 'room0' || step === 'room', roomZ: st.roomZ || 1, roomFade: st.roomFade || 0,
+      showCorr: step === 'corridor' || step === 'door', corrZ: st.corrZ || 1, darkOp: st.darkOp == null ? 1 : st.darkOp, prints, darkRef: this._dkr || (this._dkr = (el) => this.bindDark(el)), toDoor: () => this.toDoor(),
+      showWs: inWs, awakeOp: st.awake || 0, snowOp: (st.awake || 0) > 0.5 ? 1 : 0, winSnow, ties,
+      horseAnim: wowOn ? 'rock' : '', nutAnim: wowOn ? 'dance' : (st.nutHop ? 'hop' : ''), soldAnim: wowOn ? 'dance2' : (st.soldHop ? 'hop' : ''), soldSrc: (st.sold || 1) === 2 ? '/_blob/6b1ee97d906fcd9ee9106a9a495beff3' : '/_blob/72088ec83153fe41a38374ae00c0c414',
+      mboxAnim: wowOn ? 'dance' : (st.notes ? 'hum' : ''), notesOn: !!st.notes,
+      minuX: st.minu ? 0 : -40, minuAnim: '', minuPe: st.minu ? 'auto' : 'none', tapMinu: () => this.tapMinu(),
+      jackClosed: (st.jack || 'closed') === 'closed', jackOpen: st.jack === 'open', jackAnim: wowOn ? 'jackBob' : (st.jackPop ? 'pop' : ''),
+      topAnim: st.topSpin ? 'spinTop' : '', trainAnim: wowOn ? 'trainRun' : '',
+      sparkOn: !!st.sparkOn, sparks,
+      tagsOn: step === 'facts' && !st.openFact, tags,
+      showKey: step === 'key', keyRef: this._kyr || (this._kyr = (el) => this.bindKey(el)), keyDash: (Math.min(1, keyAcc / 720) * 490).toFixed(1), keyRot: st.keySpin ? keyAcc + 1080 : keyAcc, keyTrans: st.keySpin ? 'transform 1.3s cubic-bezier(.2,.8,.2,1)' : 'none',
+      keyHint: st.keyDone ? 'მექანიზმი ამუშავდა!' : keyAcc > 0 ? 'კიდევ… (' + Math.min(2, Math.floor(keyAcc / 360)) + '/2 ბრუნი)' : 'შეეხე გასაღებს და დაატრიალე',
+      showCar: step === 'carousel' || step === 'spinning' || !!st.carRecView, carBgOp: step === 'carousel' || st.carRecView ? 1 : 0, carMounted: step === 'carousel' || step === 'spinning' || step === 'wow', carRef: this._cr || (this._cr = (el) => this.carInit(el)),
+      carT: st.carSmall ? 'translate(18px, -43px) scale(.3)' : 'none', showCarUI: step === 'carousel', figs, figCount: cSel.length, carRows, startCar: () => this.startCar(),
+      showGlass: step === 'glass' || step === 'glassZoom', glassZ: st.glassZ || 1, toGlobe: () => this.toGlobe(),
+      showGlobe: step === 'globe' || step === 'gift', globeRef: this._gr || (this._gr = (el) => this.globeInit(el)),
+      showGlobeTop: step === 'globe' || step === 'gift', globeHead: step === 'gift' ? 'შენი თოვლის ბურთი მზადაა' : st.hasPhoto ? 'შეანჯღრიე ტელეფონი ან ბურთს თითი გაუსვი' : 'გადაიღე ხედი შენი ფანჯრიდან ან საყვარელი ნივთი',
+      showGlobeUI: step === 'globe' && !st.gRec, hasPhotoG: true, gRows, photoBtn: st.hasPhoto ? 'სხვა ფოტო' : 'ფოტოს გადაღება', photoBtnBg: st.hasPhoto ? 'rgba(255,255,255,0.1)' : '#e2c48a', photoBtnFg: st.hasPhoto ? '#f6efe2' : '#2a1018',
+      onPhoto: (e) => { this.gOnPhoto(e); this.setState({ hasPhoto: true }); }, shake: () => { this.gAudio(); this.enableMotion(); this.gShake(1); }, motion: () => { this.enableMotion(); this.setState({ motionAsked: true }); }, showMotion: !st.motionAsked,
+      toFlake: () => { this.stopMelody(); this.flakeNew(); this.go('flake', { flakeStage: 'cut' }); this.sfx('paper'); },
+      showFlake: step === 'flake', flakeRef: this._flr || (this._flr = (el) => this.flakeInit(el)), flakeCut: (st.flakeStage || 'cut') === 'cut', flakeDone: st.flakeStage === 'done',
+      flakeHead: st.flakeStage === 'done' ? 'შენი ფიფქი! ზუსტად ასეთი არცერთი სხვა არ არსებობს.' : 'ქაღალდი უკვე დაკეცილია. თითით „გამოჭერი“ ფორმები კიდეებიდან.',
+      flakeReset: () => { this.flakeNew(); this.setState({ flakeStage: 'cut' }); this.sfx('paper'); }, unfold: () => this.unfold(), saveTemplate: () => this.saveTemplate(),
+      toGift: () => { this.go('gift'); this.later(300, () => this.gShake(0.9)); this.later(2500, () => { try { this.keepShot('tdh_globe', this.gWallpaper(), 0.42); } catch (e) {} }); },
+      saveFlake: () => this.saveFlake(),
+      showGiftUI: step === 'gift' && !st.boxOpen && !st.gRec, saveWall: () => { try { this.setState({ gOut: { kind: 'image', url: this.gWallpaper(), name: 'The-December-Hotel-wallpaper.jpg', hint: 'ეს შენი ტელეფონის ფონად დააყენე.' } }); } catch (e) { this.flash('სურათის შექმნა ვერ მოხერხდა'); } },
+      saveGreet: () => this.gRecord(9), toBox: () => { this.stopMelody(); this.setState({ boxOpen: true, lock3: false }); },
+      showNight: step === 'night', boxOpen: !!st.boxOpen, locks, turnKey3: () => { if (!(this.state || {}).lock3) { this.sfx('unlock'); this.setState({ lock3: true }); } },
+      boxText: st.lock3 ? 'პასპორტში უკვე სამი ბეჭედია. კიდევ ოთხი საღამო გელოდება.' : 'შეეხე პასპორტს და დღის ბეჭედი დაარტყი.',
+      boxBtn: st.lock3 ? 'ღამე მშვიდობისა' : 'ბეჭდის დარტყმა', boxAct: () => { if ((this.state || {}).lock3) { this.gStop(); this.setState({ boxOpen: false, step: 'night' }); } else { this.sfx('unlock'); this.setState({ lock3: true }); } },
+      showCard: !!card, cardBottom: factLow ? 'auto' : '18px', cardTop: factLow ? '58px' : 'auto', hasKicker: !!(card && card.k), cardKicker: card && card.k || '', cardTitle: card ? card.t : '', hasText: !!(card && card.x), cardText: card && card.x || '', hasCardImg: !!(card && card.img), cardImg: card && card.img || '',
+      hasBtn: !!(card && card.b), cardBtn: card && card.b || '', cardAct: () => { if (card && card.a) card.a(); }, hasBtn2: !!(card && card.b2), cardBtn2: card && card.b2 || '', cardAct2: () => { if (card && card.a2) card.a2(); },
+      recOn: !!st.gRec, hasOut: !!out, outVideo: !!out && out.kind === 'video', outImage: !!out && out.kind === 'image', outUrl: out ? out.url : '', outAlt: out && out.name || '',
+      outHint: out ? (out.hint || (out.kind === 'video' ? 'მზადაა! შეინახე ან გაუგზავნე ვინმეს.' : '')) : '', share: () => this.gShare(), closeOut: () => this.setState({ gOut: null }),
+      toast: !!st.msg, toastText: st.msg || '',
+      testOpen: !!st.testOpen, toggleTest: () => this.setState({ testOpen: !(this.state || {}).testOpen }),
+      testSteps: [['თავიდან', 'room0'], ['დერეფანი', 'corridor'], ['სახელოსნო', 'sleep'], ['გასაღები', 'key'], ['ფაქტები', 'facts'], ['კარუსელი', 'carousel'], ['ვაუ', 'wow'], ['მინის ოთახი', 'glass'], ['ბურთი', 'globe'], ['ბურთის შენახვა', 'gift'], ['ფიფქი', 'flake'], ['პასპორტი', 'box']].map((t) => ({ label: t[0], pick: () => this.jump(t[1]) }))
+    };
+  }
+  toGlobe() { this.sfx('chime'); this.setState({ glassZ: 2.2 }); this.later(1200, () => this.go('globe')); }
+}
+</script>
+<script>dcBoot();</script>
+</body>
+</html>

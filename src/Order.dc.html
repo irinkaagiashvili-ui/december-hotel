@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<title>The December Hotel · საჩუქრის მომზადება</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&amp;family=Noto+Sans+Georgian:wght@400;600;700&amp;family=Noto+Serif+Georgian:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.fadeIn{animation:fadeIn .35s ease both}
+@keyframes rec{0%,100%{box-shadow:0 0 0 0 rgba(232,60,80,.6)}50%{box-shadow:0 0 0 12px rgba(232,60,80,0)}}.rec{animation:rec 1.2s ease-in-out infinite}
+.of input,.of textarea{width:100%;box-sizing:border-box;padding:11px 12px;border-radius:12px;border:1px solid rgba(226,196,138,.45);background:rgba(255,248,232,.06);color:#f6efe2;font:400 16px 'Noto Sans Georgian',system-ui,sans-serif;line-height:1.45;outline:none}
+.of input:focus,.of textarea:focus{border-color:#e2c48a;background:rgba(255,248,232,.1)}
+.of textarea{resize:none}
+.of ::placeholder{color:rgba(246,239,226,.38)}
+</style>
+</helmet>
+<div class="of" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: radial-gradient(ellipse at 50% 0%, #3a1220, #14060b 70%); font-family: 'Noto Sans Georgian', system-ui, sans-serif; color: #f6efe2">
+<div style="position: absolute; left: 0; right: 0; top: 0; height: 104px; padding: 14px 18px 0; box-sizing: border-box; background: linear-gradient(180deg, #1a070d 70%, rgba(26,7,13,0)); z-index: 5">
+<div style="display: flex; align-items: center; justify-content: space-between; padding-right: 88px">
+<span style="font: italic 600 19px 'Cormorant Garamond', Georgia, serif; color: #e2c48a">The December Hotel</span>
+</div>
+<span style="display: block; margin-top: 2px; font-size: 12px; letter-spacing: .08em; color: #c9a462">{{headKick}}</span>
+<div style="display: flex; gap: 4px; margin-top: 10px">
+<sc-for list="{{dots}}" as="d" hint-placeholder-count="8"><button onClick="{{d.go}}" aria-label="{{d.label}}" style="flex: 1; height: 6px; padding: 0; border: 0; border-radius: 3px; background: {{d.bg}}; cursor: pointer"></button></sc-for>
+</div>
+</div>
+
+<div ref="{{scRef}}" style="position: absolute; left: 0; right: 0; top: 104px; bottom: 84px; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 6px 18px 28px; box-sizing: border-box">
+<div class="fadeIn" style="display: flex; flex-direction: column; gap: 16px">
+<span style="font-size: 12px; letter-spacing: .14em; color: #c9a462">{{stepKick}}</span>
+<span style="margin-top: -10px; font-family: 'Noto Serif Georgian', Georgia, serif; font-size: 24px; line-height: 1.3; color: #f8e5b8">{{stepTitle}}</span>
+<span style="margin-top: -8px; font-size: 14px; line-height: 1.55; color: #d9c3c8">{{stepText}}</span>
+
+<sc-if value="{{s0}}" hint-placeholder-val="{{true}}"><div style="display: flex; flex-direction: column; gap: 14px">
+<div style="padding: 12px 14px; border-radius: 12px; background: rgba(226,196,138,.08); border: 1px solid rgba(226,196,138,.3); font-size: 13px; line-height: 1.55; color: #ead9dd">★ ნიშნით მონიშნული ველები სავალდებულოა: მათ გარეშე ყიდვა ვერ მოხერხდება. დანარჩენი არჩევითია: თუ არ შეავსებ, სტუმარი მას უბრალოდ ვერ დაინახავს. ყველაფერი ავტომატურად ინახება.</div>
+<label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: #e2c48a">საჩუქრის ენა ★</span>
+<div style="display: flex; gap: 8px"><sc-for list="{{langs}}" as="l" hint-placeholder-count="2"><button onClick="{{l.pick}}" aria-pressed="{{l.on}}" style="flex: 1; min-height: 48px; border-radius: 12px; border: 1px solid {{l.bd}}; background: {{l.bg}}; color: {{l.fg}}; font: 600 15px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">{{l.t}}</button></sc-for></div></label>
+<label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: #e2c48a">ვის ჩუქნი? სტუმრის სახელი ★</span><input value="{{f.guest}}" onInput="{{set.guest}}" maxlength="24" placeholder="მაგ. ანა" aria-label="სტუმრის სახელი"></label>
+<label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: #e2c48a">შენი სახელი ★</span><input value="{{f.from}}" onInput="{{set.from}}" maxlength="24" placeholder="მაგ. ნინო" aria-label="შენი სახელი"><span style="font-size: 12px; color: #bfa9ae">ასე მოგიხსენიებს სასტუმრო: „ნინომ შენთვის მოამზადა…“</span></label>
+
+</div></sc-if>
+
+<sc-if value="{{s1}}" hint-placeholder-val="{{false}}"><div style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 13px; color: #e2c48a">ხმოვანი: მიმღების ზარი ★</span><span style="font-size: 13px; line-height: 1.5; color: #bfa9ae">ოთახში ძველი ტელეფონი დარეკავს და შენს ხმას გაიგებს. 20–60 წამი. მაგ.: „გამარჯობა, მიმღებიდან გირეკავთ…“</span>
+<div style="display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 14px; background: rgba(255,248,232,.05); border: 1px solid rgba(226,196,138,.3)">
+<button onClick="{{v1.toggle}}" class="{{v1.cls}}" aria-label="{{v1.aria}}" style="flex: none; width: 58px; height: 58px; border-radius: 50%; border: 0; background: {{v1.bg}}; color: #fff; font: 700 18px system-ui; cursor: pointer">{{v1.icon}}</button>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 6px; min-width: 0"><span style="font-size: 14px; color: #f6efe2">{{v1.status}}</span>
+<sc-if value="{{v1.has}}" hint-placeholder-val="{{false}}"><audio controls="" src="{{v1.url}}" style="width: 100%; height: 36px"></audio></sc-if></div>
+</div>
+<label style="align-self: flex-start; font-size: 13px; color: #e2c48a; text-decoration: underline; cursor: pointer">ან ატვირთე აუდიო ფაილი<input type="file" accept="audio/*" onChange="{{v1.file}}" style="display: none"></label>
+</div>
+<label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: #e2c48a">ავტომატის ბარათი (არჩევითი)</span><textarea value="{{f.machineText}}" onInput="{{set.machineText}}" rows="3" maxlength="160" placeholder="მოკლე წინასწარმეტყველება ან ხუმრობა სტუმრისთვის"></textarea></label>
+<label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: #e2c48a">ბარათი შოკოლადის ქვეშ ★</span><textarea value="{{f.chocNote}}" onInput="{{set.chocNote}}" rows="3" maxlength="160" placeholder="რამდენიმე თბილი სიტყვა"></textarea></label>
+</div></sc-if>
+
+<sc-if value="{{s2}}" hint-placeholder-val="{{false}}"><div style="display: flex; flex-direction: column; gap: 16px">
+<label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: #e2c48a">სტატია სტუმარზე (არჩევითი)</span><textarea value="{{f.story}}" onInput="{{set.story}}" rows="5" maxlength="450" placeholder="გაზეთი წერს სტუმარზე: სასაცილო ან თბილი ამბავი"></textarea></label>
+<label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: #e2c48a">პირადი განცხადება (არჩევითი)</span><textarea value="{{f.personalAd}}" onInput="{{set.personalAd}}" rows="3" maxlength="180" placeholder="მაგ. „დაიკარგა ერთი ღიმილი. პოვნის შემთხვევაში…“"></textarea></label>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 13px; color: #e2c48a">კროსვორდის სიტყვები (არჩევითი, 5-მდე)</span><span style="font-size: 12px; color: #bfa9ae">სიტყვა და მინიშნება, რომელიც მხოლოდ თქვენ ორმა იცით. დანარჩენს სასტუმრო შეავსებს.</span>
+<sc-for list="{{cw}}" as="c" hint-placeholder-count="5"><div style="display: flex; gap: 8px"><input value="{{c.w}}" onInput="{{c.setW}}" maxlength="12" placeholder="{{c.phW}}" aria-label="სიტყვა" style="flex: 0 0 34%"><input value="{{c.c}}" onInput="{{c.setC}}" maxlength="70" placeholder="მინიშნება" aria-label="მინიშნება"></div></sc-for>
+</div>
+</div></sc-if>
+
+<sc-if value="{{s3}}" hint-placeholder-val="{{false}}"><div style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 13px; color: #e2c48a">ფოტოები ფოტოლაბისთვის ★ (1–4)</span><span style="font-size: 12px; color: #bfa9ae">სტუმარი მათ წითელ ოთახში თვითონ გაამჟღავნებს. ქვეშ მოკლე წარწერა დაუწერე.</span>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px">
+<sc-for list="{{photos}}" as="p" hint-placeholder-count="4"><div style="display: flex; flex-direction: column; gap: 6px">
+<sc-if value="{{p.has}}" hint-placeholder-val="{{false}}"><div style="position: relative; aspect-ratio: 4 / 5; border-radius: 10px; overflow: hidden; background: #000"><img src="{{p.src}}" alt="" style="width: 100%; height: 100%; object-fit: cover"><button onClick="{{p.del}}" aria-label="წაშლა" style="position: absolute; top: 6px; right: 6px; width: 30px; height: 30px; border-radius: 50%; border: 0; background: rgba(0,0,0,.6); color: #fff; cursor: pointer">✕</button></div>
+<input value="{{p.cap}}" onInput="{{p.setCap}}" maxlength="80" placeholder="წარწერა" aria-label="წარწერა" style="padding: 8px 10px; font-size: 16px"></sc-if>
+<sc-if value="{{p.empty}}" hint-placeholder-val="{{true}}"><label style="aspect-ratio: 4 / 5; border-radius: 10px; border: 1.5px dashed rgba(226,196,138,.55); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #e2c48a; cursor: pointer"><span style="font-size: 30px; line-height: 1">+</span><span style="font-size: 12px">ფოტო</span><input type="file" accept="image/*" onChange="{{p.file}}" style="display: none"></label></sc-if>
+</div></sc-for>
+</div></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 13px; color: #e2c48a">კადრის მეორე ნახევარი (არჩევითი, 3-მდე)</span><span style="font-size: 12px; line-height: 1.5; color: #bfa9ae">აირჩიე ემოცია და გადაიღე შენი ნახევარი: ეკრანი გიჩვენებს, საით გაიხედო. სტუმარი ფოტოლაბში მეორე ნახევარს დაამატებს და ერთ სასაცილო კადრად შეერთდება.</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{emos}}" as="e" hint-placeholder-count="6"><button onClick="{{e.pick}}" aria-pressed="{{e.on}}" style="min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid {{e.bd}}; background: {{e.bg}}; color: {{e.fg}}; font: 600 14px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">{{e.t}}</button></sc-for></div>
+<sc-for list="{{halves}}" as="h" hint-placeholder-count="1"><div style="display: flex; gap: 12px; align-items: center; padding: 10px; border-radius: 12px; background: rgba(255,248,232,.05); border: 1px solid rgba(226,196,138,.3)">
+<div style="flex: none; width: 64px; height: 84px; border-radius: 8px; overflow: hidden; background: rgba(255,255,255,.06); display: flex; align-items: center; justify-content: center; color: #8a7a7e; font-size: 22px"><sc-if value="{{h.has}}" hint-placeholder-val="{{false}}"><img src="{{h.src}}" alt="" style="width: 64px; height: 84px; object-fit: cover"></sc-if><sc-if value="{{h.empty}}" hint-placeholder-val="{{true}}"><span>?</span></sc-if></div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 14px; font-weight: 600; color: #f8e5b8">{{h.t}}</span><span style="font-size: 12px; line-height: 1.45; color: #bfa9ae">{{h.hint}}</span>
+<div style="display: flex; gap: 8px"><button onClick="{{h.cam}}" style="min-height: 38px; padding: 0 12px; border: 0; border-radius: 10px; background: #e2c48a; color: #2a1018; font: 600 13px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">{{h.camT}}</button><label style="min-height: 38px; padding: 0 12px; display: flex; align-items: center; border-radius: 10px; border: 1px solid rgba(226,196,138,.5); font-size: 13px; color: #f6efe2; cursor: pointer">ფაილიდან<input type="file" accept="image/*" onChange="{{h.file}}" style="display: none"></label></div></div>
+</div></sc-for>
+</div>
+</div></sc-if>
+
+<sc-if value="{{s4}}" hint-placeholder-val="{{false}}"><div style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 13px; color: #e2c48a">„ჩვენი ამბავი“: კითხვები საერთო მოგონებებზე (არჩევითი, 3-მდე)</span><span style="font-size: 12px; line-height: 1.5; color: #bfa9ae">სამი სავარაუდო პასუხი, მონიშნე სწორი. სწორ პასუხზე სტუმარი შენს ჩანაწერს ან ფოტოს ნახავს.</span>
+<sc-for list="{{mem}}" as="m" hint-placeholder-count="1"><div style="display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 14px; background: rgba(255,248,232,.05); border: 1px solid rgba(226,196,138,.3)">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 12px; color: #c9a462">{{m.n}}</span><button onClick="{{m.del}}" style="border: 0; background: none; color: #bfa9ae; font: 400 13px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">წაშლა</button></div>
+<input value="{{m.q}}" onInput="{{m.setQ}}" maxlength="90" placeholder="მაგ. სად შევხვდით პირველად?" aria-label="კითხვა">
+<sc-for list="{{m.opts}}" as="o" hint-placeholder-count="3"><div style="display: flex; gap: 8px; align-items: center"><button onClick="{{o.mark}}" aria-label="სწორი პასუხი" aria-pressed="{{o.on}}" style="flex: none; width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid {{o.bd}}; background: {{o.bg}}; color: #2a1018; font: 700 15px system-ui; cursor: pointer">{{o.icon}}</button><input value="{{o.t}}" onInput="{{o.set}}" maxlength="50" placeholder="{{o.ph}}" aria-label="პასუხი"></div></sc-for>
+<textarea value="{{m.note}}" onInput="{{m.setNote}}" rows="2" maxlength="220" placeholder="ჩანაწერი, რომელიც სწორ პასუხზე გაიხსნება"></textarea>
+<div style="display: flex; gap: 10px; align-items: center"><sc-if value="{{m.hasPhoto}}" hint-placeholder-val="{{false}}"><img src="{{m.photo}}" alt="" style="width: 52px; height: 52px; border-radius: 8px; object-fit: cover"></sc-if><label style="font-size: 13px; color: #e2c48a; text-decoration: underline; cursor: pointer">{{m.photoT}}<input type="file" accept="image/*" onChange="{{m.file}}" style="display: none"></label></div>
+</div></sc-for>
+<sc-if value="{{memAdd}}" hint-placeholder-val="{{true}}"><button onClick="{{addMem}}" style="min-height: 46px; border-radius: 12px; border: 1px dashed rgba(226,196,138,.6); background: transparent; color: #e2c48a; font: 600 14px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">+ კითხვის დამატება</button></sc-if>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 13px; color: #e2c48a">„სიმართლეა თუ მითი?“: შენი კითხვები (არჩევითი, 5-მდე)</span>
+<sc-for list="{{sts}}" as="q" hint-placeholder-count="1"><div style="display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 14px; background: rgba(255,248,232,.05); border: 1px solid rgba(226,196,138,.3)">
+<input value="{{q.t}}" onInput="{{q.setT}}" maxlength="120" placeholder="მაგ. ნინოს ერთხელ ზღვაში ფეხსაცმელი დაეკარგა" aria-label="განცხადება">
+<div style="display: flex; gap: 8px"><button onClick="{{q.yes}}" style="flex: 1; min-height: 40px; border-radius: 10px; border: 1px solid {{q.yBd}}; background: {{q.yBg}}; color: {{q.yFg}}; font: 600 13px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">სიმართლეა</button><button onClick="{{q.no}}" style="flex: 1; min-height: 40px; border-radius: 10px; border: 1px solid {{q.nBd}}; background: {{q.nBg}}; color: {{q.nFg}}; font: 600 13px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">მითია</button><button onClick="{{q.del}}" aria-label="წაშლა" style="flex: none; width: 40px; border-radius: 10px; border: 1px solid rgba(226,196,138,.4); background: transparent; color: #bfa9ae; cursor: pointer">✕</button></div>
+<input value="{{q.x}}" onInput="{{q.setX}}" maxlength="140" placeholder="ახსნა (პასუხის შემდეგ ჩანს)" aria-label="ახსნა">
+</div></sc-for>
+<sc-if value="{{stAdd}}" hint-placeholder-val="{{true}}"><button onClick="{{addSt}}" style="min-height: 46px; border-radius: 12px; border: 1px dashed rgba(226,196,138,.6); background: transparent; color: #e2c48a; font: 600 14px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">+ კითხვის დამატება</button></sc-if>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 13px; color: #e2c48a">ვიდეო კინოსთვის (არჩევითი)</span><span style="font-size: 12px; color: #bfa9ae">თუ არ ატვირთავ, ეკრანზე მინუს ეპიზოდი გავა. 3 წუთამდე, ვერტიკალური ან ჰორიზონტალური.</span>
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><label style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 12px; border: 1px solid rgba(226,196,138,.5); color: #f6efe2; font-size: 14px; cursor: pointer">{{vidT}}<input type="file" accept="video/*" onChange="{{vidFile}}" style="display: none"></label><sc-if value="{{hasVid}}" hint-placeholder-val="{{false}}"><button onClick="{{vidDel}}" style="min-height: 44px; padding: 0 12px; border-radius: 12px; border: 0; background: rgba(255,255,255,.08); color: #bfa9ae; font: 400 13px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">წაშლა</button></sc-if></div>
+<sc-if value="{{hasVid}}" hint-placeholder-val="{{false}}"><input value="{{f.videoTitle}}" onInput="{{set.videoTitle}}" maxlength="40" placeholder="ფილმის სახელი, მაგ. „ჩვენი წელი“" aria-label="ფილმის სახელი"></sc-if>
+</div>
+</div></sc-if>
+
+<sc-if value="{{s5}}" hint-placeholder-val="{{false}}"><div style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 13px; color: #e2c48a">ყინულში გაყინული ფოტო ★</span><span style="font-size: 12px; color: #bfa9ae">სტუმარი ყინულის ლოდის გარშემო სრიალებს, ყინული დნება და შიგნით ამ ფოტოს იპოვის.</span>
+<div style="display: flex; gap: 12px; align-items: center"><div style="width: 84px; height: 84px; border-radius: 10px; overflow: hidden; background: rgba(160,200,240,.15); border: 1px solid rgba(200,225,255,.4)"><sc-if value="{{hasIce}}" hint-placeholder-val="{{false}}"><img src="{{f.icePhoto}}" alt="" style="width: 84px; height: 84px; object-fit: cover"></sc-if></div>
+<label style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 12px; border: 1px solid rgba(226,196,138,.5); color: #f6efe2; font-size: 14px; cursor: pointer">{{iceT}}<input type="file" accept="image/*" onChange="{{iceFile}}" style="display: none"></label></div></div>
+<label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: #e2c48a">წერილი ყინულში ★</span><textarea value="{{f.iceMsg}}" onInput="{{set.iceMsg}}" rows="3" maxlength="200" placeholder="რას ნახავს, როცა ყინული გადნება?"></textarea></label>
+<label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: #e2c48a">სიმღერა სახურავისთვის (არჩევითი)</span><input value="{{f.song}}" onInput="{{set.song}}" placeholder="YouTube ან Spotify ბმული" aria-label="სიმღერის ბმული" inputmode="url"><input value="{{f.songTitle}}" onInput="{{set.songTitle}}" maxlength="60" placeholder="სიმღერის სახელი" aria-label="სიმღერის სახელი"><span style="font-size: 12px; color: #bfa9ae">ტელესკოპამდე სტუმარს ყურსასმენებს ვთხოვთ და ამ სიმღერას ჩავურთავთ. თუ ცარიელია, სასტუმროს მელოდია ჟღერს.</span></label>
+</div></sc-if>
+
+<sc-if value="{{s6}}" hint-placeholder-val="{{false}}"><div style="display: flex; flex-direction: column; gap: 16px">
+<label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: #e2c48a">ბოლო წერილი ★</span><textarea value="{{f.letter}}" onInput="{{set.letter}}" rows="8" maxlength="900" placeholder="ყველაზე მნიშვნელოვანი სიტყვები. სტუმარი ამას ფინალში, სანთლის შუქზე წაიკითხავს."></textarea><span style="font-size: 12px; color: #bfa9ae">{{letterCount}}</span></label>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 13px; color: #e2c48a">ხმოვანი წერილთან ★</span><span style="font-size: 13px; line-height: 1.5; color: #bfa9ae">წერილის ქვეშ ღილაკი იქნება „მოუსმინე“. შეგიძლია იგივე წაიკითხო ან სხვა რამ თქვა.</span>
+<div style="display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 14px; background: rgba(255,248,232,.05); border: 1px solid rgba(226,196,138,.3)">
+<button onClick="{{v2.toggle}}" class="{{v2.cls}}" aria-label="{{v2.aria}}" style="flex: none; width: 58px; height: 58px; border-radius: 50%; border: 0; background: {{v2.bg}}; color: #fff; font: 700 18px system-ui; cursor: pointer">{{v2.icon}}</button>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 6px; min-width: 0"><span style="font-size: 14px; color: #f6efe2">{{v2.status}}</span>
+<sc-if value="{{v2.has}}" hint-placeholder-val="{{false}}"><audio controls="" src="{{v2.url}}" style="width: 100%; height: 36px"></audio></sc-if></div>
+</div>
+<label style="align-self: flex-start; font-size: 13px; color: #e2c48a; text-decoration: underline; cursor: pointer">ან ატვირთე აუდიო ფაილი<input type="file" accept="audio/*" onChange="{{v2.file}}" style="display: none"></label>
+</div>
+<label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: #e2c48a">მოკლე მისალოცი ბოლოს (არჩევითი)</span><textarea value="{{f.greeting}}" onInput="{{set.greeting}}" rows="3" maxlength="180" placeholder="ერთი-ორი წინადადება, რომელიც ფინალის ბოლოს გამოჩნდება"></textarea></label>
+</div></sc-if>
+
+<sc-if value="{{s7}}" hint-placeholder-val="{{false}}"><div style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{review}}" as="r" hint-placeholder-count="10"><button onClick="{{r.go}}" style="display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 8px 12px; border-radius: 12px; border: 1px solid {{r.bd}}; background: rgba(255,248,232,.04); color: #f6efe2; text-align: left; font: 400 14px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer"><span style="flex: none; width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: {{r.ibg}}; color: {{r.ifg}}; font: 700 13px system-ui">{{r.icon}}</span><span style="flex: 1">{{r.t}}</span><span style="font-size: 12px; color: {{r.sc}}">{{r.s}}</span></button></sc-for>
+<sc-if value="{{missing}}" hint-placeholder-val="{{false}}"><div style="display: flex; flex-direction: column; gap: 8px; margin-top: 6px"><button disabled="" aria-disabled="true" style="min-height: 52px; border-radius: 14px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.06); color: rgba(246,239,226,.45); font: 600 15px 'Noto Sans Georgian', system-ui, sans-serif">გადახდა · €14</button><span style="font-size: 13px; line-height: 1.5; color: #f0a0a8">{{missingText}}</span></div></sc-if>
+<sc-if value="{{ready}}" hint-placeholder-val="{{true}}"><div style="display: flex; flex-direction: column; gap: 10px; margin-top: 6px">
+<sc-if value="{{notSaved}}" hint-placeholder-val="{{true}}"><button onClick="{{finalize}}" style="min-height: 52px; border-radius: 14px; border: 0; background: #e2c48a; color: #2a1018; font: 600 15px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">გადახდა · €14 ✦</button></sc-if>
+<sc-if value="{{saved}}" hint-placeholder-val="{{false}}"><a href="December.dc.html" style="min-height: 52px; display: flex; align-items: center; justify-content: center; border-radius: 14px; background: linear-gradient(180deg, #f6e2ab 0%, #e0bc72 45%, #bf9246 100%); border: 1px solid #f9ebc2; color: #2a1018; font: 600 15px 'Noto Sans Georgian', system-ui, sans-serif; text-decoration: none">სტუმრის თვალით ნახვა ✦</a></sc-if>
+<span style="font-size: 12px; line-height: 1.55; color: #bfa9ae">{{payNote}}</span>
+</div></sc-if>
+<button onClick="{{clearAll}}" style="margin-top: 8px; min-height: 44px; border-radius: 12px; border: 0; background: transparent; color: #bfa9ae; font: 400 13px 'Noto Sans Georgian', system-ui, sans-serif; text-decoration: underline; cursor: pointer">ყველაფრის წაშლა და ნიმუშზე დაბრუნება</button>
+</div></sc-if>
+</div>
+</div>
+
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 84px; padding: 14px 18px 18px; box-sizing: border-box; display: flex; gap: 10px; background: linear-gradient(0deg, #14060b 70%, rgba(20,6,11,0)); z-index: 5">
+<sc-if value="{{canBack}}" hint-placeholder-val="{{false}}"><button onClick="{{back}}" style="flex: 0 0 96px; min-height: 52px; border-radius: 14px; border: 1px solid rgba(226,196,138,.55); background: transparent; color: #f6efe2; font: 400 15px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">← უკან</button></sc-if>
+<sc-if value="{{canNext}}" hint-placeholder-val="{{true}}"><button onClick="{{next}}" style="flex: 1; min-height: 52px; border-radius: 14px; border: 0; background: #e2c48a; color: #2a1018; font: 600 15px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">{{nextT}}</button></sc-if>
+</div>
+
+<sc-if value="{{camOn}}" hint-placeholder-val="{{false}}"><div style="position: absolute; inset: 0; z-index: 20; background: #0b0406; display: flex; flex-direction: column; align-items: center; padding: 56px 12px 18px; gap: 10px; box-sizing: border-box; text-align: center">
+<span style="font-size: 13px; color: #e2c48a">{{camKick}}</span>
+<span style="font-size: 17px; line-height: 1.35; color: #f6efe2; max-width: 340px">{{camHint}}</span>
+<div style="position: relative; width: 360px; height: 480px; border-radius: 14px; overflow: hidden; background: #000; display: flex; flex: none">
+<div style="position: relative; width: 180px; height: 480px; overflow: hidden; background: #1a1012">
+<video ref="{{camRef}}" autoplay="" playsinline="" muted="" style="position: absolute; inset: 0; width: 180px; height: 480px; object-fit: cover; transform: scaleX(-1)"></video>
+<svg viewBox="0 0 180 480" width="180" height="480" aria-hidden="true" style="position: absolute; inset: 0">
+<ellipse cx="84" cy="190" rx="46" ry="58" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="2" stroke-dasharray="6 6"></ellipse>
+<path d="M6 420 C14 318 48 282 84 280 C120 282 154 318 162 420" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="2" stroke-dasharray="6 6"></path>
+<sc-for list="{{camHands}}" as="g" hint-placeholder-count="2"><circle cx="{{g.x}}" cy="{{g.y}}" r="17" fill="rgba(226,196,138,.25)" stroke="#e2c48a" stroke-width="2"></circle></sc-for>
+<path d="M136 52 L162 64 L136 76" fill="none" stroke="#e2c48a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+<text x="128" y="69" text-anchor="end" font-family="'Noto Sans Georgian', sans-serif" font-size="12" fill="#f3d79a">აქეთ გაიხედე</text>
+</svg>
+<sc-if value="{{camFail}}" hint-placeholder-val="{{false}}"><div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 14px; color: #ead9dd; font-size: 13px; line-height: 1.45; background: rgba(20,8,12,.7)">კამერა ვერ ჩაირთო. ატვირთე ფოტო ფაილიდან.</div></sc-if>
+</div>
+<div style="width: 180px; height: 480px; box-sizing: border-box; border-left: 2px solid #e2c48a; background: repeating-linear-gradient(45deg, #2a1a1e 0 12px, #23161a 12px 24px); display: flex; align-items: center; justify-content: center; padding: 14px; color: #bfa9ae; font-size: 13px; line-height: 1.5">{{camRight}}</div>
+</div>
+<div style="display: flex; gap: 14px; align-items: center; margin-top: 4px">
+<label style="min-width: 96px; min-height: 46px; display: flex; align-items: center; justify-content: center; padding: 0 12px; border-radius: 12px; border: 1px solid rgba(226, 196, 138, 0.6); color: #f6efe2; font-size: 14px; cursor: pointer">ფაილიდან<input type="file" accept="image/*" onChange="{{camFile}}" style="display: none"></label>
+<button onClick="{{camShoot}}" aria-label="გადაღება" style="width: 74px; height: 74px; border-radius: 50%; border: 5px solid #f3d79a; background: #e2c48a; cursor: pointer"></button>
+<button onClick="{{camClose}}" style="min-width: 96px; min-height: 46px; border-radius: 12px; border: 1px solid rgba(226, 196, 138, 0.6); background: transparent; color: #f6efe2; font: 400 14px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">დახურვა</button>
+</div>
+</div></sc-if>
+
+<sc-if value="{{toast}}" hint-placeholder-val="{{false}}"><div role="status" style="position: absolute; top: 112px; left: 50%; transform: translateX(-50%); z-index: 30; white-space: nowrap; padding: 10px 16px; border-radius: 999px; background: rgba(42, 15, 24, 0.95); border: 1px solid rgba(226, 196, 138, 0.55); color: #f6efe2; font-size: 14px">{{toastText}}</div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+/*I18N-START*/
+(function () {
+  var ED = 'en'; try { var _o = JSON.parse(localStorage.getItem('tdh_order') || 'null'); ED = localStorage.getItem('tdh_ed') || (_o && _o.ready && _o.lang) || 'en'; } catch (e) {}
+  window.__ED = ED;
+  window.__setED = function (v) { try { localStorage.setItem('tdh_ed', v); } catch (e) {} window.__ED = v; if (window.__relang) window.__relang(v); var pb = document.getElementById('tdh-ed'); if (pb) pb.textContent = v === 'en' ? 'EN · ქართ' : 'ქართ · EN'; };
+  function onReady(f) { if (document.body) f(); else document.addEventListener('DOMContentLoaded', f); }
+  onReady(function () {
+    if (document.getElementById('tdh-ed')) return;
+    var b = document.createElement('button'); b.id = 'tdh-ed';
+    b.textContent = ED === 'en' ? 'EN · ქართ' : 'ქართ · EN';
+    b.setAttribute('style', 'position:fixed;top:12px;right:12px;z-index:2147483000;min-height:32px;padding:0 12px;border-radius:999px;background:rgba(10,8,20,.7);border:1px dashed rgba(226,196,138,.6);color:#f3d79a;font:600 12px system-ui,sans-serif;cursor:pointer');
+    b.onclick = function (e) { e.stopPropagation(); window.__setED(window.__ED === 'en' ? 'ka' : 'en'); };
+    document.body.appendChild(b);
+  });
+
+  /* ---------- UI kit ---------- */
+  var DAY = 0; window.__EV = DAY;
+  var CLEAN = false, MUTE = false; try { CLEAN = localStorage.getItem('tdh_clean') === '1'; MUTE = localStorage.getItem('tdh_mute') === '1'; } catch (e) {}
+  var oc = AudioNode.prototype.connect;
+  AudioNode.prototype.connect = function (t) {
+    if (t && typeof AudioDestinationNode !== 'undefined' && t instanceof AudioDestinationNode) {
+      var c = t.context; if (!c.__m) { c.__m = c.createGain(); oc.call(c.__m, t); c.__m.gain.value = MUTE ? 0 : 1; (window.__ctxs = window.__ctxs || []).push(c); }
+      var a = Array.prototype.slice.call(arguments); a[0] = c.__m; return oc.apply(this, a);
+    }
+    return oc.apply(this, arguments);
+  };
+  var op = HTMLMediaElement.prototype.play;
+  HTMLMediaElement.prototype.play = function () { if (MUTE) this.muted = true; return op.apply(this, arguments); };
+  function setMute(m) { MUTE = m; try { localStorage.setItem('tdh_mute', m ? '1' : '0'); } catch (e) {} (window.__ctxs || []).forEach(function (c) { try { c.__m.gain.setTargetAtTime(m ? 0 : 1, c.currentTime, 0.05); } catch (e) {} }); document.querySelectorAll('video,audio').forEach(function (v) { if (m) v.muted = true; else if (!v.hasAttribute('muted')) v.muted = false; }); }
+  var bellCtx = null;
+  function bell() {
+    if (MUTE) return; try {
+      bellCtx = bellCtx || new (window.AudioContext || window.webkitAudioContext)(); var c = bellCtx, t = c.currentTime + 0.01, out = c.createGain(); out.gain.value = 0.07; out.connect(c.destination);
+      [[1, 1], [2.76, 0.45], [5.4, 0.25], [8.93, 0.12]].forEach(function (p) { var o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.value = 1318 * p[0]; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(p[1], t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.1 / p[0] + 0.25); o.connect(g); g.connect(out); o.start(t); o.stop(t + 1.5); });
+    } catch (e) {}
+  }
+  if (navigator.vibrate) {} 
+  var CSS = ''
+  + '.cardIn{background:linear-gradient(180deg,rgba(44,12,22,.94),rgba(20,6,12,.96))!important;border:1px solid rgba(226,196,138,.62)!important;box-shadow:0 0 0 4px rgba(16,5,10,.55),0 0 0 5px rgba(226,196,138,.22),0 22px 48px rgba(0,0,0,.6)!important;border-radius:20px!important;padding:22px 20px 18px!important;text-align:center;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}'
+  + '.cardIn::before{content:"✦";position:absolute;top:-12px;left:50%;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:#1c070e;border:1px solid rgba(226,196,138,.7);color:#e9c983;font-size:11px;line-height:22px;text-align:center;box-shadow:0 0 12px rgba(255,200,120,.35)}'
+  + '.cardIn>span:first-child,.cardIn>sc-if:first-child>span,.cardIn span[style^="font-size: 13px; color: #e2c48a"]{font-family:"Noto Serif Georgian",Georgia,serif!important;font-size:12px!important;letter-spacing:.12em;color:#c9a462!important;text-transform:uppercase}'
+  + '.cardIn span[style*="font-size: 13px; color: #e2c48a"]::before,.cardIn span[style*="font-size: 13px; color: #e2c48a"]::after{content:"";display:inline-block;width:20px;height:1px;background:currentColor;opacity:.55;vertical-align:middle;margin:0 10px}'
+  + '.cardIn span[style*="font-size: 19px"],.cardIn span[style*="font-size: 18px"],.cardIn span[style*="font-size: 20px"]{font-size:20px!important;line-height:1.35!important;color:#f8e5b8!important;text-shadow:0 0 18px rgba(255,196,110,.22)}'
+  + '.cardIn span[style*="font-size: 14px"]{color:#e6d6cc!important;line-height:1.55!important}'
+  + 'button[style*="background: #e2c48a"],button[style*="background:#e2c48a"],a[style*="background: #e2c48a"]{background:linear-gradient(180deg,#f6e2ab 0%,#e0bc72 45%,#bf9246 100%)!important;color:#2a1018!important;border:1px solid #f9ebc2!important;border-radius:14px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -2px 5px rgba(100,60,15,.35),0 6px 16px rgba(0,0,0,.45),0 0 18px rgba(255,200,120,.18)!important;letter-spacing:.02em;min-height:50px!important;transition:transform .12s ease,filter .12s ease;text-shadow:0 1px 0 rgba(255,240,210,.5)}'
+  + 'button[style*="background: transparent"][style*="226, 196, 138"],button[style*="background: rgba(0, 0, 0, 0)"][style*="226, 196, 138"]{border:1px solid rgba(226,196,138,.6)!important;color:#f3d79a!important;border-radius:14px!important;background:rgba(20,6,12,.35)!important}'
+  + 'button:active{transform:scale(.97);filter:brightness(1.08)}button{-webkit-tap-highlight-color:transparent}'
+  + '#tdh-bar{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:2147482990;pointer-events:none;font:600 11px "Noto Serif Georgian",Georgia,serif;letter-spacing:.16em;color:rgba(243,215,154,.92);text-shadow:0 1px 6px rgba(0,0,0,.85);white-space:nowrap}'
+  + '#tdh-snd{position:fixed;top:10px;right:10px;z-index:2147483001;width:34px;height:34px;border-radius:50%;border:1px solid rgba(226,196,138,.55);background:rgba(16,6,10,.55);color:#f3d79a;font:14px system-ui;display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}'
+  + '#tdh-ed{right:52px!important;top:11px!important}'
+  + 'button[style*="dashed rgba(255, 255, 255, 0.4)"]{top:52px!important}'
+  + 'html.tdh-clean #tdh-ed,html.tdh-clean button[style*="dashed rgba(255, 255, 255, 0.4)"]{display:none!important}';
+  if (DAY) { try { var sn = JSON.parse(localStorage.getItem('tdh_seen') || '[]'); if (sn.indexOf(+DAY) < 0) { sn.push(+DAY); localStorage.setItem('tdh_seen', JSON.stringify(sn)); } } catch (e) {} }
+  function ui() {
+    if (document.getElementById('tdh-css')) return;
+    var st = document.createElement('style'); st.id = 'tdh-css'; st.textContent = CSS; document.head.appendChild(st);
+    if (CLEAN) document.documentElement.classList.add('tdh-clean');
+    if (DAY) { var bar = document.createElement('div'); bar.id = 'tdh-bar'; bar.textContent = (ED === 'en' ? 'EVENING ' : 'საღამო ') + DAY + ' / 7'; document.body.appendChild(bar);
+      var taps = 0, tt = 0; bar.style.pointerEvents = 'auto'; bar.addEventListener('click', function () { var n = Date.now(); taps = n - tt < 500 ? taps + 1 : 1; tt = n; if (taps >= 4) { taps = 0; CLEAN = !CLEAN; try { localStorage.setItem('tdh_clean', CLEAN ? '1' : '0'); } catch (e) {} document.documentElement.classList.toggle('tdh-clean', CLEAN); } }); }
+    var sb = document.createElement('button'); sb.id = 'tdh-snd'; sb.setAttribute('aria-label', 'sound'); var ic = function () { sb.textContent = MUTE ? '🔇' : '♪'; }; ic();
+    sb.onclick = function (e) { e.stopPropagation(); setMute(!MUTE); ic(); }; document.body.appendChild(sb);
+    document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.cardIn button'); if (b) { bell(); if (navigator.vibrate) try { navigator.vibrate(8); } catch (x) {} } }, true);
+  }
+  onReady(ui);
+  // ---- buyer order (prototype: saved by the order form in this browser; real site: loaded by the guest link) ----
+  var O = null; try { O = JSON.parse(localStorage.getItem('tdh_order') || 'null'); } catch (e) {}
+  if (O && !O.ready) O = null;
+  window.__O = O;
+  window.__media = function (ref) { return new Promise(function (res) { if (!ref || String(ref).indexOf('idb:') !== 0) return res(ref || null); try { var rq = indexedDB.open('tdh', 1); rq.onupgradeneeded = function () { rq.result.createObjectStore('m'); }; rq.onsuccess = function () { try { var g = rq.result.transaction('m', 'readonly').objectStore('m').get(String(ref).slice(4)); g.onsuccess = function () { res(g.result ? URL.createObjectURL(g.result) : null); }; g.onerror = function () { res(null); }; } catch (e) { res(null); } }; rq.onerror = function () { res(null); }; } catch (e) { res(null); } }); };
+  var GN = O && O.guest ? String(O.guest).trim() : '', FN = O && O.from ? String(O.from).trim() : '';
+  var GE = /[Ⴀ-ჿ]/, GL = 'Ⴀ-ჿ';
+  var SUF = '(ს|სთვის|სგან|მ|ზე|სა|სი|ო)?';
+  var RGN = new RegExp('(^|[^' + GL + '])ანა' + SUF + '(?![' + GL + '])', 'g'), RFN = new RegExp('(^|[^' + GL + '])ნინო' + SUF + '(?![' + GL + '])', 'g');
+  function pnKA(s) { if (typeof s !== 'string') return s; if (GN && s.indexOf('ანა') >= 0) s = s.replace(RGN, function (m, p, x) { return p + GN + (x || ''); }); if (FN && s.indexOf('ნინო') >= 0) s = s.replace(RFN, function (m, p, x) { return p + FN + (x || ''); }); return s; }
+  function pnEN(s) { if (typeof s !== 'string') return s; if (GN) s = s.replace(/\bAnn?a\b/g, GN); if (FN) s = s.replace(/\bNino\b/g, FN); return s; }
+  var LIVE = ED;
+  var D = {"დახურვა": "Close", "დ": "T", "ანა": "Anna", "ნინო": "Nino", "თავიდან": "Start over", "ფოტო": "Photo", "ტელეფონი": "Phone", "მინუ": "Minu", "თბილი": "Warm", "საჩუქარი": "Gift", "მისალოცი": "Greeting", "ვის": "To", "სახელი": "Name", "უკან": "Back", "ზარი": "Bell", "სასტუმრო": "Hotel", "პატარა": "Small", "დიდი": "Large", "წაშლა": "Delete", "ბარათი": "Card", "ჩვენი წელი": "Our year", "წამი": "sec", "საიდუმლო": "Secret", "სიმართლეა თუ მითი?": "True or myth?", "მე": "Me", "„სიმართლეა თუ მითი?“": "\"True or myth?\"", "სიმართლეა": "True", "მითია": "Myth", "კითხვა": "Question", "პასუხი": "Answer", "ფინალი": "Finale", "ტელესკოპი": "Telescope", "კარი": "Door", "სახურავი": "Rooftop", "წერილი": "Letter", "წელი": "Year", "წინა": "Previous", "შემდეგი": "Next", "მინიშნება": "Hint", "ყინულში": "In the ice", "წერა": "Writing", "გაოცება": "Surprise", "სიყვარული": "Love", "შიში": "Fear", "სიცილი": "Laughter", "ეჭვი": "Suspicion", "ზეიმი": "Celebration", "გადაიღე შენი ნახევარი": "Take your half", "თავიდან გადაღება": "Retake", " · შენი ნახევარი": " · your half", "აქეთ გაიხედე": "look this way", "კამერა ვერ ჩაირთო. ატვირთე ფოტო ფაილიდან.": "The camera didn't start. Upload a photo from a file.", "ფაილიდან": "From file", "სად შევხვდით პირველად?": "Where did we first meet?", "შენ": "You", " (შეეხე, რომ გააჩერო)": " (tap to stop)", " ემოცია": " emotions", " კითხვა": " questions", "+ ვიდეოს ატვირთვა": "+ Upload a video", "+ კითხვის დამატება": "+ Add a question", "+ ფოტო (არჩევითი)": "+ Photo (optional)", "+ ფოტოს ატვირთვა": "+ Upload a photo", "The December Hotel · საჩუქრის მომზადება": "The December Hotel · Preparing your gift", "YouTube ან Spotify ბმული": "YouTube or Spotify link", "ავტომატის ბარათი (არჩევითი)": "Vending machine card (optional)", "აირჩიე ემოცია და გადაიღე შენი ნახევარი: ეკრანი გიჩვენებს, საით გაიხედო. სტუმარი ფოტოლაბში მეორე ნახევარს დაამატებს და ერთ სასაცილო კადრად შეერთდება.": "Pick an emotion and take your half: the screen shows you where to look. Your guest adds the other half in the darkroom and it joins into one funny frame.", "ან ატვირთე აუდიო ფაილი": "or upload an audio file", "არ გამოჩნდება": "won't be shown", "ასე მოგიხსენიებს სასტუმრო: „ნინომ შენთვის მოამზადა…“": "This is how the hotel will call you: “Nino prepared this for you…”", "ახსნა": "Explanation", "ახსნა (პასუხის შემდეგ ჩანს)": "Explanation (shown after answering)", "ბოლო წერილი": "Final letter", "ბოლო წერილი ★": "Final letter ★", "ბრაუზერის მეხსიერება გაივსო: ერთი-ორი ფოტო წაშალე": "Browser storage is full: remove a photo or two", "გადაიღე": "Take it", "გადაღება": "Take photo", "გაზეთი და კროსვორდი": "Newspaper & crossword", "გაზეთი სტუმარზე": "The newspaper about your guest", "გაზეთი წერს სტუმარზე: სასაცილო ან თბილი ამბავი": "The paper writes about your guest: a funny or warm story", "განცხადება": "Statement", "გაოცებით გაიხედე მარჯვნივ, პირი გააღე": "Look to the right in surprise, mouth open", "დავიწყოთ ✦": "Let's begin ✦", "დაწყება": "Start", "ერთი-ორი წინადადება, რომელიც ფინალის ბოლოს გამოჩნდება": "One or two sentences shown at the very end of the finale", "ვიდეო ატვირთულია ✓ შეცვლა": "Video uploaded ✓ Change", "ვიდეო ვერ შეინახა": "The video couldn't be saved", "ვიდეო კინოსთვის": "Video for the cinema", "ვიდეო კინოსთვის (არჩევითი)": "Video for the cinema (optional)", "ვიდეო შენახულია ✓": "Video saved ✓", "ვიდეო ძალიან დიდია (300 MB-მდე)": "The video is too large (up to 300 MB)", "ვის ჩუქნი? სტუმრის სახელი ★": "Who is it for? Guest's name ★", "თუ არ ატვირთავ, ეკრანზე მინუს ეპიზოდი გავა. 3 წუთამდე, ვერტიკალური ან ჰორიზონტალური.": "If you don't upload one, a Minu episode plays. Up to 3 minutes, vertical or horizontal.", "იწერება… 0:": "Recording… 0:", "კადრის მეორე ნახევარი": "The other half of the frame", "კადრის მეორე ნახევარი (არჩევითი, 3-მდე)": "The other half of the frame (optional, up to 3)", "კამერა ჯერ არ ჩაირთო": "The camera isn't on yet", "კითხვა ": "Question ", "კითხვები მოგონებებზე, თამაში და ფილმი.": "Questions about your memories, a game and a film.", "კროსვორდის სიტყვები (არჩევითი, 5-მდე)": "Crossword words (optional, up to 5)", "მაგ. ანა": "e.g. Anna", "მაგ. ნინო": "e.g. Nino", "მაგ. ნინოს ერთხელ ზღვაში ფეხსაცმელი დაეკარგა": "e.g. Nino once lost a shoe in the sea", "მაგ. სად შევხვდით პირველად?": "e.g. Where did we first meet?", "მაგ. „დაიკარგა ერთი ღიმილი. პოვნის შემთხვევაში…“": "e.g. “Lost: one smile. If found…”", "მარჯვნივ მიუთითე და იხარხარე": "Point to the right and burst out laughing", "მარჯვნივ ჰაერში კოცნა გაუგზავნე": "Blow an air kiss to the right", "მაქსიმუმ 3 ემოცია": "Up to 3 emotions", "მესამე საღამოს სასტუმრო თავად აწყობს. მეოთხეზე სტუმარი შენს ფოტოებს გაამჟღავნებს.": "The hotel prepares evening three itself. On evening four your guest develops your photos.", "მიკროფონი ვერ ჩაირთო. ატვირთე აუდიო ფაილი": "The microphone didn't start. Upload an audio file", "მიმღების ზარი": "The front desk call", "მიმღების ზარის ხმოვანი": "Front desk call voice message", "მინიმუმ 1 ფოტო": "at least 1 photo", "მოკლე მისალოცი": "Short greeting", "მოკლე მისალოცი ბოლოს (არჩევითი)": "Short greeting at the end (optional)", "მოკლე წინასწარმეტყველება ან ხუმრობა სტუმრისთვის": "A short fortune or joke for your guest", "ოთახში ძველი ტელეფონი დარეკავს და შენს ხმას გაიგებს. 20–60 წამი. მაგ.: „გამარჯობა, მიმღებიდან გირეკავთ…“": "An old phone rings in the room and your guest hears your voice. 20–60 seconds. E.g. “Hello, this is the front desk calling…”", "პასუხი ": "Answer ", "პირადი განცხადება (არჩევითი)": "Personal ad (optional)", "პირველ საღამოს სტუმარს ოთახში ტელეფონი დაურეკავს.": "On the first evening the phone rings in your guest's room.", "რამდენიმე თბილი სიტყვა": "A few warm words", "რამდენიმე წუთში სასტუმროს შენი სტუმრისთვის მოვამზადებთ: ხმა, ფოტოები, წერილები და პატარა საიდუმლოები.": "In a few minutes we'll prepare the hotel for your guest: your voice, photos, letters and little secrets.", "რას ნახავს, როცა ყინული გადნება?": "What will they find when the ice melts?", "სავალდებულოა": "required", "სამი სავარაუდო პასუხი, მონიშნე სწორი. სწორ პასუხზე სტუმარი შენს ჩანაწერს ან ფოტოს ნახავს.": "Three possible answers; mark the right one. A correct answer reveals your note or photo.", "სასტუმროს გაზეთი კარის ქვეშ შემოსრიალდება.": "The hotel newspaper slides in under the door.", "საღამო 1 · ჩამოსვლა": "Evening 1 · Arrival", "საღამო 2 · დილის გაზეთი": "Evening 2 · The morning paper", "საღამო 4 · ფოტოლაბი": "Evening 4 · The darkroom", "საღამო 5 · ბიბლიოთეკა და კინო": "Evening 5 · Library & cinema", "საღამო 6 · ყინული და ვარსკვლავები": "Evening 6 · Ice & stars", "საღამო 7 · ფინალი": "Evening 7 · Finale", "საჩუქრის ენა ★": "Gift language ★", "საჩუქრის მომზადება": "Preparing your gift", "საჩუქრის მომზადება · ": "Preparing your gift · ", "სახელები და ენა": "Names & language", "სიმღერა სახურავისთვის (არჩევითი)": "Song for the roof (optional)", "სიმღერის ბმული": "Song link", "სიმღერის სახელი": "Song title", "სიტყვა": "Word", "სიტყვა ": "Word ", "სიტყვა და მინიშნება, რომელიც მხოლოდ თქვენ ორმა იცით. დანარჩენს სასტუმრო შეავსებს.": "A word and a clue only the two of you know. The hotel fills in the rest.", "სტატია სტუმარზე (არჩევითი)": "Article about your guest (optional)", "სტუმარი": "your guest", "სტუმარი მათ წითელ ოთახში თვითონ გაამჟღავნებს. ქვეშ მოკლე წარწერა დაუწერე.": "Your guest develops them in the red room. Add a short caption below each.", "სტუმრის თვალით ნახვა ✦": "See it as your guest ✦", "სტუმრის სახელი": "Guest's name", "სწორი პასუხი": "Correct answer", "ტელესკოპამდე სტუმარს ყურსასმენებს ვთხოვთ და ამ სიმღერას ჩავურთავთ. თუ ცარიელია, სასტუმროს მელოდია ჟღერს.": "Before the telescope we ask your guest to put on headphones and play this song. If empty, the hotel's melody plays.", "ფაილი ძალიან დიდია (15 MB-მდე)": "The file is too large (up to 15 MB)", "ფილმის სახელი": "Film title", "ფილმის სახელი, მაგ. „ჩვენი წელი“": "Film title, e.g. “Our year”", "ფინალში სტუმარი შენს წერილს წაიკითხავს და ხმას გაიგებს.": "In the finale your guest reads your letter and hears your voice.", "ფოტოები": "Photos", "ფოტოები ფოტოლაბისთვის": "Photos for the darkroom", "ფოტოები ფოტოლაბისთვის ★ (1–4)": "Photos for the darkroom ★ (1–4)", "ფოტოს შეცვლა": "Change photo", "ქართული": "ქართული", "ყველაზე მნიშვნელოვანი სიტყვები. სტუმარი ამას ფინალში, სანთლის შუქზე წაიკითხავს.": "The most important words. Your guest reads them in the finale, by candlelight.", "ყველაფერი მზადაა?": "Is everything ready?", "ყველაფრის წაშლა და ნიმუშზე დაბრუნება": "Delete everything and go back to the sample", "ყინული და სიმღერა": "Ice & song", "ყინულის მოედანი და სახურავზე ტელესკოპი.": "The ice rink and the telescope on the roof.", "შეამოწმე და ნახე სასტუმრო სტუმრის თვალით.": "Check everything and see the hotel through your guest's eyes.", "შეეხე წითელ ღილაკს და ილაპარაკე": "Tap the red button and speak", "შევსებულია": "filled in", "შემდეგი →": "Next →", "შემოწმება": "Review", "შემოწმება →": "Review →", "შენახულია ✓": "Saved ✓", "შენი სახელი": "Your name", "შენი სახელი ★": "Your name ★", "შეშინებულმა გაიხედე მარჯვნივ, თითქოს იქ ურჩხულია": "Look to the right in fear, as if a monster is there", "ჩანაწერი, რომელიც სწორ პასუხზე გაიხსნება": "A note revealed by the correct answer", "ჩაწერა": "Record", "ჩაწერილია ✓ შეგიძლია მოუსმინო ან თავიდან ჩაწერო": "Recorded ✓ Listen to it or record again", "ჩაწერის გაჩერება": "Stop recording", "ჩვენი ამბავი": "Our story", "წაიშალა. სასტუმრო ისევ ნიმუშს აჩვენებს": "Deleted. The hotel shows the sample again", "წარბი აწიე და ეჭვით გაიხედე მარჯვნივ": "Raise an eyebrow and look to the right suspiciously", "წარწერა": "Caption", "წერილის ქვეშ ღილაკი იქნება „მოუსმინე“. შეგიძლია იგივე წაიკითხო ან სხვა რამ თქვა.": "Under the letter there will be a “Listen” button. Read the same words or say something else.", "ხელები მაღლა: გამარჯვება!": "Hands up: victory!", "ხმა ვერ შეინახა": "The voice couldn't be saved", "ხმოვანი წერილთან": "Voice message with the letter", "ხმოვანი წერილთან ★": "Voice message with the letter ★", "ხმოვანი: მიმღების ზარი ★": "Voice message: the front desk call ★", "„სიმართლეა თუ მითი?“: შენი კითხვები (არჩევითი, 5-მდე)": "“True or myth?”: your own questions (optional, up to 5)", "„ჩვენი ამბავი“: კითხვები საერთო მოგონებებზე (არჩევითი, 3-მდე)": "“Our story”: questions about shared memories (optional, up to 3)", "← უკან": "← Back", "აქ ": "Here ", " დადგება და კადრს დაასრულებს": " will stand and complete the frame", "შენი ნახევარი": "Your half", "★ ნიშნით მონიშნული ველები სავალდებულოა: მათ გარეშე ყიდვა ვერ მოხერხდება. დანარჩენი არჩევითია: თუ არ შეავსებ, სტუმარი მას უბრალოდ ვერ დაინახავს. ყველაფერი ავტომატურად ინახება.": "Fields marked ★ are required: you can't buy without them. Everything else is optional: if you leave it empty, your guest simply won't see it. Everything saves automatically.", "ბარათი შოკოლადის ქვეშ ★": "Card under the chocolate ★", "ბარათი შოკოლადის ქვეშ": "Card under the chocolate", "ავტომატის ბარათი": "Vending machine card", "ყინულში გაყინული ფოტო ★": "Photo frozen in the ice ★", "ყინულში გაყინული ფოტო": "Photo frozen in the ice", "სტუმარი ყინულის ლოდის გარშემო სრიალებს, ყინული დნება და შიგნით ამ ფოტოს იპოვის.": "Your guest skates around a block of ice; it melts and they find this photo inside.", "წერილი ყინულში ★": "Letter in the ice ★", "წერილი ყინულში": "Letter in the ice", "სიმღერა სახურავისთვის": "Song for the roof", "გადახდა · €14 ✦": "Pay · €14 ✦", "გადახდა · €14": "Pay · €14", "ყიდვამდე შეავსე: ": "Before buying, please fill in: ", "ნიმუშში გადახდა გამოტოვებულია ✓ შენი საჩუქარი ამ ბრაუზერში შეინახა. ნამდვილ საიტზე ამ ღილაკით Gumroad-ის გადახდა იხსნება, გადახდის შემდეგ კი სტუმრის პირადი ბმული და მისი გაგზავნის ღილაკები ჩნდება.": "Payment is skipped in this preview ✓ Your gift is saved in this browser. On the real site this button opens Gumroad checkout, and after payment your guest's private link and buttons to send it appear.", "გადახდა Gumroad-ით. გადახდის შემდეგ მიიღებ სტუმრის პირად ბმულს.": "Payment via Gumroad. After paying you'll get your guest's private link.", "საჩუქარი მზადაა ✓": "Your gift is ready ✓"};
+  var NAMES = { 'ანა': 'Anna', 'ნინო': 'Nino' };
+  var KEYS = Object.keys(D).sort(function (a, b) { return b.length - a.length; });
+  var esc = function (s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); };
+  var RX = {}; KEYS.forEach(function (k) { if (k.length < 6) RX[k] = new RegExp('(^|[^' + GL + '])' + esc(k) + '(?![' + GL + '])', 'g'); });
+  var cache = new Map();
+  function tr(s) {
+    if (typeof s !== 'string') return s; if (!GE.test(s)) return (GN || FN) ? pnEN(s) : s;
+    if (cache.has(s)) return cache.get(s);
+    var lead = s.match(/^\s*/)[0], trail = s.match(/\s*$/)[0], out = s.trim();
+    if (D[out] != null) out = D[out];
+    else {
+      for (var n in NAMES) { out = out.replace(new RegExp(esc(n) + 'სგან', 'g'), 'from ' + NAMES[n]); out = out.replace(new RegExp('(^|[^' + GL + '])' + esc(n) + '-?ს(?![' + GL + '])', 'g'), function (m, p) { return p + NAMES[n] + "'s"; }); }
+      for (var i = 0; i < KEYS.length && GE.test(out); i++) {
+        var k = KEYS[i]; if (out.indexOf(k) < 0) continue;
+        if (RX[k]) out = out.replace(RX[k], function (m, p) { return p + D[k]; }); else out = out.split(k).join(D[k]);
+      }
+    }
+    out = pnEN(lead + out + trail); cache.set(s, out); return out;
+  }
+  function fix(s) { return LIVE === 'en' ? tr(s) : pnKA(s); }
+  window.__tr = function (s) { return LIVE === 'en' ? tr(s) : s; };
+  var P = CanvasRenderingContext2D.prototype;
+  ['fillText', 'strokeText', 'measureText'].forEach(function (f) { var o = P[f]; P[f] = function (t) { var a = Array.prototype.slice.call(arguments); a[0] = fix(t); return o.apply(this, a); }; });
+  if (navigator.share) { var sh = navigator.share.bind(navigator); navigator.share = function (d) { d = Object.assign({}, d || {}); if (d.title) d.title = fix(d.title); if (d.text) d.text = fix(d.text); return sh(d); }; }
+  var ATTRS = ['placeholder', 'aria-label', 'title', 'alt'];
+  var ORIG = new WeakMap(), AORIG = new WeakMap();
+  var NEED = function (v) { return GE.test(v) || ((GN || FN) && /Ann?a|Nino/.test(v)); };
+  function walk() {
+    var root = document.body; if (!root) return;
+    var tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n;
+    while ((n = tw.nextNode())) {
+      var p = n.parentNode; if (p && /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.tagName)) continue;
+      var v = n.nodeValue, rec = ORIG.get(n);
+      if (rec && v === rec.t) { var want = LIVE === 'en' ? tr(rec.o) : pnKA(rec.o); if (want !== v) { rec.t = want; n.nodeValue = want; } continue; }
+      if (!NEED(v)) continue;
+      var t = fix(v); if (t !== v) { ORIG.set(n, { o: v, t: t }); n.nodeValue = t; }
+    }
+    root.querySelectorAll('[placeholder],[aria-label],[title],[alt]').forEach(function (el) {
+      var m = AORIG.get(el); if (!m) { m = {}; AORIG.set(el, m); }
+      ATTRS.forEach(function (a) { var v = el.getAttribute(a); if (!v) return; var r = m[a]; if (r && v === r.t) { var w = LIVE === 'en' ? tr(r.o) : pnKA(r.o); if (w !== v) { r.t = w; el.setAttribute(a, w); } return; } if (!NEED(v)) return; var t = fix(v); if (t !== v) { m[a] = { o: v, t: t }; el.setAttribute(a, t); } });
+    });
+    if (!document.__tdhTitle) document.__tdhTitle = document.title;
+    document.title = fix(document.__tdhTitle);
+  }
+  var q = false; function sched() { if (q) return; q = true; requestAnimationFrame(function () { q = false; walk(); }); }
+  window.__relang = function (v) { LIVE = v; var bar = document.getElementById('tdh-bar'); if (bar && DAY) bar.textContent = (v === 'en' ? 'EVENING ' : 'საღამო ') + DAY + ' / 7'; document.documentElement.setAttribute('lang', v === 'en' ? 'en' : 'ka'); walk(); try { window.dispatchEvent(new CustomEvent('tdh-lang', { detail: v })); } catch (e) {} };
+  onReady(function () { document.documentElement.setAttribute('lang', LIVE === 'en' ? 'en' : 'ka'); walk(); new MutationObserver(sched).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTRS }); });
+})();
+/*I18N-END*/
+const EMO = {
+  surprise: { l: 'გაოცება', me: 'გაოცებით გაიხედე მარჯვნივ, პირი გააღე', hands: [[46, 236], [122, 236]] },
+  love: { l: 'სიყვარული', me: 'მარჯვნივ ჰაერში კოცნა გაუგზავნე', hands: [[150, 236]] },
+  fear: { l: 'შიში', me: 'შეშინებულმა გაიხედე მარჯვნივ, თითქოს იქ ურჩხულია', hands: [[60, 250], [118, 250]] },
+  laugh: { l: 'სიცილი', me: 'მარჯვნივ მიუთითე და იხარხარე', hands: [[158, 230]] },
+  doubt: { l: 'ეჭვი', me: 'წარბი აწიე და ეჭვით გაიხედე მარჯვნივ', hands: [[84, 300]] },
+  joy: { l: 'ზეიმი', me: 'ხელები მაღლა: გამარჯვება!', hands: [[30, 70], [138, 70]] }
+};
+const STEPS = [
+  ['დაწყება', 'საჩუქრის მომზადება', 'რამდენიმე წუთში სასტუმროს შენი სტუმრისთვის მოვამზადებთ: ხმა, ფოტოები, წერილები და პატარა საიდუმლოები.'],
+  ['საღამო 1 · ჩამოსვლა', 'მიმღების ზარი', 'პირველ საღამოს სტუმარს ოთახში ტელეფონი დაურეკავს.'],
+  ['საღამო 2 · დილის გაზეთი', 'გაზეთი სტუმარზე', 'სასტუმროს გაზეთი კარის ქვეშ შემოსრიალდება.'],
+  ['საღამო 4 · ფოტოლაბი', 'ფოტოები', 'მესამე საღამოს სასტუმრო თავად აწყობს. მეოთხეზე სტუმარი შენს ფოტოებს გაამჟღავნებს.'],
+  ['საღამო 5 · ბიბლიოთეკა და კინო', 'ჩვენი ამბავი', 'კითხვები მოგონებებზე, თამაში და ფილმი.'],
+  ['საღამო 6 · ყინული და ვარსკვლავები', 'ყინული და სიმღერა', 'ყინულის მოედანი და სახურავზე ტელესკოპი.'],
+  ['საღამო 7 · ფინალი', 'ბოლო წერილი', 'ფინალში სტუმარი შენს წერილს წაიკითხავს და ხმას გაიგებს.'],
+  ['შემოწმება', 'ყველაფერი მზადაა?', 'შეამოწმე და ნახე სასტუმრო სტუმრის თვალით.']
+];
+const blank = () => ({ guest: '', from: '', lang: 'en', license: '', machineText: '', chocNote: '', story: '', personalAd: '', cw: [{ w: '', c: '' }, { w: '', c: '' }, { w: '', c: '' }, { w: '', c: '' }, { w: '', c: '' }], photos: [], halves: [], memory: [], statements: [], videoTitle: '', icePhoto: '', iceMsg: '', song: '', songTitle: '', letter: '', greeting: '', voice: '', voice2: '', video: '' });
+
+class Component extends DCLogic {
+  componentDidMount() {
+    let f = null; try { f = JSON.parse(localStorage.getItem('tdh_order') || 'null'); } catch (e) {}
+    const b = blank(); f = f ? Object.assign(b, f._form || {}) : b;
+    this.setState({ f, step: 0 });
+    ['voice', 'voice2', 'video'].forEach((k) => { if (f[k]) this.idbGet(k).then((bl) => { if (bl) { const u = URL.createObjectURL(bl); this.setState({ [k + 'Url']: u }); } }); });
+  }
+  componentWillUnmount() { this._dead = true; this.camStop(); this.recStop(true); }
+  // ---------- storage: text + small images in localStorage, audio/video in IndexedDB ----------
+  idb() { return this._db || (this._db = new Promise((res, rej) => { const rq = indexedDB.open('tdh', 1); rq.onupgradeneeded = () => rq.result.createObjectStore('m'); rq.onsuccess = () => res(rq.result); rq.onerror = () => rej(rq.error); })); }
+  idbPut(k, blob) { return this.idb().then((db) => new Promise((res, rej) => { const tx = db.transaction('m', 'readwrite'); tx.objectStore('m').put(blob, k); tx.oncomplete = () => res(); tx.onerror = () => rej(tx.error); })); }
+  idbGet(k) { return this.idb().then((db) => new Promise((res) => { const g = db.transaction('m', 'readonly').objectStore('m').get(k); g.onsuccess = () => res(g.result || null); g.onerror = () => res(null); })).catch(() => null); }
+  idbDel(k) { return this.idb().then((db) => new Promise((res) => { const tx = db.transaction('m', 'readwrite'); tx.objectStore('m').delete(k); tx.oncomplete = () => res(); tx.onerror = () => res(); })).catch(() => {}); }
+  F() { return (this.state || {}).f || blank(); }
+  order(f, ready) {
+    const T = (s) => String(s || '').trim();
+    return {
+      ready: !!ready, v: 1, guest: T(f.guest), from: T(f.from), lang: f.lang,
+      machineText: T(f.machineText) || null, chocNote: T(f.chocNote) || null, story: T(f.story) || null, personalAd: T(f.personalAd) || null,
+      crossword: f.cw.filter((c) => T(c.w) && T(c.c)).map((c) => ({ w: T(c.w), c: T(c.c) })),
+      photos: f.photos.filter((p) => p.src).slice(0, 4).map((p) => ({ src: p.src, cap: T(p.cap) })),
+      halves: f.halves.filter((h) => h.src && EMO[h.emo]).slice(0, 3),
+      memory: f.memory.filter((m) => T(m.q) && m.a.filter((x) => T(x)).length >= 2).map((m) => ({ q: T(m.q), a: m.a.map(T), ok: m.ok, note: T(m.note), photo: m.photo || null })),
+      statements: f.statements.filter((s) => T(s.t)).map((s) => [T(s.t), !!s.a, T(s.x)]),
+      video: f.video ? 'idb:video' : null, videoTitle: T(f.videoTitle) || null,
+      icePhoto: f.icePhoto || null, iceMsg: T(f.iceMsg) || null, song: T(f.song) || null, songTitle: T(f.songTitle) || null,
+      letter: T(f.letter) || null, greeting: T(f.greeting) || null,
+      voice: f.voice ? 'idb:voice' : null, voice2: f.voice2 ? 'idb:voice2' : null,
+      _form: f
+    };
+  }
+  save(f, ready) {
+    try { localStorage.setItem('tdh_order', JSON.stringify(this.order(f, ready))); return true; }
+    catch (e) { this.flash('ბრაუზერის მეხსიერება გაივსო: ერთი-ორი ფოტო წაშალე'); return false; }
+  }
+  upd(fn) { const f = JSON.parse(JSON.stringify(this.F())); fn(f); this.setState({ f, saved: false }); clearTimeout(this._sv); this._sv = setTimeout(() => this.save(f, false), 400); }
+  flash(m) { clearTimeout(this._ft); this.setState({ msg: m }); this._ft = setTimeout(() => this.setState({ msg: null }), 2600); }
+  readImg(e, max) { const file = e && e.target && e.target.files && e.target.files[0]; if (e && e.target) e.target.value = ''; if (!file) return Promise.resolve(null); return new Promise((res) => { const r = new FileReader(); r.onload = () => { const im = new Image(); im.onload = () => { const k = Math.min(1, (max || 1000) / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); res(c.toDataURL('image/jpeg', 0.8)); }; im.onerror = () => res(null); im.src = r.result; }; r.readAsDataURL(file); }); }
+  // ---------- voice ----------
+  async recToggle(k) {
+    const st = this.state || {};
+    if (st.recK === k) { this.recStop(); return; }
+    if (st.recK) this.recStop(true);
+    try {
+      const s = await navigator.mediaDevices.getUserMedia({ audio: true }); const types = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm'], type = types.find((t) => window.MediaRecorder && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t));
+      const mr = new MediaRecorder(s, type ? { mimeType: type } : undefined), chunks = [];
+      mr.ondataavailable = (ev) => { if (ev.data && ev.data.size) chunks.push(ev.data); };
+      mr.onstop = () => { s.getTracks().forEach((t) => t.stop()); if (this._recCancel) { this._recCancel = false; return; } const blob = new Blob(chunks, { type: mr.mimeType || 'audio/webm' }); this.setVoice(k, blob); };
+      this._mr = mr; this._recT0 = Date.now(); mr.start(250); this.setState({ recK: k, recS: 0 });
+      clearInterval(this._recI); this._recI = setInterval(() => { const sec = Math.round((Date.now() - this._recT0) / 1000); this.setState({ recS: sec }); if (sec >= 90) this.recStop(); }, 500);
+    } catch (e) { this.flash('მიკროფონი ვერ ჩაირთო. ატვირთე აუდიო ფაილი'); }
+  }
+  recStop(cancel) { clearInterval(this._recI); if (this._mr && this._mr.state !== 'inactive') { this._recCancel = !!cancel; try { this._mr.stop(); } catch (e) {} } this._mr = null; if (!this._dead) this.setState({ recK: null }); }
+  async setVoice(k, blob) { if (!blob || !blob.size) return; try { await this.idbPut(k, blob); } catch (e) { this.flash('ხმა ვერ შეინახა'); return; } const u = URL.createObjectURL(blob); this.setState({ [k + 'Url']: u }); this.upd((f) => { f[k] = Date.now(); }); }
+  voiceFile(k, e) { const file = e && e.target && e.target.files && e.target.files[0]; if (e && e.target) e.target.value = ''; if (!file) return; if (file.size > 15e6) { this.flash('ფაილი ძალიან დიდია (15 MB-მდე)'); return; } this.setVoice(k, file); }
+  vVals(k) {
+    const st = this.state || {}, f = this.F(), rec = st.recK === k, has = !!f[k] && !!st[k + 'Url'], s = st.recS || 0;
+    return { toggle: () => this.recToggle(k), file: (e) => this.voiceFile(k, e), cls: rec ? 'rec' : '', bg: rec ? '#d8344a' : '#7a1f30', icon: rec ? '■' : '●', aria: rec ? 'ჩაწერის გაჩერება' : 'ჩაწერა',
+      status: rec ? 'იწერება… 0:' + String(s).padStart(2, '0') + ' (შეეხე, რომ გააჩერო)' : has ? 'ჩაწერილია ✓ შეგიძლია მოუსმინო ან თავიდან ჩაწერო' : 'შეეხე წითელ ღილაკს და ილაპარაკე', has: has && !rec, url: st[k + 'Url'] || '' };
+  }
+  // ---------- camera for "the other half" ----------
+  camRef() { return this._cr || (this._cr = (el) => { this._camV = el; if (el && this._cs && el.srcObject !== this._cs) { el.muted = true; el.setAttribute('playsinline', ''); el.srcObject = this._cs; if (el.play) el.play().catch(() => {}); } }); }
+  async camOpen(i) { this.setState({ camOn: true, camI: i, camFail: false }); try { const s = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 1280 } }, audio: false }); this._cs = s; const el = this._camV; if (el) { el.muted = true; el.setAttribute('playsinline', ''); el.srcObject = s; if (el.play) el.play().catch(() => {}); } } catch (e) { this.setState({ camFail: true }); } }
+  camStop() { try { if (this._cs) this._cs.getTracks().forEach((t) => t.stop()); } catch (e) {} this._cs = null; }
+  camClose() { this.camStop(); this.setState({ camOn: false }); }
+  camShoot() { const v = this._camV; if (!v || !v.videoWidth) { this.flash('კამერა ჯერ არ ჩაირთო'); return; } const W = 600, H = 800, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'), k = Math.max(W / v.videoWidth, H / v.videoHeight), dw = v.videoWidth * k, dh = v.videoHeight * k; x.translate(W, 0); x.scale(-1, 1); x.drawImage(v, (W - dw) / 2, (H - dh) / 2, dw, dh); const u = c.toDataURL('image/jpeg', 0.82), i = (this.state || {}).camI; this.camClose(); this.upd((f) => { if (f.halves[i]) f.halves[i].src = u; }); }
+  async camFile(e) { const u = await this.readImg(e, 900); if (!u) return; const i = (this.state || {}).camI; this.camClose(); this.upd((f) => { if (f.halves[i]) f.halves[i].src = u; }); }
+  // ---------- steps ----------
+  missing(f) {
+    const m = [];
+    if (!String(f.guest).trim()) m.push([0, 'სტუმრის სახელი']); if (!String(f.from).trim()) m.push([0, 'შენი სახელი']);
+    if (!f.voice) m.push([1, 'მიმღების ზარის ხმოვანი']); if (!f.photos.filter((p) => p.src).length) m.push([3, 'მინიმუმ 1 ფოტო']);
+    if (!String(f.chocNote).trim()) m.push([1, 'ბარათი შოკოლადის ქვეშ']); if (!f.icePhoto) m.push([5, 'ყინულში გაყინული ფოტო']); if (!String(f.iceMsg).trim()) m.push([5, 'წერილი ყინულში']); if (!String(f.letter).trim()) m.push([6, 'ბოლო წერილი']); if (!f.voice2) m.push([6, 'ხმოვანი წერილთან']);
+    return m;
+  }
+  go(i) { this.recStop(true); this.setState({ step: Math.max(0, Math.min(7, i)) }); const sc = this._scroller; if (sc) sc.scrollTop = 0; }
+  renderVals() {
+    const st = this.state || {}, f = this.F(), step = st.step || 0, S = STEPS[step], miss = this.missing(f);
+    const setK = (k) => (e) => { const v = e.target.value; this.upd((g) => { g[k] = v; }); };
+    const set = {}; ['guest', 'from', 'license', 'machineText', 'chocNote', 'story', 'personalAd', 'videoTitle', 'iceMsg', 'song', 'songTitle', 'letter', 'greeting'].forEach((k) => { set[k] = setK(k); });
+    const on = (b) => ({ bd: b ? '#e2c48a' : 'rgba(226,196,138,.4)', bg: b ? '#e2c48a' : 'transparent', fg: b ? '#2a1018' : '#f6efe2' });
+    const photos = [0, 1, 2, 3].map((i) => { const p = f.photos[i]; return { has: !!(p && p.src), empty: !(p && p.src), src: p ? p.src : '', cap: p ? p.cap : '', setCap: (e) => { const v = e.target.value; this.upd((g) => { if (g.photos[i]) g.photos[i].cap = v; }); }, del: () => this.upd((g) => { g.photos.splice(i, 1); }), file: async (e) => { const u = await this.readImg(e, 1100); if (u) this.upd((g) => { const k = Math.min(i, g.photos.length); g.photos[k] = { src: u, cap: (g.photos[k] && g.photos[k].cap) || '' }; }); } }; });
+    const picked = f.halves.map((h) => h.emo);
+    const emos = Object.keys(EMO).map((k) => Object.assign({ t: EMO[k].l, on: picked.includes(k) ? 'true' : 'false', pick: () => this.upd((g) => { const j = g.halves.findIndex((h) => h.emo === k); if (j >= 0) g.halves.splice(j, 1); else if (g.halves.length < 3) g.halves.push({ emo: k, src: '' }); else this.flash('მაქსიმუმ 3 ემოცია'); }) }, on(picked.includes(k))));
+    const halves = f.halves.map((h, i) => ({ t: EMO[h.emo].l, hint: EMO[h.emo].me, has: !!h.src, empty: !h.src, src: h.src || '', camT: h.src ? 'თავიდან გადაღება' : 'გადაიღე', cam: () => this.camOpen(i), file: async (e) => { const u = await this.readImg(e, 900); if (u) this.upd((g) => { g.halves[i].src = u; }); } }));
+    const mem = f.memory.map((m, i) => ({ n: 'კითხვა ' + (i + 1), q: m.q, setQ: (e) => { const v = e.target.value; this.upd((g) => { g.memory[i].q = v; }); }, del: () => this.upd((g) => { g.memory.splice(i, 1); }),
+      opts: [0, 1, 2].map((j) => Object.assign({ t: m.a[j] || '', ph: 'პასუხი ' + (j + 1), set: (e) => { const v = e.target.value; this.upd((g) => { g.memory[i].a[j] = v; }); }, mark: () => this.upd((g) => { g.memory[i].ok = j; }), on: m.ok === j ? 'true' : 'false', icon: m.ok === j ? '✓' : '' }, { bd: m.ok === j ? '#7ac77a' : 'rgba(226,196,138,.45)', bg: m.ok === j ? '#9fd39a' : 'transparent' })),
+      note: m.note, setNote: (e) => { const v = e.target.value; this.upd((g) => { g.memory[i].note = v; }); }, hasPhoto: !!m.photo, photo: m.photo || '', photoT: m.photo ? 'ფოტოს შეცვლა' : '+ ფოტო (არჩევითი)', file: async (e) => { const u = await this.readImg(e, 900); if (u) this.upd((g) => { g.memory[i].photo = u; }); } }));
+    const sts = f.statements.map((s, i) => { const y = on(s.a === true), n = on(s.a === false); return { t: s.t, x: s.x, setT: (e) => { const v = e.target.value; this.upd((g) => { g.statements[i].t = v; }); }, setX: (e) => { const v = e.target.value; this.upd((g) => { g.statements[i].x = v; }); }, yes: () => this.upd((g) => { g.statements[i].a = true; }), no: () => this.upd((g) => { g.statements[i].a = false; }), del: () => this.upd((g) => { g.statements.splice(i, 1); }), yBd: y.bd, yBg: y.bg, yFg: y.fg, nBd: n.bd, nBg: n.bg, nFg: n.fg }; });
+    const cnt = (a) => a.length;
+    const R = [
+      [0, 'სახელები და ენა', !!(f.guest.trim() && f.from.trim()), true, f.guest ? f.guest + ' · ' + f.from : ''],
+      [1, 'მიმღების ზარის ხმოვანი', !!f.voice, true, ''], [1, 'ბარათი შოკოლადის ქვეშ', !!f.chocNote.trim(), true, ''], [1, 'ავტომატის ბარათი', !!f.machineText.trim(), false, ''],
+      [2, 'გაზეთი და კროსვორდი', !!(f.story.trim() || f.personalAd.trim() || f.cw.some((c) => c.w.trim())), false, ''],
+      [3, 'ფოტოები ფოტოლაბისთვის', f.photos.filter((p) => p.src).length > 0, true, f.photos.filter((p) => p.src).length + ' / 4'],
+      [3, 'კადრის მეორე ნახევარი', f.halves.some((h) => h.src), false, f.halves.filter((h) => h.src).length ? f.halves.filter((h) => h.src).length + ' ემოცია' : ''],
+      [4, 'ჩვენი ამბავი', f.memory.some((m) => m.q.trim()), false, cnt(f.memory) ? cnt(f.memory) + ' კითხვა' : ''], [4, 'სიმართლეა თუ მითი?', f.statements.some((s) => s.t.trim()), false, ''], [4, 'ვიდეო კინოსთვის', !!f.video, false, ''],
+      [5, 'ყინულში გაყინული ფოტო', !!f.icePhoto, true, ''], [5, 'წერილი ყინულში', !!f.iceMsg.trim(), true, ''], [5, 'სიმღერა სახურავისთვის', !!f.song.trim(), false, ''],
+      [6, 'ბოლო წერილი', !!f.letter.trim(), true, ''], [6, 'ხმოვანი წერილთან', !!f.voice2, true, ''], [6, 'მოკლე მისალოცი', !!f.greeting.trim(), false, '']
+    ].map((r) => ({ t: r[1] + (r[3] ? ' ★' : ''), go: () => this.go(r[0]), icon: r[2] ? '✓' : r[3] ? '!' : '–', ibg: r[2] ? '#9fd39a' : r[3] ? '#e8505f' : 'rgba(255,255,255,.12)', ifg: r[2] || r[3] ? '#1a070d' : '#bfa9ae', bd: !r[2] && r[3] ? 'rgba(232,80,95,.6)' : 'rgba(226,196,138,.25)', s: r[2] ? (r[4] || 'შევსებულია') : r[3] ? 'სავალდებულოა' : 'არ გამოჩნდება', sc: r[2] ? '#9fd39a' : r[3] ? '#f0a0a8' : '#8a7a7e' }));
+    const ci = st.camI || 0, ch = f.halves[ci], CE = ch ? EMO[ch.emo] : EMO.surprise;
+    return {
+      scRef: this._scr || (this._scr = (el) => { if (el) this._scroller = el; }), f, set, headKick: 'საჩუქრის მომზადება · ' + (step + 1) + ' / 8',
+      dots: STEPS.map((s, i) => ({ go: () => this.go(i), label: s[0], bg: i === step ? '#e3c58b' : i < step ? 'rgba(226,196,138,.5)' : 'rgba(255,255,255,.14)' })),
+      stepKick: S[0], stepTitle: S[1], stepText: S[2],
+      s0: step === 0, s1: step === 1, s2: step === 2, s3: step === 3, s4: step === 4, s5: step === 5, s6: step === 6, s7: step === 7,
+      langs: [['en', 'English'], ['ka', 'ქართული']].map((l) => Object.assign({ t: l[1], on: f.lang === l[0] ? 'true' : 'false', pick: () => { this.upd((g) => { g.lang = l[0]; }); if (window.__setED) window.__setED(l[0]); } }, on(f.lang === l[0]))),
+      v1: this.vVals('voice'), v2: this.vVals('voice2'),
+      cw: f.cw.map((c, i) => ({ w: c.w, c: c.c, phW: 'სიტყვა ' + (i + 1), setW: (e) => { const v = e.target.value.replace(/\s+/g, ''); this.upd((g) => { g.cw[i].w = v; }); }, setC: (e) => { const v = e.target.value; this.upd((g) => { g.cw[i].c = v; }); } })),
+      photos, emos, halves, mem, memAdd: f.memory.length < 3, addMem: () => this.upd((g) => { g.memory.push({ q: '', a: ['', '', ''], ok: 0, note: '', photo: '' }); }),
+      sts, stAdd: f.statements.length < 5, addSt: () => this.upd((g) => { g.statements.push({ t: '', a: true, x: '' }); }),
+      hasVid: !!f.video, vidT: f.video ? 'ვიდეო ატვირთულია ✓ შეცვლა' : '+ ვიდეოს ატვირთვა',
+      vidFile: async (e) => { const file = e && e.target && e.target.files && e.target.files[0]; if (e && e.target) e.target.value = ''; if (!file) return; if (file.size > 300e6) { this.flash('ვიდეო ძალიან დიდია (300 MB-მდე)'); return; } try { await this.idbPut('video', file); this.upd((g) => { g.video = Date.now(); }); this.flash('ვიდეო შენახულია ✓'); } catch (er) { this.flash('ვიდეო ვერ შეინახა'); } },
+      vidDel: () => { this.idbDel('video'); this.upd((g) => { g.video = ''; }); },
+      hasIce: !!f.icePhoto, iceT: f.icePhoto ? 'ფოტოს შეცვლა' : '+ ფოტოს ატვირთვა', iceFile: async (e) => { const u = await this.readImg(e, 900); if (u) this.upd((g) => { g.icePhoto = u; }); },
+      letterCount: f.letter.length + ' / 900',
+      review: R, missing: miss.length > 0, ready: miss.length === 0, missingText: 'ყიდვამდე შეავსე: ' + miss.map((m) => m[1]).join(', ') + '.', payNote: st.saved ? 'ნიმუშში გადახდა გამოტოვებულია ✓ შენი საჩუქარი ამ ბრაუზერში შეინახა. ნამდვილ საიტზე ამ ღილაკით Gumroad-ის გადახდა იხსნება, გადახდის შემდეგ კი სტუმრის პირადი ბმული და მისი გაგზავნის ღილაკები ჩნდება.' : 'გადახდა Gumroad-ით. გადახდის შემდეგ მიიღებ სტუმრის პირად ბმულს.',
+      notSaved: !st.saved, saved: !!st.saved, finalize: () => { this.recStop(true); if (!this.save(f, true)) return; try { localStorage.setItem('tdh_ed', f.lang); localStorage.removeItem('tdh_seen'); } catch (er) {} this.setState({ saved: true }); this.flash('საჩუქარი მზადაა ✓'); },
+      clearAll: () => { ['voice', 'voice2', 'video'].forEach((k) => this.idbDel(k)); try { localStorage.removeItem('tdh_order'); } catch (er) {} this.setState({ f: blank(), step: 0, voiceUrl: '', voice2Url: '' }); this.flash('წაიშალა. სასტუმრო ისევ ნიმუშს აჩვენებს'); },
+      canBack: step > 0, back: () => this.go(step - 1), canNext: step < 7, next: () => this.go(step + 1), nextT: step === 0 ? 'დავიწყოთ ✦' : step === 6 ? 'შემოწმება →' : 'შემდეგი →',
+      camOn: !!st.camOn, camRef: this.camRef(), camKick: (ch ? CE.l : '') + ' · შენი ნახევარი', camHint: CE.me, camHands: (CE.hands || []).map((q) => ({ x: q[0], y: q[1] })), camFail: !!st.camFail,
+      camShoot: () => this.camShoot(), camClose: () => this.camClose(), camFile: (e) => this.camFile(e), camRight: (window.__ED === 'en' ? 'Here ' + (f.guest || 'your guest') + ' will stand and complete the frame' : 'აქ ' + (f.guest || 'სტუმარი') + ' დადგება და კადრს დაასრულებს'),
+      toast: !!st.msg, toastText: st.msg || ''
+    };
+  }
+}
+</script>
+</body>
+</html>

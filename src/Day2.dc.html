@@ -1,0 +1,1264 @@
+<!doctype html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<title>დღე 2 · The December Hotel</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&amp;family=Cormorant+Garamond:ital,wght@1,600&amp;family=Noto+Sans+Georgian:wght@400;600;700&amp;family=Noto+Serif+Georgian:wght@400;600;800&amp;display=swap" rel="stylesheet">
+<style>
+@keyframes ppStampIn{0%{transform:scale(2.6);opacity:0}55%{transform:scale(.92);opacity:1}75%{transform:scale(1.05)}100%{transform:scale(1)}}
+.ppStamp{animation:ppStampIn .55s cubic-bezier(.3,1.3,.5,1) both}
+
+@keyframes cwStampIn{0%{transform:rotate(-8deg) scale(2.2);opacity:0}70%{transform:rotate(-8deg) scale(.95);opacity:.95}100%{transform:rotate(-8deg) scale(1);opacity:.9}}
+.cwStamp{animation:cwStampIn .5s cubic-bezier(.3,1.4,.5,1) both}
+
+.ambSnow{position:absolute;top:-6px;border-radius:50%;background:#fff;opacity:.85;animation:ambFall linear infinite}
+@keyframes ambFall{from{transform:translate3d(0,-8px,0)}to{transform:translate3d(10px,var(--h),0)}}
+.ambFire{position:absolute;border-radius:50%;background:radial-gradient(ellipse at 50% 65%,rgba(255,170,60,.55),rgba(255,110,30,0) 70%);mix-blend-mode:screen;animation:ambFlick 1.3s ease-in-out infinite}
+.ambFire2{position:absolute;border-radius:45% 45% 30% 30%;background:radial-gradient(ellipse at 50% 80%,rgba(255,230,140,.6),rgba(255,140,40,.25) 45%,rgba(255,90,20,0) 75%);mix-blend-mode:screen;transform-origin:50% 100%;animation:ambFlame .45s ease-in-out infinite alternate}
+@keyframes ambFlick{0%,100%{opacity:.8;transform:scale(1)}30%{opacity:1;transform:scale(1.06)}60%{opacity:.65;transform:scale(.96)}}
+@keyframes ambFlame{0%{transform:scaleY(1) skewX(-2deg);opacity:.85}100%{transform:scaleY(1.12) skewX(3deg);opacity:1}}
+.ambEmber{position:absolute;width:2.5px;height:2.5px;border-radius:50%;background:#ffcf6a;box-shadow:0 0 4px #ff9a30;animation:ambRise linear infinite}
+@keyframes ambRise{0%{transform:translate(0,0);opacity:0}15%{opacity:1}100%{transform:translate(var(--dx),-34px);opacity:0}}
+.ambTw{position:absolute;width:10px;height:10px;margin:-5px;border-radius:50%;background:radial-gradient(circle,rgba(255,246,210,1) 0%,rgba(255,210,120,.7) 35%,rgba(255,200,100,0) 70%);mix-blend-mode:screen;animation:ambTwk ease-in-out infinite}
+@keyframes ambTwk{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1.3)}}
+.ambCandle{position:absolute;width:12px;height:16px;margin:-10px 0 0 -6px;border-radius:50%;background:radial-gradient(ellipse at 50% 60%,rgba(255,240,180,.95),rgba(255,180,80,.4) 45%,rgba(255,150,50,0) 75%);mix-blend-mode:screen;transform-origin:50% 90%;animation:ambCan ease-in-out infinite alternate}
+@keyframes ambCan{from{transform:scale(1,1) skewX(-4deg);opacity:.8}to{transform:scale(.9,1.15) skewX(4deg);opacity:1}}
+.ambGlow{position:absolute;border-radius:50%;mix-blend-mode:screen;animation:ambBreath 3.6s ease-in-out infinite}
+@keyframes ambBreath{0%,100%{opacity:.45}50%{opacity:.85}}
+@media (prefers-reduced-motion:reduce){.ambSnow,.ambFire,.ambFire2,.ambEmber,.ambTw,.ambCandle,.ambGlow{animation:none}}
+body{margin:0}
+.ring{animation:ringshake .14s linear infinite}@keyframes ringshake{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+@keyframes pulse{0%,100%{opacity:.25}50%{opacity:1}}.pulse{animation:pulse 2.2s ease-in-out infinite}
+@keyframes flick{0%,100%{opacity:1;transform:scale(1)}40%{opacity:.75;transform:scale(.96)}70%{opacity:.9;transform:scale(1.03)}}.flick{animation:flick 1.6s ease-in-out infinite}
+@keyframes sfall{from{transform:translate3d(0,-20px,0)}to{transform:translate3d(24px,870px,0)}}.sflake{position:absolute;top:-10px;border-radius:50%;background:#fff;opacity:.8;animation:sfall linear infinite}
+.fwP,.fwR,.fwG{position:absolute;left:0;top:0;border-radius:50%;pointer-events:none;opacity:0}
+.fwP{width:4px;height:4px;margin:-2px 0 0 -2px;animation:fwP 3.1s ease-out infinite}
+.fwR{width:3px;height:10px;margin:-5px 0 0 -1.5px;background:linear-gradient(#fff7d6,rgba(255,247,214,0));animation:fwR 3.1s ease-in infinite}
+.fwG{width:180px;height:180px;margin:-90px 0 0 -90px;animation:fwG 3.1s ease-out infinite}
+@keyframes fwP{0%,21%{transform:translate(0,0) scale(.4);opacity:0}22%{transform:translate(0,0) scale(1.2);opacity:1}55%{opacity:.9}80%{transform:translate(var(--dx),calc(var(--dy) + 28px)) scale(.6);opacity:0}100%{transform:translate(var(--dx),calc(var(--dy) + 28px));opacity:0}}
+@keyframes fwR{0%{transform:translateY(var(--h));opacity:0}2%{opacity:1}21%{transform:translateY(0);opacity:1}22%,100%{transform:translateY(0);opacity:0}}
+@keyframes fwG{0%,21%{opacity:0;transform:scale(.3)}24%{opacity:.35;transform:scale(1)}45%,100%{opacity:0;transform:scale(1.2)}}
+.nstar{position:absolute;border-radius:50%;background:#fffbe6;box-shadow:0 0 6px #ffe7a0,0 0 12px rgba(255,220,140,.6);margin:-2px 0 0 -2px}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}.fadeIn{animation:fadeIn .6s ease both}
+@keyframes cardIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}.cardIn{animation:cardIn .5s ease both}
+@media (prefers-reduced-motion:reduce){.ring,.flick,.sflake,.fwP,.fwR,.fwG{animation:none}}
+
+.crease{position:absolute;pointer-events:none}
+@keyframes couponFly{0%{transform:none;opacity:1}25%{transform:translateY(-14px) rotate(-4deg);opacity:1}100%{transform:translate(60px,320px) rotate(22deg) scale(.25);opacity:0}}.couponFly{animation:couponFly 1.1s cubic-bezier(.5,0,.7,1) forwards}
+@keyframes nudge{0%,80%,100%{transform:translateX(0)}88%{transform:translateX(10px)}}.nudge{animation:nudge 2.4s ease-in-out infinite}
+@keyframes earHint{0%,70%,100%{transform:scale(1)}80%{transform:scale(1.25)}90%{transform:scale(1)}}.ear{animation:earHint 3.2s ease-in-out infinite;transform-origin:100% 100%}
+@keyframes fall{from{transform:translate3d(0,-10px,0)}to{transform:translate3d(10px,120px,0)}}
+.nflake{position:absolute;top:-6px;border-radius:50%;background:#7a6a55;animation:fall linear infinite}
+@keyframes train{from{transform:translateX(-140px)}to{transform:translateX(380px)}}
+.train{animation:train 11s linear infinite}
+@keyframes steam{0%{transform:translateY(0) scaleX(1);opacity:0}30%{opacity:.7}100%{transform:translateY(-14px) scaleX(1.4);opacity:0}}
+.steam{transform-box:fill-box;transform-origin:bottom center;animation:steam 2.4s ease-out infinite}
+@keyframes unfold{0%{transform:perspective(900px) rotateX(70deg) scaleY(.2);opacity:0}60%{opacity:1}100%{transform:perspective(900px) rotateX(0) scaleY(1);opacity:1}}
+.unfold{transform-origin:50% 0;animation:unfold .9s cubic-bezier(.3,.8,.3,1) both}
+@keyframes flipOut{to{transform:perspective(1000px) rotateY(-90deg)}}
+@keyframes flipIn{from{transform:perspective(1000px) rotateY(90deg)}to{transform:perspective(1000px) rotateY(0)}}
+.flipOut{transform-origin:0 50%;animation:flipOut .32s ease-in forwards}.flipIn{transform-origin:100% 50%;animation:flipIn .36s ease-out}
+@keyframes flipOutR{to{transform:perspective(1000px) rotateY(90deg)}}@keyframes flipInR{from{transform:perspective(1000px) rotateY(-90deg)}to{transform:perspective(1000px) rotateY(0)}}
+.flipOutR{transform-origin:100% 50%;animation:flipOutR .32s ease-in forwards}.flipInR{transform-origin:0 50%;animation:flipInR .36s ease-out}
+@keyframes foldAway{to{transform:perspective(900px) rotateX(-75deg) scaleY(.2);opacity:0}}
+.foldAway{transform-origin:50% 100%;animation:foldAway .7s ease-in forwards}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.35}}.tw{animation:tw 2.2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.nflake,.train,.steam,.unfold,.flipOut,.flipIn,.foldAway,.tw{animation:none}}
+@keyframes vbar{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}.vbar{animation:vbar .7s ease-in-out infinite;transform-origin:50% 50%}
+.npsheet{color:#1d1b17}.npsheet span,.npsheet div,.npsheet p{text-shadow:0 0 .4px rgba(25,20,12,.55)}.npsheet img{mix-blend-mode:multiply;filter:sepia(.18) saturate(.78) contrast(1.06)}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: radial-gradient(ellipse at 50% 30%, #4a1422 0%, #24080f 75%); font-family: 'Noto Serif Georgian', Georgia, serif; color: #1f1a14">
+<div style="position: absolute; inset: 0; overflow: hidden">
+<div style="position: absolute; inset: 0; transform: scale({{rz}}); transform-origin: {{rox}}% {{roy}}%; transition: transform {{zDur}}s cubic-bezier(.6,0,.3,1)">
+<img src="/_blob/eb4fc1ba954617ab1d323659e08a43b8" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<div style="position: absolute; inset: 0; pointer-events: none">
+<div style="position: absolute; left: 233px; top: 127px; width: 104px; height: 146px; overflow: hidden; border-radius: 48% 48% 0 0 / 20% 20% 0 0">
+<span class="ambSnow" style="left: 54%; width: 1.7px; height: 1.7px; --h: 158px; animation-duration: 5.8s; animation-delay: -5.4s"></span>
+<span class="ambSnow" style="left: 7%; width: 2.6px; height: 2.6px; --h: 158px; animation-duration: 4.1s; animation-delay: -7.5s"></span>
+<span class="ambSnow" style="left: 23%; width: 1.8px; height: 1.8px; --h: 158px; animation-duration: 9.0s; animation-delay: -4.2s"></span>
+<span class="ambSnow" style="left: 48%; width: 3.0px; height: 3.0px; --h: 158px; animation-duration: 7.2s; animation-delay: -1.4s"></span>
+<span class="ambSnow" style="left: 87%; width: 2.6px; height: 2.6px; --h: 158px; animation-duration: 6.6s; animation-delay: -6.7s"></span>
+<span class="ambSnow" style="left: 6%; width: 2.7px; height: 2.7px; --h: 158px; animation-duration: 7.8s; animation-delay: -5.3s"></span>
+<span class="ambSnow" style="left: 3%; width: 1.9px; height: 1.9px; --h: 158px; animation-duration: 8.3s; animation-delay: -4.3s"></span>
+<span class="ambSnow" style="left: 88%; width: 2.8px; height: 2.8px; --h: 158px; animation-duration: 7.6s; animation-delay: -8.3s"></span>
+<span class="ambSnow" style="left: 80%; width: 2.1px; height: 2.1px; --h: 158px; animation-duration: 6.2s; animation-delay: -8.4s"></span>
+<span class="ambSnow" style="left: 10%; width: 3.1px; height: 3.1px; --h: 158px; animation-duration: 4.7s; animation-delay: -2.0s"></span>
+<span class="ambSnow" style="left: 44%; width: 3.3px; height: 3.3px; --h: 158px; animation-duration: 7.1s; animation-delay: -2.7s"></span>
+<span class="ambSnow" style="left: 39%; width: 2.3px; height: 2.3px; --h: 158px; animation-duration: 5.8s; animation-delay: -5.3s"></span>
+<span class="ambSnow" style="left: 90%; width: 2.5px; height: 2.5px; --h: 158px; animation-duration: 7.4s; animation-delay: -8.4s"></span>
+<span class="ambSnow" style="left: 99%; width: 3.1px; height: 3.1px; --h: 158px; animation-duration: 7.4s; animation-delay: -1.5s"></span>
+<span class="ambSnow" style="left: 96%; width: 3.1px; height: 3.1px; --h: 158px; animation-duration: 8.5s; animation-delay: -5.1s"></span>
+<span class="ambSnow" style="left: 21%; width: 2.8px; height: 2.8px; --h: 158px; animation-duration: 8.2s; animation-delay: -5.2s"></span>
+<span class="ambSnow" style="left: 6%; width: 1.8px; height: 1.8px; --h: 158px; animation-duration: 8.3s; animation-delay: -8.9s"></span>
+<span class="ambSnow" style="left: 80%; width: 1.4px; height: 1.4px; --h: 158px; animation-duration: 6.1s; animation-delay: -1.4s"></span>
+<span class="ambSnow" style="left: 77%; width: 1.8px; height: 1.8px; --h: 158px; animation-duration: 8.4s; animation-delay: -0.4s"></span>
+<span class="ambSnow" style="left: 4%; width: 2.6px; height: 2.6px; --h: 158px; animation-duration: 7.6s; animation-delay: -3.0s"></span>
+<span class="ambSnow" style="left: 98%; width: 3.1px; height: 3.1px; --h: 158px; animation-duration: 6.5s; animation-delay: -9.0s"></span>
+</div>
+<div class="ambFire" style="left: 112px; top: 278px; width: 61px; height: 72px"></div>
+<div class="ambFire2" style="left: 126px; top: 298px; width: 34px; height: 40px"></div>
+<span class="ambEmber" style="left: 139px; top: 320px; animation-delay: -0.2s; animation-duration: 2.8s; --dx: -7px"></span>
+<span class="ambEmber" style="left: 137px; top: 320px; animation-delay: -1.2s; animation-duration: 2.8s; --dx: -6px"></span>
+<span class="ambEmber" style="left: 134px; top: 320px; animation-delay: -2.6s; animation-duration: 2.3s; --dx: 7px"></span>
+<span class="ambEmber" style="left: 151px; top: 320px; animation-delay: -1.1s; animation-duration: 2.5s; --dx: 0px"></span>
+<span class="ambEmber" style="left: 146px; top: 320px; animation-delay: -1.8s; animation-duration: 2.7s; --dx: 2px"></span>
+<span class="ambEmber" style="left: 152px; top: 320px; animation-delay: -1.5s; animation-duration: 2.5s; --dx: 4px"></span>
+<span class="ambEmber" style="left: 138px; top: 320px; animation-delay: -0.9s; animation-duration: 3.4s; --dx: 0px"></span>
+<span class="ambTw" style="left: 204px; top: 91px; animation-duration: 2.6s; animation-delay: -0.0s"></span>
+<span class="ambTw" style="left: 218px; top: 92px; animation-duration: 2.3s; animation-delay: -1.7s"></span>
+<span class="ambTw" style="left: 356px; top: 98px; animation-duration: 1.4s; animation-delay: -1.8s"></span>
+<span class="ambTw" style="left: 210px; top: 99px; animation-duration: 2.8s; animation-delay: -0.2s"></span>
+<span class="ambTw" style="left: 319px; top: 105px; animation-duration: 2.8s; animation-delay: -1.4s"></span>
+<span class="ambTw" style="left: 296px; top: 107px; animation-duration: 2.9s; animation-delay: -1.1s"></span>
+<span class="ambTw" style="left: 335px; top: 108px; animation-duration: 3.0s; animation-delay: -2.2s"></span>
+<span class="ambTw" style="left: 260px; top: 114px; animation-duration: 1.4s; animation-delay: -0.2s"></span>
+<span class="ambTw" style="left: 242px; top: 117px; animation-duration: 2.9s; animation-delay: -2.9s"></span>
+<span class="ambTw" style="left: 252px; top: 121px; animation-duration: 2.0s; animation-delay: -1.4s"></span>
+<span class="ambTw" style="left: 225px; top: 122px; animation-duration: 2.7s; animation-delay: -1.0s"></span>
+<span class="ambTw" style="left: 222px; top: 132px; animation-duration: 2.2s; animation-delay: -0.9s"></span>
+<span class="ambTw" style="left: 107px; top: 245px; animation-duration: 2.2s; animation-delay: -1.8s"></span>
+<span class="ambGlow" style="left: 142px; top: 17px; width: 122px; height: 122px; background: radial-gradient(circle, #ffd69099 0%, #ffd69000 70%); animation-delay: -0.9s"></span>
+<span class="ambGlow" style="left: 327px; top: 217px; width: 77px; height: 77px; background: radial-gradient(circle, #ffd69099 0%, #ffd69000 70%); animation-delay: -1.1s"></span>
+</div>
+<div class="flick" style="position: absolute; left: 29%; top: 30%; width: 17%; height: 11%; background: radial-gradient(ellipse at 50% 70%, rgba(255, 170, 60, 0.5), rgba(255, 120, 30, 0) 70%); mix-blend-mode: screen; pointer-events: none"></div>
+<sc-if value="{{hasPhoto}}" hint-placeholder-val="{{false}}"><div style="position: absolute; left: 27.98%; top: 16.38%; width: 12.71%; height: 7.37%; overflow: hidden; background: #3a2a20"><img src="{{photo}}" alt="" style="width: 100%; height: 100%; object-fit: cover; filter: sepia(.18) contrast(1.05)"></div>
+<img src="/_blob/5870467854edb6be6ffae9c16f79ad29" alt="" style="position: absolute; left: 26.43%; top: 14.59%; width: 15.89%; height: 10.09%"></sc-if>
+<div class="{{phoneShake}}" style="position: absolute; left: 17.75%; top: 32.01%; width: 11.16%; height: 4.29%; transform-origin: 50% 90%">
+<img src="/_blob/7446da56d407bbd2b69176519a1a8f0e" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%">
+<img src="/_blob/f9d1c7e35159aea6fcd7de9880a8ac75" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; transform: {{handsetT}}; opacity: {{handsetO}}; transition: transform .8s cubic-bezier(.4,0,.2,1), opacity .6s ease .35s">
+</div>
+<div style="position: absolute; left: 0; top: 41.7%; width: 30%; height: 6%; overflow: hidden; pointer-events: none"><img src="/_blob/c12118550ce6cbd840cd10019ed89431" alt="" style="position: absolute; left: 11.63%; top: 42.6%; width: 44.43%; height: 48.3%; opacity: {{newsOp}}; transform: {{newsT}}; transition: transform 1.5s cubic-bezier(.25,.8,.3,1), opacity .2s ease"></div>
+<sc-if value="{{showRing}}" hint-placeholder-val="{{false}}"><div class="pulse" style="position: absolute; left: {{ringX}}%; top: {{ringY}}%; width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 50%; border: 1.5px solid #ffe3a3; box-shadow: 0 0 10px #ffcf7a; pointer-events: none"></div></sc-if>
+<sc-if value="{{hotNews}}" hint-placeholder-val="{{false}}"><button onClick="{{ takePaper }}" aria-label="გაზეთის აღება" style="position: absolute; left: 1%; top: 42%; width: 19%; height: 7%; border: 0; padding: 0; background: transparent; cursor: pointer"></button></sc-if>
+<sc-if value="{{hotFrame}}" hint-placeholder-val="{{false}}"><button onClick="{{ openFrame }}" aria-label="ფოტოს ნახვა" style="position: absolute; left: 25%; top: 13.5%; width: 19%; height: 12.5%; border: 0; padding: 0; background: transparent; cursor: pointer"></button></sc-if>
+<sc-if value="{{hotPhone}}" hint-placeholder-val="{{false}}"><button onClick="{{ answer }}" aria-label="ყურმილის აღება" style="position: absolute; left: 15%; top: 29.5%; width: 17%; height: 8.5%; border: 0; padding: 0; background: transparent; cursor: pointer"></button></sc-if>
+<sc-if value="{{hotWindow}}" hint-placeholder-val="{{false}}"><button onClick="{{ toWindow }}" aria-label="ფანჯარასთან მისვლა" style="position: absolute; left: 59%; top: 14%; width: 28%; height: 19%; border: 0; padding: 0; background: transparent; cursor: pointer"></button></sc-if>
+</div>
+<div style="position: absolute; inset: 0; background: #08040e; opacity: {{roomDark}}; transition: opacity 1.4s ease; pointer-events: none"></div>
+</div>
+
+<div style="position: absolute; inset: 0; opacity: {{skyOp}}; pointer-events: {{skyPe}}; transition: opacity 1.1s ease; overflow: hidden; background: #060a22">
+<canvas ref="{{ skyRef }}" width="390" height="844" style="position: absolute; inset: 0; width: 390px; height: 844px"></canvas>
+</div>
+
+<sc-if value="{{showNight}}" hint-placeholder-val="{{false}}"><div class="fadeIn" style="position: absolute; left: 20px; right: 20px; top: 300px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; pointer-events: none">
+<span style="font-family: 'Noto Serif Georgian', Georgia, serif; font-size: 26px; color: #ffe3a3; text-shadow: 0 0 14px rgba(255, 190, 100, 0.9)">ღამე მშვიდობისა, {{name}}</span>
+<span style="font-size: 15px; color: #ead9dd; font-family: 'Noto Sans Georgian', system-ui, sans-serif">ხვალ კიდევ ერთი ოთახი გაიღება.</span>
+<a href="December.dc.html" style="margin-top: 16px; pointer-events: auto; min-width: 240px; min-height: 50px; display: flex; align-items: center; justify-content: center; border-radius: 14px; background: linear-gradient(180deg, #f6e2ab 0%, #e0bc72 45%, #bf9246 100%); border: 1px solid #f9ebc2; box-shadow: inset 0 1px 0 rgba(255,255,255,.65), inset 0 -2px 5px rgba(100,60,15,.35), 0 6px 16px rgba(0,0,0,.45); color: #2a1018; font: 600 15px 'Noto Sans Georgian', system-ui, sans-serif; text-decoration: none">სასტუმროში დაბრუნება</a>
+</div></sc-if>
+
+<sc-if value="{{showCard}}" hint-placeholder-val="{{true}}"><div class="cardIn" style="position: absolute; left: 14px; right: 14px; bottom: 18px; box-sizing: border-box; padding: 18px; border-radius: 18px; background: rgba(34, 10, 18, 0.9); border: 1px solid rgba(226, 196, 138, 0.45); box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5); display: flex; flex-direction: column; gap: 10px; font-family: 'Noto Sans Georgian', system-ui, sans-serif; color: #f6efe2">
+<sc-if value="{{hasKicker}}" hint-placeholder-val="{{false}}"><span style="font-size: 13px; color: #e2c48a">{{cardKicker}}</span></sc-if>
+<span style="font-family: 'Noto Serif Georgian', Georgia, serif; font-size: 20px; line-height: 1.35; color: #f3d79a">{{cardTitle}}</span>
+<sc-if value="{{hasText}}" hint-placeholder-val="{{false}}"><span style="font-size: 15px; line-height: 1.5; color: #ead9dd">{{cardText}}</span></sc-if>
+<sc-if value="{{hasSpeak}}" hint-placeholder-val="{{false}}"><div style="display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 56px; padding: 12px 14px; border-radius: 6px; background: #f6ecd8"><div style="display: flex; align-items: center; gap: 3px; height: 26px"><sc-for list="{{bars}}" as="bar" hint-placeholder-count="7"><span class="vbar" style="width: 4px; height: 100%; border-radius: 2px; background: #8a1f2c; animation-delay: {{bar}}s"></span></sc-for></div><span style="font-family: 'Noto Serif Georgian', Georgia, serif; font-size: 16px; color: #2a1018">მიმღები გესაუბრება…</span></div></sc-if>
+<sc-if value="{{hasReplay}}" hint-placeholder-val="{{false}}"><button onClick="{{ replayV }}" style="min-height: 40px; border: 1px solid rgba(226, 196, 138, 0.6); border-radius: 12px; background: transparent; color: #f6efe2; font: 400 13px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">↻ კიდევ ერთხელ მოსმენა</button></sc-if>
+<sc-if value="{{hasMsg}}" hint-placeholder-val="{{false}}"><div style="min-height: 118px; padding: 14px 16px; border-radius: 6px; background: #f6ecd8; color: #2a1018; font-family: 'Noto Serif Georgian', Georgia, serif; font-size: 16px; line-height: 1.55; text-align: center">{{msgShown}}</div></sc-if>
+<sc-if value="{{hasBtn}}" hint-placeholder-val="{{true}}"><button onClick="{{ cardAct }}" style="min-height: 48px; border: 0; border-radius: 12px; background: #e2c48a; color: #2a1018; font: 600 15px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">{{cardBtn}}</button></sc-if>
+<sc-if value="{{hasBtn2}}" hint-placeholder-val="{{false}}"><button onClick="{{ cardAct2 }}" style="min-height: 46px; border: 1px solid rgba(226, 196, 138, 0.6); border-radius: 12px; background: transparent; color: #f6efe2; display: flex; align-items: center; justify-content: center; gap: 8px; font: 400 15px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"></rect><path d="M16 10l5-3v10l-5-3z"></path></svg>{{cardBtn2}}</button></sc-if>
+</div></sc-if>
+
+<sc-if value="{{recOn}}" hint-placeholder-val="{{false}}"><div role="status" style="position: absolute; top: 14px; right: 14px; display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: rgba(10, 6, 14, 0.75); color: #f6efe2; font: 600 13px 'Noto Sans Georgian', system-ui, sans-serif"><span class="pulse" style="width: 10px; height: 10px; border-radius: 50%; background: #ff4d5e"></span>ვიდეო იწერება…</div></sc-if>
+<sc-if value="{{recReadyV}}" hint-placeholder-val="{{false}}"><div class="fadeIn" style="position: absolute; inset: 0; background: rgba(8, 4, 14, 0.86); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 20px; font-family: 'Noto Sans Georgian', system-ui, sans-serif">
+<video src="{{recUrl}}" autoplay loop playsinline controls style="width: 240px; max-height: 520px; border-radius: 12px; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.6); background: #000"></video>
+<span style="font-size: 13px; color: #cfc0a8; text-align: center; line-height: 1.45">შენი ფეიერვერკი მზადაა. შეინახე ან გაუგზავნე ვინმეს.</span>
+<div style="display: flex; gap: 8px; width: 100%"><button onClick="{{ saveVideo }}" style="flex: 1; min-height: 48px; border: 0; border-radius: 12px; background: #e2c48a; color: #2a1018; font: 600 15px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">ვიდეოს შენახვა</button><button onClick="{{ closeVideo }}" style="min-height: 48px; padding: 0 18px; border: 1px solid rgba(226, 196, 138, 0.6); border-radius: 12px; background: transparent; color: #f6efe2; font: 400 15px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">დახურვა</button></div>
+</div></sc-if>
+
+<sc-if value="{{frameOpen}}" hint-placeholder-val="{{false}}"><div class="fadeIn" style="position: absolute; inset: 0; background: rgba(12, 4, 8, 0.82); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 20px">
+<button onClick="{{ turnFrame }}" aria-label="ფოტოს შემობრუნება" style="position: relative; width: 262px; height: 360px; border: 0; padding: 0; background: transparent; perspective: 1200px; cursor: pointer">
+<div style="position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateY({{frameRot}}deg); transition: transform .9s cubic-bezier(.4,.1,.2,1)">
+<div style="position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden">
+<div style="position: absolute; left: 9.76%; top: 17.73%; width: 80%; height: 73%; overflow: hidden; background: #3a2a20">
+<sc-if value="{{hasPhoto}}" hint-placeholder-val="{{false}}"><img src="{{photo}}" alt="" style="width: 100%; height: 100%; object-fit: cover; filter: sepia(.18) contrast(1.05)"></sc-if>
+<sc-if value="{{noPhoto}}" hint-placeholder-val="{{true}}"><svg viewBox="0 0 100 130" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" aria-hidden="true"><rect width="100" height="130" fill="url(#phg)"></rect><g fill="#fff3d6" opacity=".55"><circle cx="18" cy="22" r="5"></circle><circle cx="80" cy="16" r="7"></circle><circle cx="62" cy="34" r="3"></circle><circle cx="30" cy="44" r="3.5"></circle></g><g fill="#3a2414"><circle cx="38" cy="66" r="11"></circle><path d="M18 130Q18 84 38 82Q58 84 58 130Z"></path><circle cx="64" cy="70" r="10"></circle><path d="M46 130Q46 90 64 87Q82 90 82 130Z"></path></g></svg></sc-if>
+<div style="position: absolute; inset: 0; background: linear-gradient(125deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 40%)"></div>
+</div>
+<img src="/_blob/5870467854edb6be6ffae9c16f79ad29" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%">
+</div>
+<div style="position: absolute; left: 9.76%; top: 17.73%; width: 80%; height: 73%; backface-visibility: hidden; -webkit-backface-visibility: hidden; transform: rotateY(180deg); background: linear-gradient(160deg, #e9dcc0, #d6c39e); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 18px; box-sizing: border-box; text-align: left">
+<span style="font-family: 'Noto Serif Georgian', Georgia, serif; font-style: italic; font-size: 17px; line-height: 1.6; color: #2b2a5e; transform: rotate(-3deg)">{{photoBack}}</span>
+<span style="align-self: flex-end; font-family: 'Noto Serif Georgian', Georgia, serif; font-style: italic; font-size: 16px; color: #2b2a5e; transform: rotate(-3deg)">— {{giver}}</span>
+</div>
+</div>
+</button>
+<span style="font: 400 13px 'Noto Sans Georgian', system-ui, sans-serif; color: #cfc0a8">{{frameHint}}</span>
+<div style="display: flex; gap: 8px"><button onClick="{{ saveFramePhoto }}" style="min-height: 48px; padding: 0 18px; border: 1px solid rgba(226, 196, 138, 0.6); border-radius: 12px; background: transparent; color: #f6efe2; font: 400 15px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">ფოტოს შენახვა</button><button onClick="{{ closeFrame }}" style="min-height: 48px; padding: 0 28px; border: 0; border-radius: 12px; background: #e2c48a; color: #2a1018; font: 600 15px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">კედელზე დაბრუნება</button></div>
+</div></sc-if>
+
+<sc-if value="{{boxOpen}}" hint-placeholder-val="{{false}}"><div class="fadeIn" style="position: absolute; inset: 0; background: rgba(8, 4, 14, 0.8); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 22px; font-family: 'Noto Sans Georgian', system-ui, sans-serif">
+<span style="font-family: 'Noto Serif Georgian', Georgia, serif; font-size: 21px; color: #f3d79a; text-align: center">სასტუმროს პასპორტი</span>
+<button onClick="{{ turnKey }}" aria-label="დღის ბეჭდის დარტყმა" style="width: 330px; border: 0; padding: 0; background: transparent; cursor: pointer">
+<svg viewBox="0 0 330 230" width="330" height="230" aria-hidden="true" style="overflow: visible">
+<defs><linearGradient id="ppg" x1="0" x2="1"><stop offset="0" stop-color="#f3e8cf"></stop><stop offset=".47" stop-color="#eee0c0"></stop><stop offset=".5" stop-color="#cdb98f"></stop><stop offset=".53" stop-color="#eee0c0"></stop><stop offset="1" stop-color="#f5ecd6"></stop></linearGradient>
+<pattern id="ppl" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 7L7 0" stroke="#bda57a" stroke-width=".35" opacity=".45"></path></pattern>
+<filter id="ppink" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="3"></feTurbulence><feDisplacementMap in="SourceGraphic" scale="1.8"></feDisplacementMap></filter></defs>
+<rect x="2" y="8" width="326" height="220" rx="12" fill="#5e1a2a" stroke="#e2c48a" stroke-width="1.5"></rect>
+<rect x="9" y="15" width="312" height="206" rx="6" fill="url(#ppg)"></rect><rect x="9" y="15" width="312" height="206" rx="6" fill="url(#ppl)"></rect>
+<rect x="15" y="21" width="300" height="194" rx="4" fill="none" stroke="#b89b62" stroke-width=".8" opacity=".7"></rect>
+<line x1="165" y1="18" x2="165" y2="218" stroke="#a98f60" stroke-width=".8" stroke-dasharray="2 3"></line>
+<text x="87" y="44" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-weight="600" font-size="12" fill="#6b4a22">The December Hotel</text>
+<text x="87" y="57" text-anchor="middle" font-family="'Noto Sans Georgian', system-ui, sans-serif" font-size="7.5" letter-spacing="1.2" fill="#8a6a3a">სტუმრის პასპორტი</text>
+<text x="243" y="44" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-weight="600" font-size="12" fill="#6b4a22">Visas · ბეჭდები</text>
+<text x="243" y="57" text-anchor="middle" font-family="'Noto Sans Georgian', system-ui, sans-serif" font-size="7.5" letter-spacing="1.2" fill="#8a6a3a">შვიდი საღამო · შვიდი ბეჭედი</text>
+<sc-for list="{{locks}}" as="lk" hint-placeholder-count="7"><g transform="translate({{lk.px}} {{lk.py}})">
+<circle r="21" fill="none" stroke="#a98f60" stroke-width="1" stroke-dasharray="2.5 3" opacity="{{lk.off}}"></circle>
+<text y="5" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#a98f60" opacity="{{lk.off}}">{{lk.n}}</text>
+<sc-if value="{{lk.cur}}" hint-placeholder-val="{{false}}"><circle r="25" fill="none" stroke="#c0392b" stroke-width="1.5" class="pulse"></circle></sc-if>
+<g opacity="{{lk.on}}"><g class="{{lk.anim}}" style="transform-box: fill-box; transform-origin: center"><g transform="rotate({{lk.rot}})" filter="url(#ppink)" style="mix-blend-mode: multiply">
+<circle r="22" fill="none" stroke="{{lk.ink}}" stroke-width="2.4"></circle><circle r="17.5" fill="none" stroke="{{lk.ink}}" stroke-width="1"></circle>
+<text y="-8" text-anchor="middle" font-family="Georgia, serif" font-size="4.3" letter-spacing=".3" fill="{{lk.ink}}">THE DECEMBER</text>
+<text y="9" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="17" fill="{{lk.ink}}">{{lk.n}}</text>
+<path d="M-15 1h5M10 1h5" stroke="{{lk.ink}}" stroke-width="1"></path><text y="17" text-anchor="middle" font-family="Georgia, serif" font-size="5.5" fill="{{lk.ink}}">✦ HOTEL ✦</text>
+</g></g></g>
+</g></sc-for>
+</svg>
+</button>
+<span style="font-size: 15px; line-height: 1.5; color: #ead9dd; text-align: center">{{boxText}}</span>
+<button onClick="{{ boxAct }}" style="min-width: 240px; min-height: 48px; border: 0; border-radius: 12px; background: #e2c48a; color: #2a1018; font: 600 15px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">{{boxBtn}}</button>
+</div></sc-if>
+
+
+
+
+
+<sc-if value="{{isOpen}}" hint-placeholder-val="{{false}}"><div ref="{{ sheetRef }}" class="npsheet {{sheetAnim}} {{flipAnim}}" style="position: absolute; left: 8px; right: 8px; top: 54px; bottom: 72px; border-radius: 1px; background: linear-gradient(180deg, #f2ead8 0%, #ede3cd 55%, #e6dbc2 100%); box-shadow: 0 2px 3px rgba(0, 0, 0, 0.35), 0 22px 44px rgba(0, 0, 0, 0.6); overflow: hidden; touch-action: pan-y">
+<svg width="100%" height="100%" style="position: absolute; inset: 0; pointer-events: none; opacity: .22" aria-hidden="true"><filter id="npnoise"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"></feTurbulence><feColorMatrix values="0 0 0 0 .35  0 0 0 0 .27  0 0 0 0 .18  0 0 0 .18 0"></feColorMatrix></filter><rect width="100%" height="100%" filter="url(#npnoise)"></rect></svg>
+<div style="position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, rgba(255, 255, 255, 0) 55%, rgba(120, 90, 50, 0.22) 100%); pointer-events: none"></div>
+<div ref="{{ scrollRef }}" style="position: absolute; inset: 0; overflow-y: auto; padding: 14px 16px 30px; touch-action: pan-y">
+
+<div style="display: flex; justify-content: space-between; font: 400 10px 'Noto Sans Georgian', system-ui, sans-serif; color: #5a4a36; border-bottom: 1px solid #2a2218; padding-bottom: 4px"><span>ფასი: ერთი ღიმილი</span><span>{{dateLine}}</span></div>
+<div style="text-align: center; font-family: 'UnifrakturMaguntia', Georgia, serif; font-size: {{mastSize}}px; line-height: 1.1; margin-top: 6px">The December Times</div>
+<div style="text-align: center; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600; font-size: 14px; color: #4a3a28">Good news travels through snow.</div>
+<div style="margin-top: 6px; border-top: 3px double #2a2218; border-bottom: 1px solid #2a2218; padding: 3px 0; text-align: center; font: 600 10.5px 'Noto Sans Georgian', system-ui, sans-serif; letter-spacing: .02em">{{editionLine}}</div>
+
+<sc-if value="{{page1}}" hint-placeholder-val="{{true}}">
+<button onClick="{{ zoomHead }}" style="display: block; width: 100%; margin-top: 12px; padding: 0; border: 0; background: transparent; text-align: left; color: inherit; font: inherit; cursor: zoom-in">
+<span style="display: inline-block; padding: 2px 6px; background: #8c1d2c; color: #f6ecd8; font: 700 10px 'Noto Sans Georgian', system-ui, sans-serif; letter-spacing: .06em">BREAKING NEWS · მთავარი ამბავი</span>
+<span style="display: block; margin-top: 6px; font-weight: 800; font-size: 25px; line-height: 1.15">{{headline}}</span>
+</button>
+<div style="margin-top: 10px; display: flex; flex-direction: column; align-items: center">
+<div style="width: 100%; aspect-ratio: 4 / 4.2; background: #d9cfba; border: 1px solid #2a2218; overflow: hidden; display: flex; align-items: center; justify-content: center">
+<sc-if value="{{hasSelfie}}" hint-placeholder-val="{{false}}"><img src="{{selfie}}" alt="" style="width: 100%; height: 100%; object-fit: cover"></sc-if>
+<sc-if value="{{noSelfie}}" hint-placeholder-val="{{true}}"><svg viewBox="0 0 200 210" width="70%" aria-hidden="true"><circle cx="100" cy="78" r="40" fill="#5a4e40"></circle><path d="M30 210Q30 130 100 128Q170 130 170 210Z" fill="#5a4e40"></path><path d="M60 52l12-24 16 16 12-26 12 26 16-16 12 24z" fill="#8a7a62"></path></svg></sc-if>
+</div>
+<span style="align-self: stretch; margin-top: 4px; font: italic 400 11px 'Noto Serif Georgian', Georgia, serif; color: #4a3a28">ფოტოზე: სასტუმროს საპატიო სტუმარი ჩამოსვლის დღეს.</span>
+</div>
+<p style="margin: 10px 0 0; font-size: 15px; line-height: 1.65"><span style="float: left; font-weight: 800; font-size: 46px; line-height: .9; margin: 4px 8px 0 0">{{dropCap}}</span>{{leadRest}}</p>
+
+<button onClick="{{ zoomEditor }}" style="display: block; width: 100%; margin-top: 16px; padding: 12px 14px; border: 1px solid #2a2218; outline: 1px solid #2a2218; outline-offset: -5px; background: transparent; text-align: left; color: inherit; font: inherit; cursor: zoom-in">
+<span style="display: block; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600; font-size: 15px">Editor's Note</span>
+<span style="display: block; font-weight: 600; font-size: 16px">წერილი რედაქტორისგან</span>
+<span style="display: block; margin-top: 6px; font-style: italic; font-size: 14px; line-height: 1.6; white-space: pre-line">{{editorText}}</span>
+<span style="display: block; margin-top: 8px; text-align: right; font-size: 12px">— The December Times-ის რედაქცია</span>
+</button>
+
+<div style="margin-top: 16px; padding: 14px; border: 2px solid #8c1d2c; text-align: center">
+<span style="display: block; font: 700 11px 'Noto Sans Georgian', system-ui, sans-serif; letter-spacing: .05em; color: #8c1d2c">✦ პირადი განცხადება ✦</span>
+<span style="display: block; margin-top: 6px; font-style: italic; font-size: 15px; line-height: 1.6">{{personalAd}}</span>
+</div>
+
+<div style="position: relative; margin-top: 22px">
+<sc-if value="{{couponHere}}" hint-placeholder-val="{{true}}"><div class="{{couponAnim}}" style="position: relative; padding: 16px 16px 14px; border: 2px dashed #2a2218; background: #f5eedd; text-align: center">
+<span style="display: block; font: 700 11px 'Noto Sans Georgian', system-ui, sans-serif; letter-spacing: .05em; color: #8c1d2c">✦ კუპონი №1 ✦</span>
+<span style="display: block; margin-top: 6px; font-weight: 800; font-size: 19px; line-height: 1.3">{{couponText}}</span>
+<span style="display: block; margin-top: 6px; font-style: italic; font-size: 14px">— {{giverFrom}}</span>
+<span style="display: block; margin-top: 6px; font: 400 10.5px 'Noto Sans Georgian', system-ui, sans-serif; color: #5a4a36">მოქმედებს მთელი დეკემბერი. ვადა არ გასდის.</span>
+</div>
+<div ref="{{ cutRef }}" data-noswipe="1" style="position: absolute; left: -6px; right: -6px; top: -16px; height: 32px; touch-action: none; cursor: grab">
+<div style="position: absolute; left: 6px; top: 15px; height: 3px; width: calc({{cutP}}% - 6px); background: #ede4cf; box-shadow: 0 1px 0 rgba(60, 40, 20, 0.35)"></div>
+<span class="{{scissorsAnim}}" style="position: absolute; top: 2px; left: calc({{cutP}}% - 2px); width: 30px; height: 30px; margin-left: -6px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #1f1a14; color: #f3ead6; font-size: 16px; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35)">✂</span>
+</div>
+<sc-if value="{{cutHint}}" hint-placeholder-val="{{true}}"><span style="display: block; margin-top: 6px; text-align: center; font: 400 11.5px 'Noto Sans Georgian', system-ui, sans-serif; color: #5a4a36">მაკრატელი ხაზზე გაასრიალე და კუპონი ამოჭერი</span></sc-if></sc-if>
+<sc-if value="{{couponGone}}" hint-placeholder-val="{{false}}"><div style="height: 118px; border: 2px dashed rgba(42, 34, 24, 0.45); background: repeating-linear-gradient(135deg, rgba(42, 34, 24, 0.06) 0 6px, rgba(0, 0, 0, 0) 6px 12px); display: flex; align-items: center; justify-content: center; font: italic 400 13px 'Noto Serif Georgian', Georgia, serif; color: #5a4a36">აქ კუპონი იყო. ახლა პასპორტშია ✂</div></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{page2}}" hint-placeholder-val="{{false}}">
+
+<div style="margin-top: 12px">
+<span style="display: block; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600; font-size: 15px">The History of Little Wonders</span>
+<span style="display: block; font-weight: 800; font-size: 20px; line-height: 1.2">მცირე სასწაულების ისტორია</span>
+<span style="display: block; margin-top: 2px; font: 400 11.5px 'Noto Sans Georgian', system-ui, sans-serif; color: #5a4a36">შეეხე კითხვას, რომ პასუხი წაიკითხო</span>
+<div style="margin-top: 8px; display: flex; flex-direction: column">
+<sc-for list="{{facts}}" as="fc" hint-placeholder-count="3"><button onClick="{{fc.toggle}}" aria-expanded="{{fc.exp}}" style="display: block; width: 100%; padding: 10px 0; border: 0; border-top: 1px solid rgba(42, 34, 24, 0.45); background: transparent; text-align: left; color: inherit; font: inherit; cursor: pointer"><span style="display: flex; justify-content: space-between; gap: 8px; font-weight: 600; font-size: 15px; line-height: 1.4"><span>{{fc.q}}</span><span style="flex: none; font-size: 18px">{{fc.sign}}</span></span><sc-if value="{{fc.open}}" hint-placeholder-val="{{false}}"><span style="display: block; margin-top: 6px; font-size: 13.5px; line-height: 1.6">{{fc.a}}</span></sc-if></button></sc-for>
+</div>
+</div>
+
+<div style="margin-top: 16px; border-top: 3px double #2a2218; padding-top: 8px">
+<span style="display: block; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600; font-size: 15px">The Guest's Crossword</span>
+<span style="display: block; font-weight: 800; font-size: 20px; line-height: 1.2">კროსვორდი სტუმრისთვის</span>
+<span style="display: block; margin-top: 4px; font-size: 13.5px; line-height: 1.6">ამ გამოცემის კროსვორდი მხოლოდ შენთვის შედგა. ერთ-ერთ პასუხს ყველაზე კარგად შენ იცნობ.</span>
+<button onClick="{{ cwOpenF }}" style="margin-top: 10px; width: 100%; min-height: 46px; border: 1.5px solid #2a2218; border-radius: 4px; background: #2a2218; color: #f3e6c8; font: 700 15px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">{{cwTeaser}}</button>
+</div>
+
+<div style="margin-top: 16px; border-top: 3px double #2a2218; padding-top: 8px">
+<span style="display: block; font: 700 11px 'Noto Sans Georgian', system-ui, sans-serif; letter-spacing: .04em">SOCIETY NEWS</span>
+<span style="display: block; font-weight: 800; font-size: 18px">საზოგადოებრივი ამბები</span>
+<div style="margin-top: 8px; display: flex; flex-direction: column; gap: 10px">
+<div><span style="display: block; font-weight: 700; font-size: 15px; line-height: 1.35">სასტუმროში შოკოლადის რაოდენობა საეჭვოდ შემცირდა</span><span style="display: block; margin-top: 3px; font-size: 13.5px; line-height: 1.55">ადმინისტრაცია ადასტურებს, რომ ერთ-ერთ ნომერში შოკოლადი გაუჩინარდა. გამოძიება არ დაწყებულა, რადგან დეკემბერში მსგავსი ქმედება სრულიად ნებადართულია.</span></div>
+<div style="display: flex; gap: 10px"><svg width="54" height="70" viewBox="0 0 54 70" style="flex: none" aria-hidden="true"><circle cx="27" cy="52" r="15" fill="#fbf7ec" stroke="#2a2218" stroke-width="1.5"></circle><circle cx="27" cy="27" r="11" fill="#fbf7ec" stroke="#2a2218" stroke-width="1.5"></circle><path d="M17 17h20M20 17V5h14v12" fill="#2a2218" stroke="#2a2218" stroke-width="1.5"></path><circle cx="23" cy="25" r="1.4" fill="#2a2218"></circle><circle cx="31" cy="25" r="1.4" fill="#2a2218"></circle><path d="M27 28l7 2-7 1z" fill="#d9822b"></path><path d="M19 36q8 5 16 0" fill="none" stroke="#8c1d2c" stroke-width="3"></path><circle cx="27" cy="47" r="1.4" fill="#2a2218"></circle><circle cx="27" cy="54" r="1.4" fill="#2a2218"></circle></svg><span><span style="display: block; font-weight: 700; font-size: 15px; line-height: 1.35">თოვლის კაცმა ღამის მორიგის ვაკანსიაზე განაცხადი შეიტანა</span><span style="display: block; margin-top: 3px; font-size: 13.5px; line-height: 1.55">„ცივი ცვლები არ მაშინებს, ღამით არ მძინავს და სტუმრებს ყოველთვის ვუღიმი“, განაცხადა კანდიდატმა. ადმინისტრაცია განაცხადს განიხილავს, სანამ კანდიდატი არ დადნება.</span></span></div>
+</div>
+</div>
+
+<div style="margin-top: 16px; border-top: 3px double #2a2218; padding-top: 8px">
+<span style="display: block; font: 700 11px 'Noto Sans Georgian', system-ui, sans-serif; letter-spacing: .04em">CLASSIFIED ADS</span>
+<span style="display: block; font-weight: 800; font-size: 18px">პატარა განცხადებები</span>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 8px">
+<sc-for list="{{ads}}" as="ad" hint-placeholder-count="4"><div style="border: 1px solid #2a2218; padding: 7px 8px"><span style="display: flex; align-items: center; gap: 4px; font: 700 11.5px 'Noto Sans Georgian', system-ui, sans-serif; text-transform: none">{{ad.t}}<sc-if value="{{ad.cup}}" hint-placeholder-val="{{false}}"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 8h9v5a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z M12 9.5h1.5a1.8 1.8 0 0 1 0 3.6H12" fill="none" stroke="#2a2218" stroke-width="1.4"></path><path d="M6 6q-1-2 0-4M9 6q-1-2 0-4" stroke="#2a2218" stroke-width="1.1" fill="none" class="steam"></path></svg></sc-if></span><span style="display: block; margin-top: 3px; font-size: 12px; line-height: 1.45">{{ad.b}}</span></div></sc-for>
+</div>
+</div>
+
+<div style="margin-top: 16px; padding: 12px 14px; background: #1f1a14; color: #f3ead6">
+<span style="display: block; font: 700 11px 'Noto Sans Georgian', system-ui, sans-serif; letter-spacing: .05em; color: #e2c48a">✦ საიდუმლო განცხადება ✦</span>
+<span style="display: block; margin-top: 6px; font-size: 14.5px; line-height: 1.6">{{secret}}</span>
+</div>
+
+<div style="position: relative; margin-top: 14px; height: 56px; border-top: 1px solid #2a2218; border-bottom: 1px solid #2a2218; overflow: hidden">
+<svg class="train" width="140" height="40" viewBox="0 0 140 40" style="position: absolute; left: 0; top: 6px" aria-hidden="true"><g fill="#2a2218"><rect x="0" y="12" width="30" height="16" rx="2"></rect><rect x="34" y="12" width="30" height="16" rx="2"></rect><rect x="68" y="12" width="30" height="16" rx="2"></rect><path d="M102 28V10h20l8 8v10z"></path><rect x="108" y="2" width="6" height="8"></rect></g><g fill="#efc66a"><rect x="4" y="15" width="6" height="5" class="tw"></rect><rect x="14" y="15" width="6" height="5"></rect><rect x="38" y="15" width="6" height="5" class="tw" style="animation-delay: -.6s"></rect><rect x="48" y="15" width="6" height="5"></rect><rect x="72" y="15" width="6" height="5"></rect><rect x="82" y="15" width="6" height="5" class="tw" style="animation-delay: -1.2s"></rect></g><g fill="#2a2218"><circle cx="8" cy="31" r="3"></circle><circle cx="22" cy="31" r="3"></circle><circle cx="42" cy="31" r="3"></circle><circle cx="56" cy="31" r="3"></circle><circle cx="76" cy="31" r="3"></circle><circle cx="90" cy="31" r="3"></circle><circle cx="110" cy="31" r="4"></circle><circle cx="124" cy="31" r="4"></circle></g></svg>
+<div style="position: absolute; left: 0; right: 0; bottom: 6px; height: 2px; background: #2a2218"></div>
+</div>
+<span style="display: block; margin-top: 4px; font: italic 400 11px 'Noto Serif Georgian', Georgia, serif; color: #4a3a28; text-align: center">ღამის მატარებელი. მიმართულება: უცნობი.</span>
+</sc-if>
+<div style="margin-top: 14px; padding-top: 6px; border-top: 1px solid #2a2218; display: flex; justify-content: space-between; font: 400 10px 'Noto Sans Georgian', system-ui, sans-serif; color: #5a4a36"><span>The December Times</span><span>{{pageNo}}</span><span>{{dateLine}}</span></div>
+</div>
+<div class="crease" style="inset: 0; background: linear-gradient(100deg, rgba(60,40,20,.10) 0%, rgba(0,0,0,0) 12%, rgba(0,0,0,0) 86%, rgba(60,40,20,.12) 100%); box-shadow: inset 0 0 26px rgba(130,95,50,.28)"></div>
+<sc-if value="{{earRight}}" hint-placeholder-val="{{true}}"><button onClick="{{ flip }}" aria-label="{{flipLabel}}" class="ear" style="position: absolute; right: 0; bottom: 0; width: 44px; height: 44px; border: 0; padding: 0; cursor: pointer; background: linear-gradient(135deg, rgba(0,0,0,0) 50%, #d8ccb0 50%, #f6efdf 72%, #cbbd9c 100%); box-shadow: -3px -3px 6px rgba(0,0,0,.12)"></button></sc-if>
+<sc-if value="{{earLeft}}" hint-placeholder-val="{{false}}"><button onClick="{{ flip }}" aria-label="{{flipLabel}}" style="position: absolute; left: 0; bottom: 0; width: 44px; height: 44px; border: 0; padding: 0; cursor: pointer; background: linear-gradient(225deg, rgba(0,0,0,0) 50%, #d8ccb0 50%, #f6efdf 72%, #cbbd9c 100%); box-shadow: 3px -3px 6px rgba(0,0,0,.12)"></button></sc-if>
+</div></sc-if>
+
+<sc-if value="{{isOpen}}" hint-placeholder-val="{{false}}"><div style="position: absolute; left: 8px; right: 8px; bottom: 10px; height: 52px; display: flex; gap: 6px">
+<button onClick="{{ flip }}" style="flex: 1; border: 0; border-radius: 12px; background: #e2c48a; color: #2a1018; font: 600 14px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">{{flipLabel}}</button>
+<button onClick="{{ savePaper }}" style="padding: 0 14px; border: 1px solid rgba(226, 196, 138, 0.6); border-radius: 12px; background: transparent; color: #f6efe2; font: 400 14px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">შენახვა</button>
+<button onClick="{{ foldPaper }}" style="padding: 0 14px; border: 1px solid rgba(226, 196, 138, 0.6); border-radius: 12px; background: transparent; color: #f6efe2; font: 400 14px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">დაკეცვა</button>
+</div></sc-if>
+
+<sc-if value="{{showZoom}}" hint-placeholder-val="{{false}}"><div style="position: absolute; inset: 0; background: rgba(10, 6, 4, 0.72); display: flex; align-items: center; justify-content: center; padding: 18px">
+<div role="dialog" aria-label="{{zoomTitle}}" style="width: 100%; max-height: 92%; overflow-y: auto; padding: 22px 20px; background: #efe6d2; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6); display: flex; flex-direction: column; gap: 10px">
+<span style="font-weight: 800; font-size: 22px; line-height: 1.25">{{zoomTitle}}</span>
+<span style="font-size: 17px; line-height: 1.7; white-space: pre-line">{{zoomBody}}</span>
+<button onClick="{{ closeZoom }}" style="margin-top: 6px; min-height: 46px; border: 0; border-radius: 10px; background: #1f1a14; color: #f3ead6; font: 600 15px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">დახურვა</button>
+</div></div></sc-if>
+
+<sc-if value="{{showSave}}" hint-placeholder-val="{{false}}"><div style="position: absolute; inset: 0; background: rgba(10, 6, 4, 0.82); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 18px">
+<sc-if value="{{saveBusy}}" hint-placeholder-val="{{false}}"><span style="font-size: 16px; color: #f3d79a">სურათი მზადდება…</span></sc-if>
+<sc-if value="{{saveReady}}" hint-placeholder-val="{{true}}"><img src="{{saveImg}}" alt="The December Times, პირველი გვერდი" style="max-width: 100%; max-height: 600px; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.6); -webkit-touch-callout: default"><span style="font: 400 13px 'Noto Sans Georgian', system-ui, sans-serif; color: #cfc0a8; text-align: center; line-height: 1.45">ტელეფონზე შეგიძლია სურათს თითი დააჭირო და შეინახო</span>
+<div style="display: flex; gap: 8px; width: 100%"><button onClick="{{ doSave }}" style="flex: 1; min-height: 48px; border: 0; border-radius: 12px; background: #e2c48a; color: #2a1018; font: 600 15px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">ფოტოდ შენახვა</button><button onClick="{{ closeSave }}" style="min-height: 48px; padding: 0 18px; border: 1px solid rgba(226, 196, 138, 0.6); border-radius: 12px; background: transparent; color: #f6efe2; font: 400 15px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">დახურვა</button></div></sc-if>
+</div></sc-if>
+
+<sc-if value="{{toast}}" hint-placeholder-val="{{false}}"><div role="status" style="position: absolute; top: 18px; left: 50%; transform: translateX(-50%); white-space: nowrap; padding: 10px 16px; border-radius: 999px; background: rgba(31, 26, 20, 0.92); color: #f3ead6; font: 400 13px 'Noto Sans Georgian', system-ui, sans-serif">{{toastText}}</div></sc-if>
+<sc-if value="{{frostOn}}" hint-placeholder-val="{{false}}"><div style="position: absolute; inset: 0; z-index: 20">
+<sc-if value="{{frostDone}}" hint-placeholder-val="{{false}}"><div class="fadeIn" style="position: absolute; left: 24px; right: 24px; top: 300px; text-align: center; font-family: 'Noto Serif Georgian', Georgia, serif; font-size: 25px; line-height: 1.4; color: #fff6dc; text-shadow: 0 0 18px rgba(255, 210, 140, 0.95), 0 2px 6px rgba(0, 0, 0, 0.6)">{{frostMsg}}</div></sc-if>
+<sc-if value="{{frostLeft}}" hint-placeholder-val="{{true}}"><canvas ref="{{ frostRef }}" style="position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab"></canvas></sc-if>
+</div></sc-if>
+
+<sc-if value="{{cwOpen}}" hint-placeholder-val="{{false}}"><div class="fadeIn" style="position: absolute; inset: 0; z-index: 40; background: linear-gradient(180deg, #f2ead8, #e8ddc6); color: #2a2218; display: flex; flex-direction: column; align-items: center; padding: 48px 14px 16px; box-sizing: border-box; font-family: 'Noto Serif Georgian', Georgia, serif; overflow: hidden">
+<span style="font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600; font-size: 14px">The December Times · Crossword</span>
+<span style="font-weight: 800; font-size: 22px; line-height: 1.2; text-align: center">კროსვორდი სტუმრისთვის</span>
+<span style="margin-top: 2px; font: 400 12px 'Noto Sans Georgian', system-ui, sans-serif; color: #5a4a36">ამოხსნილია {{cwProg}}</span>
+<div style="position: relative; margin-top: 12px; flex: none; width: {{cwGW}}px; height: {{cwGH}}px">
+<sc-for list="{{cwCells}}" as="c" hint-placeholder-count="24"><button onClick="{{c.tap}}" style="position: absolute; left: {{c.l}}px; top: {{c.t}}px; width: {{c.s}}px; height: {{c.s}}px; box-sizing: border-box; border: 1.5px solid #2a2218; margin: 0; padding: 0; background: {{c.bg}}; color: {{c.fg}}; font: 700 {{c.fs}}px 'Noto Sans Georgian', system-ui, sans-serif; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background .25s, color .25s">{{c.ch}}<span style="position: absolute; left: 2px; top: 0; font: 700 9px system-ui, sans-serif; color: #6b5a42">{{c.num}}</span></button></sc-for>
+</div>
+<div style="margin-top: 12px; width: 100%; max-width: 362px; min-height: 54px; display: flex; align-items: center; gap: 6px; border-top: 3px double #2a2218; border-bottom: 1px solid #2a2218; padding: 6px 0; box-sizing: border-box">
+<button onClick="{{ cwPrev }}" aria-label="წინა" style="width: 34px; height: 40px; border: 0; background: transparent; color: #2a2218; font: 700 24px Georgia, serif; cursor: pointer">‹</button>
+<span style="flex: 1; font-size: 15px; line-height: 1.35; text-align: center"><b style="font-family: system-ui, sans-serif">{{cwClueNo}}</b>  {{cwClue}}</span>
+<button onClick="{{ cwNext }}" aria-label="შემდეგი" style="width: 34px; height: 40px; border: 0; background: transparent; color: #2a2218; font: 700 24px Georgia, serif; cursor: pointer">›</button>
+</div>
+<div style="margin-top: 10px; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: 362px">
+<sc-for list="{{cwTiles}}" as="k" hint-placeholder-count="10"><button onClick="{{k.tap}}" style="width: 42px; height: 46px; border-radius: 6px; border: 1.5px solid #2a2218; background: {{k.bg}}; color: #2a2218; font: 700 20px 'Noto Sans Georgian', system-ui, sans-serif; box-shadow: 0 3px 0 #2a2218; cursor: pointer">{{k.ch}}</button></sc-for>
+</div>
+<div style="margin-top: auto; padding-top: 10px; width: 100%; max-width: 362px; display: flex; gap: 8px">
+<button onClick="{{ cwHint }}" style="flex: 1; min-height: 46px; border-radius: 6px; border: 1.5px solid #2a2218; background: rgba(253, 249, 238, 0.6); color: #2a2218; font: 600 14px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">მინიშნება</button>
+<button onClick="{{ cwSaveF }}" aria-label="კროსვორდის ფოტოდ შენახვა" style="flex: 1; min-height: 46px; border-radius: 6px; border: 1.5px solid #2a2218; background: rgba(253, 249, 238, 0.6); color: #2a2218; font: 600 14px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">ფოტოდ შენახვა</button>
+<button onClick="{{ cwClose }}" style="flex: 1; min-height: 46px; border-radius: 6px; border: 0; background: #2a2218; color: #f3e6c8; font: 600 14px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">გაზეთში დაბრუნება</button>
+</div>
+<sc-if value="{{cwDone}}" hint-placeholder-val="{{false}}"><div class="fadeIn" style="position: absolute; inset: 0; background: rgba(230, 220, 195, 0.9); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 28px; text-align: center">
+<div class="cwStamp" style="padding: 10px 22px; border: 4px double #9b1c22; color: #9b1c22; font: 800 26px 'Noto Serif Georgian', Georgia, serif; letter-spacing: .06em; transform: rotate(-8deg); opacity: .9; mix-blend-mode: multiply">ამოხსნილია ✦</div>
+<span style="font-size: 20px; font-weight: 800; line-height: 1.3">ბრავო! The December Times-ის რედაქცია გილოცავს.</span>
+<span style="font: 400 14px 'Noto Sans Georgian', system-ui, sans-serif; line-height: 1.55; color: #4a3c2a">ასეთ კროსვორდს მთელ ქალაქში მხოლოდ ერთი ადამიანი ამოხსნიდა.</span>
+<button onClick="{{ cwSaveF }}" style="min-width: 220px; min-height: 46px; border: 1.5px solid #2a2218; border-radius: 6px; background: transparent; color: #2a2218; font: 700 15px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">ფოტოდ შენახვა</button>
+<button onClick="{{ cwFinish }}" style="min-width: 220px; min-height: 48px; border: 0; border-radius: 6px; background: #2a2218; color: #f3e6c8; font: 700 15px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">გაზეთში დაბრუნება</button>
+</div></sc-if>
+</div></sc-if>
+
+<a href="December.dc.html" aria-label="სასტუმროში დაბრუნება" style="position: absolute; top: 10px; left: 10px; z-index: 60; height: 34px; padding: 0 13px 0 10px; display: flex; align-items: center; gap: 5px; border-radius: 999px; border: 1px solid rgba(226, 196, 138, 0.55); background: rgba(16, 6, 10, 0.55); color: #f3d79a; font: 600 12px 'Noto Sans Georgian', system-ui, sans-serif; text-decoration: none; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px)">‹ სასტუმრო</a>
+<button onClick="{{ toggleTest }}" style="position: absolute; top: 12px; left: 12px; min-height: 34px; padding: 0 12px; border-radius: 999px; background: rgba(10, 8, 20, 0.75); border: 1px dashed rgba(255, 255, 255, 0.4); color: #f6efe2; font: 600 12px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">ტესტი</button>
+<sc-if value="{{testOpen}}" hint-placeholder-val="{{false}}"><div style="position: absolute; top: 52px; left: 12px; right: 12px; padding: 12px; border-radius: 14px; background: rgba(10, 8, 20, 0.92); display: flex; flex-direction: column; gap: 8px; font: 400 12px 'Noto Sans Georgian', system-ui, sans-serif; color: #cfc6d8">
+<span>გადასვლა</span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{testSteps}}" as="t" hint-placeholder-count="6"><button onClick="{{t.pick}}" style="min-height: 32px; padding: 0 12px; border: 0; border-radius: 999px; background: #3a3350; color: #f6efe2; font: 600 12px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">{{t.label}}</button></sc-for></div>
+<label style="color: #e2c48a; text-decoration: underline; cursor: pointer"><input type="file" accept="image/*" onChange="{{ onGiverPhoto }}" style="display: none">მჩუქებლის ფოტოს ატვირთვა</label>
+<span style="font-size: 11px; line-height: 1.4">ფოტოს გარეშე კედელზე ჩარჩო არ ჩანს და გაზეთის შემდეგ პირდაპირ ტელეფონი რეკავს.</span>
+</div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+/*I18N-START*/
+(function () {
+  var ED = 'en'; try { var _o = JSON.parse(localStorage.getItem('tdh_order') || 'null'); ED = localStorage.getItem('tdh_ed') || (_o && _o.ready && _o.lang) || 'en'; } catch (e) {}
+  window.__ED = ED;
+  window.__setED = function (v) { try { localStorage.setItem('tdh_ed', v); } catch (e) {} window.__ED = v; if (window.__relang) window.__relang(v); var pb = document.getElementById('tdh-ed'); if (pb) pb.textContent = v === 'en' ? 'EN · ქართ' : 'ქართ · EN'; };
+  function onReady(f) { if (document.body) f(); else document.addEventListener('DOMContentLoaded', f); }
+  onReady(function () {
+    if (document.getElementById('tdh-ed')) return;
+    var b = document.createElement('button'); b.id = 'tdh-ed';
+    b.textContent = ED === 'en' ? 'EN · ქართ' : 'ქართ · EN';
+    b.setAttribute('style', 'position:fixed;top:12px;right:12px;z-index:2147483000;min-height:32px;padding:0 12px;border-radius:999px;background:rgba(10,8,20,.7);border:1px dashed rgba(226,196,138,.6);color:#f3d79a;font:600 12px system-ui,sans-serif;cursor:pointer');
+    b.onclick = function (e) { e.stopPropagation(); window.__setED(window.__ED === 'en' ? 'ka' : 'en'); };
+    document.body.appendChild(b);
+  });
+
+  /* ---------- UI kit ---------- */
+  var DAY = 2; window.__EV = DAY;
+  var CLEAN = false, MUTE = false; try { CLEAN = localStorage.getItem('tdh_clean') === '1'; MUTE = localStorage.getItem('tdh_mute') === '1'; } catch (e) {}
+  var oc = AudioNode.prototype.connect;
+  AudioNode.prototype.connect = function (t) {
+    if (t && typeof AudioDestinationNode !== 'undefined' && t instanceof AudioDestinationNode) {
+      var c = t.context; if (!c.__m) { c.__m = c.createGain(); oc.call(c.__m, t); c.__m.gain.value = MUTE ? 0 : 1; (window.__ctxs = window.__ctxs || []).push(c); }
+      var a = Array.prototype.slice.call(arguments); a[0] = c.__m; return oc.apply(this, a);
+    }
+    return oc.apply(this, arguments);
+  };
+  var op = HTMLMediaElement.prototype.play;
+  HTMLMediaElement.prototype.play = function () { if (MUTE) this.muted = true; return op.apply(this, arguments); };
+  function setMute(m) { MUTE = m; try { localStorage.setItem('tdh_mute', m ? '1' : '0'); } catch (e) {} (window.__ctxs || []).forEach(function (c) { try { c.__m.gain.setTargetAtTime(m ? 0 : 1, c.currentTime, 0.05); } catch (e) {} }); document.querySelectorAll('video,audio').forEach(function (v) { if (m) v.muted = true; else if (!v.hasAttribute('muted')) v.muted = false; }); }
+  var bellCtx = null;
+  function bell() {
+    if (MUTE) return; try {
+      bellCtx = bellCtx || new (window.AudioContext || window.webkitAudioContext)(); var c = bellCtx, t = c.currentTime + 0.01, out = c.createGain(); out.gain.value = 0.07; out.connect(c.destination);
+      [[1, 1], [2.76, 0.45], [5.4, 0.25], [8.93, 0.12]].forEach(function (p) { var o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.value = 1318 * p[0]; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(p[1], t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.1 / p[0] + 0.25); o.connect(g); g.connect(out); o.start(t); o.stop(t + 1.5); });
+    } catch (e) {}
+  }
+  if (navigator.vibrate) {} 
+  var CSS = ''
+  + '.cardIn{background:linear-gradient(180deg,rgba(44,12,22,.94),rgba(20,6,12,.96))!important;border:1px solid rgba(226,196,138,.62)!important;box-shadow:0 0 0 4px rgba(16,5,10,.55),0 0 0 5px rgba(226,196,138,.22),0 22px 48px rgba(0,0,0,.6)!important;border-radius:20px!important;padding:22px 20px 18px!important;text-align:center;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}'
+  + '.cardIn::before{content:"✦";position:absolute;top:-12px;left:50%;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:#1c070e;border:1px solid rgba(226,196,138,.7);color:#e9c983;font-size:11px;line-height:22px;text-align:center;box-shadow:0 0 12px rgba(255,200,120,.35)}'
+  + '.cardIn>span:first-child,.cardIn>sc-if:first-child>span,.cardIn span[style^="font-size: 13px; color: #e2c48a"]{font-family:"Noto Serif Georgian",Georgia,serif!important;font-size:12px!important;letter-spacing:.12em;color:#c9a462!important;text-transform:uppercase}'
+  + '.cardIn span[style*="font-size: 13px; color: #e2c48a"]::before,.cardIn span[style*="font-size: 13px; color: #e2c48a"]::after{content:"";display:inline-block;width:20px;height:1px;background:currentColor;opacity:.55;vertical-align:middle;margin:0 10px}'
+  + '.cardIn span[style*="font-size: 19px"],.cardIn span[style*="font-size: 18px"],.cardIn span[style*="font-size: 20px"]{font-size:20px!important;line-height:1.35!important;color:#f8e5b8!important;text-shadow:0 0 18px rgba(255,196,110,.22)}'
+  + '.cardIn span[style*="font-size: 14px"]{color:#e6d6cc!important;line-height:1.55!important}'
+  + 'button[style*="background: #e2c48a"],button[style*="background:#e2c48a"],a[style*="background: #e2c48a"]{background:linear-gradient(180deg,#f6e2ab 0%,#e0bc72 45%,#bf9246 100%)!important;color:#2a1018!important;border:1px solid #f9ebc2!important;border-radius:14px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -2px 5px rgba(100,60,15,.35),0 6px 16px rgba(0,0,0,.45),0 0 18px rgba(255,200,120,.18)!important;letter-spacing:.02em;min-height:50px!important;transition:transform .12s ease,filter .12s ease;text-shadow:0 1px 0 rgba(255,240,210,.5)}'
+  + 'button[style*="background: transparent"][style*="226, 196, 138"],button[style*="background: rgba(0, 0, 0, 0)"][style*="226, 196, 138"]{border:1px solid rgba(226,196,138,.6)!important;color:#f3d79a!important;border-radius:14px!important;background:rgba(20,6,12,.35)!important}'
+  + 'button:active{transform:scale(.97);filter:brightness(1.08)}button{-webkit-tap-highlight-color:transparent}'
+  + '#tdh-bar{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:2147482990;pointer-events:none;font:600 11px "Noto Serif Georgian",Georgia,serif;letter-spacing:.16em;color:rgba(243,215,154,.92);text-shadow:0 1px 6px rgba(0,0,0,.85);white-space:nowrap}'
+  + '#tdh-snd{position:fixed;top:10px;right:10px;z-index:2147483001;width:34px;height:34px;border-radius:50%;border:1px solid rgba(226,196,138,.55);background:rgba(16,6,10,.55);color:#f3d79a;font:14px system-ui;display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}'
+  + '#tdh-ed{right:52px!important;top:11px!important}'
+  + 'button[style*="dashed rgba(255, 255, 255, 0.4)"]{top:52px!important}'
+  + 'html.tdh-clean #tdh-ed,html.tdh-clean button[style*="dashed rgba(255, 255, 255, 0.4)"]{display:none!important}';
+  if (DAY) { try { var sn = JSON.parse(localStorage.getItem('tdh_seen') || '[]'); if (sn.indexOf(+DAY) < 0) { sn.push(+DAY); localStorage.setItem('tdh_seen', JSON.stringify(sn)); } } catch (e) {} }
+  function ui() {
+    if (document.getElementById('tdh-css')) return;
+    var st = document.createElement('style'); st.id = 'tdh-css'; st.textContent = CSS; document.head.appendChild(st);
+    if (CLEAN) document.documentElement.classList.add('tdh-clean');
+    if (DAY) { var bar = document.createElement('div'); bar.id = 'tdh-bar'; bar.textContent = (ED === 'en' ? 'EVENING ' : 'საღამო ') + DAY + ' / 7'; document.body.appendChild(bar);
+      var taps = 0, tt = 0; bar.style.pointerEvents = 'auto'; bar.addEventListener('click', function () { var n = Date.now(); taps = n - tt < 500 ? taps + 1 : 1; tt = n; if (taps >= 4) { taps = 0; CLEAN = !CLEAN; try { localStorage.setItem('tdh_clean', CLEAN ? '1' : '0'); } catch (e) {} document.documentElement.classList.toggle('tdh-clean', CLEAN); } }); }
+    var sb = document.createElement('button'); sb.id = 'tdh-snd'; sb.setAttribute('aria-label', 'sound'); var ic = function () { sb.textContent = MUTE ? '🔇' : '♪'; }; ic();
+    sb.onclick = function (e) { e.stopPropagation(); setMute(!MUTE); ic(); }; document.body.appendChild(sb);
+    document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.cardIn button'); if (b) { bell(); if (navigator.vibrate) try { navigator.vibrate(8); } catch (x) {} } }, true);
+  }
+  onReady(ui);
+  // ---- buyer order (prototype: saved by the order form in this browser; real site: loaded by the guest link) ----
+  var O = null; try { O = JSON.parse(localStorage.getItem('tdh_order') || 'null'); } catch (e) {}
+  if (O && !O.ready) O = null;
+  window.__O = O;
+  window.__media = function (ref) { return new Promise(function (res) { if (!ref || String(ref).indexOf('idb:') !== 0) return res(ref || null); try { var rq = indexedDB.open('tdh', 1); rq.onupgradeneeded = function () { rq.result.createObjectStore('m'); }; rq.onsuccess = function () { try { var g = rq.result.transaction('m', 'readonly').objectStore('m').get(String(ref).slice(4)); g.onsuccess = function () { res(g.result ? URL.createObjectURL(g.result) : null); }; g.onerror = function () { res(null); }; } catch (e) { res(null); } }; rq.onerror = function () { res(null); }; } catch (e) { res(null); } }); };
+  var GN = O && O.guest ? String(O.guest).trim() : '', FN = O && O.from ? String(O.from).trim() : '';
+  var GE = /[Ⴀ-ჿ]/, GL = 'Ⴀ-ჿ';
+  var SUF = '(ს|სთვის|სგან|მ|ზე|სა|სი|ო)?';
+  var RGN = new RegExp('(^|[^' + GL + '])ანა' + SUF + '(?![' + GL + '])', 'g'), RFN = new RegExp('(^|[^' + GL + '])ნინო' + SUF + '(?![' + GL + '])', 'g');
+  function pnKA(s) { if (typeof s !== 'string') return s; if (GN && s.indexOf('ანა') >= 0) s = s.replace(RGN, function (m, p, x) { return p + GN + (x || ''); }); if (FN && s.indexOf('ნინო') >= 0) s = s.replace(RFN, function (m, p, x) { return p + FN + (x || ''); }); return s; }
+  function pnEN(s) { if (typeof s !== 'string') return s; if (GN) s = s.replace(/\bAnn?a\b/g, GN); if (FN) s = s.replace(/\bNino\b/g, FN); return s; }
+  var LIVE = ED;
+  var D = {"დღე 2 · The December Hotel": "Day 2 · The December Hotel", "გაზეთის აღება": "Pick up the newspaper", "ფოტოს ნახვა": "See the photo", "ყურმილის აღება": "Pick up the receiver", "ფანჯარასთან მისვლა": "Go to the window", "ღამე მშვიდობისა,": "Good night,", "ხვალ კიდევ ერთი ოთახი გაიღება.": "Tomorrow another room will open.", "მიმღები გესაუბრება…": "Reception is speaking…", "↻ კიდევ ერთხელ მოსმენა": "↻ Listen again", "ვიდეო იწერება…": "Recording video…", "შენი ფეიერვერკი მზადაა. შეინახე ან გაუგზავნე ვინმეს.": "Your fireworks are ready. Save them or send them to someone.", "ვიდეოს შენახვა": "Save video", "დახურვა": "Close", "ფოტოს შემობრუნება": "Turn the photo over", "ფოტოს შენახვა": "Save photo", "კედელზე დაბრუნება": "Back to the wall", "ფასი: ერთი ღიმილი": "Price: one smile", "BREAKING NEWS · მთავარი ამბავი": "BREAKING NEWS · Top story", "სასტუმროში განსაკუთრებული სტუმარი ჩამოვიდა!": "A very special guest has arrived at the hotel!", "ფოტოზე: სასტუმროს საპატიო სტუმარი ჩამოსვლის დღეს.": "Pictured: the hotel's guest of honour on the day of arrival.", "დ": "T", "წერილი რედაქტორისგან": "A letter from the editor", "— The December Times-ის რედაქცია": "— The editors of The December Times", "✦ პირადი განცხადება ✦": "✦ Personal notice ✦", "✦ კუპონი №1 ✦": "✦ Coupon №1 ✦", "მოქმედებს მთელი დეკემბერი. ვადა არ გასდის.": "Valid all December. Never expires.", "მაკრატელი ხაზზე გაასრიალე და კუპონი ამოჭერი": "Slide the scissors along the line to cut out the coupon", "ფანჯარა": "A window", "მცირე სასწაულების ისტორია": "A history of small miracles", "შეეხე კითხვას, რომ პასუხი წაიკითხო": "Tap a question to read the answer", "საზოგადოებრივი ამბები": "Society news", "სასტუმროში შოკოლადის რაოდენობა საეჭვოდ შემცირდა": "Hotel chocolate supplies suspiciously low", "ადმინისტრაცია ადასტურებს, რომ ერთ-ერთ ნომერში შოკოლადი გაუჩინარდა. გამოძიება არ დაწყებულა, რადგან დეკემბერში მსგავსი ქმედება სრულიად ნებადართულია.": "The management confirms that chocolate has disappeared from one of the rooms. No investigation has been opened, as such behaviour is fully permitted in December.", "პატარა განცხადებები": "Small ads", "✦ საიდუმლო განცხადება ✦": "✦ Secret notice ✦", "ღამის მატარებელი. მიმართულება: უცნობი.": "Night train. Destination: unknown.", "შენახვა": "Save", "დაკეცვა": "Fold", "სურათი მზადდება…": "Preparing the image…", "The December Times, პირველი გვერდი": "The December Times, front page", "ტელეფონზე შეგიძლია სურათს თითი დააჭირო და შეინახო": "On your phone, press and hold the image to save it", "ფოტოდ შენახვა": "Save as photo", "ტესტი": "Test", "გადასვლა": "Continue", "მჩუქებლის ფოტოს ატვირთვა": "Upload the giver's photo", "ფოტოს გარეშე კედელზე ჩარჩო არ ჩანს და გაზეთის შემდეგ პირდაპირ ტელეფონი რეკავს.": "Without a photo there is no frame on the wall, and the phone rings right after the newspaper.", "აბგ Abc": "Abc Abc", "დეკემბრის სპეციალური გამოცემა • №001": "December special edition • №001", "-ს სპეციალური გამოცემა": "'s special edition", "სურათის შექმნა ვერ მოხერხდა": "Couldn't create the image", "ამაღამ ცაც შენთვის ანათებს": "Tonight the sky shines for you too", "ამ ბრაუზერში ვიდეოს ჩაწერა ვერ ხერხდება": "Video recording isn't supported in this browser", "ვიდეოს ჩაწერა ვერ დაიწყო": "Couldn't start recording", "ანა": "Anna", "ამ ფოტოს გადაღებიდან ხუთ წუთში რა მოხდა, გახსოვს?": "Do you remember what happened five minutes after this photo was taken?", "ნინო": "Nino", "ფოტოს შენახვა ვერ მოხერხდა": "Couldn't save the photo", "ძვირფასო სტუმარო, ბოდიშს გიხდით შეწუხებისთვის. თქვენს ნომერში ერთი სიურპრიზი დაგვრჩა. გთხოვთ, ფანჯარასთან მიბრძანდეთ.": "Dear guest, we apologise for the disturbance. We left one more surprise in your room. Please come to the window.", "საღამო №2": "Evening No. 2", "ოთახი №2. ბუხარი უკვე ანთია.": "Room №2. The fire is already lit.", "სასტუმროში სიჩუმეა… ჯერჯერობით.": "The hotel is quiet… for now.", "ოთახში შესვლა": "Enter the room", "ვიღაცამ კარის ქვეშ გაზეთი შემოაცურა.": "Someone slid a newspaper under the door.", "კაკუნი კარზე…": "A knock at the door…", "კედელზე ფოტო გაჩნდა, რომელიც გუშინ აქ არ ყოფილა.": "A photo has appeared on the wall that wasn't here yesterday.", "ტელეფონი რეკავს…": "The phone is ringing…", "მიმღებიდან რეკავენ": "Reception is calling", "ალო?": "Hello?", "შეეხე, რომ ფოტო ისევ დაინახო": "Tap to see the photo again", "შეეხე ფოტოს, რომ შემოაბრუნო": "Tap the photo to turn it over", "ღამე მშვიდობისა": "Good night", "თავიდან": "Start over", "კაკუნი": "Knock", "ფოტო": "Photo", "ტელეფონი": "Phone", "ღეს The December Hotel-ში განსაკუთრებული სტუმარი,": "oday a very special guest,", "ყოველდღიურად გაზეთებში უამრავი ამბავი იბეჭდება. ზოგჯერ კი ყველაზე მნიშვნელოვანი ამბები იმდენად პატარაა, რომ მათ შესახებ არავინ წერს.": "Newspapers print countless stories every day. But sometimes the most important stories are so small that nobody writes about them.", "მაგალითად, ის, რომ ვიღაცამ შენზე იფიქრა, შენთვის საჩუქარი შეარჩია და მოინდომა, რომ ეს დეკემბერი ცოტა უფრო განსაკუთრებული ყოფილიყო.": "For example, that someone thought of you, chose a gift for you and wanted this December to be a little more special.", "ამიტომ გადავწყვიტეთ, დღევანდელი გამოცემა მთლიანად შენთვის დაგვეთმო.": "So we decided to dedicate today's entire edition to you.", "ჯადოსნური თოვლი": "Magic snow", "გულის სითბო": "Warmth of heart", "ჯადოსნური დღე": "A magical day", "სიყვარულით,": "With love,", "ეს გამოცემა ეძღვნება ადამიანს, რომელიც იმსახურებს ცოტა მეტ სითბოს, ცოტა მეტ ღიმილს და დეკემბერს, რომელიც დიდხანს დაამახსოვრდება.": "This edition is dedicated to someone who deserves a little more warmth, a few more smiles and a December to remember for a long time.", "გვერდი 2 • მცირე სასწაულები და საიდუმლოებები": "Page 2 • Small miracles and secrets", "დაკარგულია": "Lost", "ერთი საათი თავისუფალი დრო. პოვნის შემთხვევაში გთხოვთ, საკუთარ თავს დაუბრუნოთ.": "One hour of free time. If found, please return it to yourself.", "ცხელი შოკოლადი": "Hot chocolate", "მიიღება საბაბითაც და საბაბის გარეშეც. ხელმისაწვდომია მთელი დეკემბერი.": "Available with or without an excuse. On offer all December.", "სასწრაფოდ იყიდება": "Urgent sale", "ყველა ზედმეტი სანერვიულო. ფასი: ერთი ღრმა ამოსუნთქვა.": "Every unnecessary worry. Price: one deep breath.", "ვარსკვლავების სახელოსნო": "The Star Workshop", "ვარემონტებთ ჩამქრალ ოცნებებს. სამუშაო საათები: მზის ჩასვლიდან გათენებამდე.": "We repair faded dreams. Opening hours: from sunset to dawn.", "საღამოს სასტუმროს მესამე სართულიდან უცნაური ხმები ისმოდა: ფორტეპიანოს რამდენიმე ნოტი, პატარა ზარი და ვიღაცის ჩუმი სიცილი. ღამის მორიგემ დერეფანში თოვლის პატარა ნაკვალევი იპოვა. პერსონალი დუმს. ერთადერთი, რაც ცნობილია:": "This evening strange sounds came from the hotel's third floor: a few piano notes, a little bell and someone's quiet laughter. The night porter found tiny snowy footprints in the corridor. The staff are saying nothing. The only thing we know:", ", ხვალ საღამოს ყური დაუგდე. და ფარანი არ დაგავიწყდეს.": ", listen closely tomorrow evening. And don't forget your lantern.", "ეს კუპონი ერთ ცხელ შოკოლადს უდრის.": "This coupon is worth one hot chocolate.", "სგან": "from", ", დეკემბრის ცა დღეს შენკენ არის მობრუნებული. ვარსკვლავები გპირდებიან მოულოდნელ ზარს, ძველ მოგონებას და სიურპრიზს იქ, სადაც ყველაზე ნაკლებად ელი.": ", the December sky is turned towards you today. The stars promise an unexpected call, an old memory and a surprise where you least expect it.", "გადაფურცვლა →": "Turn the page →", "← პირველი გვერდი": "← Front page", "ახალი": "New", "ირემი": "Deer", "მარხილი": "Sleigh", "თოვლი": "Snow", "ცოტა": "Light", "ცივი": "Cool", "ჯადოსნური": "Magic", "ფარანი": "Lantern", "ვარსკვლავი": "Star", "საჩუქარი": "Gift", "სახელოსნო": "Workshop", "ბურთი": "Globe", "ფიფქი": "Snowflake", "ვის": "To", "ზარი": "Bell", "გული": "Heart", "სანთელი": "Candle", "სასტუმრო": "Hotel", "შესვლა": "Enter", "პატარა": "Small", "მობრუნება": "Rotate", "ოთახი": "Room", "საიდუმლო": "Secret", "მე": "Me", "კითხვა": "Question", "პასუხი": "Answer", "აბგ": "Abc", "“ ჰქვია": "\"", "კარი": "Door", "წერილი": "Letter", "ჩარჩო": "Frame", "მანდარინი": "Tangerine", "საჩუქრები": "Presents", "მზადდება…": "Preparing…", "მატარებელი": "Train", "ძვირფასო": "Dear", "The Guest's Crossword": "The Guest's Crossword", "კროსვორდი სტუმრისთვის": "The guest's crossword", "ამ გამოცემის კროსვორდი მხოლოდ შენთვის შედგა. ერთ-ერთ პასუხს ყველაზე კარგად შენ იცნობ.": "This edition's crossword was made just for you. You know one of the answers better than anyone.", "✎ კროსვორდის შევსება": "✎ Solve the crossword", "✓ კროსვორდი ამოხსნილია": "✓ Crossword solved", "ამოხსნილია": "Solved", "გაზეთში დაბრუნება": "Back to the newspaper", "ამოხსნილია ✦": "Solved ✦", "ბრავო! The December Times-ის რედაქცია გილოცავს.": "Bravo! Congratulations from the editors of The December Times.", "ასეთ კროსვორდს მთელ ქალაქში მხოლოდ ერთი ადამიანი ამოხსნიდა.": "Only one person in the whole city could have solved this crossword.", "წინა": "Previous", "შემდეგი": "Next", "სასტუმროს პასპორტი": "The hotel passport", "დღის ბეჭდის დარტყმა": "Stamp today's visa", "შეეხე პასპორტს და დღის ბეჭედი დაარტყი.": "Tap the passport to stamp today's seal.", "ბეჭდის დარტყმა": "Stamp it", "პასპორტში ახალი ბეჭდის ადგილი გელოდება.": "A new stamp is waiting in your passport.", "პასპორტის გახსნა": "Open the passport", "აქ კუპონი იყო. ახლა პასპორტშია ✂": "There was a coupon here. Now it's in your passport ✂", "კუპონი პასპორტში ჩაიდო": "The coupon went into your passport", "პასპორტი": "Passport", "სტუმრის პასპორტი": "Guest passport", "Visas · ბეჭდები": "Visas · Stamps", "‹ სასტუმრო": "‹ Hotel", "სასტუმროში დაბრუნება": "Back to the hotel", "მინიშნება": "Hint", "კროსვორდის ფოტოდ შენახვა": "Save the crossword as a photo", "ფანჯრის მიღმა სიურპრიზი დაგხვდა ✦": "A surprise was waiting behind the window ✦", "ამაღამ ეს ქალაქი მხოლოდ შენთვის ანათებს ✦": "Tonight this whole city is shining just for you ✦", "მინა გაყინულია. თითით გაწმინდე ✦": "The glass is frosted. Wipe it with your finger ✦", "თოვლის კაცმა ღამის მორიგის ვაკანსიაზე განაცხადი შეიტანა": "Snowman applies for the night porter job", "„ცივი ცვლები არ მაშინებს, ღამით არ მძინავს და სტუმრებს ყოველთვის ვუღიმი“, განაცხადა კანდიდატმა. ადმინისტრაცია განაცხადს განიხილავს, სანამ კანდიდატი არ დადნება.": "\"Cold shifts don't scare me, I never sleep at night and I always smile at guests,\" said the candidate. The management will consider the application before the candidate melts.", "როგორ შეწყდა ომი ერთი საშობაო ღამით?": "How did a war stop for one Christmas night?", "1914 წლის შობას, პირველი მსოფლიო ომის დროს, ბელგიის ფლანდრიაში ჯარისკაცებმა სროლა შეწყვიტეს. ჯერ თხრილებიდან საშობაო სიმღერები გაისმა, მერე ორივე მხარე თხრილებიდან ამოვიდა, ერთმანეთს ხელი ჩამოართვა, საჩუქრები გაცვალა და ზოგან ფეხბურთიც ითამაშა. ამ ამბავს „შობის ზავი“ ჰქვია.": "At Christmas 1914, during the First World War, soldiers in Flanders, Belgium, stopped shooting. First Christmas carols rose from the trenches, then both sides climbed out, shook hands, swapped gifts and in some places even played football. It's known as the Christmas Truce.", "როგორ დაიბადა „Silent Night“?": "How was \"Silent Night\" born?", "1818 წლის შობის ღამეს ავსტრიის პატარა სოფელ ობერნდორფში მღვდელმა იოზეფ მორმა და მასწავლებელმა ფრანც გრუბერმა სიმღერა პირველად გიტარის თანხლებით შეასრულეს. ლეგენდის თანახმად, ეკლესიის ორღანი გაფუჭებული იყო. დღეს „ჩუმი ღამე“ 300-ზე მეტ ენაზე მღერიან.": "On Christmas Eve 1818, in the small Austrian village of Oberndorf, the priest Joseph Mohr and the teacher Franz Gruber sang it for the first time, to a guitar. Legend says the church organ was broken. Today \"Silent Night\" is sung in more than 300 languages.", "როგორ იპოვა ბავშვმა სანტას ნამდვილი ტელეფონის ნომერი?": "How did a child find Santa's real phone number?", "1955 წელს გაზეთის რეკლამაში სანტას ნომრის ნაცვლად შეცდომით ამერიკის საჰაერო თავდაცვის ცენტრის საიდუმლო ნომერი დაიბეჭდა. როცა ბავშვმა დარეკა, პოლკოვნიკმა ჰარი შაუპმა სანტას ხმით უპასუხა და ყველა ბავშვს უთხრა, სად დაფრინავდა მისი მარხილი. ტრადიცია დღემდე გრძელდება: შობის ღამეს NORAD სანტას გზას მთელ მსოფლიოს აჩვენებს.": "In 1955 a newspaper advert misprinted Santa's number, and children ended up calling a secret US air defence hotline. Colonel Harry Shoup answered as Santa and told every child where his sleigh was flying. The tradition lives on: every Christmas Eve NORAD tracks Santa for the whole world.", "რა არის ალილო?": "What is Alilo?", "საქართველოში შობის დილას, 7 იანვარს, ქუჩებში ალილოს მსვლელობა დადის. ხალხი საგალობლებს მღერის, ხელში დროშები და ვარსკვლავები უჭირავს და ტკბილეულს, ხილსა და საჩუქრებს აგროვებს მათთვის, ვისაც ყველაზე მეტად სჭირდება. ეს ერთ-ერთი უძველესი ქართული საშობაო ტრადიციაა.": "On Christmas morning in Georgia, 7 January, the Alilo procession walks the streets. People sing carols, carry flags and stars, and collect sweets, fruit and gifts for those who need them most. It's one of Georgia's oldest Christmas traditions.", "წერა": "Writing", "შვიდი საღამო · შვიდი ბეჭედი": "Seven evenings · seven stamps", "პასპორტში უკვე ორი ბეჭედია. კიდევ ხუთი საღამო გელოდება.": "Two stamps in your passport. Five more evenings are waiting for you.", ", ჩამოვიდა. სასტუმროს ადმინისტრაციის ინფორმაციით, მისთვის მომზადებულია 7 საღამო, სავსე მოულოდნელი აღმოჩენებით, საიდუმლო წერილებითა და პატარა სასწაულებით. ჟურნალისტებმა რამდენჯერმე სცადეს დეტალების გარკვევა, თუმცა ადმინისტრაციამ მხოლოდ ერთი რამ დაადასტურა: ყველაზე საინტერესო ამბები ჯერ კიდევ წინ არის.": ", arrived at The December Hotel. According to the management, 7 evenings have been prepared for them, full of unexpected discoveries, secret letters and small miracles. Reporters tried several times to learn more, but the management confirmed only one thing: the most exciting news is still to come.", "სიყვარული": "Love", "სიცილი": "Laughter", "შენ": "You", " კითხვა": " questions", "ახსნა": "Explanation", "განცხადება": "Statement", "პასუხი ": "Answer ", "სტუმარი": "your guest", "ქართული": "ქართული", "ჩაწერა": "Record", "აქ ": "Here "};
+  var NAMES = { 'ანა': 'Anna', 'ნინო': 'Nino' };
+  var KEYS = Object.keys(D).sort(function (a, b) { return b.length - a.length; });
+  var esc = function (s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); };
+  var RX = {}; KEYS.forEach(function (k) { if (k.length < 6) RX[k] = new RegExp('(^|[^' + GL + '])' + esc(k) + '(?![' + GL + '])', 'g'); });
+  var cache = new Map();
+  function tr(s) {
+    if (typeof s !== 'string') return s; if (!GE.test(s)) return (GN || FN) ? pnEN(s) : s;
+    if (cache.has(s)) return cache.get(s);
+    var lead = s.match(/^\s*/)[0], trail = s.match(/\s*$/)[0], out = s.trim();
+    if (D[out] != null) out = D[out];
+    else {
+      for (var n in NAMES) { out = out.replace(new RegExp(esc(n) + 'სგან', 'g'), 'from ' + NAMES[n]); out = out.replace(new RegExp('(^|[^' + GL + '])' + esc(n) + '-?ს(?![' + GL + '])', 'g'), function (m, p) { return p + NAMES[n] + "'s"; }); }
+      for (var i = 0; i < KEYS.length && GE.test(out); i++) {
+        var k = KEYS[i]; if (out.indexOf(k) < 0) continue;
+        if (RX[k]) out = out.replace(RX[k], function (m, p) { return p + D[k]; }); else out = out.split(k).join(D[k]);
+      }
+    }
+    out = pnEN(lead + out + trail); cache.set(s, out); return out;
+  }
+  function fix(s) { return LIVE === 'en' ? tr(s) : pnKA(s); }
+  window.__tr = function (s) { return LIVE === 'en' ? tr(s) : s; };
+  var P = CanvasRenderingContext2D.prototype;
+  ['fillText', 'strokeText', 'measureText'].forEach(function (f) { var o = P[f]; P[f] = function (t) { var a = Array.prototype.slice.call(arguments); a[0] = fix(t); return o.apply(this, a); }; });
+  if (navigator.share) { var sh = navigator.share.bind(navigator); navigator.share = function (d) { d = Object.assign({}, d || {}); if (d.title) d.title = fix(d.title); if (d.text) d.text = fix(d.text); return sh(d); }; }
+  var ATTRS = ['placeholder', 'aria-label', 'title', 'alt'];
+  var ORIG = new WeakMap(), AORIG = new WeakMap();
+  var NEED = function (v) { return GE.test(v) || ((GN || FN) && /Ann?a|Nino/.test(v)); };
+  function walk() {
+    var root = document.body; if (!root) return;
+    var tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n;
+    while ((n = tw.nextNode())) {
+      var p = n.parentNode; if (p && /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.tagName)) continue;
+      var v = n.nodeValue, rec = ORIG.get(n);
+      if (rec && v === rec.t) { var want = LIVE === 'en' ? tr(rec.o) : pnKA(rec.o); if (want !== v) { rec.t = want; n.nodeValue = want; } continue; }
+      if (!NEED(v)) continue;
+      var t = fix(v); if (t !== v) { ORIG.set(n, { o: v, t: t }); n.nodeValue = t; }
+    }
+    root.querySelectorAll('[placeholder],[aria-label],[title],[alt]').forEach(function (el) {
+      var m = AORIG.get(el); if (!m) { m = {}; AORIG.set(el, m); }
+      ATTRS.forEach(function (a) { var v = el.getAttribute(a); if (!v) return; var r = m[a]; if (r && v === r.t) { var w = LIVE === 'en' ? tr(r.o) : pnKA(r.o); if (w !== v) { r.t = w; el.setAttribute(a, w); } return; } if (!NEED(v)) return; var t = fix(v); if (t !== v) { m[a] = { o: v, t: t }; el.setAttribute(a, t); } });
+    });
+    if (!document.__tdhTitle) document.__tdhTitle = document.title;
+    document.title = fix(document.__tdhTitle);
+  }
+  var q = false; function sched() { if (q) return; q = true; requestAnimationFrame(function () { q = false; walk(); }); }
+  window.__relang = function (v) { LIVE = v; var bar = document.getElementById('tdh-bar'); if (bar && DAY) bar.textContent = (v === 'en' ? 'EVENING ' : 'საღამო ') + DAY + ' / 7'; document.documentElement.setAttribute('lang', v === 'en' ? 'en' : 'ka'); walk(); try { window.dispatchEvent(new CustomEvent('tdh-lang', { detail: v })); } catch (e) {} };
+  onReady(function () { document.documentElement.setAttribute('lang', LIVE === 'en' ? 'en' : 'ka'); walk(); new MutationObserver(sched).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTRS }); });
+})();
+/*I18N-END*/
+const ORDER2 = { headline: null, story: null, personalAd: null, windowMsg: null, crossword: [] };
+(function () { const O = window.__O; if (!O) return; ['headline', 'story', 'personalAd'].forEach((k) => { if (O[k]) ORDER2[k] = O[k]; }); if (O.crossword && O.crossword.length) ORDER2.crossword = O.crossword; })(); // მყიდველის არჩევითი ველები: მთავარი სათაური, სტატია, პირადი განცხადება, ფანჯრის მესიჯი, კროსვორდის სიტყვები [{w, c}]
+const SND2 = { phone: '7510bee838a5b06251ea9ea72136675f', paper: '6f87779a4ffbcdf8e2ec3051590cef9e' };
+// Edition language of this copy (ka / en / de) and the front-desk voice for each.
+const LANG2 = (window.__ED === 'en' ? 'en' : 'ka');
+const VOICE2 = { ka: 'c9497ae7e200845cbb6a363e35c2a9d1', en: '55ff5d314c1690f428936de0f5cf0791', de: '670fe2a4e138ec1748d559b05d3a4f8a' };
+class Component extends DCLogic {
+  later(ms, fn) { (this._tm || (this._tm = [])).push(setTimeout(fn, ms)); }
+  componentWillUnmount() { (this._tm || []).forEach(clearTimeout); try { this._ac && this._ac.close(); } catch (e) {} }
+  rustle() {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+      const ac = this._ac || (this._ac = new AC()); if (ac.resume) ac.resume();
+      const now = ac.currentTime;
+      for (let k = 0; k < 6; k++) {
+        const len = Math.floor(ac.sampleRate * 0.12), b = ac.createBuffer(1, len, ac.sampleRate), ch = b.getChannelData(0);
+        for (let i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * i / len);
+        const src = ac.createBufferSource(); src.buffer = b; const f = ac.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 1800 + k * 300; const v = ac.createGain(); v.gain.value = 0.25;
+        src.connect(f); f.connect(v); v.connect(ac.destination); src.start(now + k * 0.07 + Math.random() * 0.04);
+      }
+    } catch (e) {}
+  }
+  halftone(img, W, H, cell, bg) {
+    const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+    const sc = Math.max(W / img.width, H / img.height), dw = img.width * sc, dh = img.height * sc; x.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
+    const d = x.getImageData(0, 0, W, H).data;
+    x.fillStyle = bg || '#e4dac4'; x.fillRect(0, 0, W, H); x.fillStyle = '#1f1a14';
+    for (let y = 0; y < H; y += cell) for (let xx = 0; xx < W; xx += cell) {
+      let lum = 0, n = 0;
+      for (let yy = 0; yy < cell; yy += 2) for (let xq = 0; xq < cell; xq += 2) { const i = ((y + yy) * W + (xx + xq)) * 4; if (i < d.length) { lum += 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]; n++; } }
+      let v = lum / Math.max(1, n) / 255; v = Math.min(1, Math.max(0, (v - 0.5) * 1.35 + 0.55));
+      const rad = (1 - v) * cell * 0.72;
+      if (rad > cell * 0.04) { x.beginPath(); x.arc(xx + cell / 2, y + cell / 2, rad, 0, 6.283); x.fill(); }
+    }
+    return c;
+  }
+  loadGuest() {
+    let src = null, col = null;
+    try { src = localStorage.getItem('tdh_selfie'); col = localStorage.getItem('tdh_color'); } catch (e) {}
+    if (col && col !== (this.state || {}).color) this.setState({ color: col });
+    if (!src || src === this._src) return;
+    this._src = src; const img = new Image();
+    img.onload = () => { try { this._img = img; this.setState({ selfie: this.halftone(img, 360, 378, 4).toDataURL('image/png') }); } catch (e) {} };
+    img.src = src;
+  }
+  bindSwipe(el) {
+    if (!el || el._sw) return; el._sw = true;
+    let x0 = 0, y0 = 0, dx = 0, on = false, drag = false, id = null;
+    const reset = (anim) => { el.style.transition = anim ? 'transform .3s ease' : ''; el.style.transform = ''; el.style.transformOrigin = ''; if (anim) setTimeout(() => { el.style.transition = ''; }, 320); };
+    el.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse' && e.button !== 0) return; if (e.target && e.target.closest && e.target.closest('[data-noswipe]')) { on = false; return; } on = true; drag = false; dx = 0; x0 = e.clientX; y0 = e.clientY; id = e.pointerId; });
+    el.addEventListener('pointermove', (e) => {
+      if (!on || e.pointerId !== id) return; const mx = e.clientX - x0, my = e.clientY - y0;
+      if (!drag) { if (Math.abs(mx) > 12 && Math.abs(mx) > Math.abs(my) * 1.3) { drag = true; try { el.setPointerCapture(id); } catch (er) {} } else { if (Math.abs(my) > 12) on = false; return; } }
+      const pg = (this.state || {}).page || 1; dx = mx;
+      if ((pg === 1 && dx > 0) || (pg === 2 && dx < 0)) dx = dx * 0.15;
+      el.style.transition = ''; el.style.transformOrigin = dx < 0 ? '0 50%' : '100% 50%';
+      el.style.transform = 'perspective(1100px) rotateY(' + Math.max(-75, Math.min(75, dx / 3.2)) + 'deg)';
+    });
+    const end = () => {
+      if (!on) return; on = false; if (!drag) return; drag = false;
+      const pg = (this.state || {}).page || 1;
+      if ((pg === 1 && dx < -70) || (pg === 2 && dx > 70)) { reset(false); this.flip(); } else reset(true);
+    };
+    el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+  }
+  bindCut(el) {
+    if (!el || el._cut) return; el._cut = true; let on = false, id = null;
+    const at = (e) => { const r = el.getBoundingClientRect(); return Math.max(0, Math.min(100, ((e.clientX - r.left) / r.width) * 100)); };
+    el.addEventListener('pointerdown', (e) => { if ((this.state || {}).coupon) return; on = true; id = e.pointerId; try { el.setPointerCapture(id); } catch (er) {} e.stopPropagation(); this.setState({ cutP: Math.max((this.state || {}).cutP || 0, Math.min(at(e), 12)) }); });
+    el.addEventListener('pointermove', (e) => { if (!on || e.pointerId !== id) return; e.stopPropagation(); const p = at(e), cur = (this.state || {}).cutP || 0; if (p > cur && p - cur < 40) { this.setState({ cutP: p }); if (Math.floor(p / 8) !== Math.floor(cur / 8)) this.snip(); } });
+    const end = () => { if (!on) return; on = false; const p = (this.state || {}).cutP || 0; if (p > 88) this.cutDone(); };
+    el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+  }
+  snip() { try { const ac = this._ac || (this._ac = new (window.AudioContext || window.webkitAudioContext)()); if (ac.resume) ac.resume(); const len = Math.floor(ac.sampleRate * 0.03), b = ac.createBuffer(1, len, ac.sampleRate), ch = b.getChannelData(0); for (let i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * (1 - i / len); const s = ac.createBufferSource(); s.buffer = b; const f = ac.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 3500; const v = ac.createGain(); v.gain.value = 0.35; s.connect(f); f.connect(v); v.connect(ac.destination); s.start(); } catch (e) {} }
+  cutDone() { this.setState({ cutP: 100, coupon: 'flying' }); this.rustle(); this.later(1150, () => { this.setState({ coupon: 'gone', msg: 'კუპონი პასპორტში ჩაიდო' }); clearTimeout(this._tt); this._tt = setTimeout(() => this.setState({ msg: null }), 2400); }); }
+  flip() {
+    const st = this.state || {}; if (st.flip) return; this.rustle();
+    const back = (st.page || 1) === 2;
+    this.setState({ flip: back ? 'flipOutR' : 'flipOut' });
+    this.later(320, () => { if (this._scroll) this._scroll.scrollTop = 0; this.setState({ page: back ? 1 : 2, flip: back ? 'flipInR' : 'flipIn' }); });
+    this.later(700, () => this.setState({ flip: '' }));
+  }
+  wrap(x, text, maxW) {
+    const out = [];
+    String(text).split('\n').forEach((para) => {
+      if (!para.trim()) { out.push(''); return; }
+      let line = '';
+      para.split(' ').forEach((w) => { const t = line ? line + ' ' + w : w; if (x.measureText(t).width > maxW && line) { out.push(line); line = w; } else line = t; });
+      if (line) out.push(line);
+    });
+    return out;
+  }
+  async exportPage(v) {
+    this.setState({ save: 'busy' });
+    try {
+      const specs = ["400 36px 'Noto Serif Georgian'", "600 36px 'Noto Serif Georgian'", "800 36px 'Noto Serif Georgian'", "400 26px 'Noto Sans Georgian'", "600 26px 'Noto Sans Georgian'", "700 26px 'Noto Sans Georgian'", "96px 'UnifrakturMaguntia'", "italic 600 36px 'Cormorant Garamond'"];
+      try { await Promise.all(specs.map((f) => document.fonts.load(f, 'აბგ Abc'))); await document.fonts.ready; } catch (e) {}
+      const W = 1080, M = 60, IW = W - 2 * M, c = document.createElement('canvas'); c.width = W; c.height = 7000; const x = c.getContext('2d');
+      const ink = '#1f1a14', SER = "'Noto Serif Georgian', Georgia, serif", SAN = "'Noto Sans Georgian', system-ui, sans-serif", COR = "'Cormorant Garamond', Georgia, serif";
+      x.fillStyle = '#efe6d2'; x.fillRect(0, 0, W, 7000);
+      let y = M;
+      const rule = (yy, h) => { x.fillStyle = ink; x.fillRect(M, yy, IW, h); };
+      const text = (t, font, color, align, xx, yy) => { x.font = font; x.fillStyle = color; x.textAlign = align || 'left'; x.textBaseline = 'alphabetic'; x.fillText(t, xx, yy); };
+      const para = (t, font, lh, color, xx, maxW, align) => { x.font = font; const ls = this.wrap(x, t, maxW); ls.forEach((l) => { y += lh; text(l, font, color, align || 'left', align === 'center' ? xx + maxW / 2 : align === 'right' ? xx + maxW : xx, y); }); return ls.length; };
+      text('ფასი: ერთი ღიმილი', '400 26px ' + SAN, '#5a4a36', 'left', M, y + 26); text(v.dateLine, '400 26px ' + SAN, '#5a4a36', 'right', W - M, y + 26); y += 40; rule(y, 2);
+      y += 112; text('The December Times', "96px 'UnifrakturMaguntia', Georgia, serif", ink, 'center', W / 2, y);
+      y += 50; text('Good news travels through snow.', 'italic 600 36px ' + COR, '#4a3a28', 'center', W / 2, y);
+      y += 24; rule(y, 3); rule(y + 7, 3); y += 10;
+      text('დეკემბრის სპეციალური გამოცემა • №001', '600 27px ' + SAN, ink, 'center', W / 2, y + 38); y += 54; rule(y, 2);
+      y += 34; x.font = '700 26px ' + SAN; const lab = 'BREAKING NEWS · მთავარი ამბავი', lw = x.measureText(lab).width + 30;
+      x.fillStyle = '#8c1d2c'; x.fillRect(M, y, lw, 44); text(lab, '700 26px ' + SAN, '#f6ecd8', 'left', M + 15, y + 32); y += 44;
+      y += 6; para(v.headline, '800 66px ' + SER, 78, ink, M, IW); y += 30;
+      const PH = Math.round(IW * 1.05); x.fillStyle = '#d9cfba'; x.fillRect(M, y, IW, PH);
+      if (this._img) x.drawImage(this.halftone(this._img, IW, PH, 10, '#e4dac4'), M, y);
+      else { x.fillStyle = '#5a4e40'; x.beginPath(); x.arc(W / 2, y + PH * 0.38, IW * 0.19, 0, 6.283); x.fill(); x.beginPath(); x.moveTo(M + IW * 0.15, y + PH); x.quadraticCurveTo(M + IW * 0.15, y + PH * 0.62, W / 2, y + PH * 0.61); x.quadraticCurveTo(M + IW * 0.85, y + PH * 0.62, M + IW * 0.85, y + PH); x.fill(); }
+      x.strokeStyle = ink; x.lineWidth = 2; x.strokeRect(M + 1, y + 1, IW - 2, PH - 2); y += PH;
+      y += 4; para('ფოტოზე: სასტუმროს საპატიო სტუმარი ჩამოსვლის დღეს.', 'italic 400 28px ' + SER, 40, '#4a3a28', M, IW);
+      y += 26;
+      x.font = '800 112px ' + SER; const dcW = x.measureText(v.dropCap).width + 16; text(v.dropCap, '800 112px ' + SER, ink, 'left', M, y + 100);
+      x.font = '400 36px ' + SER; const words = v.leadRest.split(' '); let line = '', ln = 0; const LH = 58;
+      const flush = () => { y += LH; text(line, '400 36px ' + SER, ink, 'left', ln < 2 ? M + dcW : M, y); ln++; line = ''; };
+      words.forEach((w) => { const mw = ln < 2 ? IW - dcW : IW; x.font = '400 36px ' + SER; const t = line ? line + ' ' + w : w; if (x.measureText(t).width > mw && line) { flush(); line = w; } else line = t; }); if (line) flush();
+      y += 44; const ey = y; y += 30;
+      y += 36; text("Editor's Note", 'italic 600 38px ' + COR, ink, 'left', M + 36, y);
+      y += 4; para('წერილი რედაქტორისგან', '600 41px ' + SER, 54, ink, M + 36, IW - 72); y += 10;
+      para(v.editorText, 'italic 400 34px ' + SER, 54, ink, M + 36, IW - 72);
+      y += 20; para('— The December Times-ის რედაქცია', '400 30px ' + SER, 44, ink, M + 36, IW - 72, 'right'); y += 34;
+      x.strokeStyle = ink; x.lineWidth = 3; x.strokeRect(M, ey, IW, y - ey); x.lineWidth = 2; x.strokeRect(M + 12, ey + 12, IW - 24, y - ey - 24);
+      y += 44; const ay = y; y += 40;
+      let sd = 7; const rn = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647; };
+      text('✦ პირადი განცხადება ✦', '700 28px ' + SAN, '#8c1d2c', 'center', W / 2, y + 20); y += 30;
+      para(v.personalAd, 'italic 400 38px ' + SER, 60, ink, M + 40, IW - 80, 'center'); y += 40;
+      x.strokeStyle = '#8c1d2c'; x.lineWidth = 5; x.strokeRect(M + 2, ay, IW - 4, y - ay);
+      y += 50; rule(y, 3); rule(y + 7, 3); y += 52;
+      text('The December Hotel  ✦  ' + v.name + '-ს სპეციალური გამოცემა', 'italic 600 34px ' + COR, '#4a3a28', 'center', W / 2, y); y += M;
+      const H = Math.ceil(y), out = document.createElement('canvas'); out.width = W; out.height = H; const o = out.getContext('2d');
+      o.drawImage(c, 0, 0);
+      o.globalCompositeOperation = 'multiply';
+      for (let k = 0; k < 9000; k++) { const g = 200 + Math.floor(rn() * 40); o.fillStyle = 'rgba(' + g + ',' + (g - 14) + ',' + (g - 34) + ',.35)'; o.fillRect(rn() * W, rn() * H, 1 + rn() * 2, 1 + rn() * 2); }
+      const vg = o.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.45, W / 2, H / 2, Math.max(W, H) * 0.75); vg.addColorStop(0, 'rgba(255,255,255,0)'); vg.addColorStop(1, 'rgba(150,110,60,.28)'); o.fillStyle = vg; o.fillRect(0, 0, W, H);
+      o.globalCompositeOperation = 'source-over';
+      this._saveUrl = out.toDataURL('image/jpeg', 0.9); this._saveName = 'The-December-Times.jpg';
+      this.setState({ save: 'ready', saveImg: this._saveUrl });
+    } catch (e) { this.setState({ save: null, msg: 'სურათის შექმნა ვერ მოხერხდა' }); }
+  }
+  async doSave() {
+    const url = this._saveUrl; if (!url) return;
+    const fname = this._saveName || 'The-December-Times.jpg';
+    try {
+      const blob = await (await fetch(url)).blob(), file = new File([blob], fname, { type: 'image/jpeg' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'The December Times' }); return; }
+    } catch (e) { if (e && e.name === 'AbortError') return; }
+    try { const a = document.createElement('a'); a.href = url; a.download = fname; document.body.appendChild(a); a.click(); a.remove(); } catch (e) {}
+  }
+  sfx(kind) {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+      const ac = this._ac || (this._ac = new AC()); if (ac.resume) ac.resume();
+      const now = ac.currentTime, out = this.masterNode(ac);
+      const tone = (f, t, d, g, type, f2) => { const o = ac.createOscillator(), v = ac.createGain(); o.type = type || 'sine'; o.frequency.setValueAtTime(f, now + t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, now + t + d); v.gain.setValueAtTime(0.0001, now + t); v.gain.exponentialRampToValueAtTime(g, now + t + 0.006); v.gain.exponentialRampToValueAtTime(0.0001, now + t + d); o.connect(v); v.connect(out); o.start(now + t); o.stop(now + t + d + 0.05); };
+      const noise = (t, d, g, fq, type) => { const len = Math.floor(ac.sampleRate * d), b = ac.createBuffer(1, len, ac.sampleRate), ch = b.getChannelData(0); for (let i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3); const src = ac.createBufferSource(); src.buffer = b; const f = ac.createBiquadFilter(); f.type = type || 'bandpass'; f.frequency.value = fq || 1200; const v = ac.createGain(); v.gain.value = g; src.connect(f); f.connect(v); v.connect(out); src.start(now + t); };
+      if (kind === 'knock') {
+        [0, 0.24, 0.48, 1.25, 1.47].forEach((t) => { tone(160, t, 0.16, 0.5, 'sine', 90); tone(310, t, 0.07, 0.18, 'triangle', 200); noise(t, 0.06, 0.9, 900, 'lowpass'); });
+      }
+      if (kind === 'slide') noise(0, 1.1, 0.25, 2400, 'bandpass');
+      if (kind === 'ring') { for (let k = 0; k < 2; k++) for (let j = 0; j < 12; j++) { tone(440, k * 0.55 + j * 0.035, 0.03, 0.06, 'square'); tone(480, k * 0.55 + j * 0.035 + 0.017, 0.03, 0.05, 'square'); } }
+      if (kind === 'click') { noise(0, 0.05, 0.6, 2500); noise(0.09, 0.04, 0.35, 1800); }
+      if (kind === 'boom') { noise(0, 1.2, 1.1, 300, 'lowpass'); tone(70, 0, 0.5, 0.35, 'sine', 40); for (let k = 0; k < 8; k++) noise(0.3 + Math.random() * 0.8, 0.02, 0.2, 4200); }
+      if (kind === 'bigboom') { noise(0, 1.8, 1.4, 260, 'lowpass'); tone(60, 0, 0.8, 0.45, 'sine', 32); for (let k = 0; k < 26; k++) noise(0.35 + Math.random() * 1.6, 0.02, 0.22, 4800); }
+      if (kind === 'crackle') { for (let k = 0; k < 22; k++) noise(Math.random() * 1.4, 0.018, 0.28, 5200, 'highpass'); }
+      if (kind === 'launch') noise(0, 0.5, 0.18, 900, 'bandpass');
+      if (kind === 'whistle') { tone(700, 0, 0.9, 0.035, 'sine', 2300); noise(0, 0.5, 0.15, 900); }
+      if (kind === 'chime') { [1046.5, 1318.5, 1568, 2093].forEach((f, i) => tone(f, i * 0.12, 1.4, 0.07)); }
+      if (kind === 'unlock') { noise(0, 0.05, 0.7, 2200); tone(880, 0.12, 0.25, 0.08, 'triangle'); [1318.5, 1760].forEach((f, i) => tone(f, 0.3 + i * 0.12, 1.2, 0.07)); }
+    } catch (e) {}
+  }
+  audio() { try { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; const ac = this._ac || (this._ac = new AC()); if (ac.resume) ac.resume(); return ac; } catch (e) { return null; } }
+  masterNode(ac) {
+    if (!this._master || this._masterAc !== ac) { this._master = ac.createGain(); this._master.connect(ac.destination); this._masterAc = ac; this._mConnected = false; }
+    if (this._recDest && !this._mConnected) { try { this._master.connect(this._recDest); this._mConnected = true; } catch (e) {} }
+    return this._master;
+  }
+  hexHsl(hex) {
+    try { const r = parseInt(hex.slice(1, 3), 16) / 255, g = parseInt(hex.slice(3, 5), 16) / 255, b = parseInt(hex.slice(5, 7), 16) / 255; const mx = Math.max(r, g, b), mn = Math.min(r, g, b); let h = 0, s = 0; const l = (mx + mn) / 2; if (mx !== mn) { const d = mx - mn; s = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn); h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; } return [Math.round(h), Math.max(75, Math.round(s * 100)), 64]; } catch (e) { return [205, 85, 65]; }
+  }
+  sprite(h, s, l) {
+    const k = h + ',' + s + ',' + l; this._spr = this._spr || {}; if (this._spr[k]) return this._spr[k];
+    const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'); const g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+    g.addColorStop(0, 'hsla(' + h + ',' + s + '%,97%,1)'); g.addColorStop(0.16, 'hsla(' + h + ',' + s + '%,' + l + '%,.95)'); g.addColorStop(0.42, 'hsla(' + h + ',' + s + '%,' + l + '%,.28)'); g.addColorStop(1, 'hsla(' + h + ',' + s + '%,' + l + '%,0)');
+    x.fillStyle = g; x.fillRect(0, 0, 64, 64); this._spr[k] = c; return c;
+  }
+  computeName(name) {
+    try {
+      const W = 320, H = 140, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+      x.fillStyle = '#000'; x.textAlign = 'center'; x.textBaseline = 'middle';
+      let fs = 116; x.font = '700 ' + fs + "px 'Noto Sans Georgian', sans-serif";
+      while (x.measureText(name).width > W - 16 && fs > 40) { fs -= 6; x.font = '700 ' + fs + "px 'Noto Sans Georgian', sans-serif"; }
+      x.fillText(name, W / 2, H / 2 + 4);
+      const d = x.getImageData(0, 0, W, H).data, pts = []; const step = 5;
+      for (let yy = 0; yy < H; yy += step) for (let xx = (yy / step) % 2 ? 2 : 0; xx < W; xx += step) { if (d[(yy * W + xx) * 4 + 3] > 128) pts.push([xx + 35, yy + 150]); }
+      for (let i = pts.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const tmp = pts[i]; pts[i] = pts[j]; pts[j] = tmp; }
+      this._namePts = pts.slice(0, 340);
+    } catch (e) { this._namePts = []; }
+  }
+  bindSky(el) {
+    if (!el) { this._cv = null; this._ctx = null; return; }
+    if (el === this._cv) return;
+    this._cv = el; const dpr = Math.min(2, window.devicePixelRatio || 1); this._dpr = dpr; el.width = 390 * dpr; el.height = 844 * dpr; this._ctx = el.getContext('2d');
+    this.buildLayers(); this.resetShow(); this.drawFrame(0);
+  }
+  buildLayers() {
+    const dpr = this._dpr, mk = () => { const c = document.createElement('canvas'); c.width = 390 * dpr; c.height = 844 * dpr; const x = c.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0); return [c, x]; };
+    const [bg, b] = mk();
+    const g = b.createLinearGradient(0, 0, 0, 844); g.addColorStop(0, '#04071c'); g.addColorStop(0.5, '#121b44'); g.addColorStop(0.8, '#2c2856'); g.addColorStop(1, '#3d2c55'); b.fillStyle = g; b.fillRect(0, 0, 390, 844);
+    const hz = b.createRadialGradient(195, 700, 10, 195, 700, 380); hz.addColorStop(0, 'rgba(255,170,120,.22)'); hz.addColorStop(1, 'rgba(255,170,120,0)'); b.fillStyle = hz; b.fillRect(0, 0, 390, 844);
+    const mg = b.createRadialGradient(318, 92, 0, 318, 92, 70); mg.addColorStop(0, 'rgba(255,246,216,.45)'); mg.addColorStop(1, 'rgba(255,246,216,0)'); b.fillStyle = mg; b.fillRect(240, 20, 160, 150);
+    const mc = document.createElement('canvas'); mc.width = mc.height = 60 * dpr; const m = mc.getContext('2d'); m.setTransform(dpr, 0, 0, dpr, 0, 0); m.fillStyle = '#fff3cc'; m.beginPath(); m.arc(30, 30, 20, 0, 6.283); m.fill(); m.globalCompositeOperation = 'destination-out'; m.beginPath(); m.arc(39, 23, 17, 0, 6.283); m.fill(); b.drawImage(mc, 288, 62, 60, 60);
+    const [fg, f] = mk();
+    const far = new Path2D('M0 660L0 640H20V628H48V646H66V620H90V650H110V636H140V655H170V630H196V648H230V625H262V650H300V632H330V652H360V628H390V700H0Z');
+    f.fillStyle = '#1a1430'; f.fill(far);
+    const city = new Path2D('M0 700L0 600H34V570H58V600H76V540L92 522L108 540V610H130V585H170V620H190V560H206V546H222V560H238V630H262V590L282 570L302 590V640H322V600H352V580H372V620H390V844H0Z');
+    f.fillStyle = '#0c0919'; f.fill(city);
+    f.strokeStyle = 'rgba(233,238,248,.8)'; f.lineWidth = 3; f.lineCap = 'round'; f.stroke(new Path2D('M0 600H34M34 570H58M76 540L92 522L108 540M130 585H170M190 560H206V546H222V560H238M262 590L282 570L302 590M322 600H352M352 580H372M372 620H390'));
+    [[40, 586, .9], [84, 556, .7], [96, 574, 1], [140, 600, .8], [156, 600, .5], [198, 580, 1], [226, 596, .7], [272, 606, .9], [288, 620, .6], [330, 616, 1], [358, 598, .8], [46, 626, .6], [150, 640, .9], [208, 610, .5], [340, 650, .7]].forEach((w) => { f.fillStyle = 'rgba(245,198,106,' + w[2] + ')'; f.fillRect(w[0], w[1], 6, 8); });
+    const sn = f.createLinearGradient(0, 680, 0, 844); sn.addColorStop(0, '#dfe6f3'); sn.addColorStop(1, '#b9c3dc'); f.fillStyle = sn; f.beginPath(); f.moveTo(0, 700); f.quadraticCurveTo(195, 666, 390, 700); f.lineTo(390, 844); f.lineTo(0, 844); f.closePath(); f.fill();
+    const cur = (x0, dir) => { const cg = f.createLinearGradient(x0, 0, x0 + dir * 34, 0); cg.addColorStop(0, '#132a1e'); cg.addColorStop(0.6, '#24432f'); cg.addColorStop(1, '#183424'); f.fillStyle = cg; f.beginPath(); f.moveTo(x0, 0); f.lineTo(x0 + dir * 30, 0); f.quadraticCurveTo(x0 + dir * 44, 360, x0 + dir * 24, 844); f.lineTo(x0, 844); f.closePath(); f.fill(); f.strokeStyle = 'rgba(0,0,0,.25)'; f.lineWidth = 1.5; for (let k = 1; k < 3; k++) { f.beginPath(); f.moveTo(x0 + dir * k * 9, 0); f.quadraticCurveTo(x0 + dir * (k * 9 + 12), 360, x0 + dir * k * 7, 844); f.stroke(); } };
+    cur(0, 1); cur(390, -1);
+    f.fillStyle = '#2a1a12'; f.beginPath(); f.moveTo(0, 0); f.lineTo(390, 0); f.lineTo(390, 22); f.quadraticCurveTo(195, 48, 0, 22); f.closePath(); f.fill();
+    f.strokeStyle = '#3c6a40'; f.lineWidth = 7; f.beginPath(); f.moveTo(0, 22); f.quadraticCurveTo(195, 48, 390, 22); f.stroke();
+    this._bg = bg; this._fg = fg;
+    let sd = 5; const r = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647; };
+    this._stars = Array.from({ length: 70 }, () => ({ x: 30 + r() * 330, y: 50 + r() * 500, r: 0.4 + r() * 1.1, sp: 1 + r() * 3, ph: r() * 6 }));
+    this._bulbs = [40, 90, 145, 195, 245, 300, 350].map((xx) => ({ x: xx, y: 22 + 26 * (1 - Math.pow((xx - 195) / 195, 2)), ph: r() * 6 }));
+  }
+  resetShow() {
+    this._parts = []; this._rockets = []; this._flashes = []; this._smoke = []; this._nameP = null; this._nameBorn = null; this._ev = [];
+    let sd = 9; const r = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647; };
+    this._snow = Array.from({ length: 46 }, () => ({ x: r() * 390, y: r() * 844, s: 1 + r() * 2.2, v: 24 + r() * 36, dx: 6 + r() * 10, ph: r() * 6 }));
+  }
+  addEv(t, f) { const ev = this._ev; let i = ev.length; while (i > 0 && ev[i - 1].t > t) i--; ev.splice(i, 0, { t, f }); }
+  startShow(rec) {
+    if (!this._ctx) { this.later(120, () => this.startShow(rec)); return; }
+    cancelAnimationFrame(this._raf); this.resetShow(); this._rec = !!rec;
+    const U = this.hexHsl((this.state || {}).color || '#7fb6f0');
+    const L = (t, o) => this.addEv(t, () => this.launch(o));
+    L(0.2, { x: 110, y: 250, type: 'peony', c: [330, 95, 66] });
+    L(0.9, { x: 285, y: 215, type: 'ring', c: [200, 95, 64] });
+    L(1.6, { x: 195, y: 185, type: 'willow', c: [42, 95, 60], whistle: true });
+    L(2.5, { x: 196, y: 250, type: 'chrys', c: U, c2: [48, 100, 72] });
+    L(3.1, { x: 86, y: 300, type: 'crossette', c: [48, 100, 72] });
+    L(3.6, { x: 302, y: 296, type: 'double', c: [280, 90, 68], c2: [48, 100, 70] });
+    L(4.3, { x: 70, y: 214, type: 'peony', c: [140, 85, 60] });
+    L(4.45, { x: 322, y: 240, type: 'peony', c: [0, 95, 63] });
+    L(4.6, { x: 195, y: 310, type: 'strobe', c: [0, 0, 96] });
+    L(5.3, { x: 116, y: 232, type: 'willow', c: [42, 95, 60] });
+    L(5.45, { x: 280, y: 228, type: 'willow', c: [36, 95, 58] });
+    L(6.1, { x: 195, y: 222, type: 'name', c: [45, 100, 75], whistle: true });
+    L(7.4, { x: 70, y: 330, type: 'palm', c: [40, 100, 62] }); L(7.55, { x: 320, y: 330, type: 'palm', c: [40, 100, 62] });
+    [[8.3, 60, 270, 'glitter'], [8.45, 330, 260, 'chrys'], [8.6, 150, 300, 'peony'], [8.75, 245, 290, 'ring'], [8.9, 100, 230, 'chrys'], [9.05, 290, 225, 'glitter'], [9.2, 195, 270, 'double'], [9.35, 40, 300, 'peony'], [9.5, 350, 300, 'peony']].forEach((q, i) => L(q[0], { x: q[1], y: q[2], type: q[3], c: [[330, 95, 66], [200, 95, 64], [48, 100, 70], [280, 90, 68], [140, 85, 60], U][i % 6], c2: [48, 100, 72], small: true }));
+    [9.9, 10.05, 10.2].forEach((t, i) => L(t, { x: 90 + i * 105, y: 205, type: 'willow', c: [42, 95, 60] }));
+    this.addEv(11, () => { if (!this._rec) this.setState({ skyCard: true }); });
+    const tail = (t) => this.addEv(t, () => { this.randomShell(); tail(t + 1.5 + Math.random() * 1.2); });
+    tail(10.6);
+    this.addEv(14.8, () => { if (this._rec && this._recorder && this._recorder.state === 'recording') { try { this._recorder.stop(); } catch (e) {} } this._rec = false; });
+    this._t0 = performance.now(); this._last = this._t0;
+    const loop = (now) => { this.tick(now); this._raf = requestAnimationFrame(loop); };
+    this._raf = requestAnimationFrame(loop);
+  }
+  stopShow() { cancelAnimationFrame(this._raf); this._raf = null; }
+  randomShell() {
+    const U = this.hexHsl((this.state || {}).color || '#7fb6f0');
+    const types = ['peony', 'ring', 'double', 'chrys', 'willow', 'palm', 'glitter', 'peony'], ty = types[Math.floor(Math.random() * types.length)];
+    const hues = [[330, 95, 66], [200, 95, 64], [140, 85, 60], [0, 95, 63], [280, 90, 68], U];
+    this.launch({ x: 60 + Math.random() * 270, y: 360 + Math.random() * 90, type: ty, c: ty === 'willow' || ty === 'palm' ? [42, 95, 60] : hues[Math.floor(Math.random() * hues.length)], c2: [48, 100, 70], small: true });
+  }
+  launch(o) {
+    const x0 = o.x + (Math.random() - 0.5) * 40, y0 = 690, G = 820, h = y0 - o.y, vy = -Math.sqrt(2 * G * h), T = -vy / G;
+    this._rockets.push({ x: x0, y: y0, vx: (o.x - x0) / T, vy, o, G });
+    this.sfx(o.whistle ? 'whistle' : 'launch');
+  }
+  part(p) { if (this._parts.length < 2600) this._parts.push(p); }
+  explode(r) {
+    const o = r.o, x = r.x, y = r.y, c = o.c, sc = o.small ? 0.72 : 1, P = (q) => this.part(q);
+    const sph = (n, sp, col, extra) => { for (let i = 0; i < n; i++) { const u = Math.random() * 2 - 1, th = Math.random() * 6.283, rr = Math.sqrt(1 - u * u), v = sp * (0.9 + Math.random() * 0.12); const q = { x, y, vx: rr * Math.cos(th) * v, vy: rr * Math.sin(th) * v, h: col[0], s: col[1], l: col[2], life: 1.5 + Math.random() * 0.6, max: 2.1, size: 1.7, drag: 0.968, g: 70, ph: Math.random() * 6, ...(extra || {}) }; if (q.hist) q.hist = []; P(q); } };
+    if (o.type === 'peony') sph(Math.round(120 * sc), 300 * sc, c);
+    if (o.type === 'double') { sph(Math.round(100 * sc), 310 * sc, c); sph(Math.round(50 * sc), 150 * sc, o.c2, { size: 1.5 }); }
+    if (o.type === 'strobe') sph(110, 260, c, { kind: 'st', life: 2.4, max: 2.6, g: 45, size: 1.6 });
+    if (o.type === 'ring') { const tilt = 0.42, rot = (Math.random() - 0.5) * 0.8; for (let i = 0; i < 64; i++) { const a = (i / 64) * 6.283, vx0 = Math.cos(a) * 280 * sc, vy0 = Math.sin(a) * 280 * sc * tilt; P({ x, y, vx: vx0 * Math.cos(rot) - vy0 * Math.sin(rot), vy: vx0 * Math.sin(rot) + vy0 * Math.cos(rot), h: c[0], s: c[1], l: c[2], life: 1.7, max: 1.9, size: 1.9, drag: 0.97, g: 50, ph: 0 }); } sph(30, 90, [48, 100, 80], { size: 1.3, life: 1 }); }
+    if (o.type === 'chrys') { sph(Math.round(110 * sc), 290 * sc, c, { hist: [], hl: 7, size: 1.6, life: 1.9, max: 2.2, c2: o.c2 || [48, 100, 72] }); sph(24, 60, [0, 0, 98], { kind: 'st', size: 1.2, life: 1.1 }); }
+    if (o.type === 'palm') { const n = 9; for (let i = 0; i < n; i++) { const a = -1.5708 + (i - (n - 1) / 2) * 0.36 + (Math.random() - 0.5) * 0.1, v = 250 * sc; P({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, h: c[0], s: c[1], l: c[2], life: 2.6, max: 2.6, size: 2.6, drag: 0.975, g: 70, kind: 'w', hist: [], hl: 20, ph: 0 }); } this.addEv(this._tNow + 1.2, () => this.sfx('crackle')); }
+    if (o.type === 'glitter') { sph(Math.round(90 * sc), 230 * sc, [44, 100, 66], { kind: 'gl', hist: [], hl: 9, life: 2.4, max: 2.6, g: 48, size: 1.4 }); this.addEv(this._tNow + 0.8, () => this.sfx('crackle')); this.addEv(this._tNow + 1.4, () => this.sfx('crackle')); }
+    if (o.type === 'heart') { const n = 96; for (let i = 0; i < n; i++) { const t = (i / n) * 6.283, hx = 16 * Math.pow(Math.sin(t), 3), hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)); P({ x, y, vx: hx * 17 * sc, vy: hy * 17 * sc, h: c[0], s: c[1], l: c[2], life: 2, max: 2.2, size: 2, drag: 0.955, g: 22, ph: 0 }); } sph(36, 70, [0, 0, 96], { size: 1.2, life: 1.2, kind: 'st' }); }
+    if (o.type === 'willow') { for (let i = 0; i < Math.round(80 * sc); i++) { const a = Math.random() * 6.283, v = (150 + Math.random() * 60) * sc; P({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, h: c[0], s: c[1], l: c[2], life: 3 + Math.random() * 0.8, max: 3.8, size: 1.5, drag: 0.982, g: 34, kind: 'w', hist: [], hl: 14, ph: 0 }); } this.addEv(this._tNow + 1, () => this.sfx('crackle')); }
+    if (o.type === 'crossette') { for (let i = 0; i < 12; i++) { const a = (i / 12) * 6.283; P({ x, y, vx: Math.cos(a) * 210, vy: Math.sin(a) * 210, h: c[0], s: c[1], l: c[2], life: 0.75, max: 0.75, size: 2.4, drag: 0.975, g: 40, kind: 'c', ph: 0 }); } this.addEv(this._tNow + 0.75, () => this.sfx('crackle')); }
+    if (o.type === 'name') {
+      sph(150, 340, c, { life: 1.6, max: 1.8 }); sph(70, 200, [0, 0, 98], { kind: 'st', life: 1.8, max: 2 });
+      const pts = this._namePts || []; this._nameBorn = this._tNow;
+      this._nameP = pts.map((p) => { const a = Math.random() * 6.283, v = 120 + Math.random() * 180; return { bx: x, by: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, tx: p[0], ty: p[1], s: 1.5 + Math.random() * 1.2, ph: Math.random() * 6, d: Math.random() * 0.35 }; });
+    }
+    this._flashes.push({ x, y, h: c[0], s: c[1], l: c[2], life: o.type === 'name' ? 0.9 : 0.55, max: o.type === 'name' ? 0.9 : 0.55, r: o.type === 'name' ? 420 : 300 * sc });
+    this._smoke.push({ x, y, r: 70 * sc, life: 4.5, max: 4.5, h: c[0] });
+    this.sfx(o.type === 'name' ? 'bigboom' : 'boom');
+  }
+  tick(now) {
+    if (!this._ctx) return;
+    const dt = Math.min(0.05, Math.max(0, (now - this._last) / 1000)); this._last = now; const t = (now - this._t0) / 1000; this._tNow = t;
+    while (this._ev.length && this._ev[0].t <= t) this._ev.shift().f();
+    const fr = dt * 60, P = this._parts;
+    for (let i = this._rockets.length - 1; i >= 0; i--) {
+      const r = this._rockets[i]; r.vy += r.G * dt; r.x += r.vx * dt; r.y += r.vy * dt;
+      this.part({ x: r.x + (Math.random() - 0.5) * 2, y: r.y + 4, vx: (Math.random() - 0.5) * 30, vy: 30 + Math.random() * 40, h: 35, s: 100, l: 62, life: 0.35 + Math.random() * 0.25, max: 0.6, size: 1.1, drag: 0.94, g: 60, ph: 0 });
+      if (r.vy >= -30) { this._rockets[i] = this._rockets[this._rockets.length - 1]; this._rockets.pop(); this.explode(r); }
+    }
+    for (let i = P.length - 1; i >= 0; i--) {
+      const p = P[i]; p.life -= dt;
+      if (p.life <= 0) {
+        if (p.kind === 'c') { for (let k = 0; k < 4; k++) { const a = k * 1.5708 + 0.785 + Math.atan2(p.vy, p.vx); this.part({ x: p.x, y: p.y, vx: Math.cos(a) * 110, vy: Math.sin(a) * 110, h: p.h, s: p.s, l: p.l + 8, life: 0.9, max: 0.9, size: 1.5, drag: 0.96, g: 60, ph: 0 }); } }
+        P[i] = P[P.length - 1]; P.pop(); continue;
+      }
+      const d = Math.pow(p.drag, fr); p.vx *= d; p.vy *= d; p.vy += p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+      if (p.hist) { p.hist.push(p.x, p.y); if (p.hist.length > p.hl * 2) p.hist.splice(0, 2); }
+      if (p.c2 && !p.cc && p.life < p.max * 0.5) { p.cc = 1; p.h = p.c2[0]; p.s = p.c2[1]; p.l = p.c2[2]; }
+      if (p.kind === 'gl' && Math.random() < dt * 16) this.part({ x: p.x + (Math.random() - 0.5) * 4, y: p.y + (Math.random() - 0.5) * 4, vx: (Math.random() - 0.5) * 20, vy: 10 + Math.random() * 20, h: 48, s: 100, l: 88, life: 0.18 + Math.random() * 0.2, max: 0.4, size: 1.1, drag: 0.9, g: 30, kind: 'st', ph: Math.random() * 6 });
+      if (p.kind === 'w' && p.life < p.max * 0.6 && Math.random() < dt * 5) this.part({ x: p.x, y: p.y, vx: 0, vy: 0, h: 50, s: 100, l: 90, life: 0.09, max: 0.09, size: 1.6, drag: 1, g: 0, ph: 0 });
+    }
+    for (let i = this._flashes.length - 1; i >= 0; i--) { const f = this._flashes[i]; f.life -= dt; if (f.life <= 0) this._flashes.splice(i, 1); }
+    for (let i = this._smoke.length - 1; i >= 0; i--) { const s = this._smoke[i]; s.life -= dt; s.r += dt * 14; s.y += dt * 4; if (s.life <= 0) this._smoke.splice(i, 1); }
+    for (const f of this._snow) { f.y += f.v * dt; f.x += Math.sin(t * 0.8 + f.ph) * f.dx * dt; if (f.y > 850) { f.y = -8; f.x = Math.random() * 390; } }
+    this.drawFrame(t);
+  }
+  drawFrame(t) {
+    const x = this._ctx; if (!x || !this._bg) return; const dpr = this._dpr;
+    x.setTransform(dpr, 0, 0, dpr, 0, 0); x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1; x.shadowBlur = 0;
+    x.drawImage(this._bg, 0, 0, 390, 844);
+    x.fillStyle = '#fffbe8'; for (const s of this._stars) { x.globalAlpha = 0.3 + 0.7 * (0.5 + 0.5 * Math.sin(t * s.sp + s.ph)); x.beginPath(); x.arc(s.x, s.y, s.r, 0, 6.283); x.fill(); }
+    x.globalAlpha = 1;
+    for (const s of this._smoke || []) { const a = 0.07 * (s.life / s.max); const g = x.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r); g.addColorStop(0, 'hsla(' + s.h + ',30%,72%,' + a + ')'); g.addColorStop(1, 'hsla(' + s.h + ',30%,72%,0)'); x.fillStyle = g; x.fillRect(s.x - s.r, s.y - s.r, s.r * 2, s.r * 2); }
+    x.globalCompositeOperation = 'lighter';
+    for (const f of this._flashes || []) { const k = f.life / f.max, a = 0.34 * k * k; const g = x.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r); g.addColorStop(0, 'hsla(' + f.h + ',' + f.s + '%,' + Math.min(85, f.l + 15) + '%,' + a + ')'); g.addColorStop(1, 'hsla(' + f.h + ',' + f.s + '%,' + f.l + '%,0)'); x.fillStyle = g; x.fillRect(0, 0, 390, 844); }
+    x.lineCap = 'round';
+    for (const p of this._parts || []) {
+      let a = Math.min(1, (p.life / p.max) * 1.5); if (p.kind === 'st' && p.life < p.max * 0.75) a *= Math.sin(t * 46 + p.ph * 9) > 0 ? 1 : 0.06;
+      if (a <= 0.01) continue;
+      if (p.hist && p.hist.length >= 4) { const hs = p.hist; x.strokeStyle = 'hsla(' + p.h + ',' + p.s + '%,' + p.l + '%,' + (a * 0.45) + ')'; x.lineWidth = p.size * 0.9; x.beginPath(); x.moveTo(hs[0], hs[1]); for (let k = 2; k < hs.length; k += 2) x.lineTo(hs[k], hs[k + 1]); x.stroke(); }
+      else { x.strokeStyle = 'hsla(' + p.h + ',' + p.s + '%,' + Math.min(92, p.l + 18) + '%,' + (a * 0.75) + ')'; x.lineWidth = p.size; x.beginPath(); x.moveTo(p.x - p.vx * 0.045, p.y - p.vy * 0.045); x.lineTo(p.x, p.y); x.stroke(); }
+      const rr = p.size * 3.4; x.globalAlpha = a; x.drawImage(this.sprite(p.h, p.s, p.l), p.x - rr, p.y - rr, rr * 2, rr * 2); x.globalAlpha = 1;
+    }
+    for (const r of this._rockets || []) { x.drawImage(this.sprite(40, 100, 70), r.x - 7, r.y - 7, 14, 14); }
+    if (this._nameP) {
+      const sp = this.sprite(45, 100, 78), tb = t - this._nameBorn;
+      for (const n of this._nameP) {
+        const tau = tb - n.d; let px, py, a = 1;
+        if (tau < 0) continue;
+        const k1 = (1 - Math.exp(-3.2 * Math.min(tau, 0.55))) / 3.2, ex = n.bx + n.vx * k1, ey = n.by + n.vy * k1;
+        if (tau < 0.55) { px = ex; py = ey; } else if (tau < 2.3) { const u = (tau - 0.55) / 1.75, e = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; px = ex + (n.tx - ex) * e; py = ey + (n.ty - ey) * e; } else { px = n.tx; py = n.ty; a = 0.65 + 0.35 * Math.sin(t * 3 + n.ph); }
+        const rr = n.s * 3.6; x.globalAlpha = a; x.drawImage(sp, px - rr, py - rr, rr * 2, rr * 2);
+      }
+      x.globalAlpha = 1;
+    }
+    x.globalCompositeOperation = 'source-over';
+    x.drawImage(this._fg, 0, 0, 390, 844);
+    x.globalCompositeOperation = 'lighter';
+    for (const f of this._flashes || []) { const k = f.life / f.max, a = 0.16 * k; const g = x.createRadialGradient(f.x, f.y + 200, 0, f.x, f.y + 200, 460); g.addColorStop(0, 'hsla(' + f.h + ',' + f.s + '%,' + f.l + '%,' + a + ')'); g.addColorStop(1, 'hsla(' + f.h + ',' + f.s + '%,' + f.l + '%,0)'); x.fillStyle = g; x.fillRect(0, 0, 390, 844); }
+    for (const b of this._bulbs || []) { const a = 0.55 + 0.45 * Math.sin(t * 2.4 + b.ph); x.globalAlpha = a; x.drawImage(this.sprite(42, 100, 70), b.x - 9, b.y - 9, 18, 18); }
+    x.globalAlpha = 1; x.globalCompositeOperation = 'source-over';
+    x.fillStyle = 'rgba(255,255,255,.85)'; for (const f of this._snow || []) { x.beginPath(); x.arc(f.x, f.y, f.s, 0, 6.283); x.fill(); }
+    if (this._nameBorn != null) {
+      const ta = Math.max(0, Math.min(1, (t - this._nameBorn - 2.8) / 1.2));
+      if (ta > 0) { x.globalAlpha = ta; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = "500 21px 'Noto Serif Georgian', Georgia, serif"; x.shadowColor = 'rgba(255,190,100,.95)'; x.shadowBlur = 14; x.fillStyle = '#ffe3a3'; x.fillText('ამაღამ ცაც შენთვის ანათებს', 195, 330); x.shadowBlur = 0; x.globalAlpha = 1; }
+    }
+    x.globalAlpha = 0.6; x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.font = "italic 600 15px 'Cormorant Garamond', Georgia, serif"; x.fillStyle = '#7a5a2a'; x.fillText('The December Hotel', 195, 826); x.globalAlpha = 1;
+  }
+  recordShow() {
+    const cv = this._cv;
+    if (!cv || !cv.captureStream || !window.MediaRecorder) { this.flashMsg('ამ ბრაუზერში ვიდეოს ჩაწერა ვერ ხერხდება'); return; }
+    const types = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
+    const mime = types.find((ty) => { try { return MediaRecorder.isTypeSupported(ty); } catch (e) { return false; } }) || '';
+    let stream; try { stream = cv.captureStream(30); } catch (e) { this.flashMsg('ვიდეოს ჩაწერა ვერ დაიწყო'); return; }
+    try { const ac = this.audio(); if (ac && ac.createMediaStreamDestination) { this._recDest = this._recDest || ac.createMediaStreamDestination(); this.masterNode(ac); this._recDest.stream.getAudioTracks().forEach((tr) => stream.addTrack(tr)); } } catch (e) {}
+    let rec; try { rec = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: 8000000 } : undefined); } catch (e) { try { rec = new MediaRecorder(stream); } catch (e2) { this.flashMsg('ვიდეოს ჩაწერა ვერ დაიწყო'); return; } }
+    const chunks = [];
+    rec.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
+    rec.onstop = () => { const type = (rec.mimeType || mime || 'video/webm').split(';')[0]; const blob = new Blob(chunks, { type }); if (this._recUrl) URL.revokeObjectURL(this._recUrl); this._recUrl = URL.createObjectURL(blob); this._recBlob = blob; this.setState({ rec: false, recReady: true, recUrl: this._recUrl, skyCard: true }); };
+    this._recorder = rec; this.setState({ rec: true, skyCard: false, recReady: false });
+    this.startShow(true); try { rec.start(500); } catch (e) { this.setState({ rec: false, skyCard: true }); }
+  }
+  async saveVideo() {
+    const b = this._recBlob; if (!b) return; const ext = b.type.indexOf('mp4') >= 0 ? 'mp4' : 'webm', fname = 'The-December-Hotel-fireworks.' + ext;
+    try { const file = new File([b], fname, { type: b.type }); if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'The December Hotel' }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+    try { const a = document.createElement('a'); a.href = this._recUrl; a.download = fname; document.body.appendChild(a); a.click(); a.remove(); } catch (e) {}
+  }
+  flashMsg(msg) { clearTimeout(this._tt); this.setState({ msg }); this._tt = setTimeout(() => this.setState({ msg: null }), 2600); }
+  componentWillUnmount() { (this._tm || []).forEach(clearTimeout); clearInterval(this._ti); cancelAnimationFrame(this._raf); try { this._recorder && this._recorder.state === 'recording' && this._recorder.stop(); } catch (e) {} try { this._ac && this._ac.close(); } catch (e) {} }
+  sample(id, gain, onEnd) { const ac = this.audio(); if (!ac) return Promise.resolve(null); this._bufs = this._bufs || {}; const p = this._bufs[id] || (this._bufs[id] = fetch('/_blob/' + id).then((r) => r.arrayBuffer()).then((ab) => new Promise((res, rej) => ac.decodeAudioData(ab, res, rej)))); return p.then((b) => { const src = ac.createBufferSource(), g = ac.createGain(); src.buffer = b; g.gain.value = gain; src.connect(g); g.connect(ac.destination); if (onEnd) src.onended = onEnd; src.start(ac.currentTime + 0.01, 0.04); return src; }).catch(() => { delete this._bufs[id]; return null; }); }
+  componentDidMount() {
+    this.loadGuest();
+    const go = () => this.computeName('ანა');
+    try { document.fonts.load("700 100px 'Noto Sans Georgian'", 'ანა').then(go, go); } catch (e) { go(); }
+  }
+  setStep(step, extra) { this.setState({ step, ...(extra || {}) }); }
+  enter() { this.setStep('knock', { slid: false }); this.sfx('knock'); this.later(2300, () => { this.sample(SND2.paper, 0.9); this.setState({ slid: true }); }); this.later(3600, () => this.setState({ focus: true })); }
+  takePaper() { if (!(this.state || {}).slid) return; this.setState({ step: 'paper', focus: false, paperTaken: true }); this.later(250, () => { this.rustle(); this.setState({ view: 'open', page: 1, justOpened: true, flip: '' }); }); this.later(1200, () => this.setState({ justOpened: false })); }
+  afterPaper() { const st0 = this.state || {}; if (st0.step !== 'paper') return; if (!st0.photo) { this.setState({ step: 'pause', focus: false }); this.later(700, () => this.closeFrame()); return; } this.setState({ step: 'frame', focus: false }); this.later(700, () => { this.sfx('chime'); this.setState({ focus: true }); }); }
+  openFrame() { this.setState({ frameOpen: true, frameBack: false, focus: false }); }
+  closeFrame() { this.setState({ frameOpen: false, step: 'phone', answered: false, typed: 0 }); this.later(900, () => this.setState({ focus: true })); const ring = (n) => { const st = this.state || {}; if (n <= 0 || st.answered || st.step !== 'phone') return; this.sample(SND2.phone, 0.8).then((src) => { if ((this.state || {}).answered) { try { src && src.stop(); } catch (e) {} } else this._ringSrc = src; }); this.later(9200, () => ring(n - 1)); }; this.later(1300, () => ring(3)); }
+  answer() {
+    const st = this.state || {}; if (st.step !== 'phone' || st.answered) return; try { this._ringSrc && this._ringSrc.stop(); } catch (e) {} this._ringSrc = null; this.sfx('click'); this.setState({ answered: true, focus: false, typed: 0, speaking: true, voiceDone: false, voiceFail: false });
+    clearInterval(this._ti); this.later(700, () => this.playVoice2());
+  }
+  playVoice2() {
+    try { this._v2 && this._v2.stop(); } catch (e) {} this.setState({ speaking: true, voiceDone: false });
+    const typeOut = () => { this.setState({ speaking: false, voiceFail: true }); clearInterval(this._ti); this._ti = setInterval(() => { const t = ((this.state || {}).typed || 0) + 1; this.setState({ typed: t }); if (t >= this._msgLen) clearInterval(this._ti); }, 38); };
+    this.sample(VOICE2[LANG2] || VOICE2.ka, 1, () => { this._v2 = null; if ((this.state || {}).step === 'phone') this.setState({ speaking: false, voiceDone: true }); }).then((src) => { if (!src) typeOut(); else this._v2 = src; });
+  }
+  bindFrost(el) {
+    if (!el || el._bound) return; el._bound = true;
+    const W = 390, H = 844, dpr = Math.min(2, window.devicePixelRatio || 1); el.width = W * dpr; el.height = H * dpr; const x = el.getContext('2d'); x.scale(dpr, dpr);
+    const g = x.createRadialGradient(W / 2, H * 0.42, 40, W / 2, H * 0.42, 520); g.addColorStop(0, 'rgba(232,242,252,.86)'); g.addColorStop(1, 'rgba(214,230,246,.96)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    let sd = 11; const rn = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647; };
+    x.strokeStyle = 'rgba(255,255,255,.55)'; x.lineWidth = 0.8;
+    for (let k = 0; k < 140; k++) { const cx = rn() * W, cy = rn() * H, len = 8 + rn() * 26, a0 = rn() * 6.28; for (let b = 0; b < 6; b++) { const a = a0 + b * Math.PI / 3; x.beginPath(); x.moveTo(cx, cy); x.lineTo(cx + Math.cos(a) * len, cy + Math.sin(a) * len); x.stroke(); } }
+    for (let k = 0; k < 900; k++) { x.fillStyle = 'rgba(255,255,255,' + (0.2 + rn() * 0.5).toFixed(2) + ')'; x.fillRect(rn() * W, rn() * H, 1.2, 1.2); }
+    x.fillStyle = 'rgba(90,110,140,.55)'; x.font = "600 17px 'Noto Sans Georgian', system-ui, sans-serif"; x.textAlign = 'center'; x.fillText(window.__tr ? window.__tr('მინა გაყინულია. თითით გაწმინდე ✦') : 'მინა გაყინულია. თითით გაწმინდე ✦', W / 2, H * 0.42);
+    let down = false, last = null, moves = 0;
+    const pos = (e) => { const r = el.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height]; };
+    const wipe = (p) => { x.globalCompositeOperation = 'destination-out'; x.lineCap = 'round'; x.lineWidth = 58; x.strokeStyle = 'rgba(0,0,0,1)'; x.beginPath(); x.moveTo(last ? last[0] : p[0], last ? last[1] : p[1]); x.lineTo(p[0], p[1]); x.stroke(); x.globalCompositeOperation = 'source-over'; last = p; moves++; if (moves % 12 === 0) check(); };
+    const check = () => { if ((this.state || {}).frostDone) return; const d = x.getImageData(0, 0, el.width, el.height).data; let clear = 0, n = 0; for (let i = 3; i < d.length; i += 4 * 97) { n++; if (d[i] < 60) clear++; } if (clear / n > 0.42) { el.style.transition = 'opacity 1.4s ease'; el.style.opacity = '0'; el.style.pointerEvents = 'none'; try { this.sfx('chime'); } catch (e) {} this.setState({ frostDone: true }); this.later(1500, () => this.setState({ frostGone: true })); this.later(2600, () => this.setState({ skyCard: true })); } };
+    el.addEventListener('pointerdown', (e) => { e.stopPropagation(); down = true; last = null; try { el.setPointerCapture(e.pointerId); } catch (er) {} wipe(pos(e)); });
+    el.addEventListener('pointermove', (e) => { if (down) wipe(pos(e)); });
+    const up = () => { down = false; last = null; check(); }; el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+  }
+  toWindow() {
+    const st = this.state || {}; if (st.step !== 'phone' || !st.answered) return; clearInterval(this._ti); try { this._v2 && this._v2.stop(); } catch (e) {} this._v2 = null;
+    this.setState({ step: 'window', focus: false, zoomWin: true, skyCard: false, recReady: false });
+    this.later(1500, () => { this.setState({ step: 'sky', frost: true, frostDone: false }); });
+  }
+  async saveFramePhoto() {
+    const st = this.state || {}; if (!st.photo) return; this.setState({ save: 'busy' });
+    try {
+      try { await Promise.all(["italic 400 40px 'Noto Serif Georgian'", "italic 600 34px 'Cormorant Garamond'"].map((f) => document.fonts.load(f, 'აბგ Abc'))); } catch (e) {}
+      const load = (src) => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
+      const [fr, ph] = await Promise.all([load('/_blob/5870467854edb6be6ffae9c16f79ad29'), load(st.photo)]);
+      const W = 1080, H = 1500, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+      const g = x.createRadialGradient(W / 2, 560, 80, W / 2, 700, 1000); g.addColorStop(0, '#4a1422'); g.addColorStop(1, '#16050b'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+      const fw = 700, fh = fw * 282 / 205, fx = (W - fw) / 2, fy = 80, ix = fx + fw * 0.0976, iy = fy + fh * 0.1773, iw = fw * 0.8, ih = fh * 0.73;
+      x.save(); x.beginPath(); x.rect(ix, iy, iw, ih); x.clip(); const sc = Math.max(iw / ph.width, ih / ph.height); x.drawImage(ph, ix + (iw - ph.width * sc) / 2, iy + (ih - ph.height * sc) / 2, ph.width * sc, ph.height * sc); x.restore();
+      x.drawImage(fr, fx, fy, fw, fh);
+      x.textAlign = 'center'; x.fillStyle = '#f3d79a'; x.font = "italic 400 40px 'Noto Serif Georgian', Georgia, serif";
+      let y = fy + fh + 90; this.wrap(x, 'ამ ფოტოს გადაღებიდან ხუთ წუთში რა მოხდა, გახსოვს?', 860).forEach((l) => { x.fillText(l, W / 2, y); y += 60; });
+      x.font = "italic 400 36px 'Noto Serif Georgian', Georgia, serif"; x.fillText('— ' + 'ნინო', W / 2, y + 10);
+      x.globalAlpha = 0.7; x.fillStyle = '#e2c48a'; x.font = "italic 600 34px 'Cormorant Garamond', Georgia, serif"; x.fillText('The December Hotel', W / 2, H - 60); x.globalAlpha = 1;
+      this._saveUrl = c.toDataURL('image/jpeg', 0.92); this._saveName = 'The-December-Hotel-photo.jpg';
+      this.setState({ save: 'ready', saveImg: this._saveUrl });
+    } catch (e) { this.setState({ save: null }); this.flashMsg('ფოტოს შენახვა ვერ მოხერხდა'); }
+  }
+  openBox() { this.setState({ boxOpen: true, lock2: false }); }
+  turnKey() { const st = this.state || {}; if (st.lock2) return; this.sfx('unlock'); this.setState({ lock2: true }); }
+  goodNight() { clearInterval(this._ti); this.setState({ boxOpen: false, step: 'night', zoomWin: false, skyCard: false, recReady: false }); this.later(1300, () => this.stopShow()); }
+  restartD2(step) {
+    (this._tm || []).forEach(clearTimeout); this._tm = []; clearInterval(this._ti); this.stopShow(); try { this._recorder && this._recorder.state === 'recording' && this._recorder.stop(); } catch (e) {}
+    const base = { step: step || 'arrive', slid: false, focus: false, paperTaken: false, view: 'folded', frameOpen: false, frameBack: false, answered: false, typed: 0, speaking: false, voiceDone: false, voiceFail: false, zoomWin: false, fw: false, formed: false, skyText: false, skyCard: false, boxOpen: false, lock2: false, zoom: null, save: null, rec: false, recReady: false };
+    if (step === 'knock') { this.setState(base); this.enter(); return; }
+    if (step === 'frame') { this.setState({ ...base, step: 'paper', paperTaken: true, slid: true }); this.later(50, () => this.afterPaper()); return; }
+    if (step === 'phone') { this.setState({ ...base, step: 'frame', paperTaken: true, slid: true }); this.later(50, () => this.closeFrame()); return; }
+    if (step === 'sky') { this.setState({ ...base, step: 'phone', paperTaken: true, slid: true, answered: true, typed: 999, voiceDone: true }); this.later(50, () => this.toWindow()); return; }
+    if (step === 'box') { this.setState({ ...base, step: 'sky', paperTaken: true, slid: true, answered: true, zoomWin: true, boxOpen: true, frost: true, frostDone: true }); return; }
+    this.setState(base);
+  }
+  onGiverPhoto(e) {
+    const f = e && e.target && e.target.files && e.target.files[0]; if (!f) return;
+    const url = URL.createObjectURL(f), img = new Image();
+    img.onload = () => { try { const W = 420, H = 540, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'); const sc = Math.max(W / img.width, H / img.height); x.drawImage(img, (W - img.width * sc) / 2, (H - img.height * sc) / 2, img.width * sc, img.height * sc); this.setState({ photo: c.toDataURL('image/jpeg', 0.86) }); } catch (er) {} URL.revokeObjectURL(url); };
+    img.src = url;
+  }
+  /* ---------- crossword ---------- */
+  cwData() {
+    const en = window.__ED === 'en';
+    const OURS = en ? [
+      ['SNOWMAN', 'He is built from snow and often has a carrot for a nose'],
+      ['REINDEER', 'The animals that pull Santa\'s sleigh'],
+      ['STAR', 'It goes on top of the Christmas tree'],
+      ['GIFT', 'You find it wrapped under the tree'],
+      ['CANDLE', 'Its small flame flickers on the table'],
+      ['SLEIGH', 'Santa rides it across the night sky'],
+      ['MITTENS', 'Warm gloves without separate fingers'],
+      ['CAROL', 'A Christmas song sung from door to door'],
+      ['GINGERBREAD', 'Spiced biscuit, often shaped like a little man'],
+      ['TINSEL', 'Shiny strands that hang on the tree'],
+      ['ELF', 'Santa\'s little helper']
+    ] : [
+      ['გოზინაყი', 'თხილისა და თაფლის ქართული საახალწლო ტკბილეული'],
+      ['მანდარინი', 'ნარინჯისფერი ხილი, რომლის სუნიც ახალ წელს გახსენებს'],
+      ['ნაძვი', 'ხე, რომელსაც ახალ წელს რთავენ'],
+      ['საჩუქარი', 'შეფუთული სიურპრიზი ნაძვის ხის ქვეშ'],
+      ['სანთელი', 'მისი პატარა ალი სუფრაზე ციმციმებს'],
+      ['ირემი', 'ეს ცხოველები სანტას მარხილს ეზიდებიან'],
+      ['ვარსკვლავი', 'ნაძვის ხის კენწეროზე ადგება'],
+      ['ციგა', 'მასზე თოვლიან ფერდობზე სრიალებენ'],
+      ['ჩურჩხელა', 'ყურძნის ტკბილში ამოვლებული თხილის „ძეხვი“'],
+      ['ფიფქი', 'პატარა ყინულის ვარსკვლავი, რომელიც ციდან ცვივა'],
+      ['ალილო', 'ქართული საშობაო მსვლელობა და სიმღერა']
+    ];
+    const mine = (ORDER2.crossword || []).filter(c => c && c.w && c.c).slice(0, 6).map(c => [String(c.w).trim().toUpperCase(), c.c]);
+    return mine.concat(OURS).slice(0, Math.max(8, mine.length + 4));
+  }
+  cwBuild() {
+    const words = this.cwData().map(([w, c]) => ({ w: Array.from(w), c }));
+    const grid = new Map(), K = (x, y) => x + ',' + y, out = [];
+    const ok = (a, x, y, d) => {
+      const dx = d ? 0 : 1, dy = d ? 1 : 0; let hits = 0;
+      if (grid.has(K(x - dx, y - dy)) || grid.has(K(x + dx * a.length, y + dy * a.length))) return -1;
+      for (let i = 0; i < a.length; i++) {
+        const cx = x + dx * i, cy = y + dy * i, g = grid.get(K(cx, cy));
+        if (g) { if (g.ch !== a[i] || g.d[d]) return -1; hits++; }
+        else if (grid.has(K(cx + dy, cy + dx)) || grid.has(K(cx - dy, cy - dx))) return -1;
+      }
+      return hits;
+    };
+    const put = (e) => { const dx = e.d ? 0 : 1, dy = e.d ? 1 : 0; e.w.forEach((ch, i) => { const k = K(e.x + dx * i, e.y + dy * i); const g = grid.get(k) || { ch, d: [0, 0] }; g.d[e.d] = 1; grid.set(k, g); }); out.push(e); };
+    put({ ...words[0], x: 0, y: 0, d: 0 });
+    let rest = words.slice(1);
+    for (let pass = 0; pass < 3 && rest.length; pass++) {
+      const left = [];
+      for (const wd of rest) {
+        let best = null;
+        for (const [k, g] of grid) { const [gx, gy] = k.split(',').map(Number);
+          wd.w.forEach((ch, i) => { if (ch !== g.ch) return; for (const d of [0, 1]) { const x = d ? gx : gx - i, y = d ? gy - i : gy; const h = ok(wd.w, x, y, d); if (h > 0) { const xs = [...grid.keys()].map(s => +s.split(',')[0]), ys = [...grid.keys()].map(s => +s.split(',')[1]); const w = Math.max(...xs, x + (d ? 0 : wd.w.length - 1)) - Math.min(...xs, x) + 1, hh = Math.max(...ys, y + (d ? wd.w.length - 1 : 0)) - Math.min(...ys, y) + 1; const sc = h * 10 - Math.max(w, hh) - Math.abs(w - hh) * 0.6; if (!best || sc > best.sc) best = { x, y, d, sc }; } } }); }
+        if (best) put({ ...wd, x: best.x, y: best.y, d: best.d }); else left.push(wd);
+      }
+      rest = left;
+    }
+    const xs = out.flatMap(e => [e.x, e.x + (e.d ? 0 : e.w.length - 1)]), ys = out.flatMap(e => [e.y, e.y + (e.d ? e.w.length - 1 : 0)]);
+    const mx = Math.min(...xs), my = Math.min(...ys); out.forEach(e => { e.x -= mx; e.y -= my; });
+    const W = Math.max(...xs) - mx + 1, H = Math.max(...ys) - my + 1;
+    const starts = [...new Set(out.map(e => e.y * 100 + e.x))].sort((a, b) => a - b);
+    out.forEach(e => { e.n = starts.indexOf(e.y * 100 + e.x) + 1; });
+    out.sort((a, b) => a.n - b.n || a.d - b.d);
+    this._cw = { W, H, E: out };
+  }
+  cwCells(e) { const dx = e.d ? 0 : 1, dy = e.d ? 1 : 0; return e.w.map((ch, i) => [e.x + dx * i, e.y + dy * i, ch]); }
+  cwTone(f, g = 0.05, dur = 0.25) { try { const c = this._cwAc = this._cwAc || new (window.AudioContext || window.webkitAudioContext)(); const t = c.currentTime, o = c.createOscillator(), v = c.createGain(); o.type = 'triangle'; o.frequency.value = f; v.gain.setValueAtTime(g, t); v.gain.exponentialRampToValueAtTime(0.0001, t + dur); o.connect(v); v.connect(c.destination); o.start(t); o.stop(t + dur + 0.05); } catch (e) {} }
+  cwOpen() { if (!this._cw) this.cwBuild(); const st = this.state || {}; this.setState({ cwOpen: true, cwSel: st.cwSel || 0, cwPos: st.cwPos || 0, cwF: st.cwF || {}, cwS: st.cwS || {} }); }
+  cwSelect(x, y) {
+    const st = this.state || {}, E = this._cw.E; const hit = E.map((e, i) => [e, i]).filter(([e]) => this.cwCells(e).some(c => c[0] === x && c[1] === y));
+    if (!hit.length) return; let pick = hit[0][1]; if (hit.length > 1 && hit.some(h => h[1] === st.cwSel)) pick = hit.find(h => h[1] !== st.cwSel)[1];
+    const pos = this.cwCells(E[pick]).findIndex(c => c[0] === x && c[1] === y); this.cwTone(880, 0.02, 0.08); this.setState({ cwSel: pick, cwPos: pos });
+  }
+  cwMove(dir) { const n = this._cw.E.length, st = this.state || {}; let i = st.cwSel || 0; for (let k = 0; k < n; k++) { i = (i + dir + n) % n; if (!(st.cwS || {})[i]) break; } this.setState({ cwSel: i, cwPos: this.cwFirstEmpty(i) }); }
+  cwFirstEmpty(i) { const F = (this.state || {}).cwF || {}; const cs = this.cwCells(this._cw.E[i]); const p = cs.findIndex(c => !F[c[0] + ',' + c[1]]); return p < 0 ? 0 : p; }
+  cwType(ch) {
+    const st = this.state || {}, E = this._cw.E, i = st.cwSel || 0, e = E[i]; if ((st.cwS || {})[i]) return;
+    const cs = this.cwCells(e), F = { ...(st.cwF || {}) };
+    let p = st.cwPos || 0;
+    if (ch === '⌫') { if (!F[cs[p][0] + ',' + cs[p][1]] && p > 0) p--; const k = cs[p][0] + ',' + cs[p][1]; if (!this.cwLocked(k)) delete F[k]; this.setState({ cwF: F, cwPos: p }); return; }
+    const k = cs[p][0] + ',' + cs[p][1]; if (!this.cwLocked(k)) F[k] = ch; this.cwTone(660 + Math.random() * 120, 0.03, 0.09);
+    let np = p; for (let s = 1; s <= cs.length; s++) { const q = p + s; if (q >= cs.length) break; if (!F[cs[q][0] + ',' + cs[q][1]]) { np = q; break; } }
+    const full = cs.every(c => F[c[0] + ',' + c[1]]);
+    if (full) {
+      const right = cs.every(c => F[c[0] + ',' + c[1]] === c[2]);
+      if (right) {
+        const S = { ...(st.cwS || {}), [i]: true };
+        E.forEach((e2, j) => { if (!S[j] && this.cwCells(e2).every(c => F[c[0] + ',' + c[1]] === c[2])) S[j] = true; });
+        [784, 988, 1175].forEach((f, j) => setTimeout(() => this.cwTone(f, 0.05, 0.4), j * 90));
+        const done = Object.keys(S).length >= E.length;
+        this.setState({ cwF: F, cwS: S, cwPos: np, cwBad: null });
+        if (done) setTimeout(() => { [523, 659, 784, 1047].forEach((f, j) => setTimeout(() => this.cwTone(f, 0.06, 0.6), j * 120)); this.setState({ cwDone: true }); }, 500);
+        else setTimeout(() => this.cwMove(1), 450);
+        return;
+      }
+      this.cwTone(196, 0.05, 0.3); this.setState({ cwF: F, cwBad: i, cwPos: p });
+      setTimeout(() => { const F2 = { ...((this.state || {}).cwF || {}) }; cs.forEach(c => { const kk = c[0] + ',' + c[1]; if (!this.cwLocked(kk)) delete F2[kk]; }); this.setState({ cwF: F2, cwBad: null, cwPos: this.cwFirstEmpty(i) }); }, 650);
+      return;
+    }
+    this.setState({ cwF: F, cwPos: np });
+  }
+  cwLocked(k) { const S = (this.state || {}).cwS || {}; return this._cw.E.some((e, j) => S[j] && this.cwCells(e).some(c => c[0] + ',' + c[1] === k)); }
+  cwHintF() { const st = this.state || {}, i = st.cwSel || 0; if ((st.cwS || {})[i]) return; const cs = this.cwCells(this._cw.E[i]), F = st.cwF || {}; const p = cs.findIndex(c => F[c[0] + ',' + c[1]] !== c[2]); if (p < 0) return; this.setState({ cwPos: p }); this.cwType(cs[p][2]); }
+  cwSave() {
+    if (!this._cw) return; const { W, H, E } = this._cw, st = this.state || {}, F = st.cwF || {};
+    const CW = 1080, c = document.createElement('canvas'); c.width = CW; c.height = 1500; const x = c.getContext('2d'); const T = (t) => (window.__tr ? window.__tr(t) : t);
+    const g = x.createLinearGradient(0, 0, 0, 1500); g.addColorStop(0, '#f2ead8'); g.addColorStop(1, '#e6dbc2'); x.fillStyle = g; x.fillRect(0, 0, CW, 1500);
+    x.fillStyle = '#2a2218'; x.textAlign = 'center'; x.font = "64px 'UnifrakturMaguntia', Georgia, serif"; x.fillText('The December Times', CW / 2, 110);
+    x.fillRect(80, 140, CW - 160, 4); x.fillRect(80, 150, CW - 160, 1.5);
+    x.font = "800 46px 'Noto Serif Georgian', Georgia, serif"; x.fillText(T('კროსვორდი სტუმრისთვის'), CW / 2, 220);
+    const cs = Math.min(70, Math.floor(860 / W), Math.floor(640 / H)), ox = (CW - W * cs) / 2, oy = 270;
+    const cells = new Map(); E.forEach((e) => this.cwCells(e).forEach(([cx, cy, ch]) => cells.set(cx + ',' + cy, [cx, cy, ch])));
+    const nums = {}; E.forEach((e) => { nums[e.x + ',' + e.y] = e.n; });
+    for (const [k, [cx, cy]] of cells) { const X = ox + cx * cs, Y = oy + cy * cs; x.fillStyle = '#fdf9ee'; x.fillRect(X, Y, cs, cs); x.strokeStyle = '#2a2218'; x.lineWidth = 3; x.strokeRect(X, Y, cs, cs);
+      if (nums[k]) { x.fillStyle = '#6b5a42'; x.font = '700 ' + Math.round(cs * 0.26) + 'px system-ui, sans-serif'; x.textAlign = 'left'; x.fillText(String(nums[k]), X + 5, Y + cs * 0.28); }
+      if (F[k]) { x.fillStyle = '#2a2218'; x.font = '700 ' + Math.round(cs * 0.55) + "px 'Noto Sans Georgian', system-ui, sans-serif"; x.textAlign = 'center'; x.fillText(F[k], X + cs / 2, Y + cs * 0.72); } }
+    let y = oy + H * cs + 70; x.textAlign = 'left'; x.fillStyle = '#2a2218'; x.font = "600 28px 'Noto Sans Georgian', system-ui, sans-serif";
+    const wrap = (t, X, Y, w) => { const ws = t.split(' '); let line = '', yy = Y; ws.forEach((wd) => { const tt = line ? line + ' ' + wd : wd; if (x.measureText(tt).width > w && line) { x.fillText(line, X, yy); line = wd; yy += 36; } else line = tt; }); x.fillText(line, X, yy); return yy + 46; };
+    E.forEach((e) => { if (y < 1450) y = wrap(e.n + (e.d ? ' ↓ ' : ' → ') + T(e.c), 90, y, CW - 180); });
+    this._saveUrl = c.toDataURL('image/jpeg', 0.92); this._saveName = 'The-December-Times-crossword.jpg';
+    this.setState({ cwOpen: false, cwDone: false, save: 'ready', saveImg: this._saveUrl });
+  }
+  cwVals() {
+    const st = this.state || {}; if (!st.cwOpen || !this._cw) return { cwOpen: false, cwCells: [], cwTiles: [], cwDone: false, cwOpenF: () => this.cwOpen(), cwTeaser: st.cwWon ? '✓ კროსვორდი ამოხსნილია' : '✎ კროსვორდის შევსება' };
+    const { W, H, E } = this._cw, s = Math.min(36, Math.floor(354 / Math.max(W, H * 0.9))), F = st.cwF || {}, S = st.cwS || {}, sel = st.cwSel || 0, pos = st.cwPos || 0;
+    const selCells = this.cwCells(E[sel]), selK = new Set(selCells.map(c => c[0] + ',' + c[1])), act = selCells[Math.min(pos, selCells.length - 1)];
+    const nums = {}; E.forEach(e => { nums[e.x + ',' + e.y] = e.n; });
+    const cells = new Map(); E.forEach((e, j) => this.cwCells(e).forEach(c => { const k = c[0] + ',' + c[1]; const o = cells.get(k) || { k, x: c[0], y: c[1], solved: false }; if (S[j]) o.solved = true; cells.set(k, o); }));
+    const cwCells = [...cells.values()].map(o => {
+      const isAct = act && o.x === act[0] && o.y === act[1], inSel = selK.has(o.k), bad = st.cwBad === sel && inSel;
+      return { l: o.x * s, t: o.y * s, s: s + 1.5, fs: Math.round(s * 0.52), ch: F[o.k] || '', num: nums[o.k] || '',
+        bg: bad ? '#e7a9a0' : o.solved ? '#2a2218' : isAct ? '#e9c35f' : inSel ? '#f3e2a6' : 'rgba(253, 249, 238, 0.92)', fg: o.solved ? '#f3d79a' : '#2a2218',
+        tap: () => this.cwSelect(o.x, o.y) };
+    });
+    const e = E[sel], en = window.__ED === 'en';
+    const ALPHA = en ? Array.from('ABCDEFGHIJKLMNOPRSTUWY') : Array.from('აბგდევზთიკლმნოპჟრსტუფქღყშჩცძწჭხჯჰ');
+    let seed = sel * 7919 + 17; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    const set = [...new Set(e.w)]; while (set.length < Math.min(10, e.w.length + 4)) { const c = ALPHA[Math.floor(rnd() * ALPHA.length)]; if (!set.includes(c)) set.push(c); }
+    for (let i = set.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [set[i], set[j]] = [set[j], set[i]]; }
+    const cwTiles = set.concat(['⌫']).map(ch => ({ ch, bg: ch === '⌫' ? '#e6d6b4' : '#fbf6e8', tap: () => this.cwType(ch) }));
+    const solvedN = Object.keys(S).length;
+    return { cwOpen: true, cwCells, cwTiles, cwGW: W * s + 1.5, cwGH: H * s + 1.5,
+      cwClueNo: e.n + (e.d ? ' ↓' : ' →'), cwClue: e.c, cwProg: solvedN + ' / ' + E.length, cwDone: !!st.cwDone,
+      cwPrev: () => this.cwMove(-1), cwNext: () => this.cwMove(1), cwHint: () => this.cwHintF(),
+      cwClose: () => this.setState({ cwOpen: false }), cwOpenF: () => this.cwOpen(), cwTeaser: '✎ კროსვორდის შევსება',
+      cwFinish: () => this.setState({ cwOpen: false, cwDone: false, cwWon: true }), cwSaveF: () => this.cwSave() };
+  }
+  renderVals() {
+    const np = this.npVals();
+    const st = this.state || {};
+    const name = 'ანა', giver = 'ნინო', color = st.color || '#7fb6f0';
+    const step = st.step || 'arrive';
+    const msg = 'ძვირფასო სტუმარო, ბოდიშს გიხდით შეწუხებისთვის. თქვენს ნომერში ერთი სიურპრიზი დაგვრჩა. გთხოვთ, ფანჯარასთან მიბრძანდეთ.';
+    this._msgLen = msg.length;
+    const typed = Math.min(msg.length, st.typed || 0), typedDone = st.voiceFail ? typed >= msg.length : !!st.voiceDone;
+    const T = { news: [10.2, 45.7, 2.4], frame: [34.4, 19.6, 2.6], phone: [23.3, 34.2, 2.6], win: [73, 24, 1.7] };
+    let tgt = null;
+    if (st.zoomWin) tgt = [73, 24, 6];
+    else if (st.focus) tgt = step === 'knock' ? T.news : step === 'frame' ? T.frame : step === 'phone' && !st.answered ? T.phone : null;
+    if (step === 'phone' && typedDone && !st.zoomWin) tgt = T.win;
+    const ringOn = !!tgt && !st.zoomWin && ((step === 'knock' && st.slid) || step === 'frame' || (step === 'phone' && (!st.answered || typedDone)));
+    const ringPos = step === 'knock' ? [10.2, 45.7] : step === 'frame' ? [34.2, 19.6] : step === 'phone' && !st.answered ? [23.3, 33.5] : [73, 24];
+    let card = null;
+    if (step === 'arrive') card = { k: 'საღამო №2', t: 'ოთახი №2. ბუხარი უკვე ანთია.', x: 'სასტუმროში სიჩუმეა… ჯერჯერობით.', b: 'ოთახში შესვლა', a: () => this.enter() };
+    else if (step === 'knock') card = st.slid ? { t: 'ვიღაცამ კარის ქვეშ გაზეთი შემოაცურა.', b: 'გაზეთის აღება', a: () => this.takePaper() } : { t: 'კაკუნი კარზე…' };
+    else if (step === 'frame' && !st.frameOpen) card = { t: 'კედელზე ფოტო გაჩნდა, რომელიც გუშინ აქ არ ყოფილა.', b: 'ფოტოს ნახვა', a: () => this.openFrame() };
+    else if (step === 'phone') card = !st.answered ? { t: 'ტელეფონი რეკავს…', b: 'ყურმილის აღება', a: () => this.answer() } : { k: 'მიმღებიდან რეკავენ', t: 'ალო?', m: !!st.voiceFail, sp: !!st.speaking, b: typedDone ? 'ფანჯარასთან მისვლა' : null, a: () => this.toWindow() };
+    else if (step === 'sky' && st.skyCard && !st.boxOpen && !st.rec && !st.recReady) card = { t: 'ფანჯრის მიღმა სიურპრიზი დაგხვდა ✦', x: 'პასპორტში ახალი ბეჭდის ადგილი გელოდება.', b: 'პასპორტის გახსნა', a: () => this.openBox() };
+    if (np.isOpen || st.frameOpen || st.boxOpen) card = null;
+    const lockPos = []; for (let i = 0; i < 7; i++) { const row = i < 5 ? 0 : 1, col = i % 5; lockPos.push([45 + col * 60, 118 + row * 52]); }
+    const opened = st.lock2 ? 2 : 1;
+    const locks = lockPos.map((p, i) => ({ x: p[0], y: p[1], c: i < opened ? '#ffe3a3' : '#b8913f', px: [[52,84],[122,84],[52,140],[122,140],[208,84],[278,84],[243,155]][i][0], py: [[52,84],[122,84],[52,140],[122,140],[208,84],[278,84],[243,155]][i][1], on: i < opened ? 1 : 0, off: i < opened ? 0 : 1, n: i + 1, ink: ['#8a1c2b', '#1f3a6b', '#2f5a3a', '#7a3b12', '#5a1f5f'][i % 5], rot: ((i * 37) % 21) - 10, anim: i === opened - 1 ? 'ppStamp' : '', sh: i < opened ? 'translate(5px,-6px) rotate(18deg)' : 'none', cur: i === 1 && !st.lock2 }));
+    const inSky = step === 'sky' || step === 'window';
+    return {
+      ...np, ...this.cwVals(), name, giver, color,
+      isFolded: false,
+      foldPaper: () => { this.rustle(); this.setState({ view: 'folding', zoom: null }); this.later(700, () => { this.setState({ view: 'folded' }); this.afterPaper(); }); },
+      rz: tgt ? tgt[2] : 1, rox: tgt ? tgt[0] : 50, roy: tgt ? tgt[1] : 40, zDur: st.zoomWin ? 1.6 : 1.3,
+      roomDark: step === 'night' ? 0.45 : (np.isOpen || st.frameOpen) ? 0.35 : 0,
+      hasPhoto: !!st.photo, noPhoto: !st.photo, photo: st.photo || '',
+      phoneShake: step === 'phone' && !st.answered ? 'ring' : '',
+      handsetT: (step === 'phone' && st.answered) || inSky ? 'translate(-30%, -260%) rotate(-28deg) scale(1.3)' : 'none', handsetO: (step === 'phone' && st.answered) || inSky ? 0 : 1,
+      newsOp: st.paperTaken ? 0 : 1, newsT: st.slid ? 'none' : 'translate(-34%, -170%) rotate(-6deg)',
+      showRing: ringOn, ringX: ringPos[0], ringY: ringPos[1],
+      hotNews: step === 'knock' && !!st.slid && !st.paperTaken, hotFrame: step === 'frame' && !st.frameOpen, hotPhone: step === 'phone' && !st.answered, hotWindow: step === 'phone' && typedDone,
+      takePaper: () => this.takePaper(), openFrame: () => this.openFrame(), answer: () => this.answer(), toWindow: () => this.toWindow(),
+      skyOp: 0, frostOn: step === 'sky' && !!st.frost, frostDone: !!st.frostDone, frostLeft: !st.frostGone, frostMsg: ORDER2.windowMsg || 'ამაღამ ეს ქალაქი მხოლოდ შენთვის ანათებს ✦', frostRef: this._frr || (this._frr = (el) => this.bindFrost(el)), skyPe: inSky ? 'auto' : 'none',
+      showNight: step === 'night',
+      skyRef: this._skr || (this._skr = (el) => this.bindSky(el)),
+      recOn: !!st.rec, recReadyV: !!st.recReady, recUrl: st.recUrl || '', saveVideo: () => this.saveVideo(), closeVideo: () => this.setState({ recReady: false }), hasBtn2: !!(card && card.b2), cardBtn2: card && card.b2 || '', cardAct2: () => { if (card && card.a2) card.a2(); },
+      showCard: !!card, hasKicker: !!(card && card.k), cardKicker: card && card.k || '', cardTitle: card ? card.t : '', hasText: !!(card && card.x), cardText: card && card.x || '',
+      hasMsg: !!(card && card.m), hasSpeak: !!(card && card.sp), bars: [0, 0.15, 0.3, 0.1, 0.25, 0.05, 0.2], hasReplay: !!(card && step === 'phone' && st.voiceDone && !st.voiceFail), replayV: () => this.playVoice2(), msgShown: msg.slice(0, typed), hasBtn: !!(card && card.b), cardBtn: card && card.b || '', cardAct: () => { if (card && card.a) card.a(); },
+      saveFramePhoto: () => this.saveFramePhoto(), frameOpen: !!st.frameOpen, frameRot: st.frameBack ? 180 : 0, turnFrame: () => this.setState({ frameBack: !(this.state || {}).frameBack }), closeFrame: () => this.closeFrame(),
+      frameHint: st.frameBack ? 'შეეხე, რომ ფოტო ისევ დაინახო' : 'შეეხე ფოტოს, რომ შემოაბრუნო',
+      photoBack: 'ამ ფოტოს გადაღებიდან ხუთ წუთში რა მოხდა, გახსოვს?',
+      boxOpen: !!st.boxOpen, locks, turnKey: () => this.turnKey(),
+      boxText: st.lock2 ? 'პასპორტში უკვე ორი ბეჭედია. კიდევ ხუთი საღამო გელოდება.' : 'შეეხე პასპორტს და დღის ბეჭედი დაარტყი.',
+      boxBtn: st.lock2 ? 'ღამე მშვიდობისა' : 'ბეჭდის დარტყმა', boxAct: () => { if ((this.state || {}).lock2) this.goodNight(); else this.turnKey(); },
+      testOpen: !!st.testOpen, toggleTest: () => this.setState({ testOpen: !(this.state || {}).testOpen }),
+      testSteps: [['თავიდან', 'arrive'], ['კაკუნი', 'knock'], ['ფოტო', 'frame'], ['ტელეფონი', 'phone'], ['ფანჯარა', 'sky'], ['პასპორტი', 'box']].map((t) => ({ label: t[0], pick: () => { this.restartD2(t[1]); this.setState({ testOpen: false }); } })),
+      onGiverPhoto: (e) => this.onGiverPhoto(e)
+    };
+  }
+  npVals() {
+    const st = this.state || {};
+    const name = 'ანა', giver = 'ნინო', color = st.color || '#7fb6f0';
+    const view = st.view || 'folded';
+    const page = st.page || 1;
+    const facts = [
+      { q: 'როგორ შეწყდა ომი ერთი საშობაო ღამით?', a: '1914 წლის შობას, პირველი მსოფლიო ომის დროს, ბელგიის ფლანდრიაში ჯარისკაცებმა სროლა შეწყვიტეს. ჯერ თხრილებიდან საშობაო სიმღერები გაისმა, მერე ორივე მხარე თხრილებიდან ამოვიდა, ერთმანეთს ხელი ჩამოართვა, საჩუქრები გაცვალა და ზოგან ფეხბურთიც ითამაშა. ამ ამბავს „შობის ზავი“ ჰქვია.' },
+      { q: 'როგორ დაიბადა „Silent Night“?', a: '1818 წლის შობის ღამეს ავსტრიის პატარა სოფელ ობერნდორფში მღვდელმა იოზეფ მორმა და მასწავლებელმა ფრანც გრუბერმა სიმღერა პირველად გიტარის თანხლებით შეასრულეს. ლეგენდის თანახმად, ეკლესიის ორღანი გაფუჭებული იყო. დღეს „ჩუმი ღამე“ 300-ზე მეტ ენაზე მღერიან.' },
+      { q: 'როგორ იპოვა ბავშვმა სანტას ნამდვილი ტელეფონის ნომერი?', a: '1955 წელს გაზეთის რეკლამაში სანტას ნომრის ნაცვლად შეცდომით ამერიკის საჰაერო თავდაცვის ცენტრის საიდუმლო ნომერი დაიბეჭდა. როცა ბავშვმა დარეკა, პოლკოვნიკმა ჰარი შაუპმა სანტას ხმით უპასუხა და ყველა ბავშვს უთხრა, სად დაფრინავდა მისი მარხილი. ტრადიცია დღემდე გრძელდება: შობის ღამეს NORAD სანტას გზას მთელ მსოფლიოს აჩვენებს.' },
+      { q: 'რა არის ალილო?', a: 'საქართველოში შობის დილას, 7 იანვარს, ქუჩებში ალილოს მსვლელობა დადის. ხალხი საგალობლებს მღერის, ხელში დროშები და ვარსკვლავები უჭირავს და ტკბილეულს, ხილსა და საჩუქრებს აგროვებს მათთვის, ვისაც ყველაზე მეტად სჭირდება. ეს ერთ-ერთი უძველესი ქართული საშობაო ტრადიციაა.' }
+    ].map((f, k) => { const open = !!(st.openFacts || {})[k]; return { ...f, open, sign: open ? '−' : '+', exp: open ? 'true' : 'false', toggle: () => { const o = { ...((this.state || {}).openFacts || {}) }; o[k] = !o[k]; this.setState({ openFacts: o }); } }; });
+    const lead = 'ღეს The December Hotel-ში განსაკუთრებული სტუმარი, ' + name + ', ჩამოვიდა. სასტუმროს ადმინისტრაციის ინფორმაციით, მისთვის მომზადებულია 7 საღამო, სავსე მოულოდნელი აღმოჩენებით, საიდუმლო წერილებითა და პატარა სასწაულებით. ჟურნალისტებმა რამდენჯერმე სცადეს დეტალების გარკვევა, თუმცა ადმინისტრაციამ მხოლოდ ერთი რამ დაადასტურა: ყველაზე საინტერესო ამბები ჯერ კიდევ წინ არის.';
+    const editor = 'ყოველდღიურად გაზეთებში უამრავი ამბავი იბეჭდება. ზოგჯერ კი ყველაზე მნიშვნელოვანი ამბები იმდენად პატარაა, რომ მათ შესახებ არავინ წერს.\nმაგალითად, ის, რომ ვიღაცამ შენზე იფიქრა, შენთვის საჩუქარი შეარჩია და მოინდომა, რომ ეს დეკემბერი ცოტა უფრო განსაკუთრებული ყოფილიყო.\nამიტომ გადავწყვიტეთ, დღევანდელი გამოცემა მთლიანად შენთვის დაგვეთმო.';
+    const giverText = st.giverText || null;
+    const flash = (msg) => { clearTimeout(this._tt); this.setState({ msg }); this._tt = setTimeout(() => this.setState({ msg: null }), 2400); };
+    const weather = [{ v: '100%', k: 'ჯადოსნური თოვლი' }, { v: '+28°', k: 'გულის სითბო' }, { v: '10', k: 'ჯადოსნური დღე' }];
+    const story = ORDER2.story || ('დ' + lead);
+    const personalAd = ORDER2.personalAd ? name + ', ' + ORDER2.personalAd + '\nსიყვარულით, ' + giver + '.' : giverText ? name + ', ' + giverText + '\nსიყვარულით, ' + giver + '.' : 'ეს გამოცემა ეძღვნება ადამიანს, რომელიც იმსახურებს ცოტა მეტ სითბოს, ცოტა მეტ ღიმილს და დეკემბერს, რომელიც დიდხანს დაამახსოვრდება.';
+    const V = { name, dateLine: 'საღამო №2', leadRest: story.slice(1), dropCap: story.slice(0, 1), headline: ORDER2.headline || 'სასტუმროში განსაკუთრებული სტუმარი ჩამოვიდა!', editorText: editor, personalAd };
+    let seed = 3; const r = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    return {
+      name, color,
+      isFolded: view === 'folded', isOpen: view === 'open' || view === 'folding',
+      sheetAnim: view === 'folding' ? 'foldAway' : (st.justOpened ? 'unfold' : ''),
+      flipAnim: st.flip || '',
+      page1: page === 1, page2: page === 2,
+      mastSize: 34, dateLine: 'საღამო №2', editionLine: page === 1 ? 'დეკემბრის სპეციალური გამოცემა • №001' : 'გვერდი 2 • მცირე სასწაულები და საიდუმლოებები',
+      hasSelfie: !!st.selfie, noSelfie: !st.selfie, selfie: st.selfie || '',
+      leadRest: story.slice(1), dropCap: story.slice(0, 1), headline: ORDER2.headline || 'სასტუმროში განსაკუთრებული სტუმარი ჩამოვიდა!', editorText: editor,
+      wflakes: Array.from({ length: 14 }, () => ({ l: (r() * 100).toFixed(0), s: (1.5 + r() * 2).toFixed(1), d: (3 + r() * 3).toFixed(1), dl: (-r() * 5).toFixed(1) })),
+      personalAd,
+      facts,
+      ads: [
+        { t: 'დაკარგულია', b: 'ერთი საათი თავისუფალი დრო. პოვნის შემთხვევაში გთხოვთ, საკუთარ თავს დაუბრუნოთ.' },
+        { t: 'ცხელი შოკოლადი', b: 'მიიღება საბაბითაც და საბაბის გარეშეც. ხელმისაწვდომია მთელი დეკემბერი.', cup: true },
+        { t: 'სასწრაფოდ იყიდება', b: 'ყველა ზედმეტი სანერვიულო. ფასი: ერთი ღრმა ამოსუნთქვა.' },
+        { t: 'ვარსკვლავების სახელოსნო', b: 'ვარემონტებთ ჩამქრალ ოცნებებს. სამუშაო საათები: მზის ჩასვლიდან გათენებამდე.' }
+      ],
+      secret: 'საღამოს სასტუმროს მესამე სართულიდან უცნაური ხმები ისმოდა: ფორტეპიანოს რამდენიმე ნოტი, პატარა ზარი და ვიღაცის ჩუმი სიცილი. ღამის მორიგემ დერეფანში თოვლის პატარა ნაკვალევი იპოვა. პერსონალი დუმს. ერთადერთი, რაც ცნობილია: ' + name + ', ხვალ საღამოს ყური დაუგდე. და ფარანი არ დაგავიწყდეს.',
+      openPaper: () => { this.loadGuest(); this.rustle(); this.setState({ view: 'open', page: 1, justOpened: true, flip: '' }); this.later(950, () => this.setState({ justOpened: false })); },
+      foldPaper: () => { this.rustle(); this.setState({ view: 'folding', zoom: null }); this.later(700, () => this.setState({ view: 'folded' })); },
+      flip: () => this.flip(),
+      couponHere: st.coupon !== 'gone', couponGone: st.coupon === 'gone', couponAnim: st.coupon === 'flying' ? 'couponFly' : '', cutP: st.cutP || 0, scissorsAnim: (st.cutP || 0) > 0 ? '' : 'nudge', cutHint: !st.coupon && !(st.cutP > 0),
+      cutRef: this._cutr || (this._cutr = (el) => this.bindCut(el)),
+      couponText: 'ეს კუპონი ერთ ცხელ შოკოლადს უდრის.', giverFrom: giver + 'სგან',
+      horoText: name + ', დეკემბრის ცა დღეს შენკენ არის მობრუნებული. ვარსკვლავები გპირდებიან მოულოდნელ ზარს, ძველ მოგონებას და სიურპრიზს იქ, სადაც ყველაზე ნაკლებად ელი.',
+      sheetRef: this._shr || (this._shr = (el) => this.bindSwipe(el)), scrollRef: this._scr || (this._scr = (el) => { this._scroll = el; }),
+      earRight: page === 1, earLeft: page === 2, pageNo: page === 1 ? '— 1 —' : '— 2 —',
+      flipLabel: page === 1 ? 'გადაფურცვლა →' : '← პირველი გვერდი',
+      savePaper: () => { if ((this.state || {}).save === 'busy') return; this.exportPage(V); },
+      showSave: !!st.save, saveBusy: st.save === 'busy', saveReady: st.save === 'ready', saveImg: st.saveImg || '', doSave: () => this.doSave(), closeSave: () => this.setState({ save: null }),
+      zoomHead: () => this.setState({ zoom: { t: 'სასტუმროში განსაკუთრებული სტუმარი ჩამოვიდა!', b: 'დ' + lead } }),
+      zoomEditor: () => this.setState({ zoom: { t: 'წერილი რედაქტორისგან', b: editor + '\n\n— The December Times-ის რედაქცია' } }),
+      showZoom: !!st.zoom, zoomTitle: st.zoom ? st.zoom.t : '', zoomBody: st.zoom ? st.zoom.b : '', closeZoom: () => this.setState({ zoom: null }),
+      toast: !!st.msg, toastText: st.msg || ''
+    };
+  }
+}
+</script>
+</body>
+</html>

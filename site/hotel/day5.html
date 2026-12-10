@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#07060d">
+<title>The December Hotel · დღე 5</title>
+<style id="dc-frame">
+html{height:100%;overflow:hidden;background:#07060d}
+body{margin:0;width:390px;height:844px;overflow:hidden;position:relative;transform-origin:0 0;background:#07060d;-webkit-text-size-adjust:100%;touch-action:manipulation}
+#dc-root{position:absolute;inset:0;overflow:hidden}
+button[style*="dashed rgba(255, 255, 255, 0.4)"]{display:none!important}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&amp;family=Noto+Sans+Georgian:wght@400;600;700&amp;family=Noto+Serif+Georgian:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+@keyframes ppStampIn{0%{transform:scale(2.6);opacity:0}55%{transform:scale(.92);opacity:1}75%{transform:scale(1.05)}100%{transform:scale(1)}}
+.ppStamp{animation:ppStampIn .55s cubic-bezier(.3,1.3,.5,1) both}
+
+body{margin:0}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}.fadeIn{animation:fadeIn .6s ease both}
+@keyframes cardIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}.cardIn{animation:cardIn .5s ease both}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}.pulse{animation:pulse 1.8s ease-in-out infinite}
+@keyframes ticketIn{from{opacity:0;transform:translateY(60px) rotate(-6deg) scale(.85)}to{opacity:1;transform:none}}.ticketIn{animation:ticketIn .7s cubic-bezier(.3,1.25,.5,1) both}
+@keyframes bulbChase{0%,100%{opacity:.25;transform:scale(.8)}12%{opacity:1;transform:scale(1.35)}30%{opacity:.45;transform:scale(1)}}
+.bulb{position:absolute;width:12px;height:12px;margin:-6px;border-radius:50%;background:radial-gradient(circle,#fffbe8 0%,rgba(255,220,130,.85) 35%,rgba(255,190,90,0) 70%);mix-blend-mode:screen;animation:bulbChase 3.2s linear infinite}
+@keyframes ambBreath{0%,100%{opacity:.45}50%{opacity:.9}}
+.ambGlow{position:absolute;border-radius:50%;mix-blend-mode:screen;pointer-events:none;animation:ambBreath 3.6s ease-in-out infinite}
+.ambSnow{position:absolute;top:-6px;border-radius:50%;background:#fff;opacity:.85;animation:ambFall linear infinite}
+@keyframes ambFall{from{transform:translate3d(0,-8px,0)}to{transform:translate3d(8px,var(--h),0)}}
+@keyframes lantern{0%,100%{opacity:.55;transform:scale(1)}40%{opacity:.95;transform:scale(1.08)}70%{opacity:.7;transform:scale(.96)}}
+@keyframes beamFlick{0%,100%{opacity:.85}20%{opacity:.7}45%{opacity:.95}60%{opacity:.75}80%{opacity:.9}}
+@keyframes dust{from{transform:translate(0,0);opacity:0}15%{opacity:.9}to{transform:translate(var(--dx),var(--dy));opacity:0}}
+.dust{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff6dc;animation:dust linear infinite}
+@keyframes popFly{0%{transform:translate(0,0) scale(.4);opacity:0}15%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(1);opacity:0}}
+.kernel{position:absolute;width:14px;height:12px;border-radius:50% 45% 50% 40%;background:radial-gradient(circle at 40% 35%,#fffdf2,#f3dea0 70%,#d9a94a);animation:popFly 1.1s ease-out forwards}
+@keyframes credits{from{transform:translateY(160px)}to{transform:translateY(-100%)}}
+@keyframes hint{0%,100%{transform:translateX(0)}50%{transform:translateX(10px)}}.hintMove{animation:hint 1.2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.bulb,.ambGlow,.ambSnow,.dust{animation:none}}
+</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #0d0606; font-family: 'Noto Sans Georgian', system-ui, sans-serif; color: #f6efe2">
+
+<sc-if value="{{inFoyer}}" hint-placeholder-val="{{true}}"><div class="fadeIn" style="position: absolute; inset: 0; overflow: hidden">
+<div style="position: absolute; inset: 0; transform: {{foyerT}}; transform-origin: 185px 440px; transition: transform 1.3s cubic-bezier(.6,0,.3,1)">
+<img src="/_blob/835fe2d737b08ee72b29a81aa73663b5" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<div style="position: absolute; left: 2px; top: 272px; width: 42px; height: 220px; overflow: hidden; pointer-events: none">
+<sc-for list="{{winSnow}}" as="f" hint-placeholder-count="12"><span class="ambSnow" style="left: {{f.l}}%; width: {{f.s}}px; height: {{f.s}}px; --h: 228px; animation-duration: {{f.d}}s; animation-delay: {{f.dl}}s"></span></sc-for>
+</div>
+<div class="ambGlow" style="left: 34px; top: 327px; width: 70px; height: 70px; background: radial-gradient(circle, rgba(255,205,120,.55), rgba(255,170,70,0) 70%)"></div>
+<div class="ambGlow" style="left: 262px; top: 327px; width: 70px; height: 70px; background: radial-gradient(circle, rgba(255,205,120,.55), rgba(255,170,70,0) 70%); animation-delay: -1.7s"></div>
+<div class="ambGlow" style="left: 145px; top: 50px; width: 100px; height: 100px; background: radial-gradient(circle, rgba(255,215,140,.5), rgba(255,170,70,0) 70%); animation-delay: -.8s"></div>
+<div style="position: absolute; left: 0; top: 0; width: 390px; height: 300px; pointer-events: none; opacity: {{bulbOp}}; transition: opacity .8s ease">
+<sc-for list="{{bulbs}}" as="b" hint-placeholder-count="40"><span class="bulb" style="left: {{b.x}}px; top: {{b.y}}px; animation-delay: {{b.d}}s"></span></sc-for>
+</div>
+<div style="position: absolute; left: 72px; top: 205px; width: 248px; height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; opacity: {{marqOp}}; transition: opacity 1s ease .3s">
+<span style="font-size: 9px; letter-spacing: 2px; color: #8a2a2a">დღეს ეკრანზე</span>
+<span style="font-family: 'Noto Serif Georgian', Georgia, serif; font-weight: 700; font-size: {{marqSize}}px; line-height: 1.15; color: #6e1420; text-shadow: 0 0 6px rgba(255, 200, 120, 0.6)">{{filmTitle}}</span>
+</div>
+<sc-if value="{{snackHot}}" hint-placeholder-val="{{false}}"><div class="pulse" style="position: absolute; left: 306px; top: 318px; width: 84px; height: 160px; border-radius: 14px; border: 1.5px solid #ffe3a3; box-shadow: 0 0 14px #ffcf7a; pointer-events: none"></div><button onClick="{{ openSnacks }}" aria-label="პოპკორნი და ყავა" style="position: absolute; left: 300px; top: 312px; width: 90px; height: 172px; border: 0; padding: 0; background: transparent; cursor: pointer"></button></sc-if>
+<sc-if value="{{doorHot}}" hint-placeholder-val="{{false}}"><div class="pulse" style="position: absolute; left: 100px; top: 300px; width: 170px; height: 280px; border-radius: 80px 80px 8px 8px; border: 1.5px solid #ffe3a3; box-shadow: 0 0 16px #ffcf7a; pointer-events: none"></div><button onClick="{{ enterHall }}" aria-label="კინოდარბაზის კარი" style="position: absolute; left: 100px; top: 300px; width: 170px; height: 280px; border: 0; padding: 0; background: transparent; cursor: pointer"></button></sc-if>
+<div ref="{{ popRef }}" style="position: absolute; left: 348px; top: 395px; width: 0; height: 0; pointer-events: none"></div>
+</div>
+<div style="position: absolute; left: 0; top: 0; width: 160px; height: 190px; transform: translate({{fMinuX}}px, 470px); transition: transform 1.6s cubic-bezier(.4,0,.3,1); pointer-events: {{fMinuPe}}">
+<div class="ambGlow" style="left: 88px; top: 92px; width: 80px; height: 80px; background: radial-gradient(circle, rgba(255,210,120,.7), rgba(255,170,70,0) 70%); animation: lantern 1.4s ease-in-out infinite"></div>
+<img src="/_blob/19a381b1125d4c15e99258595175f94b" alt="მინუ" style="position: absolute; left: 0; bottom: 0; width: 156px; height: auto; filter: drop-shadow(0 8px 10px rgba(0,0,0,.45))">
+<button onClick="{{ tapMinu }}" aria-label="მინუ" style="position: absolute; inset: 0; border: 0; padding: 0; background: transparent; cursor: pointer"></button>
+</div>
+<div style="position: absolute; inset: 0; background: #000; opacity: {{foyerFade}}; transition: opacity 1s ease; pointer-events: none"></div>
+</div></sc-if>
+
+<sc-if value="{{inHall}}" hint-placeholder-val="{{false}}"><div class="fadeIn" style="position: absolute; inset: 0; overflow: hidden; background: #000">
+<div style="position: absolute; inset: 0; transform: scale({{hallZ}}); transform-origin: 194.3px 299.4px; transition: transform 2.2s cubic-bezier(.6,0,.3,1)">
+<img src="/_blob/defddf66432f9d5ba404cad14c2aada9" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<div class="ambGlow" style="left: -6px; top: 258px; width: 66px; height: 70px; background: radial-gradient(circle, rgba(255,205,120,.55), rgba(255,170,70,0) 70%)"></div>
+<div class="ambGlow" style="left: 330px; top: 258px; width: 66px; height: 70px; background: radial-gradient(circle, rgba(255,205,120,.55), rgba(255,170,70,0) 70%); animation-delay: -1.9s"></div>
+<div class="ambGlow" style="left: 150px; top: 104px; width: 90px; height: 90px; background: radial-gradient(circle, rgba(255,215,140,.5), rgba(255,170,70,0) 70%); animation-delay: -.9s"></div>
+<div style="position: absolute; left: 60.4px; top: 221.5px; width: 267.8px; height: 155.7px; overflow: hidden; background: #0b0807">
+<video ref="{{ videoRef }}" playsinline webkit-playsinline preload="auto" src="{{vidSrc}}" style="position: absolute; top: 0; bottom: 0; left: {{vidL}}; width: {{vidW}}; height: 100%; object-fit: cover; opacity: {{vidOp}}; transition: opacity .6s ease"></video>
+<canvas ref="{{ leaderRef }}" width="536" height="312" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: {{leaderOp}}; transition: opacity .4s ease"></canvas>
+<sc-if value="{{showCredits}}" hint-placeholder-val="{{false}}"><div class="fadeIn" style="position: absolute; inset: 0; background: #070505; overflow: hidden">
+<div style="position: absolute; left: 0; right: 0; top: 0; display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 0 14px; text-align: center; animation: credits 11s linear forwards">
+<sc-for list="{{credits}}" as="c" hint-placeholder-count="6"><span style="font-family: {{c.f}}; font-size: {{c.s}}px; color: {{c.c}}; line-height: 1.3; margin-top: {{c.m}}px">{{c.t}}</span></sc-for>
+</div>
+</div></sc-if>
+<div style="position: absolute; top: 0; bottom: 0; left: 0; width: 54%; transform: translateX({{curtL}}%); transition: transform 2.4s cubic-bezier(.55,0,.25,1)"><img src="/_blob/c1afe7638aac5230315fae0121094d29" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right center"></div>
+<div style="position: absolute; top: 0; bottom: 0; right: 0; width: 54%; transform: translateX({{curtR}}%); transition: transform 2.4s cubic-bezier(.55,0,.25,1)"><img src="/_blob/f1cc404e4e13847165b728d123c5e5ab" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: left center"></div>
+<button onClick="{{ tapScreen }}" aria-label="პაუზა ან გაგრძელება" style="position: absolute; inset: 0; border: 0; padding: 0; background: transparent; cursor: pointer; pointer-events: {{screenPe}}"></button>
+</div>
+<div style="position: absolute; left: 60.4px; top: 221.5px; width: 267.8px; height: 155.7px; box-shadow: 0 0 0 1400px rgba(4, 2, 2, {{dim}}); transition: box-shadow 2.2s ease; pointer-events: none"></div>
+<sc-if value="{{seatHot}}" hint-placeholder-val="{{false}}"><div class="fadeIn" style="position: absolute; left: 238px; top: 452px; width: 54px; height: 22px; display: flex; align-items: center; justify-content: center; border-radius: 4px; background: linear-gradient(#f6e6bf, #dcc08a); border: 1px solid #a5812f; box-shadow: 0 0 14px rgba(255, 215, 130, 0.9); font: 700 10px 'Noto Serif Georgian', serif; color: #5a1420">{{name}}</div><div class="pulse" style="position: absolute; left: 226px; top: 446px; width: 78px; height: 62px; border-radius: 12px; border: 1.5px solid #ffe3a3; box-shadow: 0 0 14px #ffcf7a; pointer-events: none"></div><button onClick="{{ sit }}" aria-label="შენი ადგილი" style="position: absolute; left: 220px; top: 440px; width: 90px; height: 74px; border: 0; padding: 0; background: transparent; cursor: pointer"></button></sc-if>
+<div style="position: absolute; left: 0; top: 0; width: 150px; height: 180px; transform: {{hMinuT}}; transform-origin: 50% 100%; transition: transform 2.6s cubic-bezier(.45,0,.35,1), opacity .8s ease; opacity: {{hMinuOp}}; pointer-events: none">
+<div class="ambGlow" style="left: 82px; top: 86px; width: 80px; height: 80px; background: radial-gradient(circle, rgba(255,210,120,.75), rgba(255,170,70,0) 70%); animation: lantern 1.4s ease-in-out infinite"></div>
+<img src="/_blob/19a381b1125d4c15e99258595175f94b" alt="" style="position: absolute; left: 0; bottom: 0; width: 146px; height: auto; filter: drop-shadow(0 8px 10px rgba(0,0,0,.5))">
+</div>
+</div>
+<div style="position: absolute; inset: 0; pointer-events: none; opacity: {{beamOp}}; transition: opacity 1.2s ease">
+<div style="position: absolute; inset: 0; clip-path: polygon(195px 900px, 4px 189px, 385px 189px); background: linear-gradient(0deg, rgba(255,240,205,.1), rgba(255,240,205,.025) 80%); mix-blend-mode: screen; animation: beamFlick .18s steps(2) infinite"></div>
+<div style="position: absolute; inset: 0; clip-path: polygon(195px 900px, 4px 189px, 385px 189px)">
+<sc-for list="{{dust}}" as="d" hint-placeholder-count="24"><span class="dust" style="left: {{d.x}}px; top: {{d.y}}px; --dx: {{d.dx}}px; --dy: {{d.dy}}px; animation-duration: {{d.t}}s; animation-delay: {{d.dl}}s; opacity: .7"></span></sc-for>
+</div>
+</div>
+<sc-if value="{{showSnackHeld}}" hint-placeholder-val="{{false}}"><img src="{{snackSrc}}" alt="" class="fadeIn" style="position: absolute; right: 8px; bottom: 86px; width: 74px; height: auto; filter: brightness(.55) drop-shadow(0 6px 8px rgba(0,0,0,.6)); pointer-events: none"></sc-if>
+<sc-if value="{{showCtrls}}" hint-placeholder-val="{{false}}"><div class="fadeIn" style="position: absolute; left: 12px; right: 12px; bottom: 18px; display: flex; gap: 8px">
+<button onClick="{{ tapScreen }}" style="min-height: 46px; padding: 0 16px; border: 1px solid rgba(226, 196, 138, 0.5); border-radius: 12px; background: rgba(12, 6, 6, 0.6); color: #f6efe2; font: 400 14px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">{{pauseLabel}}</button>
+<button onClick="{{ fullscreen }}" style="flex: 1; min-height: 46px; border: 1px solid rgba(226, 196, 138, 0.5); border-radius: 12px; background: rgba(12, 6, 6, 0.6); color: #f6efe2; font: 400 14px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">მთელ ეკრანზე ნახვა</button>
+</div></sc-if>
+</div></sc-if>
+
+<sc-if value="{{showTicket}}" hint-placeholder-val="{{false}}"><div class="fadeIn" style="position: absolute; inset: 0; background: rgba(10, 4, 4, 0.82); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 0 9px; box-sizing: border-box">
+<div class="ticketIn" style="position: relative; width: 372px; height: 130px; perspective: 1100px">
+<div style="position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateY({{tRot}}deg); transition: transform 1s cubic-bezier(.4,0,.2,1)">
+<div style="position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; filter: drop-shadow(0 12px 18px rgba(0,0,0,.55))">
+<img src="/_blob/60214141e3b2360e4b104a75ba9dba69" alt="" style="position: absolute; left: 0; top: 0; width: 305.8px; height: 130px">
+<img src="/_blob/3e5048ce08aef5944314d85eb30cee4d" alt="" style="position: absolute; left: 305.8px; top: 0; width: 66.2px; height: 130px">
+<div style="position: absolute; left: 50px; top: 29px; width: 222px; height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 3px">
+<span style="font: italic 600 11px 'Cormorant Garamond', Georgia, serif; color: #8a5a2a; letter-spacing: 1px">The December Hotel Cinema</span>
+<span style="font: 700 14px/1.25 'Noto Serif Georgian', Georgia, serif; color: #5a1420">დღეს რომელ ფილმს უყურებ?</span>
+</div>
+<span style="position: absolute; left: 50px; top: 92px; width: 222px; text-align: center; font: 400 8px 'Noto Sans Georgian', sans-serif; color: #7a5a34">აირჩიე და ბილეთი გადააბრუნე</span>
+</div>
+<div style="position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; transform: rotateY(180deg)">
+<div style="position: absolute; inset: 0; filter: drop-shadow(0 12px 18px rgba(0,0,0,.55))">
+<img src="/_blob/60214141e3b2360e4b104a75ba9dba69" alt="" style="position: absolute; left: 0; top: 0; width: 305.8px; height: 130px">
+<div style="position: absolute; left: 50px; top: 29px; width: 222px; height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 2px">
+<span style="font: 400 8px 'Noto Sans Georgian', sans-serif; letter-spacing: 1.5px; color: #8a5a2a">დღეს ეკრანზე</span>
+<span style="font: 700 15px/1.2 'Noto Serif Georgian', Georgia, serif; color: #5a1420">{{filmTitle}}</span>
+<span style="font: italic 600 10px 'Cormorant Garamond', Georgia, serif; color: #8a5a2a">The December Hotel Cinema</span>
+</div>
+<span style="position: absolute; left: 49px; top: 91px; width: 95px; height: 13px; display: flex; align-items: center; justify-content: center; font: 600 8px 'Noto Sans Georgian', sans-serif; color: #5a1420">სტუმარი · {{name}}</span>
+<span style="position: absolute; left: 145px; top: 91px; width: 57px; height: 13px; display: flex; align-items: center; justify-content: center; font: 600 8px 'Noto Sans Georgian', sans-serif; color: #5a1420; white-space: nowrap; letter-spacing: -0.2px">რიგი 1 · 5</span>
+<span style="position: absolute; left: 203px; top: 91px; width: 69px; height: 13px; display: flex; align-items: center; justify-content: center; font: 600 8px 'Noto Sans Georgian', sans-serif; color: #5a1420">{{dateStr}} · 20:00</span>
+</div>
+<div ref="{{ stubRef }}" style="position: absolute; left: 305.8px; top: 0; width: 66.2px; height: 130px; touch-action: none; cursor: grab; transform: {{stubT}}; opacity: {{stubOp}}; transition: transform .9s cubic-bezier(.3,.6,.4,1), opacity .9s ease .3s; filter: drop-shadow(0 12px 18px rgba(0,0,0,.55))">
+<img src="/_blob/3e5048ce08aef5944314d85eb30cee4d" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none">
+<span style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-90deg); white-space: nowrap; font: 700 9px 'Noto Serif Georgian', serif; color: #5a1420; pointer-events: none">დაშვება · №05</span>
+</div>
+</div>
+</div>
+</div>
+<sc-if value="{{tChoose}}" hint-placeholder-val="{{true}}"><div class="cardIn" style="display: flex; gap: 10px; width: 100%; padding: 0 6px; box-sizing: border-box">
+<button onClick="{{ chooseLaugh }}" style="flex: 1; min-height: 54px; border: 0; border-radius: 14px; background: #e2c48a; color: #2a1018; font: 700 16px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">გამაცინე</button>
+<button onClick="{{ chooseWarm }}" style="flex: 1; min-height: 54px; border: 0; border-radius: 14px; background: #7a2638; color: #f6ecd8; font: 700 16px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">რამე თბილი</button>
+</div></sc-if>
+<sc-if value="{{tBack}}" hint-placeholder-val="{{false}}"><div class="cardIn" style="display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; padding: 0 12px">
+<span style="font-family: 'Noto Serif Georgian', Georgia, serif; font-size: 19px; color: #f3d79a">{{tHead}}</span>
+<span style="font-size: 14px; line-height: 1.55; color: #ead9dd">{{tSub}}</span>
+<sc-if value="{{tearHint}}" hint-placeholder-val="{{true}}"><span class="pulse" style="margin-top: 6px; font-size: 13px; color: #e2c48a">მოხიე ბილეთი: გადაუსვი თითი მარჯვენა ნაწილს ➜</span></sc-if>
+</div></sc-if>
+</div></sc-if>
+
+<sc-if value="{{showClose}}" hint-placeholder-val="{{false}}"><div class="fadeIn" style="position: absolute; inset: 0; z-index: 6; background: #120806"><canvas ref="{{ closeRef }}" width="780" height="1688" style="position: absolute; inset: 0; width: 100%; height: 100%"></canvas><div style="position: absolute; left: 0; right: 0; top: 70px; text-align: center; font: 600 20px 'Noto Serif Georgian', Georgia, serif; color: #f3d79a; text-shadow: 0 2px 10px #000">{{closeText}}</div></div></sc-if>
+<sc-if value="{{showSnacks}}" hint-placeholder-val="{{false}}"><div class="fadeIn" style="position: absolute; inset: 0; background: rgba(10, 4, 4, 0.82); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 20px; box-sizing: border-box">
+<span style="font-family: 'Noto Serif Georgian', Georgia, serif; font-size: 20px; color: #f3d79a; text-align: center">რას წაიღებ დარბაზში?</span>
+<div style="display: flex; gap: 10px; width: 100%"><sc-for list="{{snacks}}" as="s" hint-placeholder-count="3"><button onClick="{{s.pick}}" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 8px; height: 170px; padding: 10px 4px; border-radius: 14px; border: 1px solid rgba(226, 196, 138, 0.45); background: rgba(255, 255, 255, 0.05); color: #f6efe2; font: 600 13px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer"><img src="{{s.src}}" alt="" style="max-width: 92px; max-height: 110px"><span>{{s.label}}</span></button></sc-for></div>
+</div></sc-if>
+
+<sc-if value="{{showCard}}" hint-placeholder-val="{{true}}"><div class="cardIn" style="position: absolute; left: 14px; right: 14px; bottom: 18px; box-sizing: border-box; padding: 16px 18px; border-radius: 18px; background: rgba(34, 10, 14, 0.92); border: 1px solid rgba(226, 196, 138, 0.45); box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5); display: flex; flex-direction: column; gap: 9px">
+<sc-if value="{{hasKicker}}" hint-placeholder-val="{{false}}"><span style="font-size: 13px; color: #e2c48a">{{cardKicker}}</span></sc-if>
+<span style="font-family: 'Noto Serif Georgian', Georgia, serif; font-size: 19px; line-height: 1.35; color: #f3d79a">{{cardTitle}}</span>
+<sc-if value="{{hasText}}" hint-placeholder-val="{{false}}"><span style="font-size: 14px; line-height: 1.55; color: #ead9dd">{{cardText}}</span></sc-if>
+<sc-for list="{{cardBtns}}" as="b" hint-placeholder-count="1"><button onClick="{{b.act}}" style="min-height: 48px; border: {{b.border}}; border-radius: 12px; background: {{b.bg}}; color: {{b.color}}; font: 600 15px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">{{b.t}}</button></sc-for>
+</div></sc-if>
+
+<sc-if value="{{boxOpen}}" hint-placeholder-val="{{false}}"><div class="fadeIn" style="position: absolute; inset: 0; background: rgba(8, 4, 14, 0.85); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 22px">
+<span style="font-family: 'Noto Serif Georgian', Georgia, serif; font-size: 21px; color: #f3d79a; text-align: center">სასტუმროს პასპორტი</span>
+<button onClick="{{ turnKey }}" aria-label="დღის ბეჭდის დარტყმა" style="width: 330px; border: 0; padding: 0; background: transparent; cursor: pointer">
+<svg viewBox="0 0 330 230" width="330" height="230" aria-hidden="true" style="overflow: visible">
+<defs><linearGradient id="ppg" x1="0" x2="1"><stop offset="0" stop-color="#f3e8cf"></stop><stop offset=".47" stop-color="#eee0c0"></stop><stop offset=".5" stop-color="#cdb98f"></stop><stop offset=".53" stop-color="#eee0c0"></stop><stop offset="1" stop-color="#f5ecd6"></stop></linearGradient>
+<pattern id="ppl" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 7L7 0" stroke="#bda57a" stroke-width=".35" opacity=".45"></path></pattern>
+<filter id="ppink" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="3"></feTurbulence><feDisplacementMap in="SourceGraphic" scale="1.8"></feDisplacementMap></filter></defs>
+<rect x="2" y="8" width="326" height="220" rx="12" fill="#5e1a2a" stroke="#e2c48a" stroke-width="1.5"></rect>
+<rect x="9" y="15" width="312" height="206" rx="6" fill="url(#ppg)"></rect><rect x="9" y="15" width="312" height="206" rx="6" fill="url(#ppl)"></rect>
+<rect x="15" y="21" width="300" height="194" rx="4" fill="none" stroke="#b89b62" stroke-width=".8" opacity=".7"></rect>
+<line x1="165" y1="18" x2="165" y2="218" stroke="#a98f60" stroke-width=".8" stroke-dasharray="2 3"></line>
+<text x="87" y="44" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-weight="600" font-size="12" fill="#6b4a22">The December Hotel</text>
+<text x="87" y="57" text-anchor="middle" font-family="'Noto Sans Georgian', system-ui, sans-serif" font-size="7.5" letter-spacing="1.2" fill="#8a6a3a">სტუმრის პასპორტი</text>
+<text x="243" y="44" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-weight="600" font-size="12" fill="#6b4a22">Visas · ბეჭდები</text>
+<text x="243" y="57" text-anchor="middle" font-family="'Noto Sans Georgian', system-ui, sans-serif" font-size="7.5" letter-spacing="1.2" fill="#8a6a3a">შვიდი საღამო · შვიდი ბეჭედი</text>
+<sc-for list="{{locks}}" as="lk" hint-placeholder-count="7"><g transform="translate({{lk.px}} {{lk.py}})">
+<circle r="21" fill="none" stroke="#a98f60" stroke-width="1" stroke-dasharray="2.5 3" opacity="{{lk.off}}"></circle>
+<text y="5" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#a98f60" opacity="{{lk.off}}">{{lk.n}}</text>
+<sc-if value="{{lk.cur}}" hint-placeholder-val="{{false}}"><circle r="25" fill="none" stroke="#c0392b" stroke-width="1.5" class="pulse"></circle></sc-if>
+<g opacity="{{lk.on}}"><g class="{{lk.anim}}" style="transform-box: fill-box; transform-origin: center"><g transform="rotate({{lk.rot}})" filter="url(#ppink)" style="mix-blend-mode: multiply">
+<circle r="22" fill="none" stroke="{{lk.ink}}" stroke-width="2.4"></circle><circle r="17.5" fill="none" stroke="{{lk.ink}}" stroke-width="1"></circle>
+<text y="-8" text-anchor="middle" font-family="Georgia, serif" font-size="4.3" letter-spacing=".3" fill="{{lk.ink}}">THE DECEMBER</text>
+<text y="9" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="17" fill="{{lk.ink}}">{{lk.n}}</text>
+<path d="M-15 1h5M10 1h5" stroke="{{lk.ink}}" stroke-width="1"></path><text y="17" text-anchor="middle" font-family="Georgia, serif" font-size="5.5" fill="{{lk.ink}}">✦ HOTEL ✦</text>
+</g></g></g>
+</g></sc-for>
+</svg>
+</button>
+<span style="font-size: 15px; line-height: 1.5; color: #ead9dd; text-align: center">{{boxText}}</span>
+<button onClick="{{ boxAct }}" style="min-width: 240px; min-height: 48px; border: 0; border-radius: 12px; background: #e2c48a; color: #2a1018; font: 600 15px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">{{boxBtn}}</button>
+</div></sc-if>
+
+<sc-if value="{{showNight}}" hint-placeholder-val="{{false}}"><div class="fadeIn" style="position: absolute; inset: 0; background: rgba(8, 4, 14, 0.8); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; padding: 20px">
+<span style="font-family: 'Noto Serif Georgian', Georgia, serif; font-size: 24px; color: #f3d79a">ღამე მშვიდობისა, {{name}} ✦</span>
+<span style="font-size: 15px; color: #ead9dd">ხვალ კიდევ ერთი ოთახი გაიღება.</span>
+<a href="December.dc.html" style="margin-top: 16px; pointer-events: auto; min-width: 240px; min-height: 50px; display: flex; align-items: center; justify-content: center; border-radius: 14px; background: linear-gradient(180deg, #f6e2ab 0%, #e0bc72 45%, #bf9246 100%); border: 1px solid #f9ebc2; box-shadow: inset 0 1px 0 rgba(255,255,255,.65), inset 0 -2px 5px rgba(100,60,15,.35), 0 6px 16px rgba(0,0,0,.45); color: #2a1018; font: 600 15px 'Noto Sans Georgian', system-ui, sans-serif; text-decoration: none">სასტუმროში დაბრუნება</a>
+</div></sc-if>
+
+<sc-if value="{{hasOut}}" hint-placeholder-val="{{false}}"><div class="fadeIn" style="position: absolute; inset: 0; background: rgba(8, 4, 8, 0.94); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 20px">
+<img src="{{outSrc}}" alt="კინობილეთი" style="width: 350px; filter: drop-shadow(0 10px 20px rgba(0,0,0,.6))">
+<span style="font-size: 13px; color: #cfc0a8; text-align: center">ტელეფონზე სურათს თითი დააჭირე და შეინახე, ან:</span>
+<div style="display: flex; gap: 8px; width: 100%"><button onClick="{{ shareOut }}" style="flex: 1; min-height: 48px; border: 0; border-radius: 12px; background: #e2c48a; color: #2a1018; font: 600 15px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">შენახვა</button><button onClick="{{ closeOut }}" style="min-height: 48px; padding: 0 18px; border: 1px solid rgba(226, 196, 138, 0.6); border-radius: 12px; background: transparent; color: #f6efe2; font: 400 15px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">დახურვა</button></div>
+</div></sc-if>
+
+<sc-if value="{{toast}}" hint-placeholder-val="{{false}}"><div role="status" style="position: absolute; top: 58px; left: 16px; right: 16px; text-align: center; padding: 10px 16px; border-radius: 16px; background: rgba(31, 22, 18, 0.92); font: 400 13px/1.45 'Noto Sans Georgian', system-ui, sans-serif">{{toastText}}</div></sc-if>
+
+<a href="December.dc.html" aria-label="სასტუმროში დაბრუნება" style="position: absolute; top: 10px; left: 10px; z-index: 60; height: 34px; padding: 0 13px 0 10px; display: flex; align-items: center; gap: 5px; border-radius: 999px; border: 1px solid rgba(226, 196, 138, 0.55); background: rgba(16, 6, 10, 0.55); color: #f3d79a; font: 600 12px 'Noto Sans Georgian', system-ui, sans-serif; text-decoration: none; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px)">‹ სასტუმრო</a>
+<button onClick="{{ toggleTest }}" style="position: absolute; top: 12px; left: 12px; min-height: 32px; padding: 0 12px; border-radius: 999px; background: rgba(10, 8, 20, 0.7); border: 1px dashed rgba(255, 255, 255, 0.4); color: #f6efe2; font: 600 12px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">ტესტი</button>
+<sc-if value="{{testOpen}}" hint-placeholder-val="{{false}}"><div style="position: absolute; top: 50px; left: 12px; right: 12px; padding: 12px; border-radius: 14px; background: rgba(10, 8, 20, 0.94); display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{testSteps}}" as="t" hint-placeholder-count="8"><button onClick="{{t.pick}}" style="min-height: 32px; padding: 0 12px; border: 0; border-radius: 999px; background: {{t.bg}}; color: #f6efe2; font: 600 12px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">{{t.label}}</button></sc-for></div></sc-if>
+</div>
+</template>
+<script>window.DC_PAGES={"December": "/hotel", "Order": "/create", "Day1": "/hotel/day1", "Day2": "/hotel/day2", "Day3": "/hotel/day3", "Day4": "/hotel/day4", "Day5": "/hotel/day5", "Day6": "/hotel/day6", "Day7": "/hotel/day7", "Day8": "/hotel/day8", "Day9": "/hotel/day9", "Day10": "/hotel/day10"};</script>
+<script src="/js/dc.js"></script>
+<script type="text/x-dc" id="dc-script" data-props='{"$preview":{"width":390,"height":844}}'>
+/*I18N-START*/
+(function () {
+  var ED = 'en'; try { var _o = JSON.parse(localStorage.getItem('tdh_order') || 'null'); ED = localStorage.getItem('tdh_ed') || (_o && _o.ready && _o.lang) || 'en'; } catch (e) {}
+  window.__ED = ED;
+  window.__setED = function (v) { try { localStorage.setItem('tdh_ed', v); } catch (e) {} window.__ED = v; if (window.__relang) window.__relang(v); var pb = document.getElementById('tdh-ed'); if (pb) pb.textContent = v === 'en' ? 'EN · ქართ' : 'ქართ · EN'; };
+  function onReady(f) { if (document.body) f(); else document.addEventListener('DOMContentLoaded', f); }
+  onReady(function () {
+    if (document.getElementById('tdh-ed')) return;
+    var b = document.createElement('button'); b.id = 'tdh-ed';
+    b.textContent = ED === 'en' ? 'EN · ქართ' : 'ქართ · EN';
+    b.setAttribute('style', 'position:fixed;top:12px;right:12px;z-index:2147483000;min-height:32px;padding:0 12px;border-radius:999px;background:rgba(10,8,20,.7);border:1px dashed rgba(226,196,138,.6);color:#f3d79a;font:600 12px system-ui,sans-serif;cursor:pointer');
+    b.onclick = function (e) { e.stopPropagation(); window.__setED(window.__ED === 'en' ? 'ka' : 'en'); };
+    document.body.appendChild(b);
+  });
+
+  /* ---------- UI kit ---------- */
+  var DAY = 5; window.__EV = DAY;
+  var CLEAN = false, MUTE = false; try { CLEAN = localStorage.getItem('tdh_clean') === '1'; MUTE = localStorage.getItem('tdh_mute') === '1'; } catch (e) {}
+  var oc = AudioNode.prototype.connect;
+  AudioNode.prototype.connect = function (t) {
+    if (t && typeof AudioDestinationNode !== 'undefined' && t instanceof AudioDestinationNode) {
+      var c = t.context; if (!c.__m) { c.__m = c.createGain(); oc.call(c.__m, t); c.__m.gain.value = MUTE ? 0 : 1; (window.__ctxs = window.__ctxs || []).push(c); }
+      var a = Array.prototype.slice.call(arguments); a[0] = c.__m; return oc.apply(this, a);
+    }
+    return oc.apply(this, arguments);
+  };
+  var op = HTMLMediaElement.prototype.play;
+  HTMLMediaElement.prototype.play = function () { if (MUTE) this.muted = true; return op.apply(this, arguments); };
+  function setMute(m) { MUTE = m; try { localStorage.setItem('tdh_mute', m ? '1' : '0'); } catch (e) {} (window.__ctxs || []).forEach(function (c) { try { c.__m.gain.setTargetAtTime(m ? 0 : 1, c.currentTime, 0.05); } catch (e) {} }); document.querySelectorAll('video,audio').forEach(function (v) { if (m) v.muted = true; else if (!v.hasAttribute('muted')) v.muted = false; }); }
+  var bellCtx = null;
+  function bell() {
+    if (MUTE) return; try {
+      bellCtx = bellCtx || new (window.AudioContext || window.webkitAudioContext)(); var c = bellCtx, t = c.currentTime + 0.01, out = c.createGain(); out.gain.value = 0.07; out.connect(c.destination);
+      [[1, 1], [2.76, 0.45], [5.4, 0.25], [8.93, 0.12]].forEach(function (p) { var o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.value = 1318 * p[0]; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(p[1], t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.1 / p[0] + 0.25); o.connect(g); g.connect(out); o.start(t); o.stop(t + 1.5); });
+    } catch (e) {}
+  }
+  if (navigator.vibrate) {} 
+  var CSS = ''
+  + '.cardIn{background:linear-gradient(180deg,rgba(44,12,22,.94),rgba(20,6,12,.96))!important;border:1px solid rgba(226,196,138,.62)!important;box-shadow:0 0 0 4px rgba(16,5,10,.55),0 0 0 5px rgba(226,196,138,.22),0 22px 48px rgba(0,0,0,.6)!important;border-radius:20px!important;padding:22px 20px 18px!important;text-align:center;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}'
+  + '.cardIn::before{content:"✦";position:absolute;top:-12px;left:50%;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:#1c070e;border:1px solid rgba(226,196,138,.7);color:#e9c983;font-size:11px;line-height:22px;text-align:center;box-shadow:0 0 12px rgba(255,200,120,.35)}'
+  + '.cardIn>span:first-child,.cardIn>sc-if:first-child>span,.cardIn span[style^="font-size: 13px; color: #e2c48a"]{font-family:"Noto Serif Georgian",Georgia,serif!important;font-size:12px!important;letter-spacing:.12em;color:#c9a462!important;text-transform:uppercase}'
+  + '.cardIn span[style*="font-size: 13px; color: #e2c48a"]::before,.cardIn span[style*="font-size: 13px; color: #e2c48a"]::after{content:"";display:inline-block;width:20px;height:1px;background:currentColor;opacity:.55;vertical-align:middle;margin:0 10px}'
+  + '.cardIn span[style*="font-size: 19px"],.cardIn span[style*="font-size: 18px"],.cardIn span[style*="font-size: 20px"]{font-size:20px!important;line-height:1.35!important;color:#f8e5b8!important;text-shadow:0 0 18px rgba(255,196,110,.22)}'
+  + '.cardIn span[style*="font-size: 14px"]{color:#e6d6cc!important;line-height:1.55!important}'
+  + 'button[style*="background: #e2c48a"],button[style*="background:#e2c48a"],a[style*="background: #e2c48a"]{background:linear-gradient(180deg,#f6e2ab 0%,#e0bc72 45%,#bf9246 100%)!important;color:#2a1018!important;border:1px solid #f9ebc2!important;border-radius:14px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -2px 5px rgba(100,60,15,.35),0 6px 16px rgba(0,0,0,.45),0 0 18px rgba(255,200,120,.18)!important;letter-spacing:.02em;min-height:50px!important;transition:transform .12s ease,filter .12s ease;text-shadow:0 1px 0 rgba(255,240,210,.5)}'
+  + 'button[style*="background: transparent"][style*="226, 196, 138"],button[style*="background: rgba(0, 0, 0, 0)"][style*="226, 196, 138"]{border:1px solid rgba(226,196,138,.6)!important;color:#f3d79a!important;border-radius:14px!important;background:rgba(20,6,12,.35)!important}'
+  + 'button:active{transform:scale(.97);filter:brightness(1.08)}button{-webkit-tap-highlight-color:transparent}'
+  + '#tdh-bar{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:2147482990;pointer-events:none;font:600 11px "Noto Serif Georgian",Georgia,serif;letter-spacing:.16em;color:rgba(243,215,154,.92);text-shadow:0 1px 6px rgba(0,0,0,.85);white-space:nowrap}'
+  + '#tdh-snd{position:fixed;top:10px;right:10px;z-index:2147483001;width:34px;height:34px;border-radius:50%;border:1px solid rgba(226,196,138,.55);background:rgba(16,6,10,.55);color:#f3d79a;font:14px system-ui;display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}'
+  + '#tdh-ed{right:52px!important;top:11px!important}'
+  + 'button[style*="dashed rgba(255, 255, 255, 0.4)"]{top:52px!important}'
+  + 'html.tdh-clean #tdh-ed,html.tdh-clean button[style*="dashed rgba(255, 255, 255, 0.4)"]{display:none!important}';
+  if (DAY) { try { var sn = JSON.parse(localStorage.getItem('tdh_seen') || '[]'); if (sn.indexOf(+DAY) < 0) { sn.push(+DAY); localStorage.setItem('tdh_seen', JSON.stringify(sn)); } } catch (e) {} }
+  function ui() {
+    if (document.getElementById('tdh-css')) return;
+    var st = document.createElement('style'); st.id = 'tdh-css'; st.textContent = CSS; document.head.appendChild(st);
+    if (CLEAN) document.documentElement.classList.add('tdh-clean');
+    if (DAY) { var bar = document.createElement('div'); bar.id = 'tdh-bar'; bar.textContent = (ED === 'en' ? 'EVENING ' : 'საღამო ') + DAY + ' / 7'; document.body.appendChild(bar);
+      var taps = 0, tt = 0; bar.style.pointerEvents = 'auto'; bar.addEventListener('click', function () { var n = Date.now(); taps = n - tt < 500 ? taps + 1 : 1; tt = n; if (taps >= 4) { taps = 0; CLEAN = !CLEAN; try { localStorage.setItem('tdh_clean', CLEAN ? '1' : '0'); } catch (e) {} document.documentElement.classList.toggle('tdh-clean', CLEAN); } }); }
+    var sb = document.createElement('button'); sb.id = 'tdh-snd'; sb.setAttribute('aria-label', 'sound'); var ic = function () { sb.textContent = MUTE ? '🔇' : '♪'; }; ic();
+    sb.onclick = function (e) { e.stopPropagation(); setMute(!MUTE); ic(); }; document.body.appendChild(sb);
+    document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.cardIn button'); if (b) { bell(); if (navigator.vibrate) try { navigator.vibrate(8); } catch (x) {} } }, true);
+  }
+  onReady(ui);
+  // ---- buyer order (prototype: saved by the order form in this browser; real site: loaded by the guest link) ----
+  var O = null; try { O = JSON.parse(localStorage.getItem('tdh_order') || 'null'); } catch (e) {}
+  if (O && !O.ready) O = null;
+  window.__O = O;
+  window.__media = function (ref) { return new Promise(function (res) { if (!ref || String(ref).indexOf('idb:') !== 0) return res(ref || null); try { var rq = indexedDB.open('tdh', 1); rq.onupgradeneeded = function () { rq.result.createObjectStore('m'); }; rq.onsuccess = function () { try { var g = rq.result.transaction('m', 'readonly').objectStore('m').get(String(ref).slice(4)); g.onsuccess = function () { res(g.result ? URL.createObjectURL(g.result) : null); }; g.onerror = function () { res(null); }; } catch (e) { res(null); } }; rq.onerror = function () { res(null); }; } catch (e) { res(null); } }); };
+  var GN = O && O.guest ? String(O.guest).trim() : '', FN = O && O.from ? String(O.from).trim() : '';
+  var GE = /[Ⴀ-ჿ]/, GL = 'Ⴀ-ჿ';
+  var SUF = '(ს|სთვის|სგან|მ|ზე|სა|სი|ო)?';
+  var RGN = new RegExp('(^|[^' + GL + '])ანა' + SUF + '(?![' + GL + '])', 'g'), RFN = new RegExp('(^|[^' + GL + '])ნინო' + SUF + '(?![' + GL + '])', 'g');
+  function pnKA(s) { if (typeof s !== 'string') return s; if (GN && s.indexOf('ანა') >= 0) s = s.replace(RGN, function (m, p, x) { return p + GN + (x || ''); }); if (FN && s.indexOf('ნინო') >= 0) s = s.replace(RFN, function (m, p, x) { return p + FN + (x || ''); }); return s; }
+  function pnEN(s) { if (typeof s !== 'string') return s; if (GN) s = s.replace(/\bAnn?a\b/g, GN); if (FN) s = s.replace(/\bNino\b/g, FN); return s; }
+  var LIVE = ED;
+  var D = {"ღამე მშვიდობისა,": "Good night,", "ხვალ კიდევ ერთი ოთახი გაიღება.": "Tomorrow another room will open.", "ვიდეოს შენახვა": "Save video", "დახურვა": "Close", "დ": "T", "შენახვა": "Save", "ტესტი": "Test", "ანა": "Anna", "ნინო": "Nino", "ღამე მშვიდობისა": "Good night", "თავიდან": "Start over", "ცხელი შოკოლადი": "Hot chocolate", "მინუ": "Minu", "ახალი": "New", "კარგი": "OK", "თბილი": "Warm", "ვის": "To", "სახელი": "Name", "ტელეფონზე სურათს თითი დააჭირე და შეინახე, ან:": "On your phone, press and hold the image to save it, or:", "სასტუმრო": "Hotel", "შესვლა": "Enter", "ოქრო": "Gold", "პატარა": "Small", "ოთახი": "Room", "The December Hotel · დღე 5": "The December Hotel · Day 5", "დღეს ეკრანზე": "Now showing", "პოპკორნი და ყავა": "Popcorn and coffee", "კინოდარბაზის კარი": "Cinema door", "პაუზა ან გაგრძელება": "Pause or continue", "შენი ადგილი": "Your seat", "მთელ ეკრანზე ნახვა": "Watch full screen", "დღეს რომელ ფილმს უყურებ?": "Which film are you watching today?", "აირჩიე და ბილეთი გადააბრუნე": "Choose one and turn the ticket over", "სტუმარი ·": "Guest ·", "რიგი 1 · 5": "Row 1 · 5", "დაშვება · №05": "Admit one · №05", "გამაცინე": "Make me laugh", "რამე თბილი": "Something cosy", "მოხიე ბილეთი: გადაუსვი თითი მარჯვენა ნაწილს ➜": "Tear the ticket: swipe across the right-hand part ➜", "რას წაიღებ დარბაზში?": "What are you taking into the cinema?", "კინობილეთი": "Cinema ticket", "მინუ · პირველი სერია": "Minu · Episode One", "ჩვენი ზამთარი": "Our winter", "ჩვენი წელი": "Our year", "ჩვენი ფილმი": "Our film", "ყურსასმენით ყველაზე კარგად ისმის ✦": "Sounds best with headphones ✦", "ფილმის დასაწყებად ეკრანს შეეხე ▶": "Tap the screen to start the film ▶", "რეჟისორი": "Directed by", "მთავარ როლში": "Starring", "ჩვენებას მასპინძლობდა": "Screening hosted by", "დასასრული ✦": "The End ✦", "სპეციალური სტუმარი": "Special guest", "სურათი ვერ შეიქმნა, სცადე თავიდან": "Couldn't create the image, try again", "ვიდეო მზადდება შესანახად…": "Preparing the video to save…", "ვიდეო ვერ შეინახა, სცადე თავიდან": "Couldn't save the video, try again", "საღამო №5 · კინოჩვენება": "Evening №5 · Movie Night", "სასტუმროს ფოიეში პატარა კინოდარბაზია.": "There's a small cinema in the hotel foyer.", "დღეს ის მხოლოდ ერთი სტუმრისთვის გაიღება.": "Today it opens for one guest only.", "მინუმ რაღაც მოგიტანა…": "Minu has brought you something…", "შეეხე მინუს.": "Tap Minu.", "ფილმს რასთან ერთად უყურებ?": "What will you watch the film with?", "შეეხე პოპკორნის აპარატს.": "Tap the popcorn machine.", "ფილმი იწყება!": "The film is starting!", "შეეხე კარს და დარბაზში შედი.": "Tap the door and go into the cinema.", "მინუ ფარნით შენს ადგილამდე მიგაცილებს": "Minu will light your way to your seat with a lantern", "მინუს გაყოლა": "Follow Minu", "შენი ადგილი: რიგი 1, ადგილი 5": "Your seat: Row 1, Seat 5", "შეეხე შენს სახელიან სავარძელს და დაჯექი.": "Tap the seat with your name on it and sit down.", "კინოს ვიდეოს შენახვა": "Save the cinema video", "ბილეთის შენახვა": "Save the ticket", "ფილმის შენახვა": "Save the film", "კიდევ ერთხელ ნახვა": "Watch again", "ფილმი დასრულდა ✦": "The film is over ✦", "მადლობა, რომ ჩვენს კინოში მოხვედი": "Thank you for coming to our cinema", "კარგი არჩევანია! დღეს ორივე იქნება ✦": "Good choice! Today you get both ✦", "სტუმარი:": "Guest:", "· რიგი 1, ადგილი 5 ·": "· Row 1, Seat 5 ·", "ახალი, ცხელი პოპკორნი ✦": "Fresh, hot popcorn ✦", "ცხელი შოკოლადი მარშმელოუთი ✦": "Hot chocolate with marshmallows ✦", "ოქროსფერი კანფეტები ✦": "Golden sweets ✦", "პოპკორნი": "Popcorn", "კანფეტები": "Sweets", "▶ გაგრძელება": "▶ Continue", "❚❚ პაუზა": "❚❚ Pause", "ბილეთი": "Ticket", "ფოიე": "Foyer", "დარბაზი": "Cinema", "ჩვენება": "Screening", "ტიტრები": "Credits", "დასასრული": "The End", "ვერსია: ვერტიკალური ვიდეო": "Version: vertical video", "ვერსია: მყიდველის ვიდეო": "Version: buyer's video", "ვერსია: მინუს სერია": "Version: Minu episode", "მე": "Me", "გაგრძელება": "Continue", "კარი": "Door", "წელი": "Year", "სასტუმროს პასპორტი": "The hotel passport", "დღის ბეჭდის დარტყმა": "Stamp today's visa", "შეეხე პასპორტს და დღის ბეჭედი დაარტყი.": "Tap the passport to stamp today's seal.", "ბეჭდის დარტყმა": "Stamp it", "პასპორტის გახსნა": "Open the passport", "პასპორტი": "Passport", "სტუმრის პასპორტი": "Guest passport", "Visas · ბეჭდები": "Visas · Stamps", "‹ სასტუმრო": "‹ Hotel", "სასტუმროში დაბრუნება": "Back to the hotel", "შვიდი საღამო · შვიდი ბეჭედი": "Seven evenings · seven stamps", "პასპორტში უკვე ხუთი ბეჭედია. კიდევ ორი საღამო გელოდება.": "Five stamps in your passport. Two more evenings are waiting for you.", "საღამო №5": "Evening No. 5", "შენ": "You", "ახსნა": "Explanation", "ვიდეო ვერ შეინახა": "The video couldn't be saved", "სტუმარი": "your guest"};
+  var NAMES = { 'ანა': 'Anna', 'ნინო': 'Nino' };
+  var KEYS = Object.keys(D).sort(function (a, b) { return b.length - a.length; });
+  var esc = function (s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); };
+  var RX = {}; KEYS.forEach(function (k) { if (k.length < 6) RX[k] = new RegExp('(^|[^' + GL + '])' + esc(k) + '(?![' + GL + '])', 'g'); });
+  var cache = new Map();
+  function tr(s) {
+    if (typeof s !== 'string') return s; if (!GE.test(s)) return (GN || FN) ? pnEN(s) : s;
+    if (cache.has(s)) return cache.get(s);
+    var lead = s.match(/^\s*/)[0], trail = s.match(/\s*$/)[0], out = s.trim();
+    if (D[out] != null) out = D[out];
+    else {
+      for (var n in NAMES) { out = out.replace(new RegExp(esc(n) + 'სგან', 'g'), 'from ' + NAMES[n]); out = out.replace(new RegExp('(^|[^' + GL + '])' + esc(n) + '-?ს(?![' + GL + '])', 'g'), function (m, p) { return p + NAMES[n] + "'s"; }); }
+      for (var i = 0; i < KEYS.length && GE.test(out); i++) {
+        var k = KEYS[i]; if (out.indexOf(k) < 0) continue;
+        if (RX[k]) out = out.replace(RX[k], function (m, p) { return p + D[k]; }); else out = out.split(k).join(D[k]);
+      }
+    }
+    out = pnEN(lead + out + trail); cache.set(s, out); return out;
+  }
+  function fix(s) { return LIVE === 'en' ? tr(s) : pnKA(s); }
+  window.__fix = fix; window.__tr = function (s) { return LIVE === 'en' ? tr(s) : s; };
+  var P = CanvasRenderingContext2D.prototype;
+  ['fillText', 'strokeText', 'measureText'].forEach(function (f) { var o = P[f]; P[f] = function (t) { var a = Array.prototype.slice.call(arguments); a[0] = fix(t); return o.apply(this, a); }; });
+  if (navigator.share) { var sh = navigator.share.bind(navigator); navigator.share = function (d) { d = Object.assign({}, d || {}); if (d.title) d.title = fix(d.title); if (d.text) d.text = fix(d.text); return sh(d); }; }
+  var ATTRS = ['placeholder', 'aria-label', 'title', 'alt'];
+  var ORIG = new WeakMap(), AORIG = new WeakMap();
+  var NEED = function (v) { return GE.test(v) || ((GN || FN) && /Ann?a|Nino/.test(v)); };
+  function walk() {
+    var root = document.body; if (!root) return;
+    var tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n;
+    while ((n = tw.nextNode())) {
+      var p = n.parentNode; if (p && /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.tagName)) continue;
+      var v = n.nodeValue, rec = ORIG.get(n);
+      if (rec && v === rec.t) { var want = LIVE === 'en' ? tr(rec.o) : pnKA(rec.o); if (want !== v) { rec.t = want; n.nodeValue = want; } continue; }
+      if (!NEED(v)) continue;
+      var t = fix(v); if (t !== v) { ORIG.set(n, { o: v, t: t }); n.nodeValue = t; }
+    }
+    root.querySelectorAll('[placeholder],[aria-label],[title],[alt]').forEach(function (el) {
+      var m = AORIG.get(el); if (!m) { m = {}; AORIG.set(el, m); }
+      ATTRS.forEach(function (a) { var v = el.getAttribute(a); if (!v) return; var r = m[a]; if (r && v === r.t) { var w = LIVE === 'en' ? tr(r.o) : pnKA(r.o); if (w !== v) { r.t = w; el.setAttribute(a, w); } return; } if (!NEED(v)) return; var t = fix(v); if (t !== v) { m[a] = { o: v, t: t }; el.setAttribute(a, t); } });
+    });
+    if (!document.__tdhTitle) document.__tdhTitle = document.title;
+    document.title = fix(document.__tdhTitle);
+  }
+  var q = false; function sched() { if (q) return; q = true; requestAnimationFrame(function () { q = false; walk(); }); }
+  window.__relang = function (v) { LIVE = v; var bar = document.getElementById('tdh-bar'); if (bar && DAY) bar.textContent = (v === 'en' ? 'EVENING ' : 'საღამო ') + DAY + ' / 7'; document.documentElement.setAttribute('lang', v === 'en' ? 'en' : 'ka'); walk(); try { window.dispatchEvent(new CustomEvent('tdh-lang', { detail: v })); } catch (e) {} };
+  onReady(function () { document.documentElement.setAttribute('lang', LIVE === 'en' ? 'en' : 'ka'); walk(); new MutationObserver(sched).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTRS }); });
+})();
+/*I18N-END*/
+const B = (id) => '/_blob/' + id;
+const IMG = { ticketMain: '60214141e3b2360e4b104a75ba9dba69', ticketStub: '3e5048ce08aef5944314d85eb30cee4d', popcorn: '0bb81e26c58e5b9ff057d693ecfdf0d2', cocoa: '928345176fae13ce076d9361b9023cf6', candy: 'c5c00c5db4215134b756c5925d4eff23' };
+const VIDEO = B('ee6225ca67582bde7728d5724fbdf914');
+// In the real product these come from the buyer's form. Empty = Minu's episode.
+const ORDER = { guest: 'ანა', from: 'ნინო', video: null, title: null };
+(function () { const O = window.__O; if (!O) return; if (O.videoTitle) ORDER.title = O.videoTitle; if (O.video) window.__media(O.video).then((u) => { if (u) ORDER.video = u; }); })();
+const MINU_TITLE = 'მინუ · პირველი სერია';
+const BULBS = [[61.3,220.6],[62.3,204.2],[73.2,197.7],[90.2,197.7],[107.1,197.7],[125,197.7],[141.9,197.3],[159.3,197.3],[176.7,197.7],[195,197.7],[211.5,197.3],[229.8,197.3],[247.6,197.3],[265,197.7],[282,197.3],[299.8,197.3],[316.8,197.3],[331,203.2],[332.3,219.7],[332.3,236.2],[332.3,252.2],[331.4,267.3],[319.1,271.4],[300.7,271.4],[283.3,271.4],[265,271.4],[248.1,271.4],[230.2,271.4],[212.4,271.4],[194.5,271.4],[176.7,271.4],[159.3,271.4],[141.9,271.4],[125,271.9],[107.1,271.4],[90.2,271.9],[73.7,271.9],[62.3,267.8],[60.9,252.7],[61.3,237.1]];
+
+class Component extends DCLogic {
+  later(ms, fn) { (this._tm || (this._tm = [])).push(setTimeout(fn, ms)); }
+  clearAll() { (this._tm || []).forEach(clearTimeout); this._tm = []; cancelAnimationFrame(this._lraf); this.stopMurmur(); this.projector(0); this.stopRec(true); }
+  componentWillUnmount() { this.clearAll(); try { this._vid && this._vid.pause(); } catch (e) {} try { this._ac && this._ac.close(); } catch (e) {} }
+  order() { const st = this.state || {}; return st.buyer === 'v' ? { guest: 'ანა', from: 'ნინო', video: '/_blob/c6f8ddefb3093e1c57ed386cdd03120e', title: 'ჩვენი ზამთარი' } : st.buyer ? { guest: 'ანა', from: 'ნინო', video: VIDEO, title: 'ჩვენი წელი' } : ORDER; }
+  film() { const o = this.order(); return o.video ? { src: o.video, title: o.title || 'ჩვენი ფილმი', buyer: true } : { src: VIDEO, title: MINU_TITLE, buyer: false }; }
+  // ---------- audio ----------
+  audio() { try { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; const ac = this._ac || (this._ac = new AC()); if (ac.resume) ac.resume(); return ac; } catch (e) { return null; } }
+  bus() { const ac = this.audio(); if (!ac) return null; if (!this._bus || this._bus.context !== ac) { this._bus = ac.createGain(); this._bus.connect(ac.destination); } return this._bus; }
+  routeVideo() { const v = this._vid, ac = this.audio(); if (!v || !ac || v._src) return; try { v._src = ac.createMediaElementSource(v); v._src.connect(this.bus()); } catch (e) {} }
+  noiseBuf(sec) { const ac = this.audio(); const len = Math.floor(ac.sampleRate * sec), b = ac.createBuffer(1, len, ac.sampleRate), ch = b.getChannelData(0); for (let i = 0; i < len; i++) ch[i] = Math.random() * 2 - 1; return b; }
+  sfx(kind) {
+    try {
+      const ac = this.audio(); if (!ac) return; const out = this.bus(), now = ac.currentTime;
+      const tone = (f, t, d, g, type, f2) => { const o = ac.createOscillator(), v = ac.createGain(); o.type = type || 'sine'; o.frequency.setValueAtTime(f, now + t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, now + t + d); v.gain.setValueAtTime(0.0001, now + t); v.gain.exponentialRampToValueAtTime(g, now + t + 0.008); v.gain.exponentialRampToValueAtTime(0.0001, now + t + d); o.connect(v); v.connect(out); o.start(now + t); o.stop(now + t + d + 0.05); };
+      const noise = (t, d, g, fq, type, q) => { const len = Math.floor(ac.sampleRate * d), b = ac.createBuffer(1, len, ac.sampleRate), ch = b.getChannelData(0); for (let i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2); const src = ac.createBufferSource(); src.buffer = b; const f = ac.createBiquadFilter(); f.type = type || 'bandpass'; f.frequency.value = fq; if (q) f.Q.value = q; const v = ac.createGain(); v.gain.value = g; src.connect(f); f.connect(v); v.connect(out); src.start(now + t); };
+      if (kind === 'paper') { for (let k = 0; k < 4; k++) noise(k * 0.07, 0.12, 0.2, 2600 + k * 300, 'highpass'); }
+      if (kind === 'flip') { noise(0, 0.25, 0.25, 1800, 'bandpass'); noise(0.18, 0.08, 0.3, 3000, 'highpass'); }
+      if (kind === 'tear') { for (let k = 0; k < 14; k++) noise(k * 0.025, 0.05, 0.22, 2000 + Math.random() * 2500, 'bandpass', 2); }
+      if (kind === 'pop') { for (let k = 0; k < 10; k++) noise(k * 0.09 + Math.random() * 0.05, 0.03, 0.5, 1400 + Math.random() * 800, 'bandpass', 3); }
+      if (kind === 'pour') { noise(0, 0.9, 0.15, 900, 'lowpass'); tone(400, 0.1, 0.6, 0.02, 'sine', 700); }
+      if (kind === 'rustle') { for (let k = 0; k < 6; k++) noise(k * 0.08, 0.1, 0.18, 3500, 'highpass'); }
+      if (kind === 'creak') { tone(140, 0, 0.9, 0.06, 'sawtooth', 95); noise(0, 0.6, 0.12, 500, 'lowpass'); }
+      if (kind === 'thud') { tone(70, 0, 0.35, 0.35, 'sine', 45); noise(0, 0.15, 0.3, 300, 'lowpass'); }
+      if (kind === 'chime') { [1318.5, 1568, 2093].forEach((f, i) => tone(f, i * 0.1, 1.2, 0.07)); }
+      if (kind === 'beep') { tone(1000, 0, 0.12, 0.08, 'sine'); }
+      if (kind === 'giggle') { [880, 1046, 932, 1175, 1046].forEach((f, i) => tone(f, i * 0.09, 0.09, 0.06, 'triangle', f * 1.15)); }
+      if (kind === 'unlock') { noise(0, 0.05, 0.7, 2200); tone(880, 0.12, 0.25, 0.08, 'triangle'); [1318.5, 1760].forEach((f, i) => tone(f, 0.3 + i * 0.12, 1.2, 0.07)); }
+      if (kind === 'switch') { noise(0, 0.03, 0.6, 1800); tone(90, 0, 0.3, 0.12, 'sine', 50); }
+    } catch (e) {}
+  }
+  murmur() {
+    const ac = this.audio(); if (!ac || this._mur) return;
+    const master = ac.createGain(); master.gain.value = 0; master.gain.linearRampToValueAtTime(0.5, ac.currentTime + 1.5); master.connect(this.bus());
+    const voices = []; for (let i = 0; i < 5; i++) {
+      const src = ac.createBufferSource(); src.buffer = this.noiseBuf(3); src.loop = true; const f = ac.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 280 + i * 140; f.Q.value = 4; const g = ac.createGain(); g.gain.value = 0;
+      src.connect(f); f.connect(g); g.connect(master); src.start(); voices.push({ g, f, base: 280 + i * 140 });
+    }
+    const step = () => { if (!this._mur) return; const t = ac.currentTime; voices.forEach((v) => { const on = Math.random() < 0.55; v.g.gain.linearRampToValueAtTime(on ? 0.05 + Math.random() * 0.07 : 0.004, t + 0.12); v.f.frequency.linearRampToValueAtTime(v.base * (0.8 + Math.random() * 0.5), t + 0.15); }); this._murT = setTimeout(step, 140 + Math.random() * 160); };
+    this._mur = { master, voices }; step();
+  }
+  stopMurmur(fade) { const m = this._mur; if (!m) return; this._mur = null; clearTimeout(this._murT); try { const ac = this.audio(), t = ac.currentTime; m.master.gain.cancelScheduledValues(t); m.master.gain.setValueAtTime(m.master.gain.value, t); m.master.gain.linearRampToValueAtTime(0, t + (fade || 0.3)); } catch (e) {} }
+  projector(level) {
+    const ac = this._ac; if (!ac && !level) return; const a = this.audio(); if (!a) return;
+    if (!this._proj && level) {
+      const sr = a.sampleRate, len = Math.floor(sr / 12), b = a.createBuffer(1, len, sr), ch = b.getChannelData(0);
+      for (const off of [0, Math.floor(len / 2)]) for (let i = 0; i < 300; i++) ch[off + i] = (Math.random() * 2 - 1) * Math.pow(1 - i / 300, 3);
+      for (let i = 0; i < len; i++) ch[i] += Math.sin(i / sr * 2 * Math.PI * 96) * 0.08;
+      const src = a.createBufferSource(); src.buffer = b; src.loop = true; const f = a.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 1600; f.Q.value = 0.8; const g = a.createGain(); g.gain.value = 0;
+      src.connect(f); f.connect(g); g.connect(this.bus()); src.start(); this._proj = { g, src };
+    }
+    if (this._proj) { const t = a.currentTime; this._proj.g.gain.cancelScheduledValues(t); this._proj.g.gain.setValueAtTime(this._proj.g.gain.value, t); this._proj.g.gain.linearRampToValueAtTime(level, t + 0.8); }
+  }
+  applause() {
+    const ac = this.audio(); if (!ac) return; if (!this._apF) { this._apF = 1; fetch('/_blob/419b48554f9a0b8b5f31ff149ef0cf6a').then((r) => r.arrayBuffer()).then((ab) => new Promise((res, rej) => ac.decodeAudioData(ab, res, rej))).then((b) => { this._apB = b; }).catch(() => { this._apF = 0; }); }
+    if (this._apB) { const s0 = ac.createBufferSource(), g0 = ac.createGain(); s0.buffer = this._apB; g0.gain.value = 0.55; s0.connect(g0); g0.connect(this.bus()); s0.start(ac.currentTime + 0.01, 0.04); return; } const sr = ac.sampleRate, dur = 4.2, len = Math.floor(sr * dur), b = ac.createBuffer(2, len, sr);
+    for (let c = 0; c < 2; c++) { const ch = b.getChannelData(c); for (let k = 0; k < 520; k++) { const t0 = Math.random() * dur, env = Math.sin(Math.PI * Math.min(1, t0 / dur)) ** 0.7, s = Math.floor(t0 * sr), L = Math.floor(sr * 0.012), amp = (0.3 + Math.random() * 0.5) * env; for (let i = 0; i < L && s + i < len; i++) ch[s + i] += (Math.random() * 2 - 1) * amp * Math.exp(-i / (L * 0.25)); } }
+    const src = ac.createBufferSource(); src.buffer = b; const f = ac.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 1500; f.Q.value = 0.6; const g = ac.createGain(); g.gain.value = 0.35; src.connect(f); f.connect(g); g.connect(this.bus()); src.start();
+  }
+  flash(msg) { clearTimeout(this._ft); this.setState({ msg }); this._ft = setTimeout(() => this.setState({ msg: null }), 3400); }
+  // ---------- foyer & ticket ----------
+  start() { const ac0 = this.audio(); if (ac0 && !this._apF) { this._apF = 1; fetch('/_blob/419b48554f9a0b8b5f31ff149ef0cf6a').then((r) => r.arrayBuffer()).then((ab) => new Promise((res, rej) => ac0.decodeAudioData(ab, res, rej))).then((b) => { this._apB = b; }).catch(() => { this._apF = 0; }); } this.sfx('chime'); this.sfx('paper'); this.setState({ step: 'ticket', fMinu: 'out', tFlip: false, torn: false }); }
+  openTicket() { this.sfx('paper'); this.setState({ step: 'ticket', fMinu: 'out', tFlip: false, torn: false }); }
+  choose(kind) { this.sfx('flip'); this.setState({ tFlip: true, mood: kind }); }
+  bindStub(el) {
+    if (!el || el._b) return; el._b = true; let sx = 0, sy = 0, on = false;
+    el.addEventListener('pointerdown', (e) => { const st = this.state || {}; if (!st.tFlip || st.torn) return; on = true; sx = e.clientX; sy = e.clientY; el.setPointerCapture && el.setPointerCapture(e.pointerId); });
+    el.addEventListener('pointermove', (e) => { if (!on) return; const dx = e.clientX - sx, dy = e.clientY - sy; el.style.transition = 'none'; el.style.transform = 'translate(' + Math.max(0, dx) * 0.35 + 'px,' + dy * 0.35 + 'px) rotate(' + (dx * 0.05 + dy * 0.06) + 'deg)'; if (Math.hypot(dx, dy) > 46) { on = false; el.style.transition = ''; el.style.transform = ''; this.tear(); } });
+    const up = () => { if (!on) return; on = false; el.style.transition = ''; el.style.transform = ''; };
+    el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+  }
+  tear() {
+    const st = this.state || {}; if (st.torn) return; this.sfx('tear'); this.setState({ torn: true });
+    this.later(1300, () => { this.setState({ step: 'door', marquee: true }); this.sfx('switch'); this.later(600, () => this.flash('ბილეთი შენთანაა ✦')); });
+  }
+  openSnacks() { this.sfx('click'); this.setState({ step: 'snacks' }); }
+  pickSnack(k) {
+    this.setState({ snack: k, close: k }); this.later(60, () => this.runClose(k));
+    this.later(4300, () => { cancelAnimationFrame(this._craf); this.setState({ close: null, step: 'door' }); });
+  }
+  runClose(k) {
+    const c = this._cv5; if (!c) { this.later(80, () => this.runClose(k)); return; } const x = c.getContext('2d'), t0 = performance.now(); let last = t0;
+    const im = new Image(); im.src = B(IMG[k]); const R0 = (a, b) => a + Math.random() * (b - a);
+    const bok = Array.from({ length: 22 }, () => ({ x: R0(0, 390), y: R0(0, 844), r: R0(14, 46), h: Math.random() < 0.6 ? 40 : 355, a: R0(0.06, 0.18), v: R0(-6, 6) }));
+    const P = []; let nextPop = 0.2;
+    const iw = 250, ih = 250 * 360 / (k === 'popcorn' ? 254 : k === 'cocoa' ? 317 : 279), ix = 195 - iw / 2, iy = 844 - ih - 150;
+    const loop = (now) => {
+      const t = (now - t0) / 1000, dt = Math.min(0.05, (now - last) / 1000); last = now; x.setTransform(2, 0, 0, 2, 0, 0);
+      const bg = x.createRadialGradient(195, 520, 40, 195, 520, 560); bg.addColorStop(0, '#3a1a10'); bg.addColorStop(1, '#0c0504'); x.fillStyle = bg; x.fillRect(0, 0, 390, 844);
+      x.globalCompositeOperation = 'lighter'; for (const b of bok) { b.y += b.v * dt; const g = x.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r); g.addColorStop(0, 'hsla(' + b.h + ',90%,65%,' + b.a + ')'); g.addColorStop(1, 'hsla(' + b.h + ',90%,65%,0)'); x.fillStyle = g; x.fillRect(b.x - b.r, b.y - b.r, b.r * 2, b.r * 2); } x.globalCompositeOperation = 'source-over';
+      const zoom = 1 + 0.06 * Math.min(1, t / 4);
+      x.save(); x.translate(195, iy + ih / 2); x.scale(zoom, zoom); x.translate(-195, -(iy + ih / 2));
+      if (k === 'cocoa' && t < 2.6) { const w = 15 + 3 * Math.sin(t * 20); const g = x.createLinearGradient(0, 0, 0, iy + 40); g.addColorStop(0, '#6b3a1e'); g.addColorStop(1, '#4a2410'); x.fillStyle = g; x.beginPath(); x.moveTo(195 - w / 2 + 6, -10); x.bezierCurveTo(195 - w / 2 + 3 * Math.sin(t * 9), iy * 0.4, 195 - w / 2 + 2 * Math.sin(t * 13), iy * 0.8, 195 - w / 2, iy + 46); x.lineTo(195 + w / 2, iy + 46); x.bezierCurveTo(195 + w / 2 + 2 * Math.sin(t * 11), iy * 0.8, 195 + w / 2 + 3 * Math.sin(t * 7), iy * 0.4, 195 + w / 2 + 6, -10); x.fill(); x.fillStyle = 'rgba(255,220,180,.3)'; x.fillRect(195 - 3, 0, 2.5, iy + 40); }
+      if (im.complete && im.naturalWidth) x.drawImage(im, ix, iy, iw, ih);
+      if (k === 'popcorn' && t > nextPop && t < 3.4) { nextPop = t + R0(0.04, 0.16); const n = 1 + (Math.random() < 0.4 ? 1 : 0); for (let i = 0; i < n; i++) P.push({ k: 'pop', x: 195 + R0(-80, 80), y: iy + 30, vx: R0(-90, 90), vy: R0(-380, -220), r: R0(7, 11), rot: R0(0, 6), vr: R0(-6, 6), life: 3 }); if (Math.random() < 0.5) this.sfx('pop'); }
+      if (k === 'cocoa' && t > 2.3 && t < 3.6 && Math.random() < dt * 5) P.push({ k: 'mallow', x: 195 + R0(-50, 50), y: -20, vx: 0, vy: R0(60, 120), r: R0(10, 14), rot: R0(0, 6), vr: R0(-2, 2), life: 3, floor: iy + 52 + R0(-6, 10) });
+      if (k === 'candy' && t < 3.4 && Math.random() < dt * 9) { P.push({ k: 'candy', x: 195 + R0(-70, 70), y: -24, vx: R0(-30, 30), vy: R0(80, 160), r: R0(13, 16), rot: R0(0, 6), vr: R0(-5, 5), life: 4, floor: iy + 80 + R0(-10, 20), c: Math.random() < 0.5 ? ['#c9963e', '#f3d38a'] : ['#8a1626', '#c43a4a'] }); if (Math.random() < 0.35) this.sfx('click'); }
+      for (let i = P.length - 1; i >= 0; i--) { const p = P[i]; p.life -= dt; p.vy += (p.k === 'drop' ? 900 : p.k === 'pop' ? 700 : 520) * dt; p.x += p.vx * dt; p.y += p.vy * dt; if (p.vr) p.rot += p.vr * dt;
+        if (p.floor && p.y > p.floor) { p.y = p.floor; p.vy *= -0.32; p.vx *= 0.6; p.vr *= 0.5; if (Math.abs(p.vy) < 30) { p.vy = 0; p.vx = 0; p.vr = 0; } }
+        if (p.k === 'pop' && p.vy > 0 && p.y > iy + 40) { p.y = iy + 40; p.vy = 0; p.vx = 0; p.vr = 0; }
+        if (p.life <= 0) { P.splice(i, 1); continue; }
+        x.save(); x.translate(p.x, p.y); x.rotate(p.rot || 0);
+        if (p.k === 'drop') { x.fillStyle = '#5a2c14'; x.beginPath(); x.arc(0, 0, 2.2, 0, 6.283); x.fill(); }
+        if (p.k === 'pop') { x.shadowColor = 'rgba(0,0,0,.35)'; x.shadowBlur = 4; [[0, 0, 1], [-0.6, -0.4, 0.7], [0.6, -0.3, 0.72], [0.1, -0.75, 0.62], [-0.3, 0.5, 0.6]].forEach((q, j) => { const g = x.createRadialGradient(q[0] * p.r - 2, q[1] * p.r - 2, 1, q[0] * p.r, q[1] * p.r, q[2] * p.r); g.addColorStop(0, '#fffdf2'); g.addColorStop(0.7, '#f6e6b8'); g.addColorStop(1, j === 0 ? '#d9a640' : '#e9cf8e'); x.fillStyle = g; x.beginPath(); x.arc(q[0] * p.r, q[1] * p.r, q[2] * p.r, 0, 6.283); x.fill(); }); }
+        if (p.k === 'mallow') { x.shadowColor = 'rgba(0,0,0,.3)'; x.shadowBlur = 5; x.fillStyle = '#fbf6ee'; x.beginPath(); x.roundRect ? x.roundRect(-p.r, -p.r * 0.8, p.r * 2, p.r * 1.6, 5) : x.rect(-p.r, -p.r * 0.8, p.r * 2, p.r * 1.6); x.fill(); }
+        if (p.k === 'candy') { x.shadowColor = 'rgba(0,0,0,.4)'; x.shadowBlur = 5; x.fillStyle = p.c[0]; x.beginPath(); x.moveTo(-p.r * 0.7, 0); x.lineTo(-p.r * 1.5, -p.r * 0.5); x.lineTo(-p.r * 1.5, p.r * 0.5); x.closePath(); x.fill(); x.beginPath(); x.moveTo(p.r * 0.7, 0); x.lineTo(p.r * 1.5, -p.r * 0.5); x.lineTo(p.r * 1.5, p.r * 0.5); x.closePath(); x.fill(); const g = x.createLinearGradient(0, -p.r * 0.7, 0, p.r * 0.7); g.addColorStop(0, p.c[1]); g.addColorStop(0.5, p.c[0]); g.addColorStop(1, p.c[1]); x.fillStyle = g; x.beginPath(); x.ellipse(0, 0, p.r * 0.85, p.r * 0.7, 0, 0, 6.283); x.fill(); x.fillStyle = 'rgba(255,255,255,.55)'; x.beginPath(); x.ellipse(-p.r * 0.25, -p.r * 0.3, p.r * 0.25, p.r * 0.12, -0.4, 0, 6.283); x.fill(); }
+        x.restore(); }
+      if (k === 'cocoa') { x.strokeStyle = 'rgba(255,255,255,.12)'; x.lineWidth = 6; x.lineCap = 'round'; for (let j = 0; j < 3; j++) { x.beginPath(); const sx0 = 165 + j * 30; x.moveTo(sx0, iy + 20); for (let yy = 0; yy < 140; yy += 10) x.lineTo(sx0 + Math.sin(t * 2 + yy / 22 + j) * 10, iy + 20 - yy); x.stroke(); } }
+      x.restore();
+      this._craf = requestAnimationFrame(loop);
+    };
+    cancelAnimationFrame(this._craf); this._craf = requestAnimationFrame(loop);
+    if (k === 'cocoa') { this.sfx('pour'); this.later(900, () => this.sfx('pour')); this.later(1800, () => this.sfx('pour')); } if (k === 'candy') this.sfx('rustle');
+  }
+  popcornBurst() { const box = this._pop; if (!box) return; for (let i = 0; i < 16; i++) { const s = document.createElement('span'); s.className = 'kernel'; s.style.setProperty('--dx', (-90 + Math.random() * 70) + 'px'); s.style.setProperty('--dy', (-120 + Math.random() * 90) + 'px'); s.style.setProperty('--r', (Math.random() * 360) + 'deg'); s.style.animationDelay = (Math.random() * 0.6) + 's'; box.appendChild(s); setTimeout(() => s.remove(), 1900); } }
+  enterHall() {
+    this.sfx('creak'); this.setState({ foyerZoom: true });
+    this.later(1100, () => this.setState({ foyerFade: true }));
+    this.later(2100, () => { this.setState({ step: 'seat', hMinu: 'gone' }); this.murmur(); });
+  }
+  // ---------- hall ----------
+  followMinu() { this.setState({ step: 'walk', hMinu: 'seat' }); this.later(2700, () => { this.sfx('giggle'); this.setState({ step: 'seat' }); }); }
+  primeVideo() {
+    const v = this._vid; if (!v) return; const f = this.film(); if (v.getAttribute('src') !== f.src) v.setAttribute('src', f.src);
+    try { v.currentTime = 0; const p = v.play(); if (p && p.then) p.then(() => { if (!this._playing) v.pause(); }).catch(() => {}); else if (!this._playing) v.pause(); } catch (e) {}
+  }
+  sit() {
+    this.audio(); this.routeVideo(); this.primeVideo(); this.setState({ step: 'dim', hMinu: 'gone' }); this.sfx('thud');
+    this.later(600, () => { this.setState({ dimOn: true, zoom: true }); this.stopMurmur(2.2); this.sfx('switch'); });
+    this.later(1600, () => this.flash('ყურსასმენით ყველაზე კარგად ისმის ✦'));
+    this.later(3200, () => { this.setState({ beam: true }); this.projector(0.06); });
+    this.later(3900, () => { this._curtT0 = performance.now(); this.setState({ curtains: true, leader: true }); this.runLeader(); this.startRec(); });
+  }
+  bindLeader(el) { if (el) this._lc = el; }
+  runLeader() {
+    const c = this._lc; if (!c) return; const ctx = c.getContext('2d'), W = c.width, H = c.height, t0 = performance.now(), total = 5200; let lastN = 0;
+    const draw = (now) => {
+      const t = now - t0, phase = Math.max(0, t - 1400), n = 3 - Math.floor(phase / 1200), frac = (phase % 1200) / 1200;
+      const fl = 0.86 + Math.random() * 0.14; ctx.fillStyle = 'rgb(' + Math.round(150 * fl) + ',' + Math.round(140 * fl) + ',' + Math.round(122 * fl) + ')'; ctx.fillRect(0, 0, W, H);
+      const cx = W / 2, cy = H / 2, R = H * 0.42;
+      if (t > 1400 && n >= 1) {
+        ctx.fillStyle = 'rgba(60,52,44,.55)'; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, R * 1.9, -Math.PI / 2, -Math.PI / 2 + frac * Math.PI * 2); ctx.closePath(); ctx.fill();
+        if (n !== lastN) { lastN = n; this.sfx('beep'); }
+      }
+      ctx.strokeStyle = 'rgba(30,26,22,.85)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(0, cy); ctx.lineTo(W, cy); ctx.moveTo(cx, 0); ctx.lineTo(cx, H); ctx.stroke();
+      ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.283); ctx.stroke(); ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(cx, cy, R * 0.8, 0, 6.283); ctx.stroke();
+      if (t > 1400 && n >= 1) { ctx.fillStyle = '#1e1a16'; ctx.font = '700 ' + Math.round(R * 1.25) + 'px Georgia, serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(n), cx, cy + 4); }
+      else if (t <= 1400) { ctx.fillStyle = '#1e1a16'; ctx.font = 'italic 600 30px Georgia, serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('The December Hotel', cx, cy); }
+      for (let i = 0; i < 5; i++) { ctx.fillStyle = 'rgba(255,255,255,' + (Math.random() * 0.25) + ')'; ctx.fillRect(Math.random() * W, 0, 1 + Math.random() * 1.5, H); }
+      for (let i = 0; i < 14; i++) { ctx.fillStyle = 'rgba(20,16,12,' + (Math.random() * 0.6) + ')'; ctx.fillRect(Math.random() * W, Math.random() * H, 2 + Math.random() * 3, 2 + Math.random() * 3); }
+      const vg = ctx.createRadialGradient(cx, cy, H * 0.3, cx, cy, W * 0.6); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.55)'); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+      if (t < total) this._lraf = requestAnimationFrame(draw); else this.playFilm();
+    };
+    this._lraf = requestAnimationFrame(draw);
+  }
+  playFilm() {
+    const v = this._vid; this._playing = true; this.setState({ leader: false, playing: true, paused: false, step: 'show' }); this.projector(0.012);
+    if (!v) return; try { v.currentTime = 0; const p = v.play(); if (p && p.catch) p.catch(() => { this.setState({ paused: true }); this.flash('ფილმის დასაწყებად ეკრანს შეეხე ▶'); }); } catch (e) {}
+  }
+  bindVideo(el) {
+    if (!el || el._b) return; el._b = true; this._vid = el;
+    el.addEventListener('ended', () => this.onEnded());
+    el.addEventListener('loadedmetadata', () => { const vert = el.videoHeight > el.videoWidth * 1.05; if (vert !== !!(this.state || {}).vert) this.setState({ vert }); });
+  }
+  tapScreen() { const v = this._vid, st = this.state || {}; if (!v || !st.playing) return; if (v.paused) { v.play(); this.setState({ paused: false }); this.projector(0.012); try { this._rec && this._rec.state === 'paused' && this._rec.resume(); } catch (e) {} } else { v.pause(); this.setState({ paused: true }); this.projector(0); try { this._rec && this._rec.state === 'recording' && this._rec.pause(); } catch (e) {} } }
+  fullscreen() { const v = this._vid; if (!v) return; try { if (v.webkitEnterFullscreen) v.webkitEnterFullscreen(); else if (v.requestFullscreen) v.requestFullscreen(); } catch (e) {} }
+  onEnded() {
+    this._playing = false; this.projector(0.05); this._credT0 = performance.now(); this.setState({ playing: false, credits: true, step: 'credits' });
+    this.later(1200, () => this.applause());
+    this.later(11500, () => { this.stopRec(); this.projector(0); this.sfx('switch'); this.setState({ credits: false, dimOn: false, zoom: false, beam: false, curtains: false, step: 'end' }); this.murmur(); this.later(2600, () => this.stopMurmur(1.5)); });
+  }
+  credits() {
+    const f = this.film(), o = this.order();
+    const T = (t, s, c, fam, m) => ({ t, s, c: c || '#e8dcc4', f: fam || "'Noto Sans Georgian', sans-serif", m: m || 0 });
+    const serif = "'Noto Serif Georgian', Georgia, serif";
+    if (f.buyer) return [T(f.title, 17, '#f3d79a', serif, 10), T('რეჟისორი', 9, '#a89878', null, 14), T(o.from, 14), T('მთავარ როლში', 9, '#a89878', null, 10), T(o.guest, 14), T('ჩვენებას მასპინძლობდა', 9, '#a89878', null, 10), T('The December Hotel Cinema', 13, '#e2c48a', "'Cormorant Garamond', Georgia, serif"), T('დასასრული ✦', 12, '#f3d79a', serif, 18)];
+    return [T(f.title, 17, '#f3d79a', serif, 10), T('A Place to Call Home', 13, '#e2c48a', "'Cormorant Garamond', Georgia, serif"), T('მთავარ როლში', 9, '#a89878', null, 14), T('მინუ', 14), T('სპეციალური სტუმარი', 9, '#a89878', null, 10), T(o.guest, 14), T('ჩვენებას მასპინძლობდა', 9, '#a89878', null, 10), T('The December Hotel Cinema', 13, '#e2c48a', "'Cormorant Garamond', Georgia, serif"), T('დასასრული ✦', 12, '#f3d79a', serif, 18)];
+  }
+
+  // ---------- recording the whole cinema view ----------
+  startRec() {
+    this.stopRec(true); this._recBlob = null; this.setState({ recReady: false });
+    if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) return;
+    try {
+      const c = document.createElement('canvas'); c.width = 720; c.height = 1560; this._rc = c;
+      if (!this._recImgs) { this._recImgs = {}; [['hall', 'defddf66432f9d5ba404cad14c2aada9'], ['cl', 'c1afe7638aac5230315fae0121094d29'], ['cr', 'f1cc404e4e13847165b728d123c5e5ab'], ['popcorn', IMG.popcorn], ['cocoa', IMG.cocoa], ['candy', IMG.candy]].forEach((q) => this.loadImg(B(q[1])).then((im) => { this._recImgs[q[0]] = im; }).catch(() => {})); }
+      let tracks = c.captureStream(30).getVideoTracks(); const ac = this.audio();
+      if (ac && ac.createMediaStreamDestination) { if (!this._recDest || this._recDest.context !== ac) { this._recDest = ac.createMediaStreamDestination(); this.bus().connect(this._recDest); } tracks = tracks.concat(this._recDest.stream.getAudioTracks()); }
+      const types = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
+      const mime = types.find((t) => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t)) || '';
+      const rec = new MediaRecorder(new MediaStream(tracks), mime ? { mimeType: mime, videoBitsPerSecond: 3500000 } : { videoBitsPerSecond: 3500000 });
+      const chunks = []; rec.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
+      rec.onstop = () => { if (rec._discard) return; const type = (rec.mimeType || mime || 'video/webm').split(';')[0]; this._recBlob = new Blob(chunks, { type }); this._recExt = type.indexOf('mp4') >= 0 ? 'mp4' : 'webm'; this.setState({ recReady: true }); };
+      rec.start(1000); this._rec = rec;
+      const loop = (now) => { if (this._rec !== rec || rec.state === 'inactive') return; this.drawRec(now); this._recRaf = requestAnimationFrame(loop); };
+      this._recRaf = requestAnimationFrame(loop);
+    } catch (e) { this._rec = null; }
+  }
+  stopRec(discard) { const r = this._rec; cancelAnimationFrame(this._recRaf); if (!r) return; this._rec = null; r._discard = !!discard; try { if (r.state !== 'inactive') { if (!discard) this.drawRec(performance.now()); r.stop(); } } catch (e) {} }
+  drawRec(now) {
+    const c = this._rc; if (!c) return; const x = c.getContext('2d'), k = c.width / 390, st = this.state || {}, I = this._recImgs || {}, v = this._vid;
+    const sx = 60.4, sy = 221.5, sw = 267.8, sh = 155.7;
+    x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = '#000'; x.fillRect(0, 0, c.width, c.height); x.scale(k, k);
+    x.save(); x.translate(194.3, 299.4); x.scale(1.42, 1.42); x.translate(-194.3, -299.4);
+    if (I.hall) x.drawImage(I.hall, 0, 0, 390, 390 * I.hall.height / I.hall.width);
+    x.save(); x.beginPath(); x.rect(sx, sy, sw, sh); x.clip(); x.fillStyle = '#0b0807'; x.fillRect(sx, sy, sw, sh);
+    if (st.credits) this.drawCredits(x, sx, sy, sw, sh, now);
+    else if (st.leader && this._lc) x.drawImage(this._lc, sx, sy, sw, sh);
+    else if (v && v.readyState >= 2 && v.videoWidth) { const vw = st.vert ? sh * 9 / 16 : sw, vx0 = sx + (sw - vw) / 2; x.save(); x.beginPath(); x.rect(vx0, sy, vw, sh); x.clip(); const r = Math.max(vw / v.videoWidth, sh / v.videoHeight), w = v.videoWidth * r, h = v.videoHeight * r; x.drawImage(v, vx0 + (vw - w) / 2, sy + (sh - h) / 2, w, h); x.restore(); }
+    let u = st.curtains && this._curtT0 ? Math.min(1, (now - this._curtT0) / 2400) : 0; const e = (u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2) * (st.vert ? 0.377 : 1), cw = sw * 0.54;
+    if (e < 1 || st.vert) { if (I.cl) x.drawImage(I.cl, sx - e * cw, sy, cw, sh); if (I.cr) x.drawImage(I.cr, sx + sw - cw + e * cw, sy, cw, sh); }
+    x.restore();
+    x.fillStyle = 'rgba(4,2,2,.86)'; x.beginPath(); x.rect(-400, -400, 1200, 1800); x.rect(sx, sy, sw, sh); x.fill('evenodd');
+    x.restore();
+    x.save(); x.globalCompositeOperation = 'lighter'; x.beginPath(); x.moveTo(195, 900); x.lineTo(4, 189); x.lineTo(385, 189); x.closePath();
+    const g = x.createLinearGradient(0, 900, 0, 189), fl = 0.8 + Math.random() * 0.2; g.addColorStop(0, 'rgba(255,240,205,' + (0.1 * fl) + ')'); g.addColorStop(1, 'rgba(255,240,205,' + (0.025 * fl) + ')'); x.fillStyle = g; x.fill();
+    x.clip(); x.fillStyle = 'rgba(255,246,220,.55)'; for (let i = 0; i < 26; i++) { const t = (now / 1000 / (5 + (i % 6)) + i * 0.137) % 1; x.fillRect(150 + ((i * 37) % 90) + Math.sin(i + now / 2000) * 20, 820 - t * 560, 1.4, 1.4); }
+    x.restore();
+    const sn = st.snack && I[st.snack]; if (sn) { x.save(); x.globalAlpha = 0.6; const w = 74, h = w * sn.height / sn.width; x.drawImage(sn, 390 - 8 - w, 844 - 86 - h, w, h); x.restore(); }
+    x.fillStyle = 'rgba(226,196,138,.75)'; x.font = "italic 600 12px 'Cormorant Garamond', Georgia, serif"; x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.fillText('The December Hotel Cinema ✦', 195, 828);
+  }
+  drawCredits(x, sx, sy, sw, sh, now) {
+    x.fillStyle = '#070505'; x.fillRect(sx, sy, sw, sh); const lines = this.credits(); let total = 0; const lay = lines.map((l) => { const y = total + l.m + l.s; total = y + 7 + l.s * 0.3; return y; });
+    const t = Math.min(1, (now - (this._credT0 || now)) / 11000), off = 160 + (-total - 160) * t; x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+    lines.forEach((l, i) => { x.fillStyle = l.c; x.font = l.s + 'px ' + l.f; x.fillText(l.t, sx + sw / 2, sy + off + lay[i]); });
+  }
+  async saveCinema() {
+    const b = this._recBlob; if (!b) return; const name = 'The-December-Hotel-cinema.' + (this._recExt || 'mp4');
+    try { const file = new File([b], name, { type: b.type }); if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'The December Hotel Cinema ✦' }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+    const u = URL.createObjectURL(b), a = document.createElement('a'); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 5000);
+  }
+  // ---------- saving ----------
+  loadImg(src) { return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; }); }
+  async ticketImage() {
+    const [m, s] = await Promise.all([this.loadImg(B(IMG.ticketMain)), this.loadImg(B(IMG.ticketStub))]);
+    const k = 4, W = 372 * k, H = 130 * k, pad = 40, c = document.createElement('canvas'); c.width = W + pad * 2; c.height = H + pad * 2; const x = c.getContext('2d');
+    x.fillStyle = '#1a0a0c'; x.fillRect(0, 0, c.width, c.height); x.translate(pad, pad);
+    x.shadowColor = 'rgba(0,0,0,.6)'; x.shadowBlur = 30; x.shadowOffsetY = 12; x.drawImage(m, 0, 0, 305.8 * k, H); x.drawImage(s, 305.8 * k + 18, 0, 66.2 * k, H); x.shadowColor = 'transparent';
+    const f = this.film(), o = this.order(); x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.fillStyle = '#8a5a2a'; x.font = '400 ' + 8 * k + 'px "Noto Sans Georgian", sans-serif'; x.fillText('დღეს ეკრანზე', 161 * k, 44 * k);
+    x.fillStyle = '#5a1420'; x.font = '700 ' + 15 * k + 'px "Noto Serif Georgian", Georgia, serif'; x.fillText(f.title, 161 * k, 59 * k);
+    x.fillStyle = '#8a5a2a'; x.font = 'italic 600 ' + 10 * k + 'px "Cormorant Garamond", Georgia, serif'; x.fillText('The December Hotel Cinema', 161 * k, 75 * k);
+    x.fillStyle = '#5a1420'; x.font = '600 ' + 8 * k + 'px "Noto Sans Georgian", sans-serif';
+    x.fillText('სტუმარი · ' + o.guest, 96.5 * k, 97.5 * k); x.fillText('რიგი 1 · 5', 173.5 * k, 97.5 * k); x.fillText(this.dateStr() + ' · 20:00', 237.5 * k, 97.5 * k);
+    x.save(); x.translate((305.8 + 33.1) * k + 18, 65 * k); x.rotate(-Math.PI / 2); x.font = '700 ' + 9 * k + 'px "Noto Serif Georgian", serif'; x.fillText('დაშვება · №05', 0, 0); x.restore();
+    return c.toDataURL('image/jpeg', 0.92);
+  }
+  dateStr() { return '26 XII'; }
+  async saveTicket() { try { const url = await this.ticketImage(); this.setState({ out: url }); } catch (e) { this.flash('სურათი ვერ შეიქმნა, სცადე თავიდან'); } }
+  async shareOut() {
+    const url = (this.state || {}).out; if (!url) return;
+    try { const blob = await (await fetch(url)).blob(), file = new File([blob], 'The-December-Hotel-ticket.jpg', { type: 'image/jpeg' }); if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'The December Hotel Cinema ✦' }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+    const a = document.createElement('a'); a.href = url; a.download = 'The-December-Hotel-ticket.jpg'; document.body.appendChild(a); a.click(); a.remove();
+  }
+  async saveVideo() {
+    const f = this.film(); this.flash('ვიდეო მზადდება შესანახად…');
+    try { const blob = await (await fetch(f.src)).blob(), file = new File([blob], 'The-December-Hotel-film.mp4', { type: 'video/mp4' }); if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: f.title }); return; } const u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = 'The-December-Hotel-film.mp4'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); } catch (e) { if (!(e && e.name === 'AbortError')) this.flash('ვიდეო ვერ შეინახა, სცადე თავიდან'); }
+  }
+  replay() { this.setState({ step: 'dim', hMinu: 'gone', recReady: false }); this.routeVideo(); this.primeVideo(); this.later(300, () => { this.setState({ dimOn: true, zoom: true }); this.sfx('switch'); }); this.later(1800, () => { this.setState({ beam: true }); this.projector(0.06); }); this.later(2300, () => { this._curtT0 = performance.now(); this.setState({ curtains: true, leader: true }); this.runLeader(); this.startRec(); }); }
+  // ---------- test jumps ----------
+  jump(step) {
+    this.clearAll(); try { this._vid && this._vid.pause(); } catch (e) {} this._playing = false;
+    const base = { step, fMinu: null, tFlip: false, torn: false, marquee: false, snack: null, foyerZoom: false, foyerFade: false, hMinu: null, dimOn: false, zoom: false, beam: false, curtains: false, leader: false, playing: false, credits: false, boxOpen: false, lock5: false, out: null, testOpen: false };
+    if (step === 'ticket') Object.assign(base, { step: 'ticket' });
+    if (step === 'foyer') Object.assign(base, { step: 'foyer', marquee: true, torn: true });
+    if (step === 'hall') Object.assign(base, { step: 'hall', marquee: true, snack: 'popcorn', hMinu: 'aisle' });
+    if (step === 'show') { Object.assign(base, { step: 'seat', marquee: true, snack: 'popcorn', hMinu: 'seat' }); this.setState(base); this.sit(); return; }
+    if (step === 'credits') Object.assign(base, { step: 'credits', marquee: true, snack: 'popcorn', dimOn: true, zoom: true, curtains: true, beam: true, credits: true });
+    if (step === 'end') Object.assign(base, { step: 'end', marquee: true, snack: 'popcorn', curtains: false });
+    if (step === 'box') Object.assign(base, { step: 'end', boxOpen: true, marquee: true });
+    this.setState(base);
+    if (step === 'hall') this.murmur();
+    if (step === 'credits') { this.later(1000, () => this.applause()); this.later(11500, () => this.setState({ credits: false, dimOn: false, zoom: false, beam: false, curtains: false, step: 'end' })); }
+  }
+  renderVals() {
+    const st = this.state || {}, step = st.step || 'start', o = this.order(), f = this.film(), name = o.guest;
+    const foyerSteps = ['start', 'minu', 'ticket', 'foyer', 'snacks', 'door'], inFoyer = foyerSteps.includes(step);
+    const inHall = !inFoyer;
+    let card = null; const P = (t, a) => ({ t, act: a, bg: '#e2c48a', color: '#2a1018', border: '0' }), S = (t, a) => ({ t, act: a, bg: 'transparent', color: '#f6efe2', border: '1px solid rgba(226,196,138,.6)' });
+    if (step === 'start') card = { k: 'საღამო №5 · კინოჩვენება', t: 'სასტუმროს ფოიეში პატარა კინოდარბაზია.', x: 'დღეს ის მხოლოდ ერთი სტუმრისთვის გაიღება.', b: [P('შესვლა', () => this.start())] };
+    else if (step === 'minu') card = st.fMinu === 'in' ? { t: 'მინუმ რაღაც მოგიტანა…', x: 'შეეხე მინუს.' } : null;
+    else if (step === 'foyer') card = { t: 'ფილმს რასთან ერთად უყურებ?', x: 'შეეხე პოპკორნის აპარატს.' };
+    else if (step === 'door' && !st.foyerZoom) card = { t: 'ფილმი იწყება!', x: 'შეეხე კარს და დარბაზში შედი.' };
+    else if (step === 'hall') card = { t: 'მინუ ფარნით შენს ადგილამდე მიგაცილებს', b: [P('მინუს გაყოლა', () => this.followMinu())] };
+    else if (step === 'seat') card = { t: 'შენი ადგილი: რიგი 1, ადგილი 5', x: 'შეეხე შენს სახელიან სავარძელს და დაჯექი.' };
+    else if (step === 'end') { const b = []; if (st.recReady) b.push(P('კინოს ვიდეოს შენახვა', () => this.saveCinema())); b.push((st.recReady ? S : P)('ბილეთის შენახვა', () => this.saveTicket())); if (f.buyer) b.push(S('ფილმის შენახვა', () => this.saveVideo())); b.push(S('კიდევ ერთხელ ნახვა', () => this.replay())); b.push(S('პასპორტის გახსნა', () => this.setState({ boxOpen: true }))); card = { k: 'ფილმი დასრულდა ✦', t: 'მადლობა, რომ ჩვენს კინოში მოხვედი', b }; }
+    if (st.boxOpen || st.out || st.testOpen || step === 'night') card = null;
+    const opened = st.lock5 ? 5 : 4, locks = []; for (let i = 0; i < 7; i++) { const row = i < 5 ? 0 : 1, col = i % 5; locks.push({ x: 45 + col * 60, y: 118 + row * 52, c: i < opened ? '#ffe3a3' : '#b8913f', px: [[52,84],[122,84],[52,140],[122,140],[208,84],[278,84],[243,155]][i][0], py: [[52,84],[122,84],[52,140],[122,140],[208,84],[278,84],[243,155]][i][1], on: i < opened ? 1 : 0, off: i < opened ? 0 : 1, n: i + 1, ink: ['#8a1c2b', '#1f3a6b', '#2f5a3a', '#7a3b12', '#5a1f5f'][i % 5], rot: ((i * 37) % 21) - 10, anim: i === opened - 1 ? 'ppStamp' : '', sh: i < opened ? 'translate(5px,-6px) rotate(18deg)' : 'none', cur: i === 4 && !st.lock5 }); }
+    if (!this._winSnow) { this._winSnow = []; for (let i = 0; i < 12; i++) this._winSnow.push({ l: Math.round(Math.random() * 90), s: (1.2 + Math.random() * 2).toFixed(1), d: (5 + Math.random() * 4).toFixed(1), dl: (-Math.random() * 9).toFixed(1) }); }
+    if (!this._dust) { this._dust = []; for (let i = 0; i < 24; i++) { const y = 260 + Math.random() * 560; this._dust.push({ x: Math.round(150 + Math.random() * 90 + (y - 600) * -0.0), y: Math.round(y), dx: Math.round(-30 + Math.random() * 60), dy: Math.round(-60 - Math.random() * 80), t: (5 + Math.random() * 6).toFixed(1), dl: (-Math.random() * 10).toFixed(1) }); } }
+    const hm = st.hMinu, title = f.title;
+    return {
+      name, filmTitle: title, dateStr: this.dateStr(), marqSize: title.length > 18 ? 15 : 18,
+      inFoyer, inHall,
+      foyerT: st.foyerZoom ? 'scale(2.4)' : 'none', foyerFade: st.foyerFade ? 1 : 0,
+      winSnow: this._winSnow,
+      bulbs: BULBS.map((b, i) => ({ x: b[0], y: b[1], d: (-(BULBS.length - i) * 0.08).toFixed(2) })), bulbOp: st.marquee ? 1 : 0, marqOp: st.marquee ? 1 : 0,
+      snackHot: step === 'foyer', openSnacks: () => this.openSnacks(), doorHot: step === 'door' && !st.foyerZoom, enterHall: () => this.enterHall(),
+      popRef: this._ppr || (this._ppr = (el) => { if (el) this._pop = el; }),
+      fMinuX: st.fMinu === 'in' ? 200 : st.fMinu === 'out' ? 420 : 420, fMinuPe: st.fMinu === 'in' && step === 'minu' ? 'auto' : 'none', tapMinu: () => this.openTicket(),
+      showTicket: step === 'ticket', tRot: st.tFlip ? 180 : 0, tChoose: !st.tFlip, tBack: !!st.tFlip,
+      tHead: 'კარგი არჩევანია! დღეს ორივე იქნება ✦', tSub: 'სტუმარი: ' + name + ' · რიგი 1, ადგილი 5 · ' + this.dateStr() + ', 20:00', tearHint: !!st.tFlip && !st.torn,
+      chooseLaugh: () => this.choose('laugh'), chooseWarm: () => this.choose('warm'),
+      stubRef: this._sbr || (this._sbr = (el) => this.bindStub(el)), stubT: st.torn ? 'translate(60px, 260px) rotate(38deg)' : 'none', stubOp: st.torn ? 0 : 1,
+      showSnacks: step === 'snacks' && !st.close, showClose: !!st.close, closeText: st.close === 'popcorn' ? 'ახალი, ცხელი პოპკორნი ✦' : st.close === 'cocoa' ? 'ცხელი შოკოლადი მარშმელოუთი ✦' : st.close ? 'ოქროსფერი კანფეტები ✦' : '', closeRef: this._clr5 || (this._clr5 = (el) => { if (el) this._cv5 = el; }),
+      snacks: [['popcorn', 'პოპკორნი'], ['cocoa', 'ცხელი შოკოლადი'], ['candy', 'კანფეტები']].map((s) => ({ src: B(IMG[s[0]]), label: s[1], pick: () => this.pickSnack(s[0]) })),
+      hallZ: st.zoom ? 1.42 : 1, dim: st.dimOn ? 0.86 : 0,
+      videoRef: this._vdr || (this._vdr = (el) => this.bindVideo(el)), leaderRef: this._ldr || (this._ldr = (el) => this.bindLeader(el)),
+      vidOp: st.playing || st.paused ? 1 : 0, leaderOp: st.leader ? 1 : 0,
+      curtL: st.curtains ? (st.vert ? -37.7 : -100) : 0, curtR: st.curtains ? (st.vert ? 37.7 : 100) : 0, vidSrc: this.film().src, vidL: st.vert ? '32.6%' : '0', vidW: st.vert ? '34.8%' : '100%',
+      screenPe: st.playing ? 'auto' : 'none', tapScreen: () => this.tapScreen(), fullscreen: () => this.fullscreen(), pauseLabel: st.paused ? '▶ გაგრძელება' : '❚❚ პაუზა',
+      showCtrls: !!st.playing, beamOp: st.beam ? 1 : 0, dust: this._dust,
+      showCredits: !!st.credits, credits: this.credits(),
+      seatHot: step === 'seat',
+      hMinuT: hm === 'seat' ? 'translate(140px, 370px) scale(.5)' : hm === 'gone' ? 'translate(140px, 370px) scale(.5)' : 'translate(120px, 520px) scale(1)', hMinuOp: hm && hm !== 'gone' ? 1 : 0,
+      sit: () => this.sit(),
+      showSnackHeld: !!st.snack && inHall && !!st.dimOn, snackSrc: st.snack ? B(IMG[st.snack]) : '',
+      showCard: !!card, hasKicker: !!(card && card.k), cardKicker: card && card.k || '', cardTitle: card ? card.t : '', hasText: !!(card && card.x), cardText: card && card.x || '', cardBtns: card && card.b || [],
+      boxOpen: !!st.boxOpen, locks, turnKey: () => { if (!(this.state || {}).lock5) { this.sfx('unlock'); this.setState({ lock5: true }); } },
+      boxText: st.lock5 ? 'პასპორტში უკვე ხუთი ბეჭედია. კიდევ ორი საღამო გელოდება.' : 'შეეხე პასპორტს და დღის ბეჭედი დაარტყი.', boxBtn: st.lock5 ? 'ღამე მშვიდობისა' : 'ბეჭდის დარტყმა',
+      boxAct: () => { const s = this.state || {}; if (!s.lock5) { this.sfx('unlock'); this.setState({ lock5: true }); } else this.setState({ boxOpen: false, step: 'night' }); },
+      showNight: step === 'night',
+      hasOut: !!st.out, outSrc: st.out || '', shareOut: () => this.shareOut(), closeOut: () => this.setState({ out: null }),
+      toast: !!st.msg, toastText: st.msg || '',
+      testOpen: !!st.testOpen, toggleTest: () => this.setState({ testOpen: !(this.state || {}).testOpen }),
+      testSteps: [['თავიდან', 'start'], ['ბილეთი', 'ticket'], ['ფოიე', 'foyer'], ['დარბაზი', 'hall'], ['ჩვენება', 'show'], ['ტიტრები', 'credits'], ['დასასრული', 'end'], ['პასპორტი', 'box']].map((t) => ({ label: t[0], bg: '#3a3350', pick: () => this.jump(t[1]) }))
+        .concat([{ label: st.buyer === 'v' ? 'ვერსია: ვერტიკალური ვიდეო' : st.buyer ? 'ვერსია: მყიდველის ვიდეო' : 'ვერსია: მინუს სერია', bg: '#6a4a20', pick: () => { const b = (this.state || {}).buyer; this.setState({ buyer: !b ? true : b === true ? 'v' : false }); } }])
+    };
+  }
+}
+</script>
+<script>dcBoot();</script>
+</body>
+</html>

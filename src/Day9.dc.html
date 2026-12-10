@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<title>The December Hotel · საღამო 6</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&amp;family=Noto+Sans+Georgian:wght@400;600;700&amp;family=Noto+Serif+Georgian:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+@keyframes ppStampIn{0%{transform:scale(2.6);opacity:0}55%{transform:scale(.92);opacity:1}75%{transform:scale(1.05)}100%{transform:scale(1)}}
+.ppStamp{animation:ppStampIn .55s cubic-bezier(.3,1.3,.5,1) both}
+
+body{margin:0}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}.fadeIn{animation:fadeIn .6s ease both}
+@keyframes cardIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}.cardIn{animation:cardIn .5s ease both}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}.pulse{animation:pulse 1.8s ease-in-out infinite}
+@keyframes rock{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}.rock{animation:rock 1.6s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes bounce{0%,100%{transform:translateY(0) scale(1)}40%{transform:translateY(-8px) scale(1.04,.97)}60%{transform:translateY(0) scale(.98,1.03)}}.bounce{animation:bounce 1.4s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes glowp{0%,100%{filter:brightness(1) drop-shadow(0 0 2px rgba(255,220,140,.4))}50%{filter:brightness(1.35) drop-shadow(0 0 10px rgba(255,210,120,.95))}}.glowp{animation:glowp 1.1s ease-in-out infinite}
+@keyframes sway2{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}.sway2{animation:sway2 3s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes noteUp{0%{transform:translate(0,0);opacity:0}15%{opacity:1}100%{transform:translate(var(--dx),-70px);opacity:0}}.note{position:absolute;font:600 15px Georgia,serif;color:#ffe3a3;text-shadow:0 0 6px rgba(255,200,100,.9);animation:noteUp 2.4s ease-out infinite;pointer-events:none}
+@keyframes spark{0%{transform:translate(0,0) scale(.4);opacity:0}20%{opacity:1}100%{transform:translate(var(--dx),-50px) scale(1);opacity:0}}.spark{position:absolute;width:5px;height:5px;border-radius:50%;background:radial-gradient(circle,#fff6c8,rgba(255,190,80,0) 70%);animation:spark 2s ease-out infinite;pointer-events:none}
+.vsnow{position:absolute;top:-4px;border-radius:50%;background:#fff;opacity:.8;animation:vfall linear infinite;pointer-events:none}
+@keyframes vfall{from{transform:translateY(-6px)}to{transform:translateY(360px)}}
+@keyframes conf{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}.conf{position:absolute;width:7px;height:11px;animation:conf 2.6s cubic-bezier(.2,.6,.4,1) forwards;pointer-events:none}
+@keyframes ambBreath{0%,100%{opacity:.45}50%{opacity:.9}}.ambGlow{position:absolute;border-radius:50%;mix-blend-mode:screen;pointer-events:none;animation:ambBreath 3.6s ease-in-out infinite}
+@keyframes titleIn{0%{opacity:0;transform:scale(.8)}100%{opacity:1;transform:none}}.titleIn{animation:titleIn 1s cubic-bezier(.3,1.2,.5,1) both}
+@media (prefers-reduced-motion:reduce){.rock,.bounce,.glowp,.sway2,.note,.spark,.vsnow,.ambGlow{animation:none}}
+.plq{-webkit-appearance:none;appearance:none;border-radius:0;color:#2a160a!important;-webkit-text-fill-color:#2a160a;opacity:1;caret-color:#7a3a10}.plq::placeholder{color:rgba(58,34,16,.55);-webkit-text-fill-color:rgba(58,34,16,.55)}.plq:-webkit-autofill{-webkit-box-shadow:0 0 0 40px #e9cf9e inset}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #0b1430; font-family: 'Noto Sans Georgian', system-ui, sans-serif; color: #f6efe2">
+<canvas ref="{{ rinkRef }}" width="780" height="1688" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; touch-action: none; z-index: 0"></canvas>
+<sc-if value="{{showHud}}" hint-placeholder-val="{{false}}"><div class="fadeIn" style="position: absolute; top: 104px; left: 50%; transform: translateX(-50%); white-space: nowrap; padding: 8px 16px; border-radius: 999px; background: rgba(10, 16, 40, 0.72); border: 1px solid rgba(200, 225, 255, 0.4); color: #eef5ff; font: 600 13px 'Noto Sans Georgian', system-ui, sans-serif; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); z-index: 3; pointer-events: none">{{hud}}</div></sc-if>
+<sc-if value="{{showPhoto}}" hint-placeholder-val="{{false}}"><div style="position: absolute; left: 50%; top: 150px; width: 214px; margin-left: -107px; transform: rotate(-3deg); z-index: 3; pointer-events: none"><div class="titleIn" style="padding: 11px 11px 38px; background: #f7f2e7; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), 0 0 70px rgba(170, 215, 255, 0.55)">
+<img src="{{photo}}" alt="" style="display: block; width: 192px; height: 192px; object-fit: cover">
+<span style="position: absolute; left: 0; right: 0; bottom: 11px; text-align: center; font: italic 600 15px 'Cormorant Garamond', Georgia, serif; color: #5a3a20">{{photoCap}}</span>
+</div></div></sc-if>
+
+<sc-if value="{{showCard}}" hint-placeholder-val="{{true}}"><div class="cardIn" style="position: absolute; left: 14px; right: 14px; bottom: 18px; box-sizing: border-box; padding: 16px 18px; border-radius: 18px; background: rgba(28, 16, 8, 0.93); border: 1px solid rgba(226, 196, 138, 0.45); box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5); display: flex; flex-direction: column; gap: 9px; z-index: 4">
+<sc-if value="{{hasKicker}}" hint-placeholder-val="{{false}}"><span style="font-size: 13px; color: #e2c48a">{{cardKicker}}</span></sc-if>
+<span style="font-family: 'Noto Serif Georgian', Georgia, serif; font-size: 19px; line-height: 1.35; color: #f3d79a">{{cardTitle}}</span>
+<sc-if value="{{hasText}}" hint-placeholder-val="{{false}}"><span style="font-size: 14px; line-height: 1.55; color: #ead9dd">{{cardText}}</span></sc-if>
+<sc-for list="{{cardBtns}}" as="b" hint-placeholder-count="1"><button onClick="{{b.act}}" style="min-height: 46px; border: {{b.border}}; border-radius: 12px; background: {{b.bg}}; color: {{b.color}}; font: 600 15px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">{{b.t}}</button></sc-for>
+</div></sc-if>
+
+<sc-if value="{{boxOpen}}" hint-placeholder-val="{{false}}"><div class="fadeIn" style="position: absolute; inset: 0; z-index: 40; background: rgba(8, 4, 14, 0.82); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 26px; text-align: center; font-family: 'Noto Sans Georgian', system-ui, sans-serif">
+<span style="font-size: 12px; letter-spacing: .14em; color: #c9a462">{{nextKick}}</span>
+<span style="font-family: 'Noto Serif Georgian', Georgia, serif; font-size: 24px; line-height: 1.3; color: #f3d79a">{{nextTitle}}</span>
+<span style="font-size: 15px; line-height: 1.55; color: #ead9dd; max-width: 300px">{{nextText}}</span>
+<a href="{{nextHref}}" style="margin-top: 8px; min-width: 250px; min-height: 52px; display: flex; align-items: center; justify-content: center; border-radius: 14px; background: linear-gradient(180deg, #f6e2ab 0%, #e0bc72 45%, #bf9246 100%); border: 1px solid #f9ebc2; box-shadow: inset 0 1px 0 rgba(255,255,255,.65), inset 0 -2px 5px rgba(100,60,15,.35), 0 6px 16px rgba(0,0,0,.45); color: #2a1018; font: 600 15px 'Noto Sans Georgian', system-ui, sans-serif; text-decoration: none">{{nextBtn}}</a>
+</div></sc-if>
+
+<sc-if value="{{showNight}}" hint-placeholder-val="{{false}}"><div class="fadeIn" style="position: absolute; inset: 0; background: rgba(8, 4, 14, 0.8); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; padding: 20px; z-index: 5">
+<span style="font-family: 'Noto Serif Georgian', Georgia, serif; font-size: 24px; color: #f3d79a">ღამე მშვიდობისა, {{name}} ✦</span>
+<span style="font-size: 15px; color: #ead9dd">ხვალ ბოლო, მეათე საღამოა.</span>
+<a href="December.dc.html" style="margin-top: 16px; pointer-events: auto; min-width: 240px; min-height: 50px; display: flex; align-items: center; justify-content: center; border-radius: 14px; background: linear-gradient(180deg, #f6e2ab 0%, #e0bc72 45%, #bf9246 100%); border: 1px solid #f9ebc2; box-shadow: inset 0 1px 0 rgba(255,255,255,.65), inset 0 -2px 5px rgba(100,60,15,.35), 0 6px 16px rgba(0,0,0,.45); color: #2a1018; font: 600 15px 'Noto Sans Georgian', system-ui, sans-serif; text-decoration: none">სასტუმროში დაბრუნება</a>
+</div></sc-if>
+
+<sc-if value="{{hasOut}}" hint-placeholder-val="{{false}}"><div class="fadeIn" style="position: absolute; inset: 0; background: rgba(8, 4, 2, 0.95); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 20px; z-index: 6">
+<sc-if value="{{outIsImg}}" hint-placeholder-val="{{true}}"><img src="{{outSrc}}" alt="" style="max-width: 330px; max-height: 560px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6)"></sc-if>
+<sc-if value="{{outIsVid}}" hint-placeholder-val="{{false}}"><video src="{{outSrc}}" controls playsinline style="max-width: 330px; max-height: 560px; background: #000"></video></sc-if>
+<span style="font-size: 13px; color: #cfc0a8; text-align: center">{{outHint}}</span>
+<div style="display: flex; gap: 8px; width: 100%"><button onClick="{{ shareOut }}" style="flex: 1; min-height: 48px; border: 0; border-radius: 12px; background: #e2c48a; color: #2a1018; font: 600 15px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">შენახვა</button><button onClick="{{ closeOut }}" style="min-height: 48px; padding: 0 18px; border: 1px solid rgba(226, 196, 138, 0.6); border-radius: 12px; background: transparent; color: #f6efe2; font: 400 15px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">დახურვა</button></div>
+</div></sc-if>
+
+<sc-if value="{{busy}}" hint-placeholder-val="{{false}}"><div class="fadeIn" style="position: absolute; inset: 0; background: rgba(8, 4, 2, 0.88); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 30px; text-align: center; z-index: 6"><span class="pulse" style="font-family: 'Noto Serif Georgian', Georgia, serif; font-size: 18px; color: #f3d79a">{{busyText}}</span><span style="font-size: 13px; color: #cfc0a8">ცოტა ხანი, ფანჯარა არ დახურო</span></div></sc-if>
+
+<sc-if value="{{toast}}" hint-placeholder-val="{{false}}"><div role="status" style="position: absolute; top: 58px; left: 16px; right: 16px; text-align: center; padding: 10px 16px; border-radius: 16px; background: rgba(31, 18, 10, 0.95); font: 400 13px/1.45 'Noto Sans Georgian', system-ui, sans-serif; z-index: 7">{{toastText}}</div></sc-if>
+
+<a href="December.dc.html" aria-label="სასტუმროში დაბრუნება" style="position: absolute; top: 10px; left: 10px; z-index: 60; height: 34px; padding: 0 13px 0 10px; display: flex; align-items: center; gap: 5px; border-radius: 999px; border: 1px solid rgba(226, 196, 138, 0.55); background: rgba(16, 6, 10, 0.55); color: #f3d79a; font: 600 12px 'Noto Sans Georgian', system-ui, sans-serif; text-decoration: none; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px)">‹ სასტუმრო</a>
+<button onClick="{{ toggleTest }}" style="position: absolute; top: 12px; left: 12px; min-height: 32px; padding: 0 12px; border-radius: 999px; background: rgba(10, 8, 20, 0.7); border: 1px dashed rgba(255, 255, 255, 0.4); color: #f6efe2; font: 600 12px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer; z-index: 8">ტესტი</button>
+<sc-if value="{{testOpen}}" hint-placeholder-val="{{false}}"><div style="position: absolute; top: 50px; left: 12px; right: 12px; padding: 12px; border-radius: 14px; background: rgba(10, 8, 20, 0.94); display: flex; flex-wrap: wrap; gap: 6px; z-index: 8"><sc-for list="{{testSteps}}" as="t" hint-placeholder-count="8"><button onClick="{{t.pick}}" style="min-height: 32px; padding: 0 12px; border: 0; border-radius: 999px; background: {{t.bg}}; color: #f6efe2; font: 600 12px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">{{t.label}}</button></sc-for></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+/*I18N-START*/
+(function () {
+  var ED = 'en'; try { var _o = JSON.parse(localStorage.getItem('tdh_order') || 'null'); ED = localStorage.getItem('tdh_ed') || (_o && _o.ready && _o.lang) || 'en'; } catch (e) {}
+  window.__ED = ED;
+  window.__setED = function (v) { try { localStorage.setItem('tdh_ed', v); } catch (e) {} window.__ED = v; if (window.__relang) window.__relang(v); var pb = document.getElementById('tdh-ed'); if (pb) pb.textContent = v === 'en' ? 'EN · ქართ' : 'ქართ · EN'; };
+  function onReady(f) { if (document.body) f(); else document.addEventListener('DOMContentLoaded', f); }
+  onReady(function () {
+    if (document.getElementById('tdh-ed')) return;
+    var b = document.createElement('button'); b.id = 'tdh-ed';
+    b.textContent = ED === 'en' ? 'EN · ქართ' : 'ქართ · EN';
+    b.setAttribute('style', 'position:fixed;top:12px;right:12px;z-index:2147483000;min-height:32px;padding:0 12px;border-radius:999px;background:rgba(10,8,20,.7);border:1px dashed rgba(226,196,138,.6);color:#f3d79a;font:600 12px system-ui,sans-serif;cursor:pointer');
+    b.onclick = function (e) { e.stopPropagation(); window.__setED(window.__ED === 'en' ? 'ka' : 'en'); };
+    document.body.appendChild(b);
+  });
+
+  /* ---------- UI kit ---------- */
+  var DAY = 6; window.__EV = DAY;
+  var CLEAN = false, MUTE = false; try { CLEAN = localStorage.getItem('tdh_clean') === '1'; MUTE = localStorage.getItem('tdh_mute') === '1'; } catch (e) {}
+  var oc = AudioNode.prototype.connect;
+  AudioNode.prototype.connect = function (t) {
+    if (t && typeof AudioDestinationNode !== 'undefined' && t instanceof AudioDestinationNode) {
+      var c = t.context; if (!c.__m) { c.__m = c.createGain(); oc.call(c.__m, t); c.__m.gain.value = MUTE ? 0 : 1; (window.__ctxs = window.__ctxs || []).push(c); }
+      var a = Array.prototype.slice.call(arguments); a[0] = c.__m; return oc.apply(this, a);
+    }
+    return oc.apply(this, arguments);
+  };
+  var op = HTMLMediaElement.prototype.play;
+  HTMLMediaElement.prototype.play = function () { if (MUTE) this.muted = true; return op.apply(this, arguments); };
+  function setMute(m) { MUTE = m; try { localStorage.setItem('tdh_mute', m ? '1' : '0'); } catch (e) {} (window.__ctxs || []).forEach(function (c) { try { c.__m.gain.setTargetAtTime(m ? 0 : 1, c.currentTime, 0.05); } catch (e) {} }); document.querySelectorAll('video,audio').forEach(function (v) { if (m) v.muted = true; else if (!v.hasAttribute('muted')) v.muted = false; }); }
+  var bellCtx = null;
+  function bell() {
+    if (MUTE) return; try {
+      bellCtx = bellCtx || new (window.AudioContext || window.webkitAudioContext)(); var c = bellCtx, t = c.currentTime + 0.01, out = c.createGain(); out.gain.value = 0.07; out.connect(c.destination);
+      [[1, 1], [2.76, 0.45], [5.4, 0.25], [8.93, 0.12]].forEach(function (p) { var o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.value = 1318 * p[0]; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(p[1], t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.1 / p[0] + 0.25); o.connect(g); g.connect(out); o.start(t); o.stop(t + 1.5); });
+    } catch (e) {}
+  }
+  if (navigator.vibrate) {} 
+  var CSS = ''
+  + '.cardIn{background:linear-gradient(180deg,rgba(44,12,22,.94),rgba(20,6,12,.96))!important;border:1px solid rgba(226,196,138,.62)!important;box-shadow:0 0 0 4px rgba(16,5,10,.55),0 0 0 5px rgba(226,196,138,.22),0 22px 48px rgba(0,0,0,.6)!important;border-radius:20px!important;padding:22px 20px 18px!important;text-align:center;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}'
+  + '.cardIn::before{content:"✦";position:absolute;top:-12px;left:50%;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:#1c070e;border:1px solid rgba(226,196,138,.7);color:#e9c983;font-size:11px;line-height:22px;text-align:center;box-shadow:0 0 12px rgba(255,200,120,.35)}'
+  + '.cardIn>span:first-child,.cardIn>sc-if:first-child>span,.cardIn span[style^="font-size: 13px; color: #e2c48a"]{font-family:"Noto Serif Georgian",Georgia,serif!important;font-size:12px!important;letter-spacing:.12em;color:#c9a462!important;text-transform:uppercase}'
+  + '.cardIn span[style*="font-size: 13px; color: #e2c48a"]::before,.cardIn span[style*="font-size: 13px; color: #e2c48a"]::after{content:"";display:inline-block;width:20px;height:1px;background:currentColor;opacity:.55;vertical-align:middle;margin:0 10px}'
+  + '.cardIn span[style*="font-size: 19px"],.cardIn span[style*="font-size: 18px"],.cardIn span[style*="font-size: 20px"]{font-size:20px!important;line-height:1.35!important;color:#f8e5b8!important;text-shadow:0 0 18px rgba(255,196,110,.22)}'
+  + '.cardIn span[style*="font-size: 14px"]{color:#e6d6cc!important;line-height:1.55!important}'
+  + 'button[style*="background: #e2c48a"],button[style*="background:#e2c48a"],a[style*="background: #e2c48a"]{background:linear-gradient(180deg,#f6e2ab 0%,#e0bc72 45%,#bf9246 100%)!important;color:#2a1018!important;border:1px solid #f9ebc2!important;border-radius:14px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -2px 5px rgba(100,60,15,.35),0 6px 16px rgba(0,0,0,.45),0 0 18px rgba(255,200,120,.18)!important;letter-spacing:.02em;min-height:50px!important;transition:transform .12s ease,filter .12s ease;text-shadow:0 1px 0 rgba(255,240,210,.5)}'
+  + 'button[style*="background: transparent"][style*="226, 196, 138"],button[style*="background: rgba(0, 0, 0, 0)"][style*="226, 196, 138"]{border:1px solid rgba(226,196,138,.6)!important;color:#f3d79a!important;border-radius:14px!important;background:rgba(20,6,12,.35)!important}'
+  + 'button:active{transform:scale(.97);filter:brightness(1.08)}button{-webkit-tap-highlight-color:transparent}'
+  + '#tdh-bar{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:2147482990;pointer-events:none;font:600 11px "Noto Serif Georgian",Georgia,serif;letter-spacing:.16em;color:rgba(243,215,154,.92);text-shadow:0 1px 6px rgba(0,0,0,.85);white-space:nowrap}'
+  + '#tdh-snd{position:fixed;top:10px;right:10px;z-index:2147483001;width:34px;height:34px;border-radius:50%;border:1px solid rgba(226,196,138,.55);background:rgba(16,6,10,.55);color:#f3d79a;font:14px system-ui;display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}'
+  + '#tdh-ed{right:52px!important;top:11px!important}'
+  + 'button[style*="dashed rgba(255, 255, 255, 0.4)"]{top:52px!important}'
+  + 'html.tdh-clean #tdh-ed,html.tdh-clean button[style*="dashed rgba(255, 255, 255, 0.4)"]{display:none!important}';
+  if (DAY) { try { var sn = JSON.parse(localStorage.getItem('tdh_seen') || '[]'); if (sn.indexOf(+DAY) < 0) { sn.push(+DAY); localStorage.setItem('tdh_seen', JSON.stringify(sn)); } } catch (e) {} }
+  function ui() {
+    if (document.getElementById('tdh-css')) return;
+    var st = document.createElement('style'); st.id = 'tdh-css'; st.textContent = CSS; document.head.appendChild(st);
+    if (CLEAN) document.documentElement.classList.add('tdh-clean');
+    if (DAY) { var bar = document.createElement('div'); bar.id = 'tdh-bar'; bar.textContent = (ED === 'en' ? 'EVENING ' : 'საღამო ') + DAY + ' / 7'; document.body.appendChild(bar);
+      var taps = 0, tt = 0; bar.style.pointerEvents = 'auto'; bar.addEventListener('click', function () { var n = Date.now(); taps = n - tt < 500 ? taps + 1 : 1; tt = n; if (taps >= 4) { taps = 0; CLEAN = !CLEAN; try { localStorage.setItem('tdh_clean', CLEAN ? '1' : '0'); } catch (e) {} document.documentElement.classList.toggle('tdh-clean', CLEAN); } }); }
+    var sb = document.createElement('button'); sb.id = 'tdh-snd'; sb.setAttribute('aria-label', 'sound'); var ic = function () { sb.textContent = MUTE ? '🔇' : '♪'; }; ic();
+    sb.onclick = function (e) { e.stopPropagation(); setMute(!MUTE); ic(); }; document.body.appendChild(sb);
+    document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.cardIn button'); if (b) { bell(); if (navigator.vibrate) try { navigator.vibrate(8); } catch (x) {} } }, true);
+  }
+  onReady(ui);
+  // ---- buyer order (prototype: saved by the order form in this browser; real site: loaded by the guest link) ----
+  var O = null; try { O = JSON.parse(localStorage.getItem('tdh_order') || 'null'); } catch (e) {}
+  if (O && !O.ready) O = null;
+  window.__O = O;
+  window.__media = function (ref) { return new Promise(function (res) { if (!ref || String(ref).indexOf('idb:') !== 0) return res(ref || null); try { var rq = indexedDB.open('tdh', 1); rq.onupgradeneeded = function () { rq.result.createObjectStore('m'); }; rq.onsuccess = function () { try { var g = rq.result.transaction('m', 'readonly').objectStore('m').get(String(ref).slice(4)); g.onsuccess = function () { res(g.result ? URL.createObjectURL(g.result) : null); }; g.onerror = function () { res(null); }; } catch (e) { res(null); } }; rq.onerror = function () { res(null); }; } catch (e) { res(null); } }); };
+  var GN = O && O.guest ? String(O.guest).trim() : '', FN = O && O.from ? String(O.from).trim() : '';
+  var GE = /[Ⴀ-ჿ]/, GL = 'Ⴀ-ჿ';
+  var SUF = '(ს|სთვის|სგან|მ|ზე|სა|სი|ო)?';
+  var RGN = new RegExp('(^|[^' + GL + '])ანა' + SUF + '(?![' + GL + '])', 'g'), RFN = new RegExp('(^|[^' + GL + '])ნინო' + SUF + '(?![' + GL + '])', 'g');
+  function pnKA(s) { if (typeof s !== 'string') return s; if (GN && s.indexOf('ანა') >= 0) s = s.replace(RGN, function (m, p, x) { return p + GN + (x || ''); }); if (FN && s.indexOf('ნინო') >= 0) s = s.replace(RFN, function (m, p, x) { return p + FN + (x || ''); }); return s; }
+  function pnEN(s) { if (typeof s !== 'string') return s; if (GN) s = s.replace(/\bAnn?a\b/g, GN); if (FN) s = s.replace(/\bNino\b/g, FN); return s; }
+  var LIVE = ED;
+  var D = {"ღამე მშვიდობისა,": "Good night,", "დახურვა": "Close", "დ": "T", "ფანჯარა": "A window", "შენახვა": "Save", "ფოტოდ შენახვა": "Save as photo", "ტესტი": "Test", "ანა": "Anna", "ნინო": "Nino", "ღამე მშვიდობისა": "Good night", "თავიდან": "Start over", "ფოტო": "Photo", "ცოტა": "Light", "სახელი": "Name", "გული": "Heart", "სასტუმრო": "Hotel", "ჩვენი ზამთარი": "Our winter", "სურათი ვერ შეიქმნა, სცადე თავიდან": "Couldn't create the image, try again", "ცოტა ხანი, ფანჯარა არ დახურო": "Just a moment, don't close the window", "მე": "Me", "გაგრძელება": "Continue", "ხვალ ბოლო, მეათე საღამოა.": "Tomorrow is the last, tenth evening.", "ციგურები": "Skates", "შეეხე პასპორტს და დღის ბეჭედი დაარტყი.": "Tap the passport to stamp today's seal.", "ბეჭდის დარტყმა": "Stamp it", "პასპორტი": "Passport", "პასპორტში უკვე ცხრა ბეჭედია. ხვალ ბოლო, მეათე საღამოა.": "There are already nine stamps in your passport. Tomorrow is the last, tenth evening.", "‹ სასტუმრო": "‹ Hotel", "სასტუმროში დაბრუნება": "Back to the hotel", "სრიალი": "Skating", "ყინულში": "In the ice", "წერა": "Writing", "საღამო №6": "Evening No. 6", "გაგრძელება ✦": "Continue ✦", "შენ": "You"};
+  var NAMES = { 'ანა': 'Anna', 'ნინო': 'Nino' };
+  var KEYS = Object.keys(D).sort(function (a, b) { return b.length - a.length; });
+  var esc = function (s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); };
+  var RX = {}; KEYS.forEach(function (k) { if (k.length < 6) RX[k] = new RegExp('(^|[^' + GL + '])' + esc(k) + '(?![' + GL + '])', 'g'); });
+  var cache = new Map();
+  function tr(s) {
+    if (typeof s !== 'string') return s; if (!GE.test(s)) return (GN || FN) ? pnEN(s) : s;
+    if (cache.has(s)) return cache.get(s);
+    var lead = s.match(/^\s*/)[0], trail = s.match(/\s*$/)[0], out = s.trim();
+    if (D[out] != null) out = D[out];
+    else {
+      for (var n in NAMES) { out = out.replace(new RegExp(esc(n) + 'სგან', 'g'), 'from ' + NAMES[n]); out = out.replace(new RegExp('(^|[^' + GL + '])' + esc(n) + '-?ს(?![' + GL + '])', 'g'), function (m, p) { return p + NAMES[n] + "'s"; }); }
+      for (var i = 0; i < KEYS.length && GE.test(out); i++) {
+        var k = KEYS[i]; if (out.indexOf(k) < 0) continue;
+        if (RX[k]) out = out.replace(RX[k], function (m, p) { return p + D[k]; }); else out = out.split(k).join(D[k]);
+      }
+    }
+    out = pnEN(lead + out + trail); cache.set(s, out); return out;
+  }
+  function fix(s) { return LIVE === 'en' ? tr(s) : pnKA(s); }
+  window.__tr = function (s) { return LIVE === 'en' ? tr(s) : s; };
+  var P = CanvasRenderingContext2D.prototype;
+  ['fillText', 'strokeText', 'measureText'].forEach(function (f) { var o = P[f]; P[f] = function (t) { var a = Array.prototype.slice.call(arguments); a[0] = fix(t); return o.apply(this, a); }; });
+  if (navigator.share) { var sh = navigator.share.bind(navigator); navigator.share = function (d) { d = Object.assign({}, d || {}); if (d.title) d.title = fix(d.title); if (d.text) d.text = fix(d.text); return sh(d); }; }
+  var ATTRS = ['placeholder', 'aria-label', 'title', 'alt'];
+  var ORIG = new WeakMap(), AORIG = new WeakMap();
+  var NEED = function (v) { return GE.test(v) || ((GN || FN) && /Ann?a|Nino/.test(v)); };
+  function walk() {
+    var root = document.body; if (!root) return;
+    var tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n;
+    while ((n = tw.nextNode())) {
+      var p = n.parentNode; if (p && /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.tagName)) continue;
+      var v = n.nodeValue, rec = ORIG.get(n);
+      if (rec && v === rec.t) { var want = LIVE === 'en' ? tr(rec.o) : pnKA(rec.o); if (want !== v) { rec.t = want; n.nodeValue = want; } continue; }
+      if (!NEED(v)) continue;
+      var t = fix(v); if (t !== v) { ORIG.set(n, { o: v, t: t }); n.nodeValue = t; }
+    }
+    root.querySelectorAll('[placeholder],[aria-label],[title],[alt]').forEach(function (el) {
+      var m = AORIG.get(el); if (!m) { m = {}; AORIG.set(el, m); }
+      ATTRS.forEach(function (a) { var v = el.getAttribute(a); if (!v) return; var r = m[a]; if (r && v === r.t) { var w = LIVE === 'en' ? tr(r.o) : pnKA(r.o); if (w !== v) { r.t = w; el.setAttribute(a, w); } return; } if (!NEED(v)) return; var t = fix(v); if (t !== v) { m[a] = { o: v, t: t }; el.setAttribute(a, t); } });
+    });
+    if (!document.__tdhTitle) document.__tdhTitle = document.title;
+    document.title = fix(document.__tdhTitle);
+  }
+  var q = false; function sched() { if (q) return; q = true; requestAnimationFrame(function () { q = false; walk(); }); }
+  window.__relang = function (v) { LIVE = v; var bar = document.getElementById('tdh-bar'); if (bar && DAY) bar.textContent = (v === 'en' ? 'EVENING ' : 'საღამო ') + DAY + ' / 7'; document.documentElement.setAttribute('lang', v === 'en' ? 'en' : 'ka'); walk(); try { window.dispatchEvent(new CustomEvent('tdh-lang', { detail: v })); } catch (e) {} };
+  onReady(function () { document.documentElement.setAttribute('lang', LIVE === 'en' ? 'en' : 'ka'); walk(); new MutationObserver(sched).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTRS }); });
+})();
+/*I18N-END*/
+const B = (id) => '/_blob/' + id;
+// Real product: buyer's form fields (all optional). photo: image URL, iceMsg: message frozen in the ice.
+const ORDER = { guest: 'ანა', from: 'ნინო', photo: null, iceMsg: null };
+(function () { const O = window.__O; if (!O) return; if (O.icePhoto) ORDER.photo = O.icePhoto; if (O.iceMsg) ORDER.iceMsg = O.iceMsg; })();
+const DEF_PHOTO = 'ab05d90ec7fb974177846db1195780ec';
+const EN = () => window.__ED === 'en';
+const NM = { 'ანა': 'Anna', 'ნინო': 'Nino' };
+const nm = (n) => (EN() ? NM[n] || n : n);
+const L = (ka, en) => (EN() ? en : ka);
+const RC = { x: 195, y: 582, rx: 202, ry: 232 }, BLK = 50, ORBIT = 74, LAPS = 3;
+// "The hotel waltz" — original 3/4 melody, D major. [midi, beats]
+const MEL = [[66, 2], [69, 1], [74, 3], [73, 2], [76, 1], [69, 3], [67, 2], [69, 1], [73, 2], [76, 1], [78, 3], [74, 3], [78, 2], [81, 1], [78, 2], [74, 1], [71, 2], [74, 1], [79, 3], [78, 2], [76, 1], [76, 2], [73, 1], [74, 3], [74, 1], [0, 2]];
+const BARS = ['D', 'D', 'A', 'A', 'A', 'A', 'D', 'D', 'D', 'D', 'G', 'G', 'D', 'A', 'D', 'D'];
+const CH = { D: { bass: 50, t: [62, 66, 69] }, A: { bass: 45, t: [61, 64, 67] }, G: { bass: 43, t: [62, 67, 71] } };
+const MELB = (() => { const m = {}; let b = 0; MEL.forEach((n) => { if (n[0]) m[b] = n; b += n[1]; }); return m; })();
+const mf = (m) => 440 * Math.pow(2, (m - 69) / 12);
+
+class Component extends DCLogic {
+  later(ms, fn) { (this._tm || (this._tm = [])).push(setTimeout(fn, ms)); }
+  clearAll() { (this._tm || []).forEach(clearTimeout); this._tm = []; }
+  componentWillUnmount() { this.clearAll(); this._dead = true; cancelAnimationFrame(this._raf); this.stopWaltz(); try { this._ac && this._ac.close(); } catch (e) {} }
+  o() { return ORDER; }
+  // ---------- audio ----------
+  audio() { try { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; const ac = this._ac || (this._ac = new AC()); if (ac.resume) ac.resume(); return ac; } catch (e) { return null; } }
+  sfx(kind) {
+    try {
+      const ac = this.audio(); if (!ac) return; const out = ac.destination, now = ac.currentTime;
+      const tone = (f, t, d, g, type, f2) => { const o = ac.createOscillator(), v = ac.createGain(); o.type = type || 'sine'; o.frequency.setValueAtTime(f, now + t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, now + t + d); v.gain.setValueAtTime(0.0001, now + t); v.gain.exponentialRampToValueAtTime(g, now + t + 0.008); v.gain.exponentialRampToValueAtTime(0.0001, now + t + d); o.connect(v); v.connect(out); o.start(now + t); o.stop(now + t + d + 0.05); };
+      const noise = (t, d, g, fq, type) => { const len = Math.floor(ac.sampleRate * d), b = ac.createBuffer(1, len, ac.sampleRate), ch = b.getChannelData(0); for (let i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2); const src = ac.createBufferSource(); src.buffer = b; const f = ac.createBiquadFilter(); f.type = type || 'bandpass'; f.frequency.value = fq; const v = ac.createGain(); v.gain.value = g; src.connect(f); f.connect(v); v.connect(out); src.start(now + t); };
+      if (kind === 'chime') { [1318.5, 1568, 2093].forEach((f, i) => tone(f, i * 0.1, 1.2, 0.07)); }
+      if (kind === 'crack') { noise(0, 0.08, 0.8, 2600); noise(0.06, 0.12, 0.5, 1400); tone(140, 0, 0.3, 0.12, 'sine', 60); }
+      if (kind === 'shatter') { for (let k = 0; k < 7; k++) noise(k * 0.035, 0.09, 0.45, 3000 + k * 400, 'highpass'); [2093, 2637, 3136, 3951].forEach((f, i) => tone(f, 0.08 + i * 0.07, 1.6, 0.04)); }
+      if (kind === 'skate') { noise(0, 0.18, 0.06, 5200, 'highpass'); }
+      if (kind === 'unlock') { noise(0, 0.05, 0.7, 2200); tone(880, 0.12, 0.25, 0.08, 'triangle'); [1318.5, 1760].forEach((f, i) => tone(f, 0.3 + i * 0.12, 1.2, 0.07)); }
+    } catch (e) {}
+  }
+  startWaltz() {
+    const ac = this.audio(); if (!ac || this._wz) return;
+    const master = ac.createGain(), lp = ac.createBiquadFilter(), dl = ac.createDelay(), fb = ac.createGain(), wet = ac.createGain();
+    master.gain.value = 0.0001; lp.type = 'lowpass'; lp.frequency.value = 700; lp.Q.value = 0.4; dl.delayTime.value = 0.27; fb.gain.value = 0.28; wet.gain.value = 0.32;
+    lp.connect(master); lp.connect(dl); dl.connect(fb); fb.connect(dl); dl.connect(wet); wet.connect(master); master.connect(ac.destination);
+    this._wz = { ac, master, lp, next: ac.currentTime + 0.15, i: 0 };
+    this._wzT = setInterval(() => this.wzTick(), 90); this.wzTick();
+  }
+  stopWaltz() { const w = this._wz; this._wz = null; clearInterval(this._wzT); if (!w) return; try { w.master.gain.setTargetAtTime(0.0001, w.ac.currentTime, 0.4); setTimeout(() => { try { w.master.disconnect(); } catch (e) {} }, 2000); } catch (e) {} }
+  wzVoice(m, t, d, g, type) { const w = this._wz, ac = w.ac, o = ac.createOscillator(), v = ac.createGain(); o.type = type; o.frequency.value = mf(m); v.gain.setValueAtTime(0.0001, t); v.gain.exponentialRampToValueAtTime(g, t + 0.02); v.gain.exponentialRampToValueAtTime(0.0001, t + d); o.connect(v); v.connect(w.lp); o.start(t); o.stop(t + d + 0.05); }
+  wzBox(m, t, d) { const w = this._wz, ac = w.ac; [[1, 0.16, 'sine'], [2, 0.05, 'sine'], [3.01, 0.018, 'triangle']].forEach((h) => { const o = ac.createOscillator(), v = ac.createGain(); o.type = h[2]; o.frequency.value = mf(m) * h[0]; v.gain.setValueAtTime(0.0001, t); v.gain.exponentialRampToValueAtTime(h[1], t + 0.006); v.gain.exponentialRampToValueAtTime(0.0001, t + Math.max(1.2, d + 0.6)); o.connect(v); v.connect(w.lp); o.start(t); o.stop(t + Math.max(1.2, d + 0.6) + 0.05); }); }
+  wzTick() {
+    const w = this._wz; if (!w || this._dead) return; const ac = w.ac, beat = 0.34;
+    while (w.next < ac.currentTime + 0.4) {
+      const b = w.i % 48, bar = Math.floor(b / 3), pos = b % 3, ch = CH[BARS[bar]];
+      if (pos === 0) this.wzVoice(ch.bass, w.next, 0.8, 0.2, 'triangle'); else ch.t.forEach((m) => this.wzVoice(m, w.next, 0.28, 0.035, 'triangle'));
+      const n = MELB[b]; if (n) this.wzBox(n[0], w.next, n[1] * beat);
+      w.next += beat; w.i++;
+    }
+  }
+  flash(msg, ms) { clearTimeout(this._ft); this.setState({ msg }); this._ft = setTimeout(() => this.setState({ msg: null }), ms || 3200); }
+  // ---------- scene ----------
+  minuImg() { if (!this._mi) { const im = new Image(); im.src = B('939257ce004e80957a604c96a3511ff4'); this._mi = im; } return this._mi; }
+  photoUrl() { return this.o().photo || B(DEF_PHOTO); }
+  photoImg() { if (!this._pi) { const im = new Image(); im.decoding = 'async'; im.src = this.photoUrl(); this._pi = im; } return this._pi; }
+  sim() {
+    if (!this._s) {
+      const rnd = (a, b) => a + Math.random() * (b - a);
+      const cracks = []; for (let i = 0; i < 9; i++) { let a = rnd(0, 6.283), r = 4, x = 0, y = 0; const pts = [[x, y]]; while (r < BLK + 4) { a += rnd(-0.5, 0.5); r += rnd(8, 15); pts.push([Math.cos(a) * r, Math.sin(a) * r]); } cracks.push(pts); }
+      this._s = { x: RC.x, y: RC.y + 190, vx: 0, vy: 0, tx: RC.x, ty: RC.y + 190, acc: 0, ang: null, laps: 0, sp: 0, hist: [], cracks, shards: [], melt: 0, down: false, touched: false, flakes: Array.from({ length: 70 }, () => ({ x: rnd(0, 390), y: rnd(0, 844), r: rnd(0.8, 2.4), v: rnd(0.3, 0.9), w: rnd(0, 6) })), bulbs: [], dist: 0 };
+      const strings = [[[-10, 232], [400, 244], 46], [[-10, 300], [400, 288], 36]];
+      strings.forEach((sg, si) => { const [[x0, y0], [x1, y1], sag] = sg; for (let k = 0; k <= 22; k++) { const t = k / 22; this._s.bulbs.push({ x: x0 + (x1 - x0) * t, y: y0 + (y1 - y0) * t + sag * 4 * t * (1 - t), c: ['#ffd98a', '#fff1c9', '#ff9a7a', '#ffd98a', '#a8e6b8'][(k + si) % 5], ph: Math.random() * 6 }); } });
+      this._s.strings = strings;
+    }
+    return this._s;
+  }
+  trails() { if (!this._tr) { const c = document.createElement('canvas'); c.width = 780; c.height = 1688; const x = c.getContext('2d'); x.scale(2, 2); this._tr = { c, x }; } return this._tr; }
+  facImg() { if (!this._fi) { const im = new Image(); im.src = B('2534a75bcbf5499ff9239405a99901ea'); this._fi = im; } return this._fi; }
+  bg() {
+    if (this._bg) return this._bg;
+    const fi = this.facImg(), fok = fi.complete && fi.naturalWidth;
+    const c = document.createElement('canvas'); c.width = 780; c.height = 1688; const x = c.getContext('2d'); x.scale(2, 2);
+    const sky = x.createLinearGradient(0, 0, 0, 360); sky.addColorStop(0, '#070b22'); sky.addColorStop(0.7, '#17224a'); sky.addColorStop(1, '#2a3560'); x.fillStyle = sky; x.fillRect(0, 0, 390, 360);
+    for (let i = 0; i < 90; i++) { x.globalAlpha = 0.3 + Math.random() * 0.7; x.fillStyle = '#fff'; x.beginPath(); x.arc(Math.random() * 390, Math.random() * 200, Math.random() * 1.1 + 0.2, 0, 6.283); x.fill(); } x.globalAlpha = 1;
+    const mg = x.createRadialGradient(318, 70, 2, 318, 70, 60); mg.addColorStop(0, 'rgba(255,248,220,.95)'); mg.addColorStop(0.25, 'rgba(255,240,200,.35)'); mg.addColorStop(1, 'rgba(255,240,200,0)'); x.fillStyle = mg; x.fillRect(250, 10, 140, 130); x.fillStyle = '#fff6dc'; x.beginPath(); x.arc(318, 70, 13, 0, 6.283); x.fill();
+    // hotel
+    x.fillStyle = '#1b1020'; x.fillRect(70, 150, 250, 190); x.beginPath(); x.moveTo(60, 152); x.lineTo(195, 92); x.lineTo(330, 152); x.closePath(); x.fill();
+    x.fillStyle = '#e2c48a'; x.font = "600 8px Georgia, serif"; x.textAlign = 'center'; x.fillText('THE DECEMBER HOTEL', 195, 140);
+    for (let r = 0; r < 4; r++) for (let k = 0; k < 7; k++) { if (r === 3 && (k === 3)) continue; const lit = Math.random() < 0.72; x.fillStyle = lit ? 'rgba(255,200,110,' + (0.55 + Math.random() * 0.45) + ')' : '#2c2034'; x.fillRect(88 + k * 33, 164 + r * 40, 14, 22); if (lit) { x.fillStyle = 'rgba(255,190,90,.12)'; x.fillRect(82 + k * 33, 158 + r * 40, 26, 34); } }
+    x.fillStyle = 'rgba(255,205,120,.95)'; x.fillRect(183, 292, 24, 48); const dg = x.createRadialGradient(195, 330, 4, 195, 330, 70); dg.addColorStop(0, 'rgba(255,190,100,.45)'); dg.addColorStop(1, 'rgba(255,190,100,0)'); x.fillStyle = dg; x.fillRect(120, 270, 150, 100);
+    // snowy roof edge
+    x.strokeStyle = '#e8eef8'; x.lineWidth = 4; x.beginPath(); x.moveTo(60, 152); x.lineTo(195, 92); x.lineTo(330, 152); x.stroke();
+    // pines
+    const pine = (px, py, h) => { for (let k = 0; k < 4; k++) { const w = h * (0.55 - k * 0.1), yy = py - k * h * 0.22; x.fillStyle = '#0c2a24'; x.beginPath(); x.moveTo(px - w / 2, yy); x.lineTo(px, yy - h * 0.38); x.lineTo(px + w / 2, yy); x.closePath(); x.fill(); x.fillStyle = 'rgba(235,242,252,.85)'; x.beginPath(); x.moveTo(px - w * 0.18, yy - h * 0.26); x.lineTo(px, yy - h * 0.38); x.lineTo(px + w * 0.18, yy - h * 0.26); x.closePath(); x.fill(); } };
+    [[22, 350, 150], [58, 352, 110], [362, 350, 160], [330, 354, 100], [-6, 370, 120], [398, 372, 120]].forEach((p) => pine(p[0], p[1], p[2]));
+    if (fok) { x.save(); x.beginPath(); x.rect(0, 0, 390, 342); x.clip(); x.drawImage(fi, 0, -400, 390, 845); x.restore(); }
+    // snow ground
+    const sg = x.createLinearGradient(0, 330, 0, 844); sg.addColorStop(0, '#dfe7f3'); sg.addColorStop(1, '#b9c6dc'); x.fillStyle = sg; x.fillRect(0, 336, 390, 508);
+    if (fok) { const fg = x.createLinearGradient(0, 262, 0, 340); fg.addColorStop(0, 'rgba(223,231,243,0)'); fg.addColorStop(1, 'rgba(223,231,243,1)'); x.fillStyle = fg; x.fillRect(0, 262, 390, 80); }
+    x.fillStyle = '#e9eff8'; x.beginPath(); x.moveTo(0, 342); for (let k = 0; k <= 390; k += 30) x.quadraticCurveTo(k + 15, 330 + Math.random() * 8, k + 30, 340); x.lineTo(390, 360); x.lineTo(0, 360); x.fill();
+    // boards
+    x.save(); x.shadowColor = 'rgba(20,30,60,.35)'; x.shadowBlur = 18; x.shadowOffsetY = 6; x.fillStyle = '#f4f6fa'; x.beginPath(); x.ellipse(RC.x, RC.y, RC.rx + 10, RC.ry + 10, 0, 0, 6.283); x.fill(); x.restore();
+    x.strokeStyle = '#b3243a'; x.lineWidth = 3; x.beginPath(); x.ellipse(RC.x, RC.y, RC.rx + 6, RC.ry + 6, 0, 0, 6.283); x.stroke();
+    // ice
+    const ig = x.createRadialGradient(RC.x, RC.y - 40, 20, RC.x, RC.y, RC.ry + 10); ig.addColorStop(0, '#eaf5ff'); ig.addColorStop(0.6, '#cfe3f4'); ig.addColorStop(1, '#a9c4de'); x.fillStyle = ig; x.beginPath(); x.ellipse(RC.x, RC.y, RC.rx, RC.ry, 0, 0, 6.283); x.fill();
+    x.save(); x.beginPath(); x.ellipse(RC.x, RC.y, RC.rx, RC.ry, 0, 0, 6.283); x.clip();
+    // reflections of hotel windows & lights
+    for (let k = 0; k < 14; k++) { const rx = 40 + Math.random() * 310, ry = 360 + Math.random() * 120, g = x.createRadialGradient(rx, ry, 1, rx, ry, 26); g.addColorStop(0, 'rgba(255,210,140,.35)'); g.addColorStop(1, 'rgba(255,210,140,0)'); x.fillStyle = g; x.fillRect(rx - 30, ry - 30, 60, 60); }
+    x.strokeStyle = 'rgba(255,255,255,.35)'; x.lineWidth = 0.7; for (let k = 0; k < 26; k++) { const cx = 40 + Math.random() * 310, cy = 380 + Math.random() * 400, r = 20 + Math.random() * 80, a = Math.random() * 6.283; x.beginPath(); x.arc(cx, cy, r, a, a + 0.6 + Math.random()); x.stroke(); }
+    const sh = x.createLinearGradient(0, RC.y - RC.ry, 0, RC.y - RC.ry + 60); sh.addColorStop(0, 'rgba(60,80,120,.25)'); sh.addColorStop(1, 'rgba(60,80,120,0)'); x.fillStyle = sh; x.fillRect(0, RC.y - RC.ry, 390, 60);
+    x.restore();
+    if (fok) this._bg = c; return c;
+  }
+  inRink(px, py) { const dx = (px - RC.x) / (RC.rx - 14), dy = (py - RC.y) / (RC.ry - 14); return dx * dx + dy * dy; }
+  draw(now) {
+    const c = this._cv; if (!c || !c.isConnected) return; const x = c.getContext('2d'), s = this.sim(), st = this.state || {}, step = st.step || 'start', t = now / 1000, tr = this.trails();
+    x.setTransform(2, 0, 0, 2, 0, 0); x.drawImage(this.bg(), 0, 0, 390, 844);
+    // physics
+    const writing = step === 'write', skating = step === 'skate';
+    if (!writing) {
+      s.vx += (s.tx - s.x) * 0.05; s.vy += (s.ty - s.y) * 0.05; s.vx *= 0.88; s.vy *= 0.88;
+      let nx = s.x + s.vx, ny = s.y + s.vy; const e = this.inRink(nx, ny); if (e > 1) { const k = 1 / Math.sqrt(e); nx = RC.x + (nx - RC.x) * k; ny = RC.y + (ny - RC.y) * k; s.vx *= 0.6; s.vy *= 0.6; }
+      if (s.melt < 1) { const d = Math.hypot(nx - RC.x, ny - RC.y); if (d < ORBIT) { const k = ORBIT / Math.max(1, d); nx = RC.x + (nx - RC.x) * k; ny = RC.y + (ny - RC.y) * k; } }
+      const mv = Math.hypot(nx - s.x, ny - s.y); s.sp = s.sp * 0.9 + mv * 0.1;
+      if (mv > 0.35 && (skating || step === 'reveal' || step === 'start')) { const ux = (nx - s.x) / mv, uy = (ny - s.y) / mv, px = -uy * 2.6, py = ux * 2.6, tx = tr.x; tx.strokeStyle = 'rgba(255,255,255,.75)'; tx.lineWidth = 1.3; tx.lineCap = 'round'; [1, -1].forEach((sg) => { tx.beginPath(); tx.moveTo(s.x + px * sg, s.y + py * sg); tx.lineTo(nx + px * sg, ny + py * sg); tx.stroke(); }); s.dist += mv; if (s.dist > 70 && mv > 2.5) { s.dist = 0; this.sfx('skate'); } }
+      s.x = nx; s.y = ny;
+      if (skating && s.melt < 1) {
+        const d = Math.hypot(s.x - RC.x, s.y - RC.y), a = Math.atan2(s.y - RC.y, s.x - RC.x);
+        if (d < 150 && s.ang != null) { let da = a - s.ang; if (da > Math.PI) da -= 6.283; if (da < -Math.PI) da += 6.283; s.acc += da; }
+        s.ang = a;
+        const laps = Math.floor(Math.abs(s.acc) / 6.283);
+        if (laps > s.laps) { s.laps = laps; if (laps >= LAPS) this.meltDone(); else { this.sfx('crack'); this.setState({ laps }); this.flash(L('ყინული დნება… ✦', 'The ice is melting… ✦'), 1800); } }
+        const target = Math.min(1, Math.abs(s.acc) / (6.283 * LAPS)); s.melt += (target - s.melt) * 0.05;
+      }
+      s.hist.unshift([s.x, s.y]); if (s.hist.length > 14) s.hist.length = 14;
+    }
+    if (skating) { tr.x.save(); tr.x.globalCompositeOperation = 'destination-out'; tr.x.fillStyle = 'rgba(0,0,0,.006)'; tr.x.fillRect(0, 0, 390, 844); tr.x.restore(); }
+    // trails clipped to ice
+    x.save(); x.beginPath(); x.ellipse(RC.x, RC.y, RC.rx, RC.ry, 0, 0, 6.283); x.clip(); x.drawImage(tr.c, 0, 0, 390, 844);
+    // music: rink plays when you skate
+    const sn = Math.min(1, s.sp / 4.5), w = this._wz; if (w) { const lvl = skating ? sn : 0.7; w.master.gain.setTargetAtTime(0.14 + 0.62 * lvl, w.ac.currentTime, 0.3); w.lp.frequency.setTargetAtTime(520 + 5200 * lvl, w.ac.currentTime, 0.3); }
+    // ice block
+    if (s.melt < 1 || s.shards.length) {
+      const m = Math.min(1, s.melt), sz = BLK * (1 - 0.16 * m);
+      const pg = x.createRadialGradient(RC.x, RC.y + 8, 4, RC.x, RC.y + 8, BLK + 30 * m + 8); pg.addColorStop(0, 'rgba(150,190,230,' + (0.25 + 0.3 * m) + ')'); pg.addColorStop(1, 'rgba(150,190,230,0)'); x.fillStyle = pg; x.beginPath(); x.ellipse(RC.x, RC.y + 10, BLK + 30 * m + 10, (BLK + 30 * m) * 0.7 + 8, 0, 0, 6.283); x.fill();
+      if (s.melt < 1) {
+        x.save(); x.translate(RC.x, RC.y); x.shadowColor = 'rgba(30,60,110,.35)'; x.shadowBlur = 16; x.shadowOffsetY = 8; x.fillStyle = 'rgba(200,228,250,.9)'; this.rr(x, -sz, -sz, sz * 2, sz * 2, 12); x.fill(); x.shadowColor = 'transparent';
+        const im = this.photoImg(); x.save(); this.rr(x, -sz + 9, -sz + 9, sz * 2 - 18, sz * 2 - 18, 6); x.clip(); if (im.complete && im.naturalWidth) { const r = Math.max((sz * 2 - 18) / im.naturalWidth, (sz * 2 - 18) / im.naturalHeight), iw = im.naturalWidth * r, ih = im.naturalHeight * r; x.globalAlpha = 0.35 + 0.65 * m; x.drawImage(im, -iw / 2, -ih / 2, iw, ih); x.globalAlpha = 1; }
+        x.fillStyle = 'rgba(225,240,255,' + (0.86 * (1 - m) + 0.06) + ')'; x.fillRect(-sz, -sz, sz * 2, sz * 2);
+        for (let k = 0; k < 40 * (1 - m); k++) { x.fillStyle = 'rgba(255,255,255,.6)'; x.beginPath(); x.arc(Math.sin(k * 12.9) * sz, Math.cos(k * 7.3) * sz, 1 + (k % 3), 0, 6.283); x.fill(); }
+        x.restore();
+        x.strokeStyle = 'rgba(255,255,255,' + (0.5 + 0.4 * m) + ')'; x.lineWidth = 1; const nc = Math.floor(m * s.cracks.length + (Math.abs(s.acc) > 0.6 ? 1 : 0)); for (let k = 0; k < nc; k++) { const p = s.cracks[k]; x.beginPath(); p.forEach((q, i) => { const qx = Math.max(-sz, Math.min(sz, q[0])), qy = Math.max(-sz, Math.min(sz, q[1])); if (i) x.lineTo(qx, qy); else x.moveTo(qx, qy); }); x.stroke(); }
+        const hl = x.createLinearGradient(-sz, -sz, sz, sz); hl.addColorStop(0, 'rgba(255,255,255,.75)'); hl.addColorStop(0.35, 'rgba(255,255,255,0)'); hl.addColorStop(1, 'rgba(255,255,255,.2)'); x.strokeStyle = hl; x.lineWidth = 3; this.rr(x, -sz + 1.5, -sz + 1.5, sz * 2 - 3, sz * 2 - 3, 11); x.stroke();
+        if (skating && s.sp > 1.2 && Math.random() < 0.15) s.shards.push({ x: (Math.random() - 0.5) * sz * 2, y: sz - 2, vx: 0, vy: 0.6, l: 1, drip: true });
+        x.restore();
+        // lap ring
+        if (skating) { x.strokeStyle = 'rgba(255,255,255,.35)'; x.setLineDash([3, 6]); x.lineWidth = 1.4; x.beginPath(); x.arc(RC.x, RC.y, ORBIT + 22, 0, 6.283); x.stroke(); x.setLineDash([]); const fr = (Math.abs(s.acc) % 6.283) / 6.283; x.strokeStyle = '#e2c48a'; x.lineWidth = 3; x.lineCap = 'round'; x.beginPath(); x.arc(RC.x, RC.y, ORBIT + 22, -Math.PI / 2, -Math.PI / 2 + fr * 6.283 * Math.sign(s.acc || 1), s.acc < 0); x.stroke(); }
+        if (skating && !s.touched) { const a = t * 1.6; x.fillStyle = 'rgba(255,255,255,.9)'; for (let k = 0; k < 6; k++) { const aa = a - k * 0.22; x.globalAlpha = 1 - k / 6; x.beginPath(); x.arc(RC.x + Math.cos(aa) * (ORBIT + 40), RC.y + Math.sin(aa) * (ORBIT + 40), 7 - k, 0, 6.283); x.fill(); } x.globalAlpha = 1; }
+      }
+      s.shards = s.shards.filter((p) => { p.x += p.vx; p.y += p.vy; p.vy += p.drip ? 0.04 : 0.12; p.l -= p.drip ? 0.03 : 0.012; if (p.l <= 0) return false; x.globalAlpha = p.l; x.fillStyle = p.drip ? 'rgba(190,225,255,.9)' : 'rgba(235,246,255,.95)'; x.save(); x.translate(RC.x + p.x, RC.y + p.y); x.rotate(p.r || 0); if (p.drip) { x.beginPath(); x.arc(0, 0, 1.8, 0, 6.283); x.fill(); } else { x.beginPath(); x.moveTo(-p.s, -p.s * 0.4); x.lineTo(p.s * 0.6, -p.s); x.lineTo(p.s, p.s * 0.7); x.closePath(); x.fill(); } x.restore(); x.globalAlpha = 1; return true; });
+    }
+    x.restore();
+    // skater: Minu on skates
+    if (step !== 'night' && !st.boxOpen) {
+      x.fillStyle = 'rgba(40,60,100,.28)'; x.beginPath(); x.ellipse(s.x + 2, s.y + 3, 18, 5, 0, 0, 6.283); x.fill();
+      const gl = x.createRadialGradient(s.x, s.y - 30, 4, s.x, s.y - 30, 52); gl.addColorStop(0, 'rgba(255,230,170,.22)'); gl.addColorStop(1, 'rgba(255,230,170,0)'); x.fillStyle = gl; x.beginPath(); x.arc(s.x, s.y - 30, 52, 0, 6.283); x.fill();
+      const mi = this.minuImg();
+      if (writing) { x.fillStyle = '#fff'; x.beginPath(); x.arc(s.x, s.y, 3, 0, 6.283); x.fill(); }
+      else if (mi.complete && mi.naturalWidth) { if (Math.abs(s.vx) > 0.4) s.face = s.vx < 0 ? -1 : 1; const H = 82, W = H * mi.naturalWidth / mi.naturalHeight, tilt = Math.max(-0.18, Math.min(0.18, s.vx * 0.03)) + Math.sin(t * 2.2) * 0.02; x.save(); x.translate(s.x, s.y + 2); x.rotate(tilt); x.scale(s.face || 1, 1); x.drawImage(mi, -W * 0.42, -H, W, H); x.restore(); }
+    }
+    // string lights
+    s.strings.forEach((sg) => { const [[x0, y0], [x1, y1], sag] = sg; x.strokeStyle = 'rgba(20,20,30,.7)'; x.lineWidth = 1; x.beginPath(); for (let k = 0; k <= 40; k++) { const q = k / 40, px = x0 + (x1 - x0) * q, py = y0 + (y1 - y0) * q + sag * 4 * q * (1 - q); if (k) x.lineTo(px, py); else x.moveTo(px, py); } x.stroke(); });
+    s.bulbs.forEach((b) => { const tw = 0.65 + 0.35 * Math.sin(t * 2.2 + b.ph) * (skating ? 0.6 + sn : 1); const g = x.createRadialGradient(b.x, b.y + 4, 0.5, b.x, b.y + 4, 13); g.addColorStop(0, b.c); g.addColorStop(1, 'rgba(255,220,150,0)'); x.globalAlpha = tw * 0.55; x.fillStyle = g; x.fillRect(b.x - 13, b.y - 9, 26, 26); x.globalAlpha = 1; x.fillStyle = b.c; x.beginPath(); x.ellipse(b.x, b.y + 4, 2.4, 3.2, 0, 0, 6.283); x.fill(); });
+    // snow
+    s.flakes.forEach((f) => { f.y += f.v; f.x += Math.sin(t + f.w) * 0.25; if (f.y > 846) { f.y = -4; f.x = Math.random() * 390; } x.globalAlpha = 0.85; x.fillStyle = '#fff'; x.beginPath(); x.arc(f.x, f.y, f.r, 0, 6.283); x.fill(); }); x.globalAlpha = 1;
+  }
+  rr(x, a, b, w, h, r) { x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); }
+  loop() { if (this._looping) return; this._looping = true; const f = (now) => { if (this._dead) return; try { this.draw(now); } catch (e) {} this._raf = requestAnimationFrame(f); }; this._raf = requestAnimationFrame(f); }
+  bindRink(el) {
+    if (!el) return; this._cv = el; this.loop(); this.photoImg(); this.minuImg(); this.facImg();
+    if (el._b) return; el._b = true;
+    const pt = (e) => { const r = el.getBoundingClientRect(); return [(e.clientX - r.left) * 390 / r.width, (e.clientY - r.top) * 844 / r.height]; };
+    el.addEventListener('pointerdown', (e) => { const st = this.state || {}; if (st.step !== 'skate' && st.step !== 'write') return; const s = this.sim(), [px, py] = pt(e); s.down = true; s.touched = true; try { el.setPointerCapture(e.pointerId); } catch (x) {} if (st.step === 'write') { s.lw = [px, py]; s.x = px; s.y = py; s.hist = []; } else { s.tx = px; s.ty = py; } });
+    el.addEventListener('pointermove', (e) => { const s = this.sim(), st = this.state || {}; if (!s.down) return; const [px, py] = pt(e); if (st.step === 'write') { if (this.inRink(px, py) > 1.02) { s.lw = null; return; } const tx = this.trails().x; if (s.lw) { tx.save(); tx.lineCap = 'round'; tx.lineJoin = 'round'; tx.shadowColor = 'rgba(120,180,255,.6)'; tx.shadowBlur = 6; tx.strokeStyle = 'rgba(255,255,255,.95)'; tx.lineWidth = 3.4; tx.beginPath(); tx.moveTo(s.lw[0], s.lw[1]); tx.lineTo(px, py); tx.stroke(); tx.shadowBlur = 0; tx.strokeStyle = 'rgba(120,160,200,.45)'; tx.lineWidth = 1; tx.beginPath(); tx.moveTo(s.lw[0] + 2, s.lw[1] + 2); tx.lineTo(px + 2, py + 2); tx.stroke(); tx.restore(); } s.lw = [px, py]; s.x = px; s.y = py; s.hist.unshift([px, py]); if (s.hist.length > 10) s.hist.length = 10; if (!s.wrote) { s.wrote = true; this.setState({ wrote: true }); } } else { s.tx = px; s.ty = py; } });
+    const up = () => { const s = this.sim(); if (!s.down) return; s.down = false; s.lw = null; if ((this.state || {}).step === 'skate') { s.tx = s.x + s.vx * 14; s.ty = s.y + s.vy * 14; } };
+    el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+  }
+  startSkate() { this.startWaltz(); this.sfx('chime'); const s = this.sim(); s.touched = false; this.setState({ step: 'skate', laps: 0 }); this.later(6000, () => { if ((this.state || {}).step === 'skate' && !this.sim().touched) this.flash(L('თითი დაადე ყინულს და ისრიალე ლოდის გარშემო ✦', 'Touch the ice and glide around the block ✦')); }); }
+  meltDone() {
+    const s = this.sim(); s.melt = 1; this.sfx('shatter');
+    for (let k = 0; k < 46; k++) { const a = Math.random() * 6.283, v = 1.5 + Math.random() * 4.5; s.shards.push({ x: Math.cos(a) * 20, y: Math.sin(a) * 20, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 2, l: 1, s: 2 + Math.random() * 5, r: Math.random() * 6 }); }
+    this.setState({ laps: LAPS }); this.later(900, () => this.setState({ step: 'reveal' }));
+  }
+  toWrite() { const tr = this.trails(); tr.x.clearRect(0, 0, 390, 844); const s = this.sim(); s.wrote = false; s.x = RC.x; s.y = RC.y + 150; s.tx = s.x; s.ty = s.y; this.setState({ step: 'write', wrote: false }); }
+  snap() {
+    const c = document.createElement('canvas'); c.width = 1080; c.height = 1350; const x = c.getContext('2d'), k = 1080 / 390;
+    x.fillStyle = '#0b1430'; x.fillRect(0, 0, 1080, 1350);
+    x.save(); x.scale(k, k); x.translate(0, -240); x.drawImage(this._cv, 0, 0, 780, 1688, 0, 0, 390, 844); x.restore();
+    const im = this.photoImg();
+    const pol = () => { x.save(); x.translate(820, 210); x.rotate(0.07); x.shadowColor = 'rgba(0,0,0,.45)'; x.shadowBlur = 24; x.shadowOffsetY = 10; x.fillStyle = '#f7f2e7'; x.fillRect(-150, -150, 300, 350); x.shadowColor = 'transparent'; if (im.complete && im.naturalWidth) { const r = Math.max(270 / im.naturalWidth, 270 / im.naturalHeight), iw = im.naturalWidth * r, ih = im.naturalHeight * r; x.save(); x.beginPath(); x.rect(-135, -135, 270, 270); x.clip(); x.drawImage(im, -iw / 2, -ih / 2 + 0, iw, ih); x.restore(); } x.fillStyle = '#5a3a20'; x.font = "italic 600 30px 'Cormorant Garamond', Georgia, serif"; x.textAlign = 'center'; x.fillText(this.capText(), 0, 178); x.restore(); };
+    pol();
+    const g = x.createLinearGradient(0, 1150, 0, 1350); g.addColorStop(0, 'rgba(8,10,30,0)'); g.addColorStop(1, 'rgba(8,10,30,.85)'); x.fillStyle = g; x.fillRect(0, 1150, 1080, 200);
+    x.textAlign = 'center'; x.fillStyle = '#f3d79a'; x.font = "600 40px 'Noto Serif Georgian', Georgia, serif"; x.fillText('საღამო №6 · ყინულის მოედანი', 540, 1268); x.fillStyle = 'rgba(243,215,154,.75)'; x.font = "italic 600 30px 'Cormorant Garamond', Georgia, serif"; x.fillText('The December Hotel', 540, 1316);
+    let url; try { url = c.toDataURL('image/jpeg', 0.9); } catch (e) { this.flash(L('სურათი ვერ შეიქმნა, სცადე თავიდან', 'Could not create the image, try again')); return; }
+    this.setState({ out: { url, name: 'december-hotel-ice.jpg', hint: L('შეინახე ან გაუზიარე ✦', 'Save it or share it ✦') } });
+  }
+  async shareOut() {
+    const o = (this.state || {}).out; if (!o) return;
+    try { const blob = await (await fetch(o.url)).blob(), file = new File([blob], o.name, { type: blob.type }); if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'The December Hotel ✦' }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+    const a = document.createElement('a'); a.href = o.url; a.download = o.name; document.body.appendChild(a); a.click(); a.remove();
+  }
+  capText() { return L('ჩვენი ზამთარი ✦', 'Our winter ✦'); }
+  iceMsg() { const o = this.o(); return o.iceMsg || L('ზოგი მოგონება ყინულშიც თბილად ინახება. ეს ზამთარი შენთან ერთად ყველაზე ნათელია.', 'Some memories stay warm even inside the ice. This winter is brightest with you.'); }
+  jump(step) {
+    this.clearAll(); const s = this.sim(); s.shards = []; s.down = false;
+    const base = { step, testOpen: false, boxOpen: false, lock9: false, out: null, laps: 0, wrote: false };
+    if (step === 'start' || step === 'skate') { s.melt = 0; s.acc = 0; s.laps = 0; s.ang = null; this.trails().x.clearRect(0, 0, 390, 844); }
+    if (step === 'skate') { this.startSkate(); return this.setState(Object.assign(base, { step: 'skate' })); }
+    if (step === 'reveal' || step === 'write' || step === 'box') { s.melt = 1; s.laps = LAPS; this.startWaltz(); }
+    if (step === 'write') { this.setState(base); return this.toWrite(); }
+    if (step === 'box') Object.assign(base, { step: 'reveal', boxOpen: true });
+    this.setState(base);
+  }
+  renderVals() {
+    const st = this.state || {}, step = st.step || 'start', o = this.o(), from = o.from, P = (t, act) => ({ t, act, bg: '#e2c48a', color: '#2a1018', border: '0' }), S = (t, act) => ({ t, act, bg: 'transparent', color: '#f6efe2', border: '1px solid rgba(226, 196, 138, 0.6)' });
+    let card = null;
+    if (step === 'start') card = { k: L('საღამო №6 · ყინულის მოედანი', 'Evening No. 6 · The ice rink'), t: L('სასტუმროს ეზოში ყინულის მოედანი გაიხსნა ✦', 'An ice rink has opened in the hotel courtyard ✦'), x: L('შუაგულში ყინულის ლოდია და შიგნით რაღაც გაიყინა. ' + from + 'მ დაგიტოვა. ისრიალე მის გარშემო და ყინული გადნება. რაც უფრო სწრაფად ისრიალებ, მით უფრო ხმამაღლა დაუკრავს ვალსი.', 'There is a block of ice in the middle, with something frozen inside. ' + nm(from) + ' left it for you. Glide around it and the ice will melt. The faster you skate, the louder the waltz plays.'), b: [P(L('ციგურების ჩაცმა ⛸', 'Put on the skates ⛸'), () => this.startSkate())] };
+    else if (step === 'reveal' && !st.boxOpen) card = { k: L('ყინულში ეს ინახებოდა ✦', 'This was kept inside the ice ✦'), t: this.iceMsg(), x: '— ' + nm(from), b: [P(L('ყინულზე სახელის დაწერა', 'Write a name on the ice'), () => this.toWrite()), S(L('გაგრძელება ✦', 'Continue ✦'), () => this.setState({ boxOpen: true }))] };
+    else if (step === 'write' && !st.boxOpen) card = { t: st.wrote ? L('ლამაზია ✦ შეინახე ეს ყინული', 'Beautiful ✦ keep this ice') : L('დაწერე ყინულზე სახელი ან დახატე გული ♡', 'Write a name on the ice or draw a heart ♡'), b: st.wrote ? [P(L('ფოტოდ შენახვა', 'Save as a photo'), () => this.snap()), S(L('გაგრძელება ✦', 'Continue ✦'), () => this.setState({ boxOpen: true }))] : [S(L('გაგრძელება ✦', 'Continue ✦'), () => this.setState({ boxOpen: true }))] };
+    const laps = st.laps || 0;
+    const opened = st.lock9 ? 9 : 8, locks = []; const PP = [[52, 84], [122, 84], [52, 140], [122, 140], [87, 194], [208, 84], [278, 84], [208, 140], [278, 140], [243, 194]];
+    for (let i = 0; i < 10; i++) locks.push({ px: PP[i][0], py: PP[i][1], on: i < opened ? 1 : 0, off: i < opened ? 0 : 1, n: i + 1, ink: ['#8a1c2b', '#1f3a6b', '#2f5a3a', '#7a3b12', '#5a1f5f'][i % 5], rot: ((i * 37) % 21) - 10, anim: i === opened - 1 ? 'ppStamp' : '', cur: i === 8 && !st.lock9 });
+    const out = st.out;
+    return {
+      rinkRef: this._rr || (this._rr = (el) => this.bindRink(el)),
+      showHud: step === 'skate', hud: L('ისრიალე ლოდის გარშემო · ⟳ ' + laps + ' / ' + LAPS, 'Glide around the block · ⟳ ' + laps + ' / ' + LAPS),
+      showPhoto: step === 'reveal' && !st.boxOpen, photo: this.photoUrl(), photoCap: this.capText(),
+      showCard: !!card, hasKicker: !!(card && card.k), cardKicker: card && card.k || '', cardTitle: card && card.t || '', hasText: !!(card && card.x), cardText: card && card.x || '', cardBtns: card && card.b || [],
+      boxOpen: !!st.boxOpen, nextHref: 'Day8.dc.html', nextKick: L('საღამო №6 · გაგრძელება', 'Evening No. 6 · to be continued'), nextTitle: L('ლიფტი გელოდება ✦', 'The lift is waiting ✦'), nextText: L('ყინულიდან ახლა ვარსკვლავებისკენ: სასტუმროს სახურავზე ავდივართ.', 'From the ice up to the stars: we are going to the hotel roof.'), nextBtn: L('ლიფტით სახურავზე ✦', 'Up to the roof by lift ✦'), locks, turnKey: () => { if (!(this.state || {}).lock9) { this.sfx('unlock'); this.setState({ lock9: true }); } },
+      boxText: st.lock9 ? 'პასპორტში უკვე ცხრა ბეჭედია. ხვალ ბოლო, მეათე საღამოა.' : 'შეეხე პასპორტს და დღის ბეჭედი დაარტყი.', boxBtn: st.lock9 ? 'ღამე მშვიდობისა' : 'ბეჭდის დარტყმა',
+      boxAct: () => { const s = this.state || {}; if (!s.lock9) { this.sfx('unlock'); this.setState({ lock9: true }); } else this.setState({ boxOpen: false, step: 'night' }); },
+      showNight: step === 'night', name: nm(o.guest),
+      hasOut: !!out, outIsImg: !!out, outIsVid: false, outSrc: out ? out.url : '', outHint: out ? out.hint : '', shareOut: () => this.shareOut(), closeOut: () => this.setState({ out: null }),
+      busy: false, busyText: '', toast: !!st.msg, toastText: st.msg || '',
+      testOpen: !!st.testOpen, toggleTest: () => this.setState({ testOpen: !(this.state || {}).testOpen }),
+      testSteps: [['თავიდან', 'start'], ['სრიალი', 'skate'], ['ყინულში', 'reveal'], ['წერა', 'write'], ['პასპორტი', 'box']].map((t) => ({ label: t[0], bg: '#3a3350', pick: () => this.jump(t[1]) }))
+    };
+  }
+}
+</script>
+</body>
+</html>
