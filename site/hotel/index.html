@@ -7,13 +7,23 @@
 <title>The December Hotel · 7 საღამო</title>
 <script>
 /* The hotel opens only for a finished order (the buyer's preview or the guest's link).
-   Testing: open any hotel page once with ?test=1 (and ?test=0 to switch it off) in that browser. */
+   For the guest, evening N opens on day N, counted from the day the link was first opened.
+   Testing: open any hotel page once with ?test=1 (?test=0 switches it off) in that browser. */
 (function () { try {
   var q = new URLSearchParams(location.search);
   if (q.get('test') === '1') localStorage.setItem('tdh_test', '1');
   if (q.get('test') === '0') localStorage.removeItem('tdh_test');
+  var test = localStorage.getItem('tdh_test') === '1';
   var o = JSON.parse(localStorage.getItem('tdh_order') || 'null');
-  if (!(o && o.ready) && localStorage.getItem('tdh_test') !== '1') location.replace('/');
+  if (!(o && o.ready) && !test) { location.replace('/'); return; }
+  var ul = 7;
+  if (o && o.token && o.openedAt && !test) {
+    var a = new Date(o.openedAt), n = new Date();
+    var d = Math.round((new Date(n.getFullYear(), n.getMonth(), n.getDate()) - new Date(a.getFullYear(), a.getMonth(), a.getDate())) / 864e5);
+    ul = Math.max(1, Math.min(7, d + 1));
+  }
+  window.__UNLOCK = ul;
+  if (0 > ul) location.replace('/hotel/');
 } catch (e) {} })();
 </script>
 <style id="dc-frame">
@@ -152,7 +162,7 @@ body{margin:0}
   function pnKA(s) { if (typeof s !== 'string') return s; if (GN && s.indexOf('ანა') >= 0) s = s.replace(RGN, function (m, p, x) { return p + GN + (x || ''); }); if (FN && s.indexOf('ნინო') >= 0) s = s.replace(RFN, function (m, p, x) { return p + FN + (x || ''); }); return s; }
   function pnEN(s) { if (typeof s !== 'string') return s; if (GN) s = s.replace(/\bAnn?a\b/g, GN); if (FN) s = s.replace(/\bNino\b/g, FN); return s; }
   var LIVE = ED;
-  var D = {"დ": "T", "ფანჯარა": "A window", "ანა": "Anna", "ნინო": "Nino", "თავიდან": "Start over", "შესვლა": "Enter", "შეეხე ფანჯარას ან შედი დღევანდელ ოთახში": "Tap a window or step into tonight's room", "შვიდივე საღამო შენია. დაბრუნდი, როცა გინდა ✦": "All seven evenings are yours. Come back any time ✦", "The December Hotel · 7 საღამო": "The December Hotel · 7 evenings", "შენ": "You"};
+  var D = {"დ": "T", "ფანჯარა": "A window", "ანა": "Anna", "ნინო": "Nino", "თავიდან": "Start over", "შესვლა": "Enter", "შემდეგი": "Next", "შეეხე ფანჯარას ან შედი დღევანდელ ოთახში": "Tap a window or step into tonight's room", "მოგვიანებით": "Later", "შვიდივე საღამო შენია. დაბრუნდი, როცა გინდა ✦": "All seven evenings are yours. Come back any time ✦", "The December Hotel · 7 საღამო": "The December Hotel · 7 evenings", "შენ": "You", " (მოგვიანებით გაიხსნება)": " (opens later)", "შემდეგი საღამო ხვალ გაიხსნება ✦": "The next evening opens tomorrow ✦"};
   var NAMES = { 'ანა': 'Anna', 'ნინო': 'Nino' };
   var KEYS = Object.keys(D).sort(function (a, b) { return b.length - a.length; });
   var esc = function (s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); };
@@ -207,22 +217,23 @@ class Component extends DCLogic {
     const en = window.__ED === 'en';
     let seen = []; try { seen = JSON.parse(localStorage.getItem('tdh_seen') || '[]'); } catch (e) {}
     let nextN = 1; while (seen.includes(nextN) && nextN < 7) nextN++;
+    const UL = Math.max(1, Math.min(7, window.__UNLOCK || 7)), wait = nextN > UL && !seen.includes(nextN); // evenings open one a day for the guest
     // window rects on the painted facade (days 1..10, bottom-left upwards, dormers last)
     // evenings 1..6: the six windows of the lower three floors; evening 7: the whole top floor (2 windows + 2 dormers)
     const P = [[[98, 499, 72, 62]], [[221, 499, 72, 62]], [[221, 396, 72, 62]], [[98, 396, 72, 62]], [[98, 293, 72, 62]], [[221, 293, 72, 62]], [[98, 190, 72, 62], [221, 190, 72, 62], [127, 93, 36, 44], [229, 93, 36, 44]]];
     const HIT = [[98, 499, 72, 62], [221, 499, 72, 62], [221, 396, 72, 62], [98, 396, 72, 62], [98, 293, 72, 62], [221, 293, 72, 62], [98, 90, 195, 164]];
     const HREF = ['Day1', 'Day2', 'Day3', 'Day6', 'Day7', 'Day9', 'Day10'];
-    const panes = [], wins = HIT.map((r, k) => { const i = k + 1, vis = seen.includes(i), today = i === nextN && !vis;
+    const panes = [], wins = HIT.map((r, k) => { const i = k + 1, vis = seen.includes(i), shut = i > UL, today = i === nextN && !vis && !shut;
       P[k].forEach((q) => { const dorm = q[2] < 50; panes.push({ x: q[0], y: q[1], w: q[2], h: q[3], r: dorm ? '18px 18px 2px 2px / 16px 16px 2px 2px' : '36px 36px 3px 3px / 26px 26px 3px 3px', dim: vis || today ? 'rgba(255,200,120,0)' : 'rgba(10,14,44,.5)', cls: today ? 'today' : '' }); });
-      return { x: r[0], y: r[1], w: r[2], h: r[3], href: HREF[k] + '.dc.html', lbl: String(i), label: (en ? 'Evening ' : 'საღამო ') + i, bb: -13, bbg: today ? '#f3d79a' : vis ? '#7a1f30' : '#2a0f18', bfg: today ? '#2a1018' : '#f3d79a' }; });
+      return { x: r[0], y: r[1], w: r[2], h: r[3], href: shut ? '#' : HREF[k] + '.dc.html', lbl: String(i), label: (en ? 'Evening ' : 'საღამო ') + i + (shut ? (en ? ' (opens later)' : ' (მოგვიანებით გაიხსნება)') : ''), bb: -13, bbg: today ? '#f3d79a' : vis ? '#7a1f30' : '#2a0f18', bfg: today ? '#2a1018' : shut ? 'rgba(243,215,154,.35)' : '#f3d79a' }; });
     const lamps = [[195, 218, 46], [195, 320, 46], [195, 423, 46], [195, 526, 46], [100, 652, 54], [290, 652, 54]].map((l, k) => ({ x: l[0], y: l[1], s: l[2], h: l[2] / 2, d: (-k * 0.7).toFixed(1) }));
     let seed = 7; const r = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
     const flakes = Array.from({ length: 40 }, () => ({ l: (r() * 100).toFixed(1), s: (1.5 + r() * 3.2).toFixed(1), d: (8 + r() * 9).toFixed(1), dl: (-r() * 16).toFixed(1), o: (0.45 + r() * 0.5).toFixed(2) }));
     return {
       wins, panes, lamps, flakes,
       cardKick: 'THE DECEMBER HOTEL · ' + seen.filter((n) => n <= 7).length + ' / 7',
-      dayLabel: seen.filter((n) => n <= 7).length >= 7 ? (en ? 'All seven evenings are yours. Come back any time ✦' : 'შვიდივე საღამო შენია. დაბრუნდი, როცა გინდა ✦') : (en ? 'Tap a window or step into tonight\'s room' : 'შეეხე ფანჯარას ან შედი დღევანდელ ოთახში'),
-      nextHref: seen.filter((n) => n <= 7).length >= 7 ? 'Day1.dc.html' : HREF[nextN - 1] + '.dc.html', mainLabel: seen.filter((n) => n <= 7).length >= 7 ? (en ? 'Start again from evening №1' : 'თავიდან, საღამო №1-დან') : (en ? 'Enter evening №' : 'საღამო №') + nextN + (en ? '' : '-ში შესვლა')
+      dayLabel: wait ? (en ? 'The next evening opens tomorrow ✦' : 'შემდეგი საღამო ხვალ გაიხსნება ✦') : seen.filter((n) => n <= 7).length >= 7 ? (en ? 'All seven evenings are yours. Come back any time ✦' : 'შვიდივე საღამო შენია. დაბრუნდი, როცა გინდა ✦') : (en ? 'Tap a window or step into tonight\'s room' : 'შეეხე ფანჯარას ან შედი დღევანდელ ოთახში'),
+      nextHref: wait ? HREF[UL - 1] + '.dc.html' : seen.filter((n) => n <= 7).length >= 7 ? 'Day1.dc.html' : HREF[nextN - 1] + '.dc.html', mainLabel: wait ? (en ? 'Back to evening №' + UL : 'საღამო №' + UL + '-ში დაბრუნება') : seen.filter((n) => n <= 7).length >= 7 ? (en ? 'Start again from evening №1' : 'თავიდან, საღამო №1-დან') : (en ? 'Enter evening №' : 'საღამო №') + nextN + (en ? '' : '-ში შესვლა')
     };
   }
 }

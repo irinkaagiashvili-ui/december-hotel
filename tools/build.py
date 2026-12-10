@@ -15,6 +15,9 @@ PAGES.update({f'Day{i}': f'/hotel/day{i}' for i in range(1, 11)})
 
 SITE_URL = 'https://giftspell.shop'
 
+# which evening each room belongs to (some evenings have two rooms)
+EVENING = {'December': 0, 'Day1': 1, 'Day2': 2, 'Day3': 3, 'Day6': 4, 'Day4': 4, 'Day7': 5, 'Day5': 5, 'Day9': 6, 'Day8': 6, 'Day10': 7}
+
 FRAME_CSS = """<style id="dc-frame">
 html{height:100%;overflow:hidden;background:#07060d}
 body{margin:0;width:390px;height:844px;overflow:hidden;position:relative;transform-origin:0 0;background:#07060d;-webkit-text-size-adjust:100%;touch-action:manipulation}
@@ -25,13 +28,23 @@ button[style*="dashed rgba(255, 255, 255, 0.4)"]{display:none!important}
 
 GATE = """<script>
 /* The hotel opens only for a finished order (the buyer's preview or the guest's link).
-   Testing: open any hotel page once with ?test=1 (and ?test=0 to switch it off) in that browser. */
+   For the guest, evening N opens on day N, counted from the day the link was first opened.
+   Testing: open any hotel page once with ?test=1 (?test=0 switches it off) in that browser. */
 (function () { try {
   var q = new URLSearchParams(location.search);
   if (q.get('test') === '1') localStorage.setItem('tdh_test', '1');
   if (q.get('test') === '0') localStorage.removeItem('tdh_test');
+  var test = localStorage.getItem('tdh_test') === '1';
   var o = JSON.parse(localStorage.getItem('tdh_order') || 'null');
-  if (!(o && o.ready) && localStorage.getItem('tdh_test') !== '1') location.replace('/');
+  if (!(o && o.ready) && !test) { location.replace('/'); return; }
+  var ul = 7;
+  if (o && o.token && o.openedAt && !test) {
+    var a = new Date(o.openedAt), n = new Date();
+    var d = Math.round((new Date(n.getFullYear(), n.getMonth(), n.getDate()) - new Date(a.getFullYear(), a.getMonth(), a.getDate())) / 864e5);
+    ul = Math.max(1, Math.min(7, d + 1));
+  }
+  window.__UNLOCK = ul;
+  if (__EVENING__ > ul) location.replace('/hotel/');
 } catch (e) {} })();
 </script>"""
 
@@ -56,7 +69,7 @@ def page(name: str, src: str) -> str:
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#07060d">
 <title>{title}</title>
-{GATE if name != 'Order' else ''}
+{GATE.replace('__EVENING__', str(EVENING.get(name, 0))) if name != 'Order' else ''}
 {FRAME_CSS}
 {head.strip()}
 </head>

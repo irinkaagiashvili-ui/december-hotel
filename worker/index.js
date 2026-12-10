@@ -1,0 +1,220 @@
+/* The December Hotel · server (Cloudflare Worker)
+ *
+ * Static pages come from ./site (assets). This worker only answers /api/* and /g/*.
+ *
+ * Settings (wrangler.jsonc "vars"):   SUPABASE_URL, SITE_URL, GUMROAD_URL, MAIL_FROM
+ * Secrets (Cloudflare dashboard):     SUPABASE_SECRET_KEY, RESEND_API_KEY, PING_KEY
+ *
+ * Every order lives in its own storage folder  orders/<order id>/…  and is reached only
+ * through its own random edit key (buyer) or guest token (guest), so uploads never mix.
+ */
+
+const BUCKET = 'orders';
+const MEDIA = ['voice', 'voice2', 'voiceDesk', 'video'];          // files beside order.json
+const MAX_CARDS = 10;                                             // postcards one guest may email
+
+export default {
+  async fetch(req, env, ctx) {
+    const url = new URL(req.url);
+    try {
+      if (url.pathname.startsWith('/g/')) { const r = await env.ASSETS.fetch(new Request(new URL('/g', url), { headers: req.headers })); return new Response(r.body, { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } }); }
+      if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(req);
+      const route = url.pathname.slice(5).replace(/\/+$/, '');
+      if (req.method === 'OPTIONS') return new Response(null, { status: 204 });
+      const h = ROUTES[req.method + ' ' + route];
+      if (!h) return json({ error: 'not_found' }, 404);
+      return await h(req, env, url, ctx);
+    } catch (e) {
+      console.error(e && e.stack || e);
+      return json({ error: 'server', detail: String(e && e.message || e) }, 500);
+    }
+  },
+  // 31 December, once a year: letters to the future self that are due
+  async scheduled(event, env, ctx) { ctx.waitUntil(sendFutureLetters(env)); },
+};
+
+const ROUTES = {
+  /* ---------- buyer ---------- */
+  // start (or continue) an order: returns its id and a private edit key
+  'POST order/start': async (req, env) => {
+    const b = await body(req);
+    if (b.id && b.edit) { const o = await getOrder(env, b.id); if (o && o.edit_token === b.edit && o.status !== 'paid') return json({ id: o.id, edit: o.edit_token }); }
+    const edit = token(32);
+    const rows = await db(env, 'POST', 'orders', [{ status: 'draft', edit_token: edit }], 'return=representation');
+    return json({ id: rows[0].id, edit });
+  },
+  // one signed upload address per file of this order
+  'POST order/upload-url': async (req, env) => {
+    const b = await body(req); const o = await ownOrder(env, b); if (!o) return json({ error: 'order' }, 403);
+    if (o.status === 'paid') return json({ error: 'paid' }, 409);
+    const name = String(b.name || ''); if (name !== 'order.json' && !MEDIA.includes(name)) return json({ error: 'name' }, 400);
+    const r = await storage(env, 'POST', `object/upload/sign/${BUCKET}/${o.id}/${name}`, {}, { 'x-upsert': 'true' });
+    return json({ url: env.SUPABASE_URL + '/storage/v1' + r.url });
+  },
+  // everything uploaded: check it, mark pending, hand back the checkout address
+  'POST order/submit': async (req, env) => {
+    const b = await body(req); const o = await ownOrder(env, b); if (!o) return json({ error: 'order' }, 403);
+    const data = await readJson(env, `${o.id}/order.json`); if (!data) return json({ error: 'missing_order' }, 400);
+    const lack = missing(data); if (lack.length) return json({ error: 'incomplete', lack }, 400);
+    for (const k of MEDIA) if (data[k] && !(await exists(env, `${o.id}/${k}`))) return json({ error: 'missing_file', file: k }, 400);
+    if (o.status !== 'paid') await db(env, 'PATCH', `orders?id=eq.${o.id}`, { status: 'pending', lang: data.lang || 'en', guest_name: data.guest, from_name: data.from, files: MEDIA.filter((k) => data[k]) });
+    if (!env.GUMROAD_URL) return json({ error: 'no_checkout' }, 503);
+    const u = new URL(env.GUMROAD_URL); u.searchParams.set('order_id', o.id); u.searchParams.set('wanted', 'true');
+    return json({ checkout: u.href });
+  },
+  // has it been paid yet? (the order page asks after the buyer comes back)
+  'POST order/status': async (req, env) => {
+    const b = await body(req); const o = await ownOrder(env, b); if (!o) return json({ error: 'order' }, 403);
+    return json({ status: o.status, guestUrl: o.status === 'paid' && o.guest_token ? guestUrl(env, o.guest_token) : null });
+  },
+
+  /* ---------- Gumroad Ping: https://<site>/api/gumroad?key=<PING_KEY> ---------- */
+  'POST gumroad': async (req, env, url) => {
+    if (!env.PING_KEY || url.searchParams.get('key') !== env.PING_KEY) return json({ error: 'key' }, 403);
+    const f = await formOrJson(req);
+    const oid = f['url_params[order_id]'] || (f.url_params && f.url_params.order_id) || f.order_id;
+    if (!oid || !/^[0-9a-f-]{36}$/i.test(oid)) return json({ ok: true, note: 'no order id' });
+    if (String(f.refunded) === 'true' || String(f.disputed) === 'true') return json({ ok: true, note: 'ignored' });
+    const o = await getOrder(env, oid); if (!o) return json({ ok: true, note: 'unknown order' });
+    if (o.status === 'paid') return json({ ok: true, note: 'already paid' });
+    const g = token(16);
+    await db(env, 'PATCH', `orders?id=eq.${o.id}`, { status: 'paid', paid_at: new Date().toISOString(), guest_token: g, sale_id: f.sale_id || null, buyer_email: f.email || null });
+    if (f.email) await mailBuyer(env, f.email, { ...o, guest_token: g }).catch((e) => console.error('mail', e));
+    return json({ ok: true });
+  },
+
+  /* ---------- guest ---------- */
+  // the guest link loads this: signed addresses for the gift, and when the first evening opened
+  'GET guest': async (req, env, url) => {
+    const t = url.searchParams.get('t') || ''; if (!/^[A-Za-z0-9_-]{10,}$/.test(t)) return json({ error: 'token' }, 400);
+    const rows = await db(env, 'GET', `orders?guest_token=eq.${t}&status=eq.paid&select=*`);
+    const o = rows && rows[0]; if (!o) return json({ error: 'not_found' }, 404);
+    let opened = o.opened_at;
+    if (!opened) { opened = new Date().toISOString(); const tz = (url.searchParams.get('tz') || '').slice(0, 64); await db(env, 'PATCH', `orders?id=eq.${o.id}`, { opened_at: opened, guest_tz: tz || null }); }
+    const sign = (p) => storage(env, 'POST', `object/sign/${BUCKET}/${o.id}/${p}`, { expiresIn: 3600 }).then((r) => env.SUPABASE_URL + '/storage/v1' + r.signedURL);
+    const media = {}; for (const k of (o.files || [])) media[k] = await sign(k);
+    return json({ order: await sign('order.json'), media, openedAt: opened, tz: o.guest_tz || null, lang: o.lang || 'en' });
+  },
+  // evening 4: the guest's postcard, sent by email to whoever they choose
+  'POST send-card': async (req, env) => {
+    const b = await body(req, 6e6);
+    const to = String(b.to || '').trim(); if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)) return json({ error: 'email' }, 400);
+    const o = await guestOrder(env, b.token); if (!o) return json({ error: 'token' }, 403);
+    if ((o.cards_sent || 0) >= MAX_CARDS) return json({ error: 'limit' }, 429);
+    const att = [['front', b.front], ['back', b.back]].filter((x) => typeof x[1] === 'string' && x[1].startsWith('data:image/jpeg;base64,'))
+      .map(([n, d]) => ({ filename: `The-December-Hotel-card-${n}.jpg`, content: d.split(',')[1] }));
+    if (!att.length) return json({ error: 'card' }, 400);
+    const ka = b.lang === 'ka', who = esc(b.from || o.guest_name || '');
+    await mail(env, {
+      to, subject: ka ? 'ბარათი The December Hotel-იდან ✦' : 'A card from The December Hotel ✦',
+      html: letterHtml(ka ? `${who ? who + ' ' : ''}ეს ბარათი შენთვის The December Hotel-ში შექმნა ✦` : `${who ? who + ' made' : 'Someone made'} this card for you at The December Hotel ✦`, ka ? 'ბარათი მიმაგრებულია.' : 'The card is attached.'),
+      attachments: att,
+    });
+    await db(env, 'PATCH', `orders?id=eq.${o.id}`, { cards_sent: (o.cards_sent || 0) + 1 });
+    return json({ ok: true });
+  },
+  // evening 4: a letter to the guest's future self, sent on 31 December 2027
+  'POST future-letter': async (req, env) => {
+    const b = await body(req);
+    const email = String(b.email || '').trim(); if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json({ error: 'email' }, 400);
+    const text = String(b.text || '').trim().slice(0, 4000); if (!text) return json({ error: 'text' }, 400);
+    const o = await guestOrder(env, b.token); if (!o) return json({ error: 'token' }, 403);
+    const n = await db(env, 'GET', `future_letters?order_id=eq.${o.id}&select=id`); if ((n || []).length >= 3) return json({ error: 'limit' }, 429);
+    await db(env, 'POST', 'future_letters', [{ order_id: o.id, email, body: text, lang: b.lang === 'ka' ? 'ka' : 'en' }]);
+    return json({ ok: true });
+  },
+};
+
+/* ---------- checks ---------- */
+function missing(d) {
+  const t = (s) => String(s || '').trim(), m = [];
+  if (!t(d.guest)) m.push('guest'); if (!t(d.from)) m.push('from');
+  if (!d.voice) m.push('voice'); if (!d.voiceDesk) m.push('voiceDesk'); if (!d.voice2) m.push('voice2');
+  if (!t(d.chocNote)) m.push('chocNote'); if (!t(d.windowMsg)) m.push('windowMsg');
+  if (!(d.facts || []).length) m.push('facts');
+  if (!(d.photos || []).length) m.push('photos'); if (!d.icePhoto) m.push('icePhoto'); if (!t(d.iceMsg)) m.push('iceMsg'); if (!t(d.letter)) m.push('letter');
+  return m;
+}
+
+/* ---------- Supabase ---------- */
+function sbHeaders(env, extra) {
+  const k = env.SUPABASE_SECRET_KEY, h = { apikey: k, ...extra };
+  if (!String(k).startsWith('sb_')) h.Authorization = 'Bearer ' + k;   // legacy service_role key is a JWT
+  return h;
+}
+async function db(env, method, path, payload, prefer) {
+  const r = await fetch(`${env.SUPABASE_URL}/rest/v1/${path}`, { method, headers: sbHeaders(env, { 'Content-Type': 'application/json', ...(prefer ? { Prefer: prefer } : method === 'GET' ? {} : { Prefer: 'return=minimal' }) }), body: payload ? JSON.stringify(payload) : undefined });
+  if (!r.ok) throw new Error(`db ${method} ${path.split('?')[0]}: ${r.status} ${await r.text()}`);
+  const s = await r.text(); return s ? JSON.parse(s) : null;
+}
+async function storage(env, method, path, payload, extra) {
+  const r = await fetch(`${env.SUPABASE_URL}/storage/v1/${path}`, { method, headers: sbHeaders(env, { 'Content-Type': 'application/json', ...(extra || {}) }), body: payload ? JSON.stringify(payload) : undefined });
+  if (!r.ok) throw new Error(`storage ${path.split('/').slice(0, 3).join('/')}: ${r.status} ${await r.text()}`);
+  return r.json();
+}
+async function readJson(env, p) {
+  const r = await fetch(`${env.SUPABASE_URL}/storage/v1/object/${BUCKET}/${p}`, { headers: sbHeaders(env) });
+  if (!r.ok) return null; try { return await r.json(); } catch (e) { return null; }
+}
+async function exists(env, p) {
+  const r = await fetch(`${env.SUPABASE_URL}/storage/v1/object/info/${BUCKET}/${p}`, { headers: sbHeaders(env) });
+  return r.ok;
+}
+async function getOrder(env, id) {
+  if (!/^[0-9a-f-]{36}$/i.test(String(id || ''))) return null;
+  const rows = await db(env, 'GET', `orders?id=eq.${id}&select=*`); return rows && rows[0] || null;
+}
+async function ownOrder(env, b) { const o = await getOrder(env, b.id); return o && b.edit && o.edit_token === b.edit ? o : null; }
+async function guestOrder(env, t) {
+  if (!/^[A-Za-z0-9_-]{10,}$/.test(String(t || ''))) return null;
+  const rows = await db(env, 'GET', `orders?guest_token=eq.${t}&status=eq.paid&select=*`); return rows && rows[0] || null;
+}
+
+/* ---------- email (Resend) ---------- */
+async function mail(env, { to, subject, html, attachments }) {
+  if (!env.RESEND_API_KEY) throw new Error('mail is not set up');
+  const r = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { Authorization: 'Bearer ' + env.RESEND_API_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ from: env.MAIL_FROM, to: [to], subject, html, attachments }) });
+  if (!r.ok) throw new Error('mail ' + r.status + ' ' + await r.text());
+}
+function guestUrl(env, t) { return (env.SITE_URL || '').replace(/\/$/, '') + '/g/' + t; }
+async function mailBuyer(env, to, o) {
+  const ka = o.lang === 'ka', link = guestUrl(env, o.guest_token), g = esc(o.guest_name || '');
+  await mail(env, {
+    to, subject: ka ? 'შენი საჩუქარი მზადაა ✦ The December Hotel' : 'Your gift is ready ✦ The December Hotel',
+    html: letterHtml(
+      ka ? `მადლობა! ${g ? g + '-ის' : 'სტუმრის'} სასტუმრო მზადაა.` : `Thank you! ${g ? g + "'s" : 'Your guest\'s'} hotel is ready.`,
+      (ka ? 'ეს არის სტუმრის პირადი ბმული. გაუგზავნე, როცა გინდა: ყოველ დღე ახალი საღამო გაიხსნება, შვიდი დღის განმავლობაში.' : 'This is your guest\'s private link. Send it whenever you like: a new evening opens every day, for seven days.')
+      + `<p style="margin:22px 0"><a href="${link}" style="display:inline-block;padding:14px 22px;border-radius:12px;background:#e2c48a;color:#2a1018;text-decoration:none;font-weight:600">${link}</a></p>`
+      + (ka ? 'ბმული საიდუმლოდ შეინახე: ვისაც ექნება, ის შევა სასტუმროში.' : 'Keep the link private: whoever has it can walk into the hotel.')),
+  });
+}
+function letterHtml(title, text) {
+  return `<div style="background:#1b0a10;padding:32px 18px;font-family:Georgia,serif;color:#f6efe2"><div style="max-width:520px;margin:0 auto;background:#2a0f18;border:1px solid #e2c48a;border-radius:18px;padding:28px 24px">
+<div style="font:italic 600 26px Georgia,serif;color:#f3d79a">The December Hotel</div><h2 style="font:600 19px Georgia,serif;color:#f3d79a;margin:18px 0 10px">${title}</h2>
+<div style="font:15px/1.6 Arial,sans-serif;color:#e6d6cc">${text}</div></div></div>`;
+}
+async function sendFutureLetters(env) {
+  if (new Date().getUTCFullYear() < 2027) return;
+  const rows = await db(env, 'GET', 'future_letters?sent_at=is.null&select=*&limit=200');
+  for (const l of rows || []) {
+    try {
+      const ka = l.lang === 'ka';
+      await mail(env, { to: l.email, subject: ka ? 'წერილი შენგან, The December Hotel-იდან ✦' : 'A letter from you, from The December Hotel ✦', html: letterHtml(ka ? 'ერთი წლის წინ შენ ეს დაწერე:' : 'A year ago, you wrote this:', esc(l.body).replace(/\n/g, '<br>')) });
+      await db(env, 'PATCH', `future_letters?id=eq.${l.id}`, { sent_at: new Date().toISOString() });
+    } catch (e) { console.error('future letter', l.id, e); }
+  }
+}
+
+/* ---------- helpers ---------- */
+function json(o, status = 200) { return new Response(JSON.stringify(o), { status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } }); }
+async function body(req, max = 2e5) {
+  const t = await req.text(); if (t.length > max) throw new Error('too large');
+  try { return JSON.parse(t || '{}'); } catch (e) { return {}; }
+}
+async function formOrJson(req) {
+  const ct = req.headers.get('content-type') || '';
+  if (ct.includes('json')) return req.json();
+  const f = await req.formData(), o = {}; for (const [k, v] of f.entries()) o[k] = v; return o;
+}
+function token(n) { const a = new Uint8Array(n); crypto.getRandomValues(a); return btoa(String.fromCharCode(...a)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '').slice(0, Math.ceil(n * 4 / 3)); }
+function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }

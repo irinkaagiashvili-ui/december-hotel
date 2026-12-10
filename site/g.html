@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07060d">
+<meta name="robots" content="noindex">
+<title>The December Hotel</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Noto+Sans+Georgian:wght@400;600&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;background:#07060d;color:#f6efe2;font-family:'Noto Sans Georgian',system-ui,sans-serif}
+.bg{position:fixed;inset:0;background:url(/_blob/ce9217054baa65cd257a41534b54ddc1) center top/cover no-repeat;filter:brightness(.75)}
+.box{position:fixed;left:16px;right:16px;bottom:calc(24px + env(safe-area-inset-bottom));max-width:420px;margin:0 auto;padding:22px 20px;border-radius:20px;text-align:center;background:linear-gradient(180deg,rgba(44,12,22,.94),rgba(20,6,12,.96));border:1px solid rgba(226,196,138,.62);box-shadow:0 22px 48px rgba(0,0,0,.6)}
+h1{margin:0;font:600 italic 30px 'Cormorant Garamond',Georgia,serif;color:#f3d79a}
+p{margin:10px 0 0;font-size:15px;line-height:1.5;color:#e6d6cc}
+.bar{height:4px;margin-top:16px;border-radius:4px;background:rgba(226,196,138,.18);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#e2c48a;transition:width .3s}
+a{color:#f3d79a}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="box"><h1>The December Hotel</h1><p id="msg">The hotel is getting ready for you…</p><div class="bar"><i id="bar"></i></div></div>
+<script>
+(function () {
+  var KA = /^ka/.test(navigator.language || '');
+  try { var e = localStorage.getItem('tdh_ed'); if (e) KA = e === 'ka'; } catch (x) {}
+  var T = function (en, ka) { return KA ? ka : en; };
+  var msg = document.getElementById('msg'), bar = document.getElementById('bar');
+  msg.textContent = T('The hotel is getting ready for you…', 'სასტუმრო შენთვის ემზადება…');
+  var token = (location.pathname.split('/')[2] || '').replace(/[^A-Za-z0-9_-]/g, '');
+  var fail = function (en, ka) { msg.innerHTML = T(en, ka); bar.parentNode.style.display = 'none'; };
+  if (!token) return fail('This link is incomplete. Please open the whole link you received.', 'ბმული არასრულია. გახსენი ზუსტად ის ბმული, რომელიც მიიღე.');
+
+  // already loaded on this device: go straight in
+  try {
+    var have = JSON.parse(localStorage.getItem('tdh_order') || 'null');
+    if (have && have.token === token && have.ready && !/[?&]r=1/.test(location.search)) { location.replace('/hotel/'); return; }
+  } catch (x) {}
+
+  var idb = function () { return new Promise(function (res, rej) { var rq = indexedDB.open('tdh', 1); rq.onupgradeneeded = function () { rq.result.createObjectStore('m'); }; rq.onsuccess = function () { res(rq.result); }; rq.onerror = function () { rej(rq.error); }; }); };
+  var put = function (db, k, v) { return new Promise(function (res, rej) { var tx = db.transaction('m', 'readwrite'); tx.objectStore('m').put(v, k); tx.oncomplete = res; tx.onerror = function () { rej(tx.error); }; }); };
+  var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (x) {}
+
+  fetch('/api/guest?t=' + encodeURIComponent(token) + '&tz=' + encodeURIComponent(tz)).then(function (r) {
+    if (r.status === 404) throw { gone: true };
+    if (!r.ok) throw new Error('guest ' + r.status);
+    return r.json();
+  }).then(function (g) {
+    var keys = Object.keys(g.media || {}), done = 0, total = keys.length + 1;
+    var step = function () { done++; bar.style.width = Math.round(done / total * 100) + '%'; };
+    return fetch(g.order).then(function (r) { if (!r.ok) throw new Error('order'); return r.json(); }).then(function (order) {
+      step();
+      return idb().then(function (db) {
+        return keys.reduce(function (p, k) {
+          return p.then(function () { return fetch(g.media[k]).then(function (r) { if (!r.ok) throw new Error(k); return r.blob(); }).then(function (b) { return put(db, k, b); }).then(step); });
+        }, Promise.resolve());
+      }).then(function () {
+        delete order._form;
+        order.ready = true; order.token = token; order.openedAt = g.openedAt;
+        var prev = null; try { prev = localStorage.getItem('tdh_token'); } catch (x) {}
+        if (prev && prev !== token) { try { localStorage.setItem('tdh_seen_' + prev, localStorage.getItem('tdh_seen') || '[]'); localStorage.setItem('tdh_seen', localStorage.getItem('tdh_seen_' + token) || '[]'); } catch (x) {} }
+        localStorage.setItem('tdh_order', JSON.stringify(order));
+        localStorage.setItem('tdh_token', token);
+        if (!localStorage.getItem('tdh_ed')) localStorage.setItem('tdh_ed', order.lang || g.lang || 'en');
+        try { localStorage.removeItem('tdh_test'); } catch (x) {}
+        location.replace('/hotel/');
+      });
+    });
+  }).catch(function (e) {
+    if (e && e.gone) return fail('We could not find this hotel. Please check the link.', 'ეს სასტუმრო ვერ ვიპოვეთ. შეამოწმე ბმული.');
+    if (e && e.name === 'QuotaExceededError') return fail('This browser has no room left for the gift. Please try another browser.', 'ამ ბრაუზერში საჩუქარს ადგილი აღარ ჰყოფნის. სცადე სხვა ბრაუზერი.');
+    fail('Something went wrong while opening the hotel. <a href="">Try again</a>', 'სასტუმროს გახსნისას რაღაც შეფერხდა. <a href="">სცადე თავიდან</a>');
+  });
+})();
+</script>
+</body>
+</html>

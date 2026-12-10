@@ -1,9 +1,23 @@
 {
-  // Cloudflare Workers: serves the static site in ./site
+  // The December Hotel: static site in ./site, server code in ./worker
   "name": "december-hotel",
+  "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./site",
-    "html_handling": "auto-trailing-slash"
-  }
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "run_worker_first": ["/api/*", "/g/*"]
+  },
+  "vars": {
+    "SUPABASE_URL": "https://zmatvsklnfhuumzmcdzw.supabase.co",
+    "SITE_URL": "https://giftspell.shop",
+    "MAIL_FROM": "The December Hotel <hotel@giftspell.shop>",
+    // the Gumroad product page, e.g. https://name.gumroad.com/l/december-hotel (empty = payments off)
+    "GUMROAD_URL": ""
+  },
+  // letters to the future self go out on 31 December (the code waits for 2027)
+  "triggers": { "crons": ["0 9 31 12 *"] }
+  // Secrets, set in the Cloudflare dashboard (never in this file):
+  //   SUPABASE_SECRET_KEY, RESEND_API_KEY, PING_KEY
 }

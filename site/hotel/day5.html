@@ -7,13 +7,23 @@
 <title>The December Hotel · დღე 5</title>
 <script>
 /* The hotel opens only for a finished order (the buyer's preview or the guest's link).
-   Testing: open any hotel page once with ?test=1 (and ?test=0 to switch it off) in that browser. */
+   For the guest, evening N opens on day N, counted from the day the link was first opened.
+   Testing: open any hotel page once with ?test=1 (?test=0 switches it off) in that browser. */
 (function () { try {
   var q = new URLSearchParams(location.search);
   if (q.get('test') === '1') localStorage.setItem('tdh_test', '1');
   if (q.get('test') === '0') localStorage.removeItem('tdh_test');
+  var test = localStorage.getItem('tdh_test') === '1';
   var o = JSON.parse(localStorage.getItem('tdh_order') || 'null');
-  if (!(o && o.ready) && localStorage.getItem('tdh_test') !== '1') location.replace('/');
+  if (!(o && o.ready) && !test) { location.replace('/'); return; }
+  var ul = 7;
+  if (o && o.token && o.openedAt && !test) {
+    var a = new Date(o.openedAt), n = new Date();
+    var d = Math.round((new Date(n.getFullYear(), n.getMonth(), n.getDate()) - new Date(a.getFullYear(), a.getMonth(), a.getDate())) / 864e5);
+    ul = Math.max(1, Math.min(7, d + 1));
+  }
+  window.__UNLOCK = ul;
+  if (5 > ul) location.replace('/hotel/');
 } catch (e) {} })();
 </script>
 <style id="dc-frame">
