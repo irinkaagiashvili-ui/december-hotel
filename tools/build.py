@@ -77,8 +77,11 @@ def page(name: str, src: str) -> str:
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="December Hotel">
 <link rel="apple-touch-icon" href="/icons/icon-180.png">
-<link rel="manifest" id="dc-manifest" href="/manifest.webmanifest">
-<script>try {{ var _o = JSON.parse(localStorage.getItem('tdh_order') || 'null'); if (_o && _o.token) document.getElementById('dc-manifest').href = '/api/manifest?t=' + encodeURIComponent(_o.token); }} catch (e) {{}}</script>
+<script>/* home-screen icon: one manifest, written before the browser reads any, that starts at this guest's own link (an iPhone home-screen app has its own empty storage) */
+(function () {{ var t = ''; try {{ var _o = JSON.parse(localStorage.getItem('tdh_order') || 'null'); t = (_o && _o.token) || ''; }} catch (e) {{}}
+  if (!t) {{ try {{ t = new URLSearchParams(location.search).get('g') || ''; }} catch (e) {{}} }}
+  t = String(t).replace(/[^A-Za-z0-9_-]/g, '');
+  document.write('<link rel="manifest" href="' + (t ? '/api/manifest?t=' + t : '/manifest.webmanifest') + '">'); }})();</script>
 <title>{title}</title>
 {GATE.replace('__EVENING__', str(EVENING.get(name, 0))) if name != 'Order' else ''}
 {FRAME_CSS}
