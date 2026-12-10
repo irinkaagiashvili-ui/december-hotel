@@ -23,6 +23,18 @@ button[style*="dashed rgba(255, 255, 255, 0.4)"]{display:none!important}
 </style>"""
 
 
+GATE = """<script>
+/* The hotel opens only for a finished order (the buyer's preview or the guest's link).
+   Testing: open any hotel page once with ?test=1 (and ?test=0 to switch it off) in that browser. */
+(function () { try {
+  var q = new URLSearchParams(location.search);
+  if (q.get('test') === '1') localStorage.setItem('tdh_test', '1');
+  if (q.get('test') === '0') localStorage.removeItem('tdh_test');
+  var o = JSON.parse(localStorage.getItem('tdh_order') || 'null');
+  if (!(o && o.ready) && localStorage.getItem('tdh_test') !== '1') location.replace('/');
+} catch (e) {} })();
+</script>"""
+
 def page(name: str, src: str) -> str:
     title = re.search(r'<title>(.*?)</title>', src, re.S)
     title = title.group(1).strip() if title else 'The December Hotel'
@@ -44,6 +56,7 @@ def page(name: str, src: str) -> str:
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#07060d">
 <title>{title}</title>
+{GATE if name != 'Order' else ''}
 {FRAME_CSS}
 {head.strip()}
 </head>

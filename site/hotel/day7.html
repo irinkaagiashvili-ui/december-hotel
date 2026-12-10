@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#07060d">
 <title>The December Hotel · დღე 7</title>
+<script>
+/* The hotel opens only for a finished order (the buyer's preview or the guest's link).
+   Testing: open any hotel page once with ?test=1 (and ?test=0 to switch it off) in that browser. */
+(function () { try {
+  var q = new URLSearchParams(location.search);
+  if (q.get('test') === '1') localStorage.setItem('tdh_test', '1');
+  if (q.get('test') === '0') localStorage.removeItem('tdh_test');
+  var o = JSON.parse(localStorage.getItem('tdh_order') || 'null');
+  if (!(o && o.ready) && localStorage.getItem('tdh_test') !== '1') location.replace('/');
+} catch (e) {} })();
+</script>
 <style id="dc-frame">
 html{height:100%;overflow:hidden;background:#07060d}
 body{margin:0;width:390px;height:844px;overflow:hidden;position:relative;transform-origin:0 0;background:#07060d;-webkit-text-size-adjust:100%;touch-action:manipulation}
