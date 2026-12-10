@@ -15,8 +15,8 @@
     "MAIL_FROM": "The December Hotel <hotel@giftspell.shop>"
     // add "GUMROAD_URL": "https://<name>.gumroad.com/l/<product>" here to switch payments on
   },
-  // letters to the future self go out on 31 December (the code waits for 2027)
-  "triggers": { "crons": ["0 9 31 12 *"] }
+  // every day at 09:00 UTC: delete expired orders; on 31 December also send letters to the future (from 2027)
+  "triggers": { "crons": ["0 9 * * *"] }
   // Secrets, set in the Cloudflare dashboard (never in this file):
   //   SUPABASE_SECRET_KEY, RESEND_API_KEY, PING_KEY
 }

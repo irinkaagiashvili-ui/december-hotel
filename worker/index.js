@@ -29,8 +29,12 @@ export default {
       return json({ error: 'server', detail: String(e && e.message || e) }, 500);
     }
   },
-  // 31 December, once a year: letters to the future self that are due
-  async scheduled(event, env, ctx) { ctx.waitUntil(sendFutureLetters(env)); },
+  // daily: delete expired orders; on 31 December: send the letters to the future self
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(cleanup(env).catch((e) => console.error('cleanup', e)));
+    const d = new Date(event.scheduledTime || Date.now());
+    if (d.getUTCMonth() === 11 && d.getUTCDate() === 31) ctx.waitUntil(sendFutureLetters(env));
+  },
 };
 
 const ROUTES = {
@@ -84,6 +88,13 @@ const ROUTES = {
   },
 
   /* ---------- guest ---------- */
+  // home-screen app: the icon opens this guest's own link (iPhone keeps home-screen apps' storage apart from Safari)
+  'GET manifest': async (req, env, url) => {
+    const t = url.searchParams.get('t') || ''; const ok = /^[A-Za-z0-9_-]{10,64}$/.test(t);
+    const m = { name: 'The December Hotel', short_name: 'December Hotel', start_url: ok ? '/g/' + t : '/hotel/', id: ok ? '/g/' + t : '/hotel/', scope: '/', display: 'standalone', orientation: 'portrait', background_color: '#07060d', theme_color: '#07060d',
+      icons: [{ src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' }, { src: '/icons/maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }] };
+    return new Response(JSON.stringify(m), { headers: { 'Content-Type': 'application/manifest+json', 'Cache-Control': 'no-store' } });
+  },
   // the guest link loads this: signed addresses for the gift, and when the first evening opened
   'GET guest': async (req, env, url) => {
     const t = url.searchParams.get('t') || ''; if (!/^[A-Za-z0-9_-]{10,}$/.test(t)) return json({ error: 'token' }, 400);
@@ -203,6 +214,24 @@ async function sendFutureLetters(env) {
       await db(env, 'PATCH', `future_letters?id=eq.${l.id}`, { sent_at: new Date().toISOString() });
     } catch (e) { console.error('future letter', l.id, e); }
   }
+}
+
+/* ---------- data retention (see /privacy): paid gifts 6 months, unpaid forms 30 days ---------- */
+async function cleanup(env) {
+  const now = Date.now(), iso = (days) => new Date(now - days * 864e5).toISOString();
+  const old = [
+    ...((await db(env, 'GET', `orders?status=eq.paid&paid_at=lt.${iso(183)}&select=id,files&limit=100`)) || []),
+    ...((await db(env, 'GET', `orders?status=neq.paid&created_at=lt.${iso(30)}&select=id,files&limit=100`)) || []),
+  ];
+  for (const o of old) {
+    const paths = ['order.json', ...MEDIA].map((k) => `${o.id}/${k}`);
+    await fetch(`${env.SUPABASE_URL}/storage/v1/object/${BUCKET}`, { method: 'DELETE', headers: sbHeaders(env, { 'Content-Type': 'application/json' }), body: JSON.stringify({ prefixes: paths }) });
+    await db(env, 'PATCH', `future_letters?order_id=eq.${o.id}`, { order_id: null });
+    await db(env, 'DELETE', `orders?id=eq.${o.id}`);
+  }
+  // letters already sent: keep no text
+  await db(env, 'PATCH', 'future_letters?sent_at=not.is.null&body=neq.', { body: '', email: '' });
+  if (old.length) console.log('cleanup: removed', old.length, 'orders');
 }
 
 /* ---------- helpers ---------- */

@@ -36,7 +36,11 @@ GATE = """<script>
   if (q.get('test') === '0') localStorage.removeItem('tdh_test');
   var test = localStorage.getItem('tdh_test') === '1';
   var o = JSON.parse(localStorage.getItem('tdh_order') || 'null');
+  // the guest's token also rides in the address (?g=…), so a home-screen icon made from any room still finds the gift
+  var g = q.get('g'); if (g && !/^[A-Za-z0-9_-]{10,64}$/.test(g)) g = null;
+  if (g && !(o && o.token === g)) { location.replace('/g/' + g); return; }
   if (!(o && o.ready) && !test) { location.replace('/'); return; }
+  if (o && o.token && !g) { q.set('g', o.token); history.replaceState(null, '', location.pathname + '?' + q.toString() + location.hash); }
   var ul = 7;
   if (o && o.token && o.openedAt && !test) {
     var a = new Date(o.openedAt), n = new Date();
@@ -68,6 +72,13 @@ def page(name: str, src: str) -> str:
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#07060d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="December Hotel">
+<link rel="apple-touch-icon" href="/icons/icon-180.png">
+<link rel="manifest" id="dc-manifest" href="/manifest.webmanifest">
+<script>try {{ var _o = JSON.parse(localStorage.getItem('tdh_order') || 'null'); if (_o && _o.token) document.getElementById('dc-manifest').href = '/api/manifest?t=' + encodeURIComponent(_o.token); }} catch (e) {{}}</script>
 <title>{title}</title>
 {GATE.replace('__EVENING__', str(EVENING.get(name, 0))) if name != 'Order' else ''}
 {FRAME_CSS}
@@ -80,6 +91,7 @@ def page(name: str, src: str) -> str:
 <script src="/js/dc.js"></script>
 <script type="text/x-dc" id="dc-script"{props}>{js}</script>
 <script>dcBoot();</script>
+{'<script src="/js/install.js" defer></script>' if name == 'December' else ''}
 </body>
 </html>
 """
