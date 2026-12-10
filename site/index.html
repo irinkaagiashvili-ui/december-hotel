@@ -5,23 +5,37 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#07060d">
 <title>The December Hotel · a gift in seven evenings</title>
-<meta name="description" content="A personal digital advent gift: an illustrated hotel with seven evenings, filled with your voice, photos and letters.">
+<meta name="description" content="Seven different, special Christmas evenings you can give to someone you love: an illustrated hotel filled with your voice, photos and letters.">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Noto+Sans+Georgian:wght@400;600&family=Noto+Serif+Georgian:wght@500;600&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:#07060d;color:#f6efe2;font-family:'Noto Sans Georgian',system-ui,sans-serif}
-.wrap{position:relative;min-height:100%;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+html,body{margin:0;background:#07060d;color:#f6efe2;font-family:'Noto Sans Georgian',system-ui,sans-serif}
+.wrap{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
 .bg{position:absolute;inset:0;background:url(/_blob/2534a75bcbf5499ff9239405a99901ea) center top/cover no-repeat;filter:saturate(1.05)}
 .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,6,13,0) 35%,rgba(7,6,13,.85) 70%,#07060d 100%)}
-.card{position:relative;width:min(420px,100%);padding:28px 22px calc(28px + env(safe-area-inset-bottom));text-align:center}
+.card{position:relative;width:min(440px,100%);padding:28px 22px 26px;text-align:center}
 h1{margin:0 0 6px;font:600 italic 40px/1.05 'Cormorant Garamond',Georgia,serif;color:#f3d79a;text-shadow:0 0 22px rgba(255,196,110,.25)}
+h2{margin:0 0 6px;font:600 21px/1.3 'Noto Serif Georgian',Georgia,serif;color:#f3d79a;text-align:center}
 .kick{font:600 11px 'Noto Serif Georgian',Georgia,serif;letter-spacing:.18em;text-transform:uppercase;color:#c9a462}
 p{margin:12px 0 20px;font-size:15px;line-height:1.55;color:#e6d6cc}
 a.btn{display:flex;align-items:center;justify-content:center;min-height:52px;margin-top:10px;border-radius:14px;text-decoration:none;font-weight:600;font-size:16px}
 .gold{background:linear-gradient(180deg,#f6e2ab 0%,#e0bc72 45%,#bf9246 100%);color:#2a1018;border:1px solid #f9ebc2;box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 6px 16px rgba(0,0,0,.45)}
-.ghost{border:1px solid rgba(226,196,138,.6);color:#f3d79a;background:rgba(20,6,12,.45)}
 .lang{position:absolute;top:14px;right:14px;z-index:2;min-height:32px;padding:0 12px;border-radius:999px;background:rgba(10,8,20,.7);border:1px dashed rgba(226,196,138,.6);color:#f3d79a;font:600 12px system-ui,sans-serif;cursor:pointer}
-.price{margin-top:14px;font-size:13px;color:#c9b8a8}
+.price{margin-top:12px;font-size:13px;color:#c9b8a8}
+.more{display:inline-block;margin-top:14px;color:#c9a462;font-size:13px;text-decoration:none}
+section{width:min(440px,100%);margin:0 auto;padding:34px 18px 8px}
+.lead{text-align:center;margin:6px 0 18px;color:#d9c8bd;font-size:14.5px}
+.ev{display:flex;gap:14px;padding:14px 0;border-top:1px solid rgba(226,196,138,.18)}
+.ev:last-child{border-bottom:1px solid rgba(226,196,138,.18)}
+.n{flex:none;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid rgba(226,196,138,.7);color:#f3d79a;font:600 15px 'Noto Serif Georgian',Georgia,serif;background:rgba(42,15,24,.8)}
+.ev b{display:block;font:600 15.5px/1.35 'Noto Serif Georgian',Georgia,serif;color:#f3d79a}
+.ev span{display:block;margin-top:4px;font-size:13.5px;line-height:1.5;color:#d9c8bd}
+.steps{display:grid;gap:10px;margin-top:6px}
+.step{padding:14px 16px;border-radius:16px;background:rgba(42,15,24,.6);border:1px solid rgba(226,196,138,.28)}
+.step b{display:block;color:#f3d79a;font:600 15px 'Noto Serif Georgian',Georgia,serif}
+.step span{display:block;margin-top:4px;font-size:13.5px;line-height:1.5;color:#d9c8bd}
+.end{padding:26px 18px calc(36px + env(safe-area-inset-bottom));text-align:center}
+.end a.btn{max-width:404px;margin:0 auto}
 </style>
 </head>
 <body>
@@ -31,11 +45,41 @@ a.btn{display:flex;align-items:center;justify-content:center;min-height:52px;mar
   <div class="card">
     <div class="kick" data-ka="ციფრული საჩუქარი · 7 საღამო">A digital gift · 7 evenings</div>
     <h1>The December Hotel</h1>
-    <p data-ka="ილუსტრირებული სასტუმრო, სადაც ყოველ საღამოს ახალი ოთახი იღება: შენი ხმით, ფოტოებითა და წერილებით სავსე. შენ ავსებ, ის ცხოვრობს.">An illustrated hotel where a new room opens every evening, filled with your voice, photos and letters. You fill it in; they live it.</p>
+    <p data-ka="შვიდი განსხვავებული, განსაკუთრებული საშობაო საღამო, რომელიც შეგიძლია აჩუქო შენთვის საყვარელ ადამიანს. ილუსტრირებული სასტუმრო, სადაც ყოველ დღე ახალი ოთახი იღება: შენი ხმით, ფოტოებითა და წერილებით სავსე.">Seven different, special Christmas evenings you can give to someone you love. An illustrated hotel where a new room opens every day, filled with your voice, photos and letters.</p>
     <a class="btn gold" href="/create" data-ka="საჩუქრის შექმნა ✦">Create the gift ✦</a>
     <div class="price" data-ka="€14 · ერთი სტუმარი, შვიდი საღამო">€14 · one guest, seven evenings</div>
+    <a class="more" href="#inside" data-ka="რა ელოდება სტუმარს ↓">What's waiting inside ↓</a>
   </div>
 </div>
+
+<section id="inside">
+  <div class="kick" style="text-align:center" data-ka="შვიდი საღამო">Seven evenings</div>
+  <h2 data-ka="რა ელოდება სტუმარს">What's waiting for your guest</h2>
+  <div class="lead" data-ka="ყოველ დღე ერთი ოთახი იღება. თითოეულში პატარა თამაშია, საშობაო სიურპრიზი და რაღაც შენგან.">One room opens each day. Each has a little game, a Christmas surprise and something from you.</div>
+
+  <div class="ev"><div class="n">1</div><div><b data-ka="ჩამოსვლა">Arrival</b><span data-ka="სასტუმროს კარი იღება, ოთახში ძველი ტელეფონი რეკავს და სტუმარი შენს ხმას გაიგებს. შოკოლადის ქვეშ კი შენი ბარათი დახვდება.">The hotel door opens, an old phone rings in the room and your guest hears your voice. Under the chocolate, your card is waiting.</span></div></div>
+  <div class="ev"><div class="n">2</div><div><b data-ka="დილის გაზეთი">The morning paper</b><span data-ka="კარის ქვეშ გაზეთი შემოსრიალდება, მხოლოდ მასზე დაწერილი: ფაქტები, რომლებიც შენ იცი, და კროსვორდი თქვენი სიტყვებით. მერე ფანჯარაზე ყინულს გაწმენდს და შენს წარწერას იპოვის.">A newspaper slides under the door, written only about them: facts only you know and a crossword made of your words. Then they wipe the frost off the window and find your words.</span></div></div>
+  <div class="ev"><div class="n">3</div><div><b data-ka="სათამაშოების ოთახი">The toy room</b><span data-ka="თოვლის ბურთი, მუსიკალური ყუთი, მატარებელი და ქაღალდის ფიფქი, რომელსაც სტუმარი თავად გამოჭრის და დასაბეჭდად შეინახავს.">A snow globe, a music box, a toy train and a paper snowflake your guest cuts out and keeps to print.</span></div></div>
+  <div class="ev"><div class="n">4</div><div><b data-ka="ფოტოლაბი და ფოსტა">Darkroom and post office</b><span data-ka="წითელ შუქზე შენი ფოტოები მჟღავნდება, „კადრის მეორე ნახევარი“ კი თქვენს ემოციებს ერთ სურათად აქცევს. მერე სტუმარი ბარათს აწყობს და ვინმე საყვარელს უგზავნის.">Your photos develop under the red light, and "the other half of the frame" joins your faces into one picture. Then your guest makes a postcard and sends it to someone they love.</span></div></div>
+  <div class="ev"><div class="n">5</div><div><b data-ka="ბიბლიოთეკა და კინო">Library and cinema</b><span data-ka="„მითია თუ რეალობა?“, კითხვები თქვენს საერთო მოგონებებზე, ყოველ სწორ პასუხზე შენი წერილი ან ფოტო იხსნება. ბოლოს კინოდარბაზი და შენი ვიდეო.">"Myth or reality?" and questions about your shared memories: every right answer opens a note or a photo from you. Then the cinema, and your video.</span></div></div>
+  <div class="ev"><div class="n">6</div><div><b data-ka="ციგურები და ვარსკვლავები">Skating and the stars</b><span data-ka="ეზოში ყინულის მოედანი გაიხსნა, შუაში ყინულის ლოდია. სტუმარი ციგურებით უვლის გარშემო, ყინული დნება და შიგნიდან შენი ფოტო და წერილი ჩნდება. მერე ლიფტით სახურავზე, ვარსკვლავებთან.">An ice rink opens in the courtyard with a block of ice in the middle. Your guest skates around it, the ice melts, and your photo and message appear inside. Then the lift to the roof, up to the stars.</span></div></div>
+  <div class="ev"><div class="n">7</div><div><b data-ka="დიდი დარბაზი · ფინალი">The grand hall · finale</b><span data-ka="სტუმარი ნაძვის ხეს რთავს, მთელი სასტუმრო ერთად ინთება, ზეცაში ფეიერვერკი იფეთქებს და ბოლოს შენი წერილი და ხმა ელოდება.">Your guest decorates the tree, the whole hotel lights up at once, fireworks fill the sky, and at the end your letter and your voice are waiting.</span></div></div>
+</section>
+
+<section>
+  <h2 data-ka="როგორ მუშაობს">How it works</h2>
+  <div class="steps">
+    <div class="step"><b data-ka="1. შენ ავსებ">1. You fill it in</b><span data-ka="ჩაწერე ხმოვანი შეტყობინებები, ატვირთე ფოტოები და დაწერე წერილები. დაახლოებით 20–30 წუთი. ყველაფერი ავტომატურად ინახება.">Record voice messages, upload photos and write letters. About 20–30 minutes; everything saves as you go.</span></div>
+    <div class="step"><b data-ka="2. იხდი €14-ს">2. You pay €14</b><span data-ka="გადახდამდე შეგიძლია სასტუმრო სტუმრის თვალით ნახო.">Before paying you can walk through the hotel as your guest will.</span></div>
+    <div class="step"><b data-ka="3. სტუმარი იღებს ბმულს">3. Your guest gets a link</b><span data-ka="მისი პირადი ბმული ნებისმიერ ტელეფონზე იხსნება. ყოველ დღე ახალი საღამო, შვიდი დღის განმავლობაში.">Their private link opens on any phone. A new evening every day, for seven days.</span></div>
+  </div>
+</section>
+
+<div class="end">
+  <a class="btn gold" href="/create" data-ka="საჩუქრის შექმნა ✦">Create the gift ✦</a>
+  <div class="price" data-ka="€14 · ერთი სტუმარი, შვიდი საღამო">€14 · one guest, seven evenings</div>
+</div>
+
 <script>
 (function(){
   var els=[].slice.call(document.querySelectorAll('[data-ka]'));
