@@ -297,7 +297,7 @@ const HOTEL_LETTER = 'ძვირფასო {name},\nშვიდი სა�
 const ORDER = { guest: 'ანა', from: 'ნინო', photo: null, letter: null, voice: null, newYear: true, greeting: null }; // greeting: მყიდველის ბოლო მისალოცი (არჩევითი)
 (function () { const O = window.__O; if (!O) return; if (O.letter) ORDER.letter = O.letter; ORDER.greeting = O.greeting || null; if (O.photos && O.photos[0]) ORDER.photo = O.photos[0].src; if (O.voice2) window.__media(O.voice2).then((u) => { if (u) ORDER.voice = u; }); })();
 // Shop links (fill in): gift = Gumroad gift link; code = 20% loyal-guest discount code created in Gumroad
-const SHOP = { gift: '', code: 'GUEST20' };
+const SHOP = { gift: 'https://giftspell.shop/', code: 'GUEST20' };
 const NM = { 'ანა': 'Anna', 'ნინო': 'Nino' }; const nm = (n) => (window.__ED === 'en' ? NM[n] || n : n);
 
 class Component extends DCLogic {
