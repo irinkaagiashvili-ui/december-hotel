@@ -424,7 +424,7 @@ class Component extends DCLogic {
       const fun = FUNNY.map((f) => ({ src: B(f[0]), cap: f[1], kind: 'funny' })); const need = Math.max(2, 5 - mine.length);
       const f2 = fun.slice(0, need); let i = 0, j = 0; while (i < mine.length || j < f2.length) { if (i < mine.length) reg.push(mine[i++]); if (j < f2.length) reg.push(f2[j++]); }
     }
-    let hunt = reg.findIndex((p, i) => i >= 1 && p.kind !== 'funny'); if (hunt < 0) hunt = reg.findIndex((p) => p.kind !== 'funny');
+    const hunt = -1; // Minu appears only in the photo-booth selfie at the end
     reg.forEach((p, i) => { p.hunt = i === hunt; });
     const secret = !(o.photos && o.photos.length);
     this._set = { reg, secret, pol: null, sec: secret ? { src: B('4e36315c1e1dd6d4f9d9462395a7e5f3'), cap: 'ხვალ ამ ოთახში ყველა წიგნი თავის საიდუმლოს გაგიმხელს…', kind: 'secret' } : null };
@@ -466,7 +466,7 @@ class Component extends DCLogic {
       cover(Rm, 600, 0, 600, PH);
       const sg = x.createLinearGradient(585, 0, 615, 0); sg.addColorStop(0, 'rgba(255,215,140,0)'); sg.addColorStop(0.5, 'rgba(255,225,160,.95)'); sg.addColorStop(1, 'rgba(255,215,140,0)'); x.fillStyle = sg; x.fillRect(585, 0, 30, PH);
       x.fillStyle = '#5e1a2a'; x.fillRect(0, PH, W, BAND); x.fillStyle = '#e2c48a'; x.fillRect(0, PH, W, 4);
-      x.textAlign = 'center'; x.fillStyle = '#f3d79a'; x.font = "600 52px 'Noto Serif Georgian', Georgia, serif"; x.fillText(E.l + ' · ' + o.from + ' & ' + o.guest, 600, PH + 82);
+      x.textAlign = 'center'; x.fillStyle = '#f3d79a'; x.font = "600 52px 'Noto Serif Georgian', Georgia, serif"; x.fillText((window.__fix ? window.__fix(E.l) : E.l) + ' · ' + o.from + ' & ' + o.guest, 600, PH + 82);
       x.fillStyle = 'rgba(243,215,154,.75)'; x.font = "italic 600 34px 'Cormorant Garamond', Georgia, serif"; x.fillText('The December Hotel', 600, PH + 136);
       const url = c.toDataURL('image/jpeg', 0.9), res = Object.assign({}, st.hvRes || {}); res[i] = url;
       this.setState({ busy: false, hvRes: res }); this.sfx && this.sfx('chime');
@@ -492,7 +492,7 @@ class Component extends DCLogic {
       hvOn: !!st.hvOn && !st.camOn && !st.out, hvKick: 'კადრის მეორე ნახევარი · ' + (i + 1) + ' / ' + n,
       hvTitle: res ? 'ახლა ერთ კადრში ხართ ✦' : o.from + 'მ ფოტო გამოგზავნა, მაგრამ ნახევარი აკლია!',
       hvHasRes: !!res, hvNoRes: !res, hvRes: res || '', hvLeft: h.src || '', hvLeftBg: h.demo ? 'linear-gradient(180deg, #f3c98f, #c9764a)' : '#222', hvMissing: 'აქ შენ უნდა იყო',
-      hvCap: res ? '' : E.l, hvText: res ? 'შეინახე და გაუგზავნე ' + o.from + 'ს ✦' : E.you, hvBtns: btns,
+      hvCap: res ? '' : E.l, hvText: res ? (window.__ED === 'en' ? 'Save it and send it to ' + o.from + ' ✦' : 'შეინახე და გაუგზავნე ' + o.from + 'ს ✦') : E.you, hvBtns: btns,
       camOn: !!st.camOn, camRef: this.camRef(), camKick: E.l + ' · შენი ნახევარი', camHint: E.you, camFail: !!st.camFail,
       camShoot: () => this.camShoot(), camClose: () => this.camClose(), camFile: (e) => this.camFile(e),
       ghostHands: (E.hands || []).map((q) => ({ x: q[0], y: q[1] }))
@@ -638,7 +638,7 @@ class Component extends DCLogic {
       const [ph, pk, fr] = await Promise.all([this.loadImg((this.state || {}).polSrc), this.loadImg(B(A.peek)), this.loadImg(B(A.polaroid))]);
       x.save(); x.beginPath(); x.rect(wx, wy, ww, wh); x.clip(); const s = Math.max(ww / ph.width, wh / ph.height); x.drawImage(ph, wx + (ww - ph.width * s) / 2, wy + (wh - ph.height * s) / 2, ph.width * s, ph.height * s);
       const mh = wh * 0.84, mw = mh * pk.width / pk.height; x.drawImage(pk, wx + ww - mw + 0.07 * ww, wy + wh - mh, mw, mh); x.restore();
-      x.drawImage(fr, 0, 0, W, H); x.fillStyle = '#2b2a5e'; x.textAlign = 'center'; x.font = "italic 400 38px 'Noto Serif Georgian', Georgia, serif"; x.fillText('მე და მინუ ✦', W / 2, H * 0.86);
+      x.drawImage(fr, 0, 0, W, H); x.fillStyle = '#2b2a5e'; x.textAlign = 'center'; x.font = "italic 400 38px 'Noto Serif Georgian', Georgia, serif"; x.fillText((window.__fix ? window.__fix('მე და მინუ ✦') : 'მე და მინუ ✦'), W / 2, H * 0.86);
       const url = c.toDataURL('image/jpeg', 0.9); const it = this.items(), i = (this.state || {}).idx; this._set.pol = { src: url, cap: 'ფოტოკაბინაში ფარულად შემოგეპარე. ბოდიში… არა, არ ვნანობ ✦ — მინუ', kind: 'polaroid' }; this._prints[i] = url;
     } catch (e) {}
   }
@@ -657,12 +657,12 @@ class Component extends DCLogic {
     if (this._warmImg) { x.globalAlpha = 0.35; const s = Math.max(W / this._warmImg.width, H / this._warmImg.height); x.drawImage(this._warmImg, (W - this._warmImg.width * s) / 2, (H - this._warmImg.height * s) / 2, this._warmImg.width * s, this._warmImg.height * s); x.globalAlpha = 1; }
     const vg = x.createRadialGradient(W / 2, H * 0.42, W * 0.2, W / 2, H / 2, H * 0.7); vg.addColorStop(0, 'rgba(0,0,0,.15)'); vg.addColorStop(1, 'rgba(0,0,0,.75)'); x.fillStyle = vg; x.fillRect(0, 0, W, H);
     x.scale(k, k); x.textAlign = 'center'; x.textBaseline = 'alphabetic'; const n = L.length;
-    const title = (a) => { x.globalAlpha = a; x.fillStyle = '#f3d79a'; x.font = "600 26px 'Noto Serif Georgian', Georgia, serif"; x.fillText('ჩემი ფოტოები', 195, 400); x.fillStyle = '#e2c48a'; x.font = "italic 600 17px 'Cormorant Garamond', Georgia, serif"; x.fillText('The December Hotel · ფოტოლაბორატორია', 195, 430); x.globalAlpha = 1; };
+    const title = (a) => { x.globalAlpha = a; x.fillStyle = '#f3d79a'; x.font = "600 26px 'Noto Serif Georgian', Georgia, serif"; x.fillText((window.__fix ? window.__fix('ჩემი ფოტოები') : 'ჩემი ფოტოები'), 195, 400); x.fillStyle = '#e2c48a'; x.font = "italic 600 17px 'Cormorant Garamond', Georgia, serif"; x.fillText((window.__fix ? window.__fix('The December Hotel · ფოტოლაბორატორია') : 'The December Hotel · ფოტოლაბორატორია'), 195, 430); x.globalAlpha = 1; };
     if (t < 2.2) { title(Math.min(1, t / 0.6) * Math.min(1, (2.2 - t) / 0.5)); return; }
     const tt = t - 2.2, i = Math.floor(tt / 3.4), u = (tt % 3.4) / 3.4;
-    if (i >= n) { const a = Math.min(1, (tt - n * 3.4) / 0.8); x.globalAlpha = a; x.fillStyle = '#f3d79a'; x.font = "600 24px 'Noto Serif Georgian', Georgia, serif"; x.fillText('The December Hotel ✦', 195, 410); x.fillStyle = '#e2c48a'; x.font = "italic 600 17px 'Cormorant Garamond', Georgia, serif"; x.fillText('საღამო №4', 195, 440); x.globalAlpha = 1; return; }
+    if (i >= n) { const a = Math.min(1, (tt - n * 3.4) / 0.8); x.globalAlpha = a; x.fillStyle = '#f3d79a'; x.font = "600 24px 'Noto Serif Georgian', Georgia, serif"; x.fillText('The December Hotel ✦', 195, 410); x.fillStyle = '#e2c48a'; x.font = "italic 600 17px 'Cormorant Garamond', Georgia, serif"; x.fillText((window.__fix ? window.__fix('საღამო №4') : 'საღამო №4'), 195, 440); x.globalAlpha = 1; return; }
     const draw = (j, a, uu) => { const im = this._slideImgs && this._slideImgs[j]; if (!im) return; const w = 270, h = w * im.height / im.width, sc = 1 + uu * 0.05, rot = ((j % 2) ? 1 : -1) * 0.025; x.save(); x.globalAlpha = a; x.translate(195, 360); x.rotate(rot); x.scale(sc, sc); x.shadowColor = 'rgba(0,0,0,.6)'; x.shadowBlur = 24; x.shadowOffsetY = 10; x.drawImage(im, -w / 2, -h / 2, w, h); x.restore();
-      x.save(); x.globalAlpha = a; x.fillStyle = '#f6efe2'; x.font = "italic 400 16px 'Noto Serif Georgian', Georgia, serif"; const words = (L[j].cap || '').split(' '); let line = '', ly = 360 + h / 2 + 46; const lines = []; words.forEach((wd) => { const tr = line ? line + ' ' + wd : wd; if (x.measureText(tr).width > 320 && line) { lines.push(line); line = wd; } else line = tr; }); if (line) lines.push(line); lines.slice(0, 3).forEach((l, m) => x.fillText(l, 195, ly + m * 24)); x.restore(); };
+      x.save(); x.globalAlpha = a; x.fillStyle = '#f6efe2'; x.font = "italic 400 16px 'Noto Serif Georgian', Georgia, serif"; const words = (window.__fix ? window.__fix((L[j].cap || '')) : (L[j].cap || '')).split(' '); let line = '', ly = 360 + h / 2 + 46; const lines = []; words.forEach((wd) => { const tr = line ? line + ' ' + wd : wd; if (x.measureText(tr).width > 320 && line) { lines.push(line); line = wd; } else line = tr; }); if (line) lines.push(line); lines.slice(0, 3).forEach((l, m) => x.fillText(l, 195, ly + m * 24)); x.restore(); };
     const fadeIn = Math.min(1, u / 0.15); draw(i, fadeIn, u);
   }
   async startSlides() {
@@ -677,8 +677,8 @@ class Component extends DCLogic {
     const it = this.items()[i], W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
     const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#2a1610'); g.addColorStop(1, '#120806'); x.fillStyle = g; x.fillRect(0, 0, W, H);
     const im = await this.loadImg(this._prints[i]); const w = 720, h = w * im.height / im.width; x.save(); x.translate(W / 2, 110 + h / 2); x.rotate(-0.02); x.shadowColor = 'rgba(0,0,0,.6)'; x.shadowBlur = 40; x.shadowOffsetY = 16; x.drawImage(im, -w / 2, -h / 2, w, h); x.restore();
-    x.fillStyle = '#f3e6c8'; x.textAlign = 'center'; x.font = "italic 400 38px 'Noto Serif Georgian', Georgia, serif"; const words = (it.cap || '').split(' '); let line = '', lines = []; words.forEach((wd) => { const tr = line ? line + ' ' + wd : wd; if (x.measureText(tr).width > 900 && line) { lines.push(line); line = wd; } else line = tr; }); if (line) lines.push(line); lines.slice(0, 3).forEach((l, m) => x.fillText(l, W / 2, 110 + h + 80 + m * 50));
-    x.fillStyle = '#e2c48a'; x.font = "italic 600 34px 'Cormorant Garamond', Georgia, serif"; x.fillText('The December Hotel · საღამო №4', W / 2, H - 50);
+    x.fillStyle = '#f3e6c8'; x.textAlign = 'center'; x.font = "italic 400 38px 'Noto Serif Georgian', Georgia, serif"; const words = (window.__fix ? window.__fix((it.cap || '')) : (it.cap || '')).split(' '); let line = '', lines = []; words.forEach((wd) => { const tr = line ? line + ' ' + wd : wd; if (x.measureText(tr).width > 900 && line) { lines.push(line); line = wd; } else line = tr; }); if (line) lines.push(line); lines.slice(0, 3).forEach((l, m) => x.fillText(l, W / 2, 110 + h + 80 + m * 50));
+    x.fillStyle = '#e2c48a'; x.font = "italic 600 34px 'Cormorant Garamond', Georgia, serif"; x.fillText((window.__fix ? window.__fix('The December Hotel · საღამო №4') : 'The December Hotel · საღამო №4'), W / 2, H - 50);
     return c.toDataURL('image/jpeg', 0.92);
   }
   async wallImage() {
@@ -697,7 +697,7 @@ class Component extends DCLogic {
       for (let k = 0; k < 14; k++) { const tt = (k + 0.5) / 14, px = tt * W, py = (1 - tt) * (1 - tt) * (y0 - 20) + 2 * (1 - tt) * tt * (y0 + sag * 2) + tt * tt * (y0 - 20); const gl = x.createRadialGradient(px, py, 0, px, py, 22); gl.addColorStop(0, 'rgba(255,248,220,1)'); gl.addColorStop(0.3, 'rgba(255,210,120,.8)'); gl.addColorStop(1, 'rgba(255,190,90,0)'); x.fillStyle = gl; x.beginPath(); x.arc(px, py, 22, 0, 6.283); x.fill(); }
     }
     const fg = x.createLinearGradient(0, H - 200, 0, H); fg.addColorStop(0, 'rgba(0,0,0,0)'); fg.addColorStop(1, 'rgba(0,0,0,.7)'); x.fillStyle = fg; x.fillRect(0, H - 200, W, 200);
-    x.fillStyle = '#f3d79a'; x.textAlign = 'center'; x.font = "600 44px 'Noto Serif Georgian', Georgia, serif"; x.fillText('ჩემი ფოტოები', W / 2, H - 90); x.fillStyle = '#e2c48a'; x.font = "italic 600 32px 'Cormorant Garamond', Georgia, serif"; x.fillText('The December Hotel · საღამო №4', W / 2, H - 44);
+    x.fillStyle = '#f3d79a'; x.textAlign = 'center'; x.font = "600 44px 'Noto Serif Georgian', Georgia, serif"; x.fillText((window.__fix ? window.__fix('ჩემი ფოტოები') : 'ჩემი ფოტოები'), W / 2, H - 90); x.fillStyle = '#e2c48a'; x.font = "italic 600 32px 'Cormorant Garamond', Georgia, serif"; x.fillText((window.__fix ? window.__fix('The December Hotel · საღამო №4') : 'The December Hotel · საღამო №4'), W / 2, H - 44);
     return c.toDataURL('image/jpeg', 0.92);
   }
   async saveWall() { try { this.setState({ busy: true, busyText: 'ფოტოკედელი მზადდება…' }); const u = await this.wallImage(); this.setState({ busy: false, out: { url: u, kind: 'img', name: 'The-December-Hotel-photo-wall.jpg', hint: 'შენი ფოტოკედელი ✦' } }); } catch (e) { this.setState({ busy: false }); this.flash('სურათი ვერ შეიქმნა, სცადე თავიდან'); } }
