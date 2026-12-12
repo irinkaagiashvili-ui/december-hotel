@@ -87,9 +87,9 @@ body{margin:0}
 <sc-if value="{{giftOn}}" hint-placeholder-val="{{false}}"><div class="rise" style="position: absolute; left: 152px; top: 520px; width: 86px; height: 94px"><img src="/_blob/b6f52da8eef3c335245652c30e89c115" alt="საჩუქარი" class="{{giftCls}}" style="width: 100%; height: 100%; filter: drop-shadow(0 8px 10px rgba(0,0,0,.5))"><sc-if value="{{giftHot}}" hint-placeholder-val="{{true}}"><div class="pulse" style="position: absolute; inset: -8px; border-radius: 50%; border: 1.5px solid rgba(255,227,163,.7); box-shadow: 0 0 22px rgba(255,207,122,.7); pointer-events: none"></div><button onClick="{{ openGift }}" aria-label="საჩუქრის გახსნა" style="position: absolute; inset: -8px; border: 0; padding: 0; background: transparent; cursor: pointer"></button></sc-if></div></sc-if>
 </div>
 
+<sc-if value="{{starBtn}}" hint-placeholder-val="{{false}}"><button onClick="{{ placeStar }}" class="rise" style="position: absolute; left: 0; right: 0; margin: 0 auto; width: max-content; top: 128px; z-index: 3; min-height: 44px; padding: 0 22px; border: 0; border-radius: 999px; background: #e2c48a; color: #2a1018; font: 600 15px 'Noto Sans Georgian', system-ui, sans-serif; box-shadow: 0 6px 18px rgba(0,0,0,.45); cursor: pointer; white-space: nowrap">ვარსკვლავის დადება ✦</button></sc-if>
 <sc-if value="{{showTray}}" hint-placeholder-val="{{false}}"><div class="cardIn" style="position: absolute; left: 10px; right: 10px; bottom: 14px; z-index: 2; display: flex; flex-direction: column; gap: 8px">
-<sc-if value="{{starReady}}" hint-placeholder-val="{{false}}"><button onClick="{{ placeStar }}" class="cardIn" style="min-height: 48px; border: 0; border-radius: 12px; background: #e2c48a; color: #2a1018; font: 600 15px 'Noto Sans Georgian', system-ui, sans-serif; cursor: pointer">ვარსკვლავის დადება ✦</button></sc-if>
-<div style="display: flex; gap: 4px; padding: 8px 6px; border-radius: 16px; background: rgba(30, 14, 8, 0.88); border: 1px solid rgba(226, 196, 138, 0.4); overflow-x: auto; scrollbar-width: none"><sc-for list="{{tray}}" as="t" hint-placeholder-count="9"><div ref="{{t.ref}}" aria-label="{{t.label}}" style="flex: none; width: 46px; height: 58px; display: flex; align-items: center; justify-content: center; opacity: {{t.op}}; touch-action: none; cursor: grab"><img src="{{t.src}}" alt="" style="max-width: 100%; max-height: 54px; pointer-events: none"></div></sc-for></div>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 4px; padding: 6px 4px; border-radius: 16px; background: rgba(30, 14, 8, 0.88); border: 1px solid rgba(226, 196, 138, 0.4)"><sc-for list="{{tray}}" as="t" hint-placeholder-count="9"><div ref="{{t.ref}}" aria-label="{{t.label}}" style="flex: none; width: 46px; height: 50px; display: flex; align-items: center; justify-content: center; opacity: {{t.op}}; touch-action: none; cursor: grab"><img src="{{t.src}}" alt="" style="max-width: 100%; max-height: 46px; pointer-events: none"></div></sc-for></div>
 </div></sc-if>
 <div ref="{{ dragRef }}" style="position: absolute; left: 0; top: 0; width: 40px; height: 42px; margin: -10px 0 0 -20px; display: none; z-index: 6; pointer-events: none"><img alt="" style="width: 100%; height: 100%; filter: drop-shadow(0 6px 8px rgba(0,0,0,.6))"></div>
 
@@ -440,19 +440,21 @@ class Component extends DCLogic {
   toCandle() { this.setState({ step: 'candle', blown: false, blowing: false }); this.hallVol(0.12, 1.5); }
   async startBlow() {
     if ((this.state || {}).blowing) return; const ac = this.audio();
-    try { if (!ac) throw new Error('no audio'); const s = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }); this._mic = s; if (ac.resume) await ac.resume().catch(() => {}); const src = ac.createMediaStreamSource(s), an = ac.createAnalyser(); an.fftSize = 1024; an.smoothingTimeConstant = 0; src.connect(an); this._an = an; this.setState({ blowing: true }); this.micLoop(); }
+    try { if (!ac) throw new Error('no audio'); const s = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }); this._mic = s; if (ac.resume) await ac.resume().catch(() => {}); const src = ac.createMediaStreamSource(s), an = ac.createAnalyser(); an.fftSize = 1024; an.smoothingTimeConstant = 0; src.connect(an); this._an = an; this.hallVol(0.02, 0.4); this.setState({ blowing: true }); this.micLoop(); }
     catch (e) { this.flash('მიკროფონზე წვდომა ვერ მოხერხდა. სანთელი თითით ჩააქრე ✦'); }
   }
   micLoop() {
-    // a breath is louder than the room: learn the room's own level, then wait for about a third of a second above it
-    const an = this._an, buf = new Float32Array(an.fftSize); let acc = 0, last = performance.now(), peak = 0, hinted = false; const t0 = last, hist = [];
+    // a breath is louder than the room. The room's level is learnt only while it is quiet, so it does not climb during a long blow;
+    // phones that keep their own volume control on still pass: the bar is about twice the room, and gusty breaths add up
+    const an = this._an, buf = new Float32Array(an.fftSize); let acc = 0, total = 0, last = performance.now(), peak = 0, hinted = false, floor = 0.01; const t0 = last;
     const loop = (now) => { if (this._dead || (this.state || {}).blown) return; an.getFloatTimeDomainData(buf); let sum = 0; for (let i = 0; i < buf.length; i++) sum += buf[i] * buf[i]; const rms = Math.sqrt(sum / buf.length), dt = Math.min(0.1, (now - last) / 1000); last = now;
-      hist.push([now, rms]); while (hist.length && now - hist[0][0] > 1500) hist.shift(); let floor = 1; for (const h of hist) if (h[1] < floor) floor = h[1];
-      const thr = Math.max(0.02, floor * 3); peak = Math.max(peak, rms);
+      const warm = now - t0 < 500, thr = Math.max(0.008, floor * 1.8); peak = Math.max(peak, rms);
+      if (warm || rms < thr) floor = rms < floor ? floor * 0.8 + rms * 0.2 : floor * 0.98 + rms * 0.02;
       const k = Math.min(1, rms / (thr * 2));
       if (this._flame) this._flame.style.transform = 'scale(' + (1 - 0.5 * k) + ',' + (1 - 0.4 * k) + ') skewX(' + (-30 * k) + 'deg)';
-      if (rms > thr && now - t0 > 400) acc += dt; else acc = Math.max(0, acc - dt * 0.6); if (this._meter) this._meter.style.width = Math.min(100, acc / 0.35 * 100) + '%';
-      if (acc > 0.35) { this.blowOut(); return; }
+      if (!warm && rms > thr) { acc += dt; total += dt; } else acc = Math.max(0, acc - dt * 0.3);
+      if (this._meter) this._meter.style.width = Math.min(100, Math.max(acc / 0.3, total / 1.2) * 100) + '%';
+      if (acc > 0.3 || total > 1.2) { this.blowOut(); return; }
       if (!hinted && now - t0 > 7000) { hinted = true; this.flash(peak < 0.002 ? 'მიკროფონი არ გვესმის. სანთელი თითით ჩააქრე ✦' : 'ჩაუბერე უფრო ახლოს, ტელეფონის ქვედა კიდეს, სადაც მიკროფონია 🌬'); }
       this._mraf = requestAnimationFrame(loop); };
     this._mraf = requestAnimationFrame(loop);
@@ -603,7 +605,7 @@ class Component extends DCLogic {
       name, hallF: step === 'candle' || step === 'finale' ? 'blur(3px) brightness(.5)' : 'none', litOp: st.lit ? 1 : 0, lightsDisp: st.lit || st.lightsOn ? 'block' : 'none',
       placed: pl, starT: st.starOn ? 'translate(195px, 214px)' : 'translate(195px, 900px)', starOp: st.starOn ? 1 : 0, starGlow: st.lit ? 16 : 4,
       giftOn: step === 'gift', giftHot: step === 'gift' && !st.giftShake, giftCls: st.giftShake ? 'shakeB' : '', openGift: () => this.openGift(),
-      showTray: step === 'decor', starReady: placed.length >= 1, placeStar: () => this.placeStar(), tray, dragRef: this._drr || (this._drr = (el) => this.bindDrag(el)),
+      showTray: step === 'decor', starReady: placed.length >= 1, starBtn: step === 'decor' && placed.length >= 1, placeStar: () => this.placeStar(), tray, dragRef: this._drr || (this._drr = (el) => this.bindDrag(el)),
       topHint: step === 'decor', topHintText: placed.length ? 'რამდენიც გინდა, იმდენი დაკიდე. მერე თავზე ვარსკვლავი დადე ✦' : 'სათამაშო თითით გადაიტანე ნაძვის ხეზე',
       showPuzzle: step === 'puzzle', puzHead: st.puzDone ? 'ბოლო საჩუქარი ✦' : 'ააწყვე ბოლო საჩუქარი', puzSrc: pz.src, puzBs: pz.bs, puzBp: pz.bp, guideOp: st.puzDone ? 1 : 0.14, pieces, keyOn: !!st.keyOn, toChest: () => this.toChest(), spkRef: this._skr || (this._skr = (el) => { if (el) this._spk = el; }),
       showChest: step === 'chest', closedOp: st.chestOpen ? 0 : 1, openOp: st.chestOpen ? 1 : 0, keyT: st.keyIn ? 'translate(' + kh[0] + 'px,' + kh[1] + 'px) scale(' + (st.keyTurn ? 0.62 : 0.78) + ')' : 'translate(195px, 590px)', pp10: Array.from({ length: 7 }, (_, i) => { const on = i < 6 || !!st.chestOpen, SL = [[52,84],[122,84],[52,140],[122,140],[208,84],[278,84],[243,155]]; return { px: SL[i][0], py: SL[i][1], on: on ? 1 : 0, off: on ? 0 : 1, n: i + 1, ink: i === 6 ? '#a8772a' : ['#8a1c2b', '#1f3a6b', '#2f5a3a', '#7a3b12', '#5a1f5f'][i % 5], rot: ((i * 37) % 21) - 10, anim: i === 6 && st.chestOpen ? 'ppStamp' : '', cur: i === 6 && !st.chestOpen }; }), keyOp: st.chestOpen ? 0 : 1, keyHot: !st.keyIn, useKey: () => this.useKey(),
