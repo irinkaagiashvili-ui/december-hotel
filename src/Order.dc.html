@@ -393,7 +393,7 @@ class Component extends DCLogic {
   api(path, b) { return fetch('/api/' + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b || {}) }).then(async (r) => { const j = await r.json().catch(() => ({})); if (!r.ok) { const e = new Error(j.error || String(r.status)); e.j = j; throw e; } return j; }); }
   srv() { try { return JSON.parse(localStorage.getItem('tdh_srv') || 'null'); } catch (e) { return null; } }
   ready(f) { if (!this.save(f, true)) return false; try { localStorage.setItem('tdh_ed', f.lang); localStorage.removeItem('tdh_seen'); } catch (er) {} this.setState({ saved: true }); return true; }
-  preview() { const f = this.F(); this.recStop(true); if (!this.ready(f)) return; location.href = '/hotel/'; }
+  preview() { const f = this.F(); this.recStop(true); if (!this.ready(f)) return; (window.__ivFlush ? window.__ivFlush() : Promise.resolve()).then(() => { location.href = '/hotel/'; }); }
   copy(u) { try { navigator.clipboard.writeText(u).then(() => this.flash('ბმული დაკოპირდა ✓'), () => this.flash(u)); } catch (e) { this.flash(u); } }
   async pay() {
     const st = this.state || {}; if (st.paying) return;

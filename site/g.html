@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script src="/js/iv.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#07060d">
@@ -67,7 +68,7 @@ a{color:#f3d79a}
         localStorage.setItem('tdh_token', token);
         if (!localStorage.getItem('tdh_ed')) localStorage.setItem('tdh_ed', order.lang || g.lang || 'en');
         try { localStorage.removeItem('tdh_test'); } catch (x) {}
-        location.replace('/hotel/');
+        return (window.__ivFlush ? window.__ivFlush() : Promise.resolve()).then(function () { location.replace('/hotel/'); });
       });
     });
   }).catch(function (e) {

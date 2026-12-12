@@ -77,6 +77,7 @@ def page(name: str, src: str) -> str:
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="December Hotel">
 <link rel="apple-touch-icon" href="/icons/icon-180.png">
+<script src="/js/iv.js"></script>
 <script>try {{ var _c = new URLSearchParams(location.search).get('code'); if (_c) localStorage.setItem('tdh_code', _c.replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40)); }} catch (e) {{}}</script>
 <script>/* home-screen icon: one manifest, written before the browser reads any, that starts at this guest's own link (an iPhone home-screen app has its own empty storage) */
 (function () {{ var t = ''; try {{ var _o = JSON.parse(localStorage.getItem('tdh_order') || 'null'); t = (_o && _o.token) || ''; }} catch (e) {{}}
@@ -94,7 +95,7 @@ def page(name: str, src: str) -> str:
 <script>window.DC_PAGES={json.dumps(PAGES)};</script>
 <script src="/js/dc.js"></script>
 <script type="text/x-dc" id="dc-script"{props}>{js}</script>
-<script>dcBoot();</script>
+<script>(window.__ivReady || Promise.resolve()).then(function () {{ dcBoot(); }});</script>
 {'<script src="/js/install.js" defer></script>' if name == 'December' else ''}
 {'<script src="/js/preview.js" defer></script>' if name != 'Order' else ''}
 </body>
