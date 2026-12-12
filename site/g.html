@@ -60,7 +60,7 @@ a{color:#f3d79a}
         order.ready = true; order.token = token; order.openedAt = g.openedAt;
         // the gift's files sit under their own names (g_voice…), so a gift this phone is preparing for someone else never mixes with it
         keys.forEach(function (k) { order[k] = 'idb:g_' + k; });
-        try { var mine = JSON.parse(localStorage.getItem('tdh_order') || 'null'); if (mine && !mine.token && mine._form) localStorage.setItem('tdh_draft', JSON.stringify(mine._form)); } catch (x) {}
+        try { var mine = JSON.parse(localStorage.getItem('tdh_order') || 'null'); if (mine && !mine.token && mine._form) localStorage.setItem('tdh_draft', JSON.stringify(mine)); } catch (x) {}
         var prev = null; try { prev = localStorage.getItem('tdh_token'); } catch (x) {}
         if (prev && prev !== token) { try { localStorage.setItem('tdh_seen_' + prev, localStorage.getItem('tdh_seen') || '[]'); localStorage.setItem('tdh_seen', localStorage.getItem('tdh_seen_' + token) || '[]'); } catch (x) {} }
         localStorage.setItem('tdh_order', JSON.stringify(order));
