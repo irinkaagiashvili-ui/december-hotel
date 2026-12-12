@@ -11,7 +11,7 @@
   var LS; try { LS = window.localStorage; } catch (e) { LS = null; }
   if (!LS || !window.indexedDB || !window.Map) { window.__ivReady = Promise.resolve(); window.__ivFlush = function () { return Promise.resolve(); }; return; }
   var P = Storage.prototype, oGet = P.getItem, oSet = P.setItem, oRem = P.removeItem;
-  var full = {}, pend = [], dbp = null;
+  var full = {}, pend = [], dbp = null, last = {};
 
   function db() {
     return dbp || (dbp = new Promise(function (res, rej) {
@@ -48,19 +48,24 @@
         return '@iv:' + ix.get(x);
       });
     } catch (e) { return oSet.call(this, k, v); }
-    if (!imgs.length || !/^\{/.test(small)) { delete full[k]; pend.push(idbPut('iv_' + k, null).catch(noop)); return oSet.call(this, k, v); }
-    var ver = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    if (!imgs.length || !/^\{/.test(small)) { delete full[k]; delete last[k]; pend.push(idbPut('iv_' + k, null).catch(noop)); return oSet.call(this, k, v); }
+    // photos unchanged since the last save (e.g. only text was typed): keep them, write just the text
+    var sig = imgs.map(function (x) { return x.length + ':' + x.slice(-32); }).join('|'), same = last[k] && last[k].sig === sig;
+    var ver = same ? last[k].ver : Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
     small = '{"_iv":"' + ver + '",' + small.slice(1);
     oSet.call(this, k, small);           // small: a few KB of text
     full[k] = v;
+    if (same) return;
+    last[k] = { sig: sig, ver: ver };
     var self = this;
     pend.push(idbPut('iv_' + k, { v: ver, imgs: imgs }).catch(function () {
+      delete last[k];
       // IndexedDB unavailable (rare): fall back to keeping the photos in localStorage itself
       try { oSet.call(self, k, v); delete full[k]; } catch (e) {}
     }));
   };
   P.removeItem = function (k) {
-    if (this === LS && KEYS[k]) { delete full[k]; pend.push(idbPut('iv_' + k, null).catch(noop)); }
+    if (this === LS && KEYS[k]) { delete full[k]; delete last[k]; pend.push(idbPut('iv_' + k, null).catch(noop)); }
     return oRem.apply(this, arguments);
   };
 
