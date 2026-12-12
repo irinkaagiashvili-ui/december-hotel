@@ -12,6 +12,8 @@
     navigator.serviceWorker.register(sw).then(function (r) { reg = r; if (o && o.token) setTimeout(remindCard, standalone ? 1500 : 4000); }).catch(function () {});
   }
   if (!o || !o.token) return;                                  // only for the guest
+  // filming mode: open any hotel page once with ?film=1 and the extra buttons stay hidden for this browser tab (?film=0 brings them back)
+  try { var fm = /[?&]film=([01])/.exec(location.search); if (fm) sessionStorage.setItem('tdh_film', fm[1]); if (sessionStorage.getItem('tdh_film') === '1') return; } catch (e) {}
   if (standalone) return;
   var hidden = false; try { hidden = localStorage.getItem(KEY) === new Date().toDateString(); } catch (e) {}
 

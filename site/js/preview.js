@@ -4,6 +4,8 @@
   'use strict';
   var o = null; try { o = JSON.parse(localStorage.getItem('tdh_order') || 'null'); } catch (e) {}
   if (!o || !o.ready || o.token) return;
+  // filming mode: open any hotel page once with ?film=1 and the extra buttons stay hidden for this browser tab (?film=0 brings them back)
+  try { var fm = /[?&]film=([01])/.exec(location.search); if (fm) sessionStorage.setItem('tdh_film', fm[1]); if (sessionStorage.getItem('tdh_film') === '1') return; } catch (e) {}
   var facade = /^\/hotel\/?(index(\.html)?)?$/.test(location.pathname);
   function ka() { try { return (window.__ED || localStorage.getItem('tdh_ed') || 'en') === 'ka'; } catch (e) { return false; } }
   function T(en, k) { return ka() ? k : en; }
