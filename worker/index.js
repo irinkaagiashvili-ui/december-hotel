@@ -223,7 +223,7 @@ async function mailBuyer(env, to, o) {
       ka ? `მადლობა! ${g ? g + '-ის' : 'სტუმრის'} სასტუმრო მზადაა.` : `Thank you! ${g ? g + "'s" : 'Your guest\'s'} hotel is ready.`,
       (ka ? 'ეს არის სტუმრის პირადი ბმული. გაუგზავნე, როცა გინდა: ყოველ დღე ახალი საღამო გაიხსნება, შვიდი დღის განმავლობაში.' : 'This is your guest\'s private link. Send it whenever you like: a new evening opens every day, for seven days.')
       + `<p style="margin:22px 0"><a href="${link}" style="display:inline-block;padding:14px 22px;border-radius:12px;background:#e2c48a;color:#2a1018;text-decoration:none;font-weight:600">${link}</a></p>`
-      + (ka ? 'ბმული საიდუმლოდ შეინახე: ვისაც ექნება, ის შევა სასტუმროში.' : 'Keep the link private: whoever has it can walk into the hotel.')),
+      + (ka ? 'ბმული საიდუმლოდ შეინახე: ვისაც ექნება, ის შევა სასტუმროში. თავად ნუ გახსნი: პირველი საღამო იმ დღეს იწყება, როცა ბმული პირველად გაიხსნება. საჩუქრის სანახავად გახსენი giftspell.shop/hotel/ იმ ტელეფონზე, სადაც შეკვეთა შეავსე.' : 'Keep the link private: whoever has it can walk into the hotel. Don\'t open it yourself: the first evening starts on the day the link is first opened. To look at the gift, open giftspell.shop/hotel/ on the phone where you filled in the order.')),
   });
 }
 function letterHtml(title, text) {
