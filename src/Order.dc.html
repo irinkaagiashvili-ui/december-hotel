@@ -423,6 +423,18 @@ class Component extends DCLogic {
   flash(m, ms) { clearTimeout(this._ft); this.setState({ msg: m }); this._ft = setTimeout(() => this.setState({ msg: null }), ms || 2600); }
   readImg(e, max) { const file = e && e.target && e.target.files && e.target.files[0]; if (e && e.target) e.target.value = ''; if (!file) return Promise.resolve(null); return new Promise((res) => { const r = new FileReader(); r.onload = () => { const im = new Image(); im.onload = () => { const k = Math.min(1, (max || 1000) / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); const cx = c.getContext('2d'); cx.imageSmoothingQuality = 'high'; cx.drawImage(im, 0, 0, c.width, c.height); res(c.toDataURL('image/jpeg', 0.86)); }; im.onerror = () => res(null); im.src = r.result; }; r.readAsDataURL(file); }); }
   // ---------- voice ----------
+  // one microphone stream serves every recording on the page: some phone browsers refuse or ask again on a second request.
+  // It stays open 90 s after a recording, then closes; a failed request (other than a refusal) is tried once more.
+  async mic() {
+    clearTimeout(this._msT);
+    if (this._ms && this._ms.getAudioTracks().some((t) => t.readyState === 'live')) return this._ms;
+    const get = () => navigator.mediaDevices.getUserMedia({ audio: true });
+    let s; try { s = await get(); } catch (e) { if (e && (e.name === 'NotAllowedError' || e.name === 'SecurityError')) throw e; await new Promise((r) => setTimeout(r, 500)); s = await get(); }
+    this._ms = s;
+    if (!this._msHide) { this._msHide = () => { clearTimeout(this._msT); if (this._ms) { this._ms.getTracks().forEach((t) => t.stop()); this._ms = null; } }; window.addEventListener('pagehide', this._msHide); }
+    return s;
+  }
+  micRelease() { clearTimeout(this._msT); this._msT = setTimeout(() => { if (this._ms && !this._mr) { this._ms.getTracks().forEach((t) => t.stop()); this._ms = null; } }, 90000); }
   async recToggle(k) {
     const st = this.state || {};
     if (st.recK === k) { this.recStop(); return; }
@@ -430,18 +442,18 @@ class Component extends DCLogic {
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) { this.flash('ეს ბრაუზერი ხმას ვერ იწერს. ჩაიწერე ხმა ტელეფონის Voice Memos-ით და ატვირთე „ან ატვირთე აუდიო ფაილი“-დან, ან გახსენი giftspell.shop Safari-ში.', 9000); return; }
     let s = null;
     try {
-      s = await navigator.mediaDevices.getUserMedia({ audio: true }); const types = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm'], type = types.find((t) => window.MediaRecorder && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t));
+      s = await this.mic(); const types = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm'], type = types.find((t) => window.MediaRecorder && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t));
       let mr; try { mr = new MediaRecorder(s, type ? { mimeType: type } : undefined); } catch (e1) { mr = new MediaRecorder(s); } const chunks = [];
       mr.ondataavailable = (ev) => { if (ev.data && ev.data.size) chunks.push(ev.data); };
-      mr.onstop = () => { s.getTracks().forEach((t) => t.stop()); if (this._recCancel) { this._recCancel = false; return; } const blob = new Blob(chunks, { type: mr.mimeType || 'audio/webm' }); this.setVoice(k, blob); };
+      mr.onstop = () => { this.micRelease(); if (this._recCancel) { this._recCancel = false; return; } const blob = new Blob(chunks, { type: mr.mimeType || 'audio/webm' }); this.setVoice(k, blob); };
       this._mr = mr; this._recT0 = Date.now(); mr.start(250); this.setState({ recK: k, recS: 0 });
       clearInterval(this._recI); this._recI = setInterval(() => { const sec = Math.round((Date.now() - this._recT0) / 1000); this.setState({ recS: sec }); if (sec >= 90) this.recStop(); }, 500);
     } catch (e) {
-      if (s) s.getTracks().forEach((t) => t.stop());
+      if (s) { s.getTracks().forEach((t) => t.stop()); if (this._ms === s) this._ms = null; }
       const n = (e && e.name) || '';
       if (n === 'NotAllowedError' || n === 'SecurityError') this.flash('მიკროფონზე წვდომა დაბლოკილია. iPhone-ზე: Settings → ამ ბრაუზერის აპი → Microphone ჩართე და გვერდი განაახლე. ან ჩაიწერე Voice Memos-ით და ატვირთე აუდიო ფაილი.', 9000);
       else if (n === 'NotFoundError' || n === 'NotReadableError') this.flash('მიკროფონი ვერ მოიძებნა ან სხვა აპი იყენებს. დახურე ზარი ან სხვა აპი და სცადე თავიდან, ან ატვირთე აუდიო ფაილი.', 9000);
-      else this.flash('მიკროფონი ვერ ჩაირთო. ჩაიწერე ხმა Voice Memos-ით და ატვირთე აუდიო ფაილი, ან გახსენი giftspell.shop Safari-ში.', 9000);
+      else this.flash('მიკროფონი ვერ ჩაირთო. ჩაიწერე ხმა Voice Memos-ით და ატვირთე აუდიო ფაილი, ან გახსენი giftspell.shop Safari-ში.' + (n ? ' (' + n + ')' : ''), 9000);
     }
   }
   recStop(cancel) { clearInterval(this._recI); if (this._mr && this._mr.state !== 'inactive') { this._recCancel = !!cancel; try { this._mr.stop(); } catch (e) {} } this._mr = null; if (!this._dead) this.setState({ recK: null }); }
