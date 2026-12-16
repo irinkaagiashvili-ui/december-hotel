@@ -10,6 +10,9 @@
  */
 
 const BUCKET = 'orders';
+const SANTA_PUBLIC = false;                                        // true = Secret Santa is live for everyone
+const SANTA_KEY_HASH = '4a9664c2c0dcf7e9513d1959a31dddeb36ff88662d82ece0a89070dfabb4b6bd';
+async function sha256(t) { const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)); return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, '0')).join(''); }
 const MEDIA = ['voice', 'voice2', 'voiceDesk', 'video'];          // files beside order.json
 // Secret Santa: the message in seven disguised voices, the real voice and a video for the reveal,
 // the Santa's day-3 voice answer, and what the recipient sends back
@@ -23,6 +26,17 @@ export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
     try {
+      // Secret Santa stays hidden until launch: only a browser that opened a Santa page once with ?pv=<preview key> gets in
+      if (!SANTA_PUBLIC && (url.pathname === '/santa' || url.pathname.startsWith('/santa/') || url.pathname.startsWith('/s/'))) {
+        const pv = url.searchParams.get('pv');
+        if (pv && (await sha256(pv)) === SANTA_KEY_HASH) {
+          url.searchParams.delete('pv');
+          return new Response(null, { status: 302, headers: { Location: url.pathname + url.search + url.hash, 'Set-Cookie': `gs_pv=${pv}; Path=/; Max-Age=2592000; HttpOnly; Secure; SameSite=Lax`, 'Cache-Control': 'no-store' } });
+        }
+        const ck = /(?:^|;\s*)gs_pv=([A-Za-z0-9]+)/.exec(req.headers.get('Cookie') || '');
+        if (!ck || (await sha256(ck[1])) !== SANTA_KEY_HASH) return new Response('Not found', { status: 404, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } });
+        if (url.pathname === '/santa' || url.pathname.startsWith('/santa/')) { const r = await env.ASSETS.fetch(req); const hd = new Headers(r.headers); hd.set('Cache-Control', 'no-store'); hd.set('X-Robots-Tag', 'noindex'); return new Response(r.body, { status: r.status, headers: hd }); }
+      }
       if (url.pathname.startsWith('/s/')) { const r = await env.ASSETS.fetch(new Request(new URL('/santa/guest', url), { headers: req.headers })); return new Response(r.body, { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } }); }
       if (url.pathname.startsWith('/g/')) { const r = await env.ASSETS.fetch(new Request(new URL('/g', url), { headers: req.headers })); return new Response(r.body, { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } }); }
       if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(req);
@@ -53,6 +67,7 @@ const ROUTES = {
   // start (or continue) an order: returns its id and a private edit key
   'POST order/start': async (req, env) => {
     const b = await body(req);
+    if (b.product === 'santa' && !SANTA_PUBLIC) { const ck = /(?:^|;\s*)gs_pv=([A-Za-z0-9]+)/.exec(req.headers.get('Cookie') || ''); if (!ck || (await sha256(ck[1])) !== SANTA_KEY_HASH) return json({ error: 'not_found' }, 404); }
     if (b.id && b.edit) { const o = await getOrder(env, b.id); if (o && o.edit_token === b.edit && o.status !== 'paid') return json({ id: o.id, edit: o.edit_token }); }
     const edit = token(32);
     const row = { status: 'draft', edit_token: edit }; if (b.product === 'santa') row.product = 'santa';
