@@ -143,7 +143,7 @@ const ROUTES = {
     if (!att.length) return json({ error: 'card' }, 400);
     const ka = b.lang === 'ka', who = esc(b.from || o.guest_name || '');
     await mail(env, {
-      to, subject: ka ? 'ბარათი The December Hotel-იდან ✦' : 'A card from The December Hotel ✦',
+      to, subject: ka ? 'ბარათი The December Hotel-იდან' : 'A card from The December Hotel',
       html: letterHtml(ka ? `${who ? who + ' ' : ''}ეს ბარათი შენთვის The December Hotel-ში შექმნა ✦` : `${who ? who + ' made' : 'Someone made'} this card for you at The December Hotel ✦`, ka ? 'ბარათი მიმაგრებულია.' : 'The card is attached.'),
       attachments: att,
     });
@@ -208,9 +208,17 @@ async function guestOrder(env, t) {
 }
 
 /* ---------- email (Resend) ---------- */
+// a plain-text twin of the HTML: mail filters trust messages that carry both
+function htmlText(h) {
+  return String(h || '').replace(/<a [^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi, (m, u, t) => { t = t.replace(/<[^>]+>/g, '').trim(); return t && t !== u && 'https://' + t !== u ? t + ': ' + u : u; })
+    .replace(/<(br|p|\/p|div|\/div|h\d|\/h\d|\/tr)(\s[^>]*)?\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '')
+    .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'")
+    .replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+}
 async function mail(env, { to, subject, html, attachments }) {
   if (!env.RESEND_API_KEY) throw new Error('mail is not set up');
-  const r = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { Authorization: 'Bearer ' + env.RESEND_API_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ from: env.MAIL_FROM, to: [to], subject, html, attachments }) });
+  const body = { from: env.MAIL_FROM, to: [to], reply_to: env.REPLY_TO || 'hello@giftspell.shop', subject, html, text: htmlText(html), attachments };
+  const r = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { Authorization: 'Bearer ' + env.RESEND_API_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
   if (!r.ok) throw new Error('mail ' + r.status + ' ' + await r.text());
   await bump(env, 1, 0);
 }
@@ -218,7 +226,7 @@ function guestUrl(env, t) { return (env.SITE_URL || '').replace(/\/$/, '') + '/g
 async function mailBuyer(env, to, o) {
   const ka = o.lang === 'ka', link = guestUrl(env, o.guest_token), g = esc(o.guest_name || '');
   await mail(env, {
-    to, subject: ka ? 'შენი საჩუქარი მზადაა ✦ The December Hotel' : 'Your gift is ready ✦ The December Hotel',
+    to, subject: ka ? 'შენი საჩუქრის ბმული: The December Hotel' : 'Your gift link: The December Hotel',
     html: letterHtml(
       ka ? `მადლობა! ${g ? g + '-ის' : 'სტუმრის'} სასტუმრო მზადაა.` : `Thank you! ${g ? g + "'s" : 'Your guest\'s'} hotel is ready.`,
       (ka ? 'ეს არის სტუმრის პირადი ბმული. გაუგზავნე, როცა გინდა: ყოველ დღე ახალი საღამო გაიხსნება, შვიდი დღის განმავლობაში.' : 'This is your guest\'s private link. Send it whenever you like: a new evening opens every day, for seven days.')
@@ -229,7 +237,8 @@ async function mailBuyer(env, to, o) {
 function letterHtml(title, text) {
   return `<div style="background:#1b0a10;padding:32px 18px;font-family:Georgia,serif;color:#f6efe2"><div style="max-width:520px;margin:0 auto;background:#2a0f18;border:1px solid #e2c48a;border-radius:18px;padding:28px 24px">
 <div style="font:italic 600 26px Georgia,serif;color:#f3d79a">The December Hotel</div><h2 style="font:600 19px Georgia,serif;color:#f3d79a;margin:18px 0 10px">${title}</h2>
-<div style="font:15px/1.6 Arial,sans-serif;color:#e6d6cc">${text}</div></div></div>`;
+<div style="font:15px/1.6 Arial,sans-serif;color:#e6d6cc">${text}</div></div>
+<div style="max-width:520px;margin:14px auto 0;font:12px/1.5 Arial,sans-serif;color:#a8949a;text-align:center">Giftspell · <a href="https://giftspell.shop" style="color:#a8949a">giftspell.shop</a> · hello@giftspell.shop</div></div>`;
 }
 async function sendFutureLetters(env) {
   if (new Date().getUTCFullYear() < 2027) return;
@@ -237,7 +246,7 @@ async function sendFutureLetters(env) {
   for (const l of rows || []) {
     try {
       const ka = l.lang === 'ka';
-      await mail(env, { to: l.email, subject: ka ? 'წერილი შენგან, The December Hotel-იდან ✦' : 'A letter from you, from The December Hotel ✦', html: letterHtml(ka ? 'ერთი წლის წინ შენ ეს დაწერე:' : 'A year ago, you wrote this:', esc(l.body).replace(/\n/g, '<br>')) });
+      await mail(env, { to: l.email, subject: ka ? 'წერილი შენგან, The December Hotel-იდან' : 'A letter from you, from The December Hotel', html: letterHtml(ka ? 'ერთი წლის წინ შენ ეს დაწერე:' : 'A year ago, you wrote this:', esc(l.body).replace(/\n/g, '<br>')) });
       await db(env, 'PATCH', `future_letters?id=eq.${l.id}`, { sent_at: new Date().toISOString() });
     } catch (e) { console.error('future letter', l.id, e); }
   }
