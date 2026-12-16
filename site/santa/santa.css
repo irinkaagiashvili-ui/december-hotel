@@ -1,0 +1,56 @@
+/* Secret Santa · North Pole Secret Post */
+:root{--night:#0c1726;--night2:#13233a;--paper:#f3e8d2;--kraft:#c79f63;--red:#b3262e;--red2:#8c1c23;--gold:#e2c48a;--ink:#2b2018;--mute:#9fb0c4;--line:rgba(226,196,138,.35)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:var(--night);color:#eef2f7;font:16px/1.55 'Noto Sans Georgian','DM Sans',system-ui,sans-serif}
+body{background:radial-gradient(120% 80% at 50% -10%,#1d3557 0%,var(--night) 60%) fixed}
+a{color:var(--gold)}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:480px;margin:0 auto;padding:18px 18px 120px;position:relative;z-index:1}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.brand{flex:1;font:italic 600 24px/1.1 'Playfair Display','Noto Serif Georgian',serif;color:var(--gold)}
+.brand small{display:block;font:500 12px/1.4 'Noto Sans Georgian',sans-serif;color:var(--mute);letter-spacing:.06em;font-style:normal;margin-top:4px}
+.pill{min-height:40px;padding:0 14px;border-radius:999px;border:1px dashed var(--line);background:rgba(12,23,38,.7);color:#eef2f7;font-weight:600;font-size:14px}
+.dots{display:flex;gap:6px;margin:6px 0 20px}.dots i{flex:1;height:5px;border-radius:9px;background:rgba(255,255,255,.12)}.dots i.on{background:var(--gold)}.dots i.done{background:rgba(226,196,138,.5)}
+h1{font:600 30px/1.2 'Noto Serif Georgian','Playfair Display',serif;margin:6px 0 8px;color:#fff}
+h2{font:600 21px/1.3 'Noto Serif Georgian','Playfair Display',serif;margin:0 0 6px;color:#fff}
+.lead{color:#c9d3df;margin:0 0 18px}
+.card{background:rgba(19,35,58,.82);border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 14px}
+.card.paper{background:var(--paper);color:var(--ink);border-color:#d8c49b}
+label.f{display:block;font-weight:600;color:var(--gold);margin:0 0 6px;font-size:15px}
+.hint{font-size:13.5px;color:var(--mute);margin:0 0 10px;line-height:1.5}
+input.t,textarea.t{width:100%;border-radius:12px;border:1px solid var(--line);background:rgba(8,16,28,.7);color:#fff;padding:12px 14px;font:16px/1.45 'Noto Sans Georgian',sans-serif;outline:none}
+textarea.t{min-height:90px;resize:vertical}
+input.t:focus,textarea.t:focus{border-color:var(--gold)}
+.row{display:flex;gap:10px;align-items:center}
+.btn{min-height:52px;padding:0 20px;border-radius:14px;border:0;background:linear-gradient(180deg,#f3d79a,#d9b36a);color:#2a1018;font-weight:700;font-size:16px}
+.btn.red{background:linear-gradient(180deg,#c9333b,var(--red2));color:#fff}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:#eef2f7}
+.btn[disabled]{opacity:.5}
+.btn.wide{width:100%}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:5;background:linear-gradient(180deg,rgba(12,23,38,0),rgba(12,23,38,.96) 30%);padding:18px 18px calc(16px + env(safe-area-inset-bottom))}
+.nav .in{max-width:480px;margin:0 auto;display:flex;gap:10px}.nav .btn{flex:1}.nav .btn.ghost{flex:0 0 auto}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:#eef2f7;font-size:14px}
+.chip.on{background:var(--gold);color:#2a1018;border-color:var(--gold);font-weight:700}
+.rec{display:flex;align-items:center;gap:14px}
+.recb{width:64px;height:64px;border-radius:50%;border:0;background:var(--red);box-shadow:0 0 0 6px rgba(179,38,46,.25);flex:none;position:relative}
+.recb::after{content:'';position:absolute;inset:23px;border-radius:50%;background:#fff}
+.recb.on::after{border-radius:4px;inset:22px}
+.recb.on{animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 12px rgba(179,38,46,.15)}}
+.link{background:none;border:0;color:var(--gold);text-decoration:underline;padding:6px 0;font-size:14px}
+.ok{color:#9be3b0}.bad{color:#ffb4a8}
+.thumb{width:100%;max-height:260px;object-fit:cover;border-radius:12px;display:block;margin:8px 0}
+.toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:20;width:max-content;max-width:calc(100% - 32px);background:#2a0f18;border:1px solid var(--gold);color:#fff;padding:12px 16px;border-radius:14px;font-size:14.5px;line-height:1.45;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.check{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid rgba(226,196,138,.15)}
+.check b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:14px;flex:none;background:rgba(255,255,255,.1)}
+.check b.y{background:#9be3b0;color:#0c1726}.check b.n{background:var(--red);color:#fff}
+.check span{flex:1}.check em{font-style:normal;font-size:13px;color:var(--mute)}
+/* cut-out ransom letters */
+.ransom{display:flex;flex-wrap:wrap;gap:6px 4px;align-items:center;line-height:1}
+.ransom .w{display:inline-flex;gap:2px;margin-right:10px}
+.ransom .c{display:inline-block;padding:5px 5px 6px;box-shadow:1px 2px 0 rgba(0,0,0,.25)}
+/* snow */
+.snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+.stamp{display:inline-block;border:2px dashed var(--red);color:var(--red);padding:4px 10px;border-radius:6px;font:700 12px/1.2 'Special Elite','Noto Sans Georgian',monospace;letter-spacing:.08em;transform:rotate(-4deg)}
+.type{font-family:'Special Elite','Noto Serif Georgian',monospace;font-size:18px;line-height:1.6;color:var(--ink)}

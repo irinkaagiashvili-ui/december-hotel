@@ -7,13 +7,14 @@
     "directory": "./site",
     "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
-    "run_worker_first": ["/api/*", "/g/*"]
+    "run_worker_first": ["/api/*", "/g/*", "/s/*"]
   },
   "vars": {
     "SUPABASE_URL": "https://zmatvsklnfhuumzmcdzw.supabase.co",
     "SITE_URL": "https://giftspell.shop",
     "MAIL_FROM": "The December Hotel <hotel@giftspell.shop>",
-    "GUMROAD_URL": "https://giftspell.gumroad.com/l/december-hotel"
+    "GUMROAD_URL": "https://giftspell.gumroad.com/l/december-hotel",
+    "GUMROAD_SANTA_URL": "https://giftspell.gumroad.com/l/secret-santa"
   },
   // every hour: evening reminders; at 09:00 UTC also delete expired orders, and on 31 December send letters to the future (from 2027)
   "triggers": { "crons": ["0 * * * *"] }

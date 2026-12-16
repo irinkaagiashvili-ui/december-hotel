@@ -11,12 +11,19 @@
 
 const BUCKET = 'orders';
 const MEDIA = ['voice', 'voice2', 'voiceDesk', 'video'];          // files beside order.json
+// Secret Santa: the message in seven disguised voices, the real voice and a video for the reveal,
+// the Santa's day-3 voice answer, and what the recipient sends back
+const SANTA_VOICES = ['santa', 'elf', 'robot', 'opera', 'monster', 'helium', 'alien'];
+const SANTA_MEDIA = [...SANTA_VOICES.map((v) => 'v_' + v), 'voiceReal', 'video'];
+const SANTA_LATER = ['answer3', 'back_voice'];
+const mediaOf = (o) => (o && o.product === 'santa' ? SANTA_MEDIA : MEDIA);
 const MAX_CARDS = 10;                                             // postcards one guest may email
 
 export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
     try {
+      if (url.pathname.startsWith('/s/')) { const r = await env.ASSETS.fetch(new Request(new URL('/santa/guest', url), { headers: req.headers })); return new Response(r.body, { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } }); }
       if (url.pathname.startsWith('/g/')) { const r = await env.ASSETS.fetch(new Request(new URL('/g', url), { headers: req.headers })); return new Response(r.body, { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } }); }
       if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(req);
       const route = url.pathname.slice(5).replace(/\/+$/, '');
@@ -48,14 +55,15 @@ const ROUTES = {
     const b = await body(req);
     if (b.id && b.edit) { const o = await getOrder(env, b.id); if (o && o.edit_token === b.edit && o.status !== 'paid') return json({ id: o.id, edit: o.edit_token }); }
     const edit = token(32);
-    const rows = await db(env, 'POST', 'orders', [{ status: 'draft', edit_token: edit }], 'return=representation');
+    const row = { status: 'draft', edit_token: edit }; if (b.product === 'santa') row.product = 'santa';
+    const rows = await db(env, 'POST', 'orders', [row], 'return=representation');
     return json({ id: rows[0].id, edit });
   },
   // one signed upload address per file of this order
   'POST order/upload-url': async (req, env) => {
     const b = await body(req); const o = await ownOrder(env, b); if (!o) return json({ error: 'order' }, 403);
     if (o.status === 'paid') return json({ error: 'paid' }, 409);
-    const name = String(b.name || ''); if (name !== 'order.json' && !MEDIA.includes(name)) return json({ error: 'name' }, 400);
+    const name = String(b.name || ''); if (name !== 'order.json' && !mediaOf(o).includes(name)) return json({ error: 'name' }, 400);
     const r = await storage(env, 'POST', `object/upload/sign/${BUCKET}/${o.id}/${name}`, {}, { 'x-upsert': 'true' });
     return json({ url: env.SUPABASE_URL + '/storage/v1' + r.url });
   },
@@ -63,11 +71,13 @@ const ROUTES = {
   'POST order/submit': async (req, env) => {
     const b = await body(req); const o = await ownOrder(env, b); if (!o) return json({ error: 'order' }, 403);
     const data = await readJson(env, `${o.id}/order.json`); if (!data) return json({ error: 'missing_order' }, 400);
-    const lack = missing(data); if (lack.length) return json({ error: 'incomplete', lack }, 400);
-    for (const k of MEDIA) if (data[k] && !(await exists(env, `${o.id}/${k}`))) return json({ error: 'missing_file', file: k }, 400);
-    if (o.status !== 'paid') await db(env, 'PATCH', `orders?id=eq.${o.id}`, { status: 'pending', lang: data.lang || 'en', guest_name: data.guest, from_name: data.from, files: MEDIA.filter((k) => data[k]) });
-    if (!env.GUMROAD_URL) return json({ error: 'no_checkout' }, 503);
-    const u = new URL(env.GUMROAD_URL); u.searchParams.set('order_id', o.id); u.searchParams.set('wanted', 'true');
+    const santa = o.product === 'santa', M = mediaOf(o);
+    const lack = santa ? missingSanta(data) : missing(data); if (lack.length) return json({ error: 'incomplete', lack }, 400);
+    for (const k of M) if (data[k] && !(await exists(env, `${o.id}/${k}`))) return json({ error: 'missing_file', file: k }, 400);
+    if (o.status !== 'paid') await db(env, 'PATCH', `orders?id=eq.${o.id}`, { status: 'pending', lang: data.lang || 'en', guest_name: data.guest, from_name: data.from, files: M.filter((k) => data[k]) });
+    const shop = santa ? env.GUMROAD_SANTA_URL : env.GUMROAD_URL;
+    if (!shop) return json({ error: 'no_checkout' }, 503);
+    const u = new URL(shop); u.searchParams.set('order_id', o.id); u.searchParams.set('wanted', 'true');
     // a friend's discount link (giftspell.shop/?code=XYZ) reaches Gumroad as /l/<product>/XYZ, which applies the code by itself
     const code = String(b.code || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40);
     if (code) u.pathname = u.pathname.replace(/\/$/, '') + '/' + code;
@@ -76,7 +86,7 @@ const ROUTES = {
   // has it been paid yet? (the order page asks after the buyer comes back)
   'POST order/status': async (req, env) => {
     const b = await body(req); const o = await ownOrder(env, b); if (!o) return json({ error: 'order' }, 403);
-    return json({ status: o.status, guestUrl: o.status === 'paid' && o.guest_token ? guestUrl(env, o.guest_token) : null });
+    return json({ status: o.status, guestUrl: o.status === 'paid' && o.guest_token ? guestUrl(env, o.guest_token, o.product) : null });
   },
 
   /* ---------- Gumroad Ping: https://<site>/api/gumroad?key=<PING_KEY> ---------- */
@@ -92,7 +102,66 @@ const ROUTES = {
     // if the buyer ticked Gumroad's own "Give as a gift", the sale's email is the recipient's: our link goes to whoever paid
     const buyer = f.gifter_email || f.email || null;
     await db(env, 'PATCH', `orders?id=eq.${o.id}`, { status: 'paid', paid_at: new Date().toISOString(), guest_token: g, sale_id: f.sale_id || null, buyer_email: buyer });
-    if (buyer) await mailBuyer(env, buyer, { ...o, guest_token: g }).catch((e) => console.error('mail', e));
+    if (buyer) await (o.product === 'santa' ? mailSanta : mailBuyer)(env, buyer, { ...o, guest_token: g }).catch((e) => console.error('mail', e));
+    return json({ ok: true });
+  },
+
+  /* ---------- Secret Santa: the recipient's one question, their guesses, and the Santa's desk ---------- */
+  'POST santa/ask': async (req, env) => {
+    const b = await body(req), o = await santaByToken(env, b.t); if (!o) return json({ error: 'not_found' }, 404);
+    const day = Math.max(1, Math.min(3, +b.day || 1)), sx = o.santa || {}, qs = sx.qs || {};
+    if (qs[day] && qs[day].q) return json({ error: 'asked', santa: santaPublic(o) }, 409);
+    const q = String(b.q || '').trim().slice(0, 160); if (!q) return json({ error: 'empty' }, 400);
+    qs[day] = { q, at: new Date().toISOString() }; sx.qs = qs; await db(env, 'PATCH', `orders?id=eq.${o.id}`, { santa: sx });
+    if (o.buyer_email) await mailSantaQuestion(env, o.buyer_email, o, q, day).catch((e) => console.error('mail', e));
+    return json({ ok: true, santa: santaPublic({ ...o, santa: sx }) });
+  },
+  'POST santa/guess': async (req, env) => {
+    const b = await body(req), o = await santaByToken(env, b.t); if (!o) return json({ error: 'not_found' }, 404);
+    const sx = o.santa || {}, g = (sx.guesses || []).slice(0, 60), name = String(b.name || '').trim().slice(0, 60);
+    if (name) g.push({ n: name, d: Math.max(1, Math.min(3, +b.day || 1)), f: !!b.final, p: Math.max(0, Math.min(100, +b.p || 0)), at: new Date().toISOString() });
+    sx.guesses = g; await db(env, 'PATCH', `orders?id=eq.${o.id}`, { santa: sx });
+    return json({ ok: true });
+  },
+  // the recipient's surprise for the Santa: a note, a selfie and/or a voice message
+  'POST santa/back-url': async (req, env) => {
+    const b = await body(req), o = await santaByToken(env, b.t); if (!o) return json({ error: 'not_found' }, 404);
+    const r = await storage(env, 'POST', `object/upload/sign/${BUCKET}/${o.id}/back_voice`, {}, { 'x-upsert': 'true' });
+    return json({ url: env.SUPABASE_URL + '/storage/v1' + r.url });
+  },
+  'POST santa/back': async (req, env) => {
+    const b = await body(req), o = await santaByToken(env, b.t); if (!o) return json({ error: 'not_found' }, 404);
+    const sx = o.santa || {}; if (sx.back) return json({ error: 'sent' }, 409);
+    const selfie = /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(String(b.selfie || '')) && b.selfie.length < 400000 ? b.selfie : null;
+    const voice = !!b.voice && (await exists(env, `${o.id}/back_voice`));
+    sx.back = { text: String(b.text || '').trim().slice(0, 600), selfie, voice, at: new Date().toISOString() };
+    const files = voice ? [...new Set([...(o.files || []), 'back_voice'])] : o.files;
+    await db(env, 'PATCH', `orders?id=eq.${o.id}`, { santa: sx, files });
+    if (o.buyer_email) await mailSantaBack(env, o.buyer_email, o).catch((e) => console.error('mail', e));
+    return json({ ok: true });
+  },
+  // the Santa's own page: the recipient's questions, guesses and surprise, and the answers
+  'POST santa/desk': async (req, env) => {
+    const b = await body(req), o = await ownOrder(env, b); if (!o || o.product !== 'santa') return json({ error: 'order' }, 403);
+    const sx = o.santa || {}, sign = (p) => storage(env, 'POST', `object/sign/${BUCKET}/${o.id}/${p}`, { expiresIn: 3600 }).then((r) => env.SUPABASE_URL + '/storage/v1' + r.signedURL);
+    const media = {}; for (const k of SANTA_LATER) if ((o.files || []).includes(k)) media[k] = await sign(k);
+    return json({ status: o.status, guest: o.guest_name, lang: o.lang, openedAt: o.opened_at, guestUrl: o.status === 'paid' && o.guest_token ? guestUrl(env, o.guest_token, 'santa') : null, santa: sx, media });
+  },
+  'POST santa/answer-url': async (req, env) => {
+    const b = await body(req), o = await ownOrder(env, b); if (!o || o.product !== 'santa' || o.status !== 'paid') return json({ error: 'order' }, 403);
+    const r = await storage(env, 'POST', `object/upload/sign/${BUCKET}/${o.id}/answer3`, {}, { 'x-upsert': 'true' });
+    return json({ url: env.SUPABASE_URL + '/storage/v1' + r.url });
+  },
+  // day 1: emoji only · day 2: three words at most · day 3: a disguised voice message
+  'POST santa/answer': async (req, env) => {
+    const b = await body(req), o = await ownOrder(env, b); if (!o || o.product !== 'santa') return json({ error: 'order' }, 403);
+    const day = Math.max(1, Math.min(3, +b.day || 1)), sx = o.santa || {}, qs = sx.qs || {};
+    if (!qs[day] || !qs[day].q) return json({ error: 'no_question' }, 409);
+    const a = String(b.a || '').trim(); let files = o.files;
+    if (day === 1) { if (!a || a.replace(/[\p{Extended_Pictographic}\p{Emoji_Component}\u200d\ufe0f\s]/gu, '')) return json({ error: 'emoji_only' }, 400); qs[1].a = a.slice(0, 40); }
+    if (day === 2) { const w = a.split(/\s+/).filter(Boolean); if (!w.length || w.length > 3) return json({ error: 'three_words' }, 400); qs[2].a = w.join(' ').slice(0, 60); }
+    if (day === 3) { if (!(await exists(env, `${o.id}/answer3`))) return json({ error: 'no_voice' }, 400); qs[3].a = 'voice'; files = [...new Set([...(o.files || []), 'answer3'])]; }
+    qs[day].aAt = new Date().toISOString(); sx.qs = qs; await db(env, 'PATCH', `orders?id=eq.${o.id}`, { santa: sx, files });
     return json({ ok: true });
   },
 
@@ -115,7 +184,7 @@ const ROUTES = {
     const media = {}; for (const k of (o.files || [])) media[k] = await sign(k);
     // the guest's browser downloads the whole folder now: add its size to this month's download total
     try { const ls = await storage(env, 'POST', `object/list/${BUCKET}`, { prefix: o.id + '/', limit: 100 }); await bump(env, 0, (ls || []).reduce((a, x) => a + (+((x.metadata || {}).size) || 0), 0)); } catch (e) { console.error('usage', e); }
-    return json({ order: await sign('order.json'), media, openedAt: opened, tz: o.guest_tz || null, lang: o.lang || 'en' });
+    return json({ order: await sign('order.json'), media, openedAt: opened, tz: o.guest_tz || null, lang: o.lang || 'en', product: o.product || 'hotel', santa: o.product === 'santa' ? santaPublic(o) : undefined });
   },
   // evening reminders: the public key for the browser, then the guest's subscription
   'GET vapid': async (req, env) => json({ key: (await vapid(env)).pub }),
@@ -163,6 +232,37 @@ const ROUTES = {
 };
 
 /* ---------- checks ---------- */
+async function santaByToken(env, t) {
+  if (!/^[A-Za-z0-9_-]{10,64}$/.test(String(t || ''))) return null;
+  const rows = await db(env, 'GET', `orders?guest_token=eq.${t}&status=eq.paid&select=*`); const o = rows && rows[0];
+  return o && o.product === 'santa' ? o : null;
+}
+function santaPublic(o) { const s = o.santa || {}, qs = {}; for (const d of [1, 2, 3]) { const x = (s.qs || {})[d]; if (x) qs[d] = { q: x.q, a: x.a || null }; } return { qs, back: !!s.back }; }
+function deskUrl(env, o) { return (env.SITE_URL || '').replace(/\/$/, '') + '/santa/desk#' + o.id + '.' + o.edit_token; }
+async function mailSantaBack(env, to, o) {
+  const ka = o.lang === 'ka', g = esc(o.guest_name || '');
+  await mail(env, { to, subject: ka ? `${o.guest_name || 'ადრესატმა'} სიურპრიზი დაგიტოვა` : `${o.guest_name || 'Your recipient'} left you a surprise`,
+    html: letterHtml(ka ? 'შენს მაგიდაზე დალუქული კონვერტია' : 'A sealed envelope is on your desk',
+      (ka ? `${g || 'ადრესატმა'} გამოძიება დაასრულა და რაღაც დაგიტოვა.` : `${g || 'Your recipient'} closed the case and left you something.`)
+      + `<p style="margin:22px 0"><a href="${deskUrl(env, o)}" style="display:inline-block;padding:14px 22px;border-radius:12px;background:#e2c48a;color:#2a1018;text-decoration:none;font-weight:600">${ka ? 'კონვერტის გახსნა' : 'Open the envelope'}</a></p>`).replace('The December Hotel', 'Secret Santa · Giftspell') });
+}
+async function mailSantaQuestion(env, to, o, q, day) {
+  const ka = o.lang === 'ka', g = esc(o.guest_name || '');
+  await mail(env, {
+    to, subject: ka ? `${o.guest_name || 'შენმა ადრესატმა'} კითხვა გამოგიგზავნა` : `${o.guest_name || 'Your recipient'} sent you a question`,
+    html: letterHtml(ka ? 'დეტექტივი გეკითხება:' : 'The detective asks:',
+      `<p style="font-size:19px;color:#fff;margin:0 0 18px">„${esc(q)}“</p>`
+      + (day === 1 ? (ka ? 'დღეს პასუხი მხოლოდ ემოჯებით შეგიძლია.' : 'Today you may only answer in emoji.') : day === 2 ? (ka ? 'დღეს პასუხი მაქსიმუმ სამი სიტყვით.' : 'Today: three words at most.') : (ka ? 'დღეს პასუხი შეცვლილი ხმით.' : 'Today: answer in a disguised voice.'))
+      + `<p style="margin:22px 0"><a href="${deskUrl(env, o)}" style="display:inline-block;padding:14px 22px;border-radius:12px;background:#e2c48a;color:#2a1018;text-decoration:none;font-weight:600">${ka ? 'პასუხის გაცემა' : 'Answer'}</a></p>`).replace('The December Hotel', 'Secret Santa · Giftspell'),
+  });
+}
+// Secret Santa: what a gift needs before it can be paid for
+function missingSanta(d) {
+  const t = (s) => String(s || '').trim(), m = [];
+  if (!t(d.guest)) m.push('guest'); if (!t(d.from)) m.push('from'); if (!SANTA_VOICES.some((v) => d['v_' + v]) && !t(d.note1)) m.push('voice');
+  if (!t(d.clue1)) m.push('clue1'); if (!t(d.clue2)) m.push('clue2'); if (!t(d.clue3)) m.push('clue3'); if (!t(d.reveal)) m.push('reveal');
+  return m;
+}
 function missing(d) {
   const t = (s) => String(s || '').trim(), m = [];
   if (!t(d.guest)) m.push('guest'); if (!t(d.from)) m.push('from');
@@ -222,7 +322,7 @@ async function mail(env, { to, subject, html, attachments }) {
   if (!r.ok) throw new Error('mail ' + r.status + ' ' + await r.text());
   await bump(env, 1, 0);
 }
-function guestUrl(env, t) { return (env.SITE_URL || '').replace(/\/$/, '') + '/g/' + t; }
+function guestUrl(env, t, product) { return (env.SITE_URL || '').replace(/\/$/, '') + (product === 'santa' ? '/s/' : '/g/') + t; }
 async function mailBuyer(env, to, o) {
   const ka = o.lang === 'ka', link = guestUrl(env, o.guest_token), g = esc(o.guest_name || '');
   await mail(env, {
@@ -232,6 +332,18 @@ async function mailBuyer(env, to, o) {
       (ka ? 'ეს არის სტუმრის პირადი ბმული. გაუგზავნე, როცა გინდა: ყოველ დღე ახალი საღამო გაიხსნება, შვიდი დღის განმავლობაში.' : 'This is your guest\'s private link. Send it whenever you like: a new evening opens every day, for seven days.')
       + `<p style="margin:22px 0"><a href="${link}" style="display:inline-block;padding:14px 22px;border-radius:12px;background:#e2c48a;color:#2a1018;text-decoration:none;font-weight:600">${link}</a></p>`
       + (ka ? 'ბმული საიდუმლოდ შეინახე: ვისაც ექნება, ის შევა სასტუმროში. თავად ნუ გახსნი: პირველი საღამო იმ დღეს იწყება, როცა ბმული პირველად გაიხსნება. საჩუქრის სანახავად გახსენი giftspell.shop/hotel/ იმ ტელეფონზე, სადაც შეკვეთა შეავსე.' : 'Keep the link private: whoever has it can walk into the hotel. Don\'t open it yourself: the first evening starts on the day the link is first opened. To look at the gift, open giftspell.shop/hotel/ on the phone where you filled in the order.')),
+  });
+}
+async function mailSanta(env, to, o) {
+  const ka = o.lang === 'ka', link = guestUrl(env, o.guest_token, 'santa'), g = esc(o.guest_name || '');
+  await mail(env, {
+    to, subject: ka ? 'შენი საიდუმლო სანტას ბმული' : 'Your Secret Santa link',
+    html: letterHtml(
+      ka ? `მადლობა! ${g ? g + '-ის' : 'შენი'} საიდუმლო ამანათი მზადაა.` : `Thank you! ${g ? g + "'s" : 'Your'} secret parcel is ready.`,
+      (ka ? 'ეს არის შენი ადრესატის პირადი ბმული. გაუგზავნე ანონიმურად: სამი საღამოს განმავლობაში ყოველ დღე ახალი მინიშნება გაიხსნება, მესამე საღამოს კი ნიღაბი მოიხსნება.' : 'This is your recipient\'s private link. Send it anonymously: over three evenings a new clue opens every day, and on the third evening the mask comes off.')
+      + `<p style="margin:22px 0"><a href="${link}" style="display:inline-block;padding:14px 22px;border-radius:12px;background:#e2c48a;color:#2a1018;text-decoration:none;font-weight:600">${link}</a></p>`
+      + (ka ? 'თავად ნუ გახსნი: პირველი საღამო იმ დღეს იწყება, როცა ბმული პირველად გაიხსნება. სანახავად გამოიყენე „ადრესატის თვალით ნახვა“ შეკვეთის გვერდზე.' : 'Don\'t open it yourself: the first evening starts on the day the link is first opened. To look, use "See it as your recipient" on the order page.')
+      + `<p style="margin:18px 0 0">${ka ? 'შენი სანტას მაგიდა: აქ ნახავ, ვის ეჭვობს ადრესატი, და უპასუხებ მის კითხვას.' : 'Your Santa desk: see who your recipient suspects and answer their question.'} <a href="${deskUrl(env, o)}" style="color:#f3d79a">${ka ? 'გახსნა' : 'Open'}</a></p>`).replace('The December Hotel', 'Secret Santa · Giftspell'),
   });
 }
 function letterHtml(title, text) {
@@ -303,7 +415,7 @@ async function cleanup(env) {
     ...((await db(env, 'GET', `orders?status=neq.paid&created_at=lt.${iso(30)}&select=id,files&limit=100`)) || []),
   ];
   for (const o of old) {
-    const paths = ['order.json', ...MEDIA].map((k) => `${o.id}/${k}`);
+    const paths = ['order.json', ...MEDIA, 'voiceReal'].map((k) => `${o.id}/${k}`);
     await fetch(`${env.SUPABASE_URL}/storage/v1/object/${BUCKET}`, { method: 'DELETE', headers: sbHeaders(env, { 'Content-Type': 'application/json' }), body: JSON.stringify({ prefixes: paths }) });
     await db(env, 'PATCH', `future_letters?order_id=eq.${o.id}`, { order_id: null });
     await db(env, 'DELETE', `orders?id=eq.${o.id}`);

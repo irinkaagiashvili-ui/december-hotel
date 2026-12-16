@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c1726">
+<meta name="robots" content="noindex">
+<title>Santa desk · Giftspell</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;600;700&family=Noto+Serif+Georgian:wght@500;600;700&family=Playfair+Display:ital,wght@1,600&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/santa/santa.css">
+<script src="/santa/common.js"></script>
+<script src="/santa/voice.js"></script>
+</head>
+<body>
+<div class="wrap" id="app"><p style="text-align:center;margin-top:40vh;color:#9fb0c4">…</p></div>
+<script>
+(function () {
+  var L = SS.L, esc = SS.esc, ui = SS.ui(), cred = null, D = null, M = {}, rec = null, ans3 = null, style = 'santa', opened = false;
+  var VOICES = [['santa', '🎅'], ['elf', '🧝'], ['robot', '🤖'], ['opera', '🎭'], ['monster', '👹'], ['helium', '🎈'], ['alien', '👽']];
+  // the desk opens from the email link (#id.key) or from the order page on the same phone
+  var h = (location.hash || '').slice(1).split('.');
+  if (h.length === 2 && /^[0-9a-f-]{36}$/i.test(h[0])) cred = { id: h[0], edit: h[1] };
+  else { try { cred = JSON.parse(localStorage.getItem('tds_srv') || 'null'); } catch (e) {} }
+  function api(p, b) { return fetch('/api/' + p, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) }).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || r.status); return j; }); }); }
+  var RULE = [L('პასუხი მხოლოდ ემოჯებით.', 'Answer in emoji only.'), L('პასუხი მაქსიმუმ სამი სიტყვით.', 'Answer in three words at most.'), L('პასუხი შეცვლილი ხმით.', 'Answer in a disguised voice.')];
+  function render() {
+    var s = '<div class="top"><div class="brand">' + L('სანტას მაგიდა', 'Santa desk') + '<small>Secret Santa · Giftspell</small></div><button class="pill" data-act="ui">' + (ui === 'ka' ? 'EN' : 'ქართ') + '</button></div>';
+    if (!D) { document.getElementById('app').innerHTML = s + '<p>' + L('ეს გვერდი მეილში მიღებული ბმულით იხსნება.', 'Open this page from the link in your email.') + '</p>'; return; }
+    s += '<h2>' + L('შენი ადრესატი: ', 'Your recipient: ') + esc(D.guest || '') + '</h2>';
+    s += '<p class="lead">' + (D.openedAt ? L('საჩუქარი გახსნილია ', 'The gift was opened on ') + new Date(D.openedAt).toLocaleDateString(ui === 'ka' ? 'ka-GE' : 'en-GB', { day: 'numeric', month: 'long' }) + '.' : L('ადრესატს ბმული ჯერ არ გაუხსნია.', "Your recipient hasn't opened the link yet.")) + '</p>';
+    var sx = D.santa || {}, g = sx.guesses || [], qs = sx.qs || {};
+    if (sx.back) {
+      s += '<div class="card" style="border-color:var(--gold);text-align:center"><label class="f">💌 ' + L('დალუქული კონვერტი', 'A sealed envelope') + '</label>';
+      if (!opened) s += '<p class="hint">' + L('ადრესატმა გამოძიება დაასრულა და რაღაც დაგიტოვა.', 'Your recipient closed the case and left you something.') + '</p><button class="btn wide" data-act="openback">' + L('ლუქის გატეხვა ✦', 'Break the seal ✦') + '</button>';
+      else s += (sx.back.text ? '<div class="card paper" style="text-align:left"><div class="type">' + esc(sx.back.text).replace(/\n/g, '<br>') + '</div></div>' : '') + (sx.back.selfie ? '<img class="thumb" src="' + sx.back.selfie + '" alt="">' : '') + (M.back_voice ? '<audio controls src="' + M.back_voice + '" style="width:100%"></audio>' : '');
+      s += '</div>';
+    }
+    [1, 2, 3].forEach(function (d) {
+      var q = qs[d]; if (!q) return;
+      s += '<div class="card"><label class="f">' + L('კითხვა, დღე ', 'Question, day ') + d + '</label><p style="font-size:19px">„' + esc(q.q) + '“</p><p class="hint">' + RULE[d - 1] + '</p>';
+      if (d < 3) s += '<div class="row"><input class="t" id="a' + d + '" maxlength="' + (d === 1 ? 40 : 60) + '" value="' + esc(q.a || '') + '" placeholder="' + (d === 1 ? '🤔🎁🙈' : L('მაგ. შესაძლოა, ალბათ', 'e.g. maybe, maybe not')) + '"><button class="btn" data-act="ans" data-d="' + d + '" style="flex:none">' + L('გაგზავნა', 'Send') + '</button></div>';
+      else {
+        s += '<div class="chips">' + VOICES.map(function (v) { return '<button class="chip' + (style === v[0] ? ' on' : '') + '" data-act="style" data-v="' + v[0] + '">' + v[1] + '</button>'; }).join('') + '</div>' +
+          '<div class="rec"><button class="recb' + (rec ? ' on' : '') + '" data-act="rec"></button><div>' + (rec ? L('იწერება… დასასრულებლად ისევ დააჭირე', 'Recording… tap again to stop') : ans3 ? '<b class="ok">✓ ' + L('ჩაწერილია', 'Recorded') + '</b> <button class="link" data-act="play">▶ ' + L('მოსმენა', 'Listen') + '</button>' : L('ჩაიწერე პასუხი', 'Record your answer')) + '</div></div>' +
+          (ans3 ? '<button class="btn wide" data-act="send3" style="margin-top:10px">' + L('გაგზავნა', 'Send') + '</button>' : '');
+      }
+      if (q.a) s += '<p class="ok">' + L('პასუხი გაგზავნილია ✓', 'Answer sent ✓') + (d < 3 ? ' ' + L('შეგიძლია შეცვალო.', 'You can still change it.') : '') + '</p>';
+      s += '</div>';
+    });
+    if (!qs[1] && !qs[2] && !qs[3]) s += '<div class="card"><label class="f">' + L('კითხვები', 'Questions') + '</label><p class="hint" style="margin:0">' + L('ადრესატს ყოველ დღე ერთი კითხვის დასმა შეუძლია. მოსვლისას მეილით გაცნობებთ.', "Your recipient may ask one question a day. We'll email you when one arrives.") + '</p></div>';
+    s += '<div class="card"><label class="f">' + L('ეჭვმიტანილთა დაფა', 'The suspect board') + '</label>' + (g.length ? g.map(function (x) { return '<div class="check"><span>' + esc(x.n) + ' <em>· ' + L('დღე ', 'day ') + x.d + (x.p ? ' · ' + x.p + '%' : '') + (x.f ? ' · ' + L('საბოლოო ვარაუდი', 'final guess') : '') + '</em></span></div>'; }).join('') : '<p class="hint" style="margin:0">' + L('ჯერ არავის ეჭვობს.', 'Nobody suspected yet.') + '</p>') + '</div>';
+    if (D.guestUrl) s += '<div class="card"><label class="f">' + L('ადრესატის ბმული', "Recipient's link") + '</label><p style="word-break:break-all">' + esc(D.guestUrl) + '</p><button class="btn ghost wide" data-act="copy">' + L('ბმულის კოპირება', 'Copy link') + '</button></div>';
+    var keepA = {}; [1, 2].forEach(function (d) { var el = document.getElementById('a' + d); if (el && el === document.activeElement) keepA[d] = el.value; });
+    document.getElementById('app').innerHTML = s;
+    Object.keys(keepA).forEach(function (d) { var el = document.getElementById('a' + d); if (el) { el.value = keepA[d]; el.focus(); } });
+  }
+  function loadDesk() { if (!cred) { render(); return; } if (document.activeElement && document.activeElement.id && /^a[12]$/.test(document.activeElement.id)) return; api('santa/desk', cred).then(function (d) { D = d; M = d.media || {}; render(); }, function () { D = null; render(); }); }
+  function recToggle() {
+    if (rec) { rec.stop(); return; }
+    SS.mic().then(function (s) {
+      var mr = new MediaRecorder(s), ch = []; mr.ondataavailable = function (e) { if (e.data && e.data.size) ch.push(e.data); };
+      mr.onstop = function () { SS.micRelease(); rec = null; var raw = new Blob(ch, { type: mr.mimeType || 'audio/mp4' }); SS.toast(L('ხმას ვცვლი…', 'Disguising…')); SantaVoice.disguise(raw, style).then(function (w) { ans3 = w; render(); }); };
+      mr.start(); rec = mr; setTimeout(function () { if (rec === mr) mr.stop(); }, 30000); render();
+    }).catch(function (e) { SS.toast(SS.micError(e), 7000); });
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-act]'); if (!b) return; var a = b.getAttribute('data-act');
+    if (a === 'ui') { ui = ui === 'ka' ? 'en' : 'ka'; SS.setUi(ui); location.reload(); }
+    if (a === 'copy') { navigator.clipboard && navigator.clipboard.writeText(D.guestUrl).then(function () { SS.toast(L('დაკოპირდა ✓', 'Copied ✓')); }); }
+    if (a === 'openback') { opened = true; render(); }
+    if (a === 'style') { style = b.getAttribute('data-v'); render(); }
+    if (a === 'rec') recToggle();
+    if (a === 'play' && ans3) new Audio(URL.createObjectURL(ans3)).play();
+    if (a === 'ans') {
+      var d = +b.getAttribute('data-d'), v = String(document.getElementById('a' + d).value || '').trim();
+      if (d === 1 && (!v || v.replace(/[\p{Extended_Pictographic}\p{Emoji_Component}\u200d\ufe0f\s]/gu, ''))) { SS.toast(L('მხოლოდ ემოჯები, ასოების გარეშე.', 'Emoji only, no letters.')); return; }
+      if (d === 2 && (!v || v.split(/\s+/).length > 3)) { SS.toast(L('მაქსიმუმ სამი სიტყვა.', 'Three words at most.')); return; }
+      api('santa/answer', Object.assign({ day: d, a: v }, cred)).then(function () { D.santa.qs[d].a = v; render(); SS.toast(L('პასუხი გაიგზავნა ✓', 'Answer sent ✓')); }, function () { SS.toast(L('ვერ გაიგზავნა. სცადე თავიდან.', "Couldn't send. Try again.")); });
+    }
+    if (a === 'send3' && ans3) {
+      api('santa/answer-url', cred).then(function (u) { return fetch(u.url, { method: 'PUT', headers: { 'Content-Type': 'audio/wav', 'x-upsert': 'true' }, body: ans3 }); })
+        .then(function (r) { if (!r.ok) throw new Error('up'); return api('santa/answer', Object.assign({ day: 3, a: 'voice' }, cred)); })
+        .then(function () { D.santa.qs[3].a = 'voice'; ans3 = null; render(); SS.toast(L('პასუხი გაიგზავნა ✓', 'Answer sent ✓')); }, function () { SS.toast(L('ვერ გაიგზავნა. სცადე თავიდან.', "Couldn't send. Try again.")); });
+    }
+  });
+  SS.snow(); loadDesk(); setInterval(loadDesk, 60000);
+})();
+</script>
+</body>
+</html>
