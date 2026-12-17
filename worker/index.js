@@ -16,8 +16,8 @@ async function sha256(t) { const d = await crypto.subtle.digest('SHA-256', new T
 const MEDIA = ['voice', 'voice2', 'voiceDesk', 'video'];          // files beside order.json
 // Secret Santa: the message in seven disguised voices, the real voice and a video for the reveal,
 // the Santa's day-3 voice answer, and what the recipient sends back
-const SANTA_VOICES = ['santa', 'elf', 'robot', 'opera', 'monster', 'helium', 'alien'];
-const SANTA_MEDIA = [...SANTA_VOICES.map((v) => 'v_' + v), 'voiceReal', 'video'];
+const SANTA_VOICES = ['santa', 'elf', 'robot', 'opera', 'alien', 'agent', 'cave'];
+const SANTA_MEDIA = [...SANTA_VOICES.map((v) => 'v_' + v), 'hotline', 'voiceReal', 'video'];
 const SANTA_LATER = ['answer3', 'back_voice'];
 const mediaOf = (o) => (o && o.product === 'santa' ? SANTA_MEDIA : MEDIA);
 const MAX_CARDS = 10;                                             // postcards one guest may email
@@ -355,7 +355,7 @@ async function mailSanta(env, to, o) {
     to, subject: ka ? 'შენი საიდუმლო სანტას ბმული' : 'Your Secret Santa link',
     html: letterHtml(
       ka ? `მადლობა! ${g ? g + '-ის' : 'შენი'} საიდუმლო ამანათი მზადაა.` : `Thank you! ${g ? g + "'s" : 'Your'} secret parcel is ready.`,
-      (ka ? 'ეს არის შენი ადრესატის პირადი ბმული. გაუგზავნე ანონიმურად: სამი საღამოს განმავლობაში ყოველ დღე ახალი მინიშნება გაიხსნება, მესამე საღამოს კი ნიღაბი მოიხსნება.' : 'This is your recipient\'s private link. Send it anonymously: over three evenings a new clue opens every day, and on the third evening the mask comes off.')
+      (ka ? 'ეს არის შენი ადრესატის პირადი ბმული. გაუგზავნე ანონიმურად: სამი საღამოს განმავლობაში ყოველ დღე ახალი მინიშნება გაიხსნება, მესამე საღამოს კი საიდუმლო გაირკვევა.' : 'This is your recipient\'s private link. Send it anonymously: over three evenings a new clue opens every day, and on the third evening the secret is revealed.')
       + `<p style="margin:22px 0"><a href="${link}" style="display:inline-block;padding:14px 22px;border-radius:12px;background:#e2c48a;color:#2a1018;text-decoration:none;font-weight:600">${link}</a></p>`
       + (ka ? 'თავად ნუ გახსნი: პირველი საღამო იმ დღეს იწყება, როცა ბმული პირველად გაიხსნება. სანახავად გამოიყენე „ადრესატის თვალით ნახვა“ შეკვეთის გვერდზე.' : 'Don\'t open it yourself: the first evening starts on the day the link is first opened. To look, use "See it as your recipient" on the order page.')
       + `<p style="margin:18px 0 0">${ka ? 'შენი სანტას მაგიდა: აქ ნახავ, ვის ეჭვობს ადრესატი, და უპასუხებ მის კითხვას.' : 'Your Santa desk: see who your recipient suspects and answer their question.'} <a href="${deskUrl(env, o)}" style="color:#f3d79a">${ka ? 'გახსნა' : 'Open'}</a></p>`).replace('The December Hotel', 'Secret Santa · Giftspell'),
@@ -430,7 +430,7 @@ async function cleanup(env) {
     ...((await db(env, 'GET', `orders?status=neq.paid&created_at=lt.${iso(30)}&select=id,files&limit=100`)) || []),
   ];
   for (const o of old) {
-    const paths = ['order.json', ...MEDIA, 'voiceReal'].map((k) => `${o.id}/${k}`);
+    const paths = [...new Set(['order.json', ...MEDIA, ...SANTA_MEDIA, ...SANTA_LATER])].map((k) => `${o.id}/${k}`);
     await fetch(`${env.SUPABASE_URL}/storage/v1/object/${BUCKET}`, { method: 'DELETE', headers: sbHeaders(env, { 'Content-Type': 'application/json' }), body: JSON.stringify({ prefixes: paths }) });
     await db(env, 'PATCH', `future_letters?order_id=eq.${o.id}`, { order_id: null });
     await db(env, 'DELETE', `orders?id=eq.${o.id}`);

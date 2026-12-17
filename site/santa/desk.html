@@ -16,7 +16,7 @@
 <script>
 (function () {
   var L = SS.L, esc = SS.esc, ui = SS.ui(), cred = null, D = null, M = {}, rec = null, ans3 = null, style = 'santa', opened = false;
-  var VOICES = [['santa', '🎅'], ['elf', '🧝'], ['robot', '🤖'], ['opera', '🎭'], ['monster', '👹'], ['helium', '🎈'], ['alien', '👽']];
+  var VOICES = [['santa', '🎅'], ['elf', '🧝'], ['robot', '🤖'], ['opera', '🎭'], ['alien', '👽'], ['agent', '🕵️'], ['cave', '🧊']];
   // the desk opens from the email link (#id.key) or from the order page on the same phone
   var h = (location.hash || '').slice(1).split('.');
   if (h.length === 2 && /^[0-9a-f-]{36}$/i.test(h[0])) cred = { id: h[0], edit: h[1] };
