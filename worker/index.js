@@ -16,7 +16,7 @@ async function sha256(t) { const d = await crypto.subtle.digest('SHA-256', new T
 const MEDIA = ['voice', 'voice2', 'voiceDesk', 'video'];          // files beside order.json
 // Secret Santa: the message in seven disguised voices, the real voice and a video for the reveal,
 // the Santa's day-3 voice answer, and what the recipient sends back
-const SANTA_VOICES = ['santa', 'elf', 'robot', 'opera', 'alien', 'agent', 'cave'];
+const SANTA_VOICES = ['elf', 'robot', 'opera', 'cave'];
 const SANTA_MEDIA = [...SANTA_VOICES.map((v) => 'v_' + v), 'hotline', 'voiceReal', 'video'];
 const SANTA_LATER = ['answer3', 'back_voice'];
 const mediaOf = (o) => (o && o.product === 'santa' ? SANTA_MEDIA : MEDIA);
@@ -54,6 +54,7 @@ export default {
   async scheduled(event, env, ctx) {
     const d = new Date(event.scheduledTime || Date.now());
     ctx.waitUntil(remind(env).catch((e) => console.error('remind', e)));           // every hour
+    ctx.waitUntil(sendDueSantas(env).catch((e) => console.error('santa send', e))); // every hour: Secret Santa links scheduled for later
     if (d.getUTCHours() === 8) ctx.waitUntil(usageCheck(env, d.getUTCDay() === 1).catch((e) => console.error('usage', e)));  // daily; Mondays also when all is well
     if (d.getUTCHours() === 9) {
       ctx.waitUntil(cleanup(env).catch((e) => console.error('cleanup', e)));
@@ -101,6 +102,7 @@ const ROUTES = {
   // has it been paid yet? (the order page asks after the buyer comes back)
   'POST order/status': async (req, env) => {
     const b = await body(req); const o = await ownOrder(env, b); if (!o) return json({ error: 'order' }, 403);
+    if (o.product === 'santa') return json({ status: o.status, sent: sentInfo(o) });
     return json({ status: o.status, guestUrl: o.status === 'paid' && o.guest_token ? guestUrl(env, o.guest_token, o.product) : null });
   },
 
@@ -117,7 +119,13 @@ const ROUTES = {
     // if the buyer ticked Gumroad's own "Give as a gift", the sale's email is the recipient's: our link goes to whoever paid
     const buyer = f.gifter_email || f.email || null;
     await db(env, 'PATCH', `orders?id=eq.${o.id}`, { status: 'paid', paid_at: new Date().toISOString(), guest_token: g, sale_id: f.sale_id || null, buyer_email: buyer });
-    if (buyer) await (o.product === 'santa' ? mailSanta : mailBuyer)(env, buyer, { ...o, guest_token: g }).catch((e) => console.error('mail', e));
+    if (o.product === 'santa') {
+      const p = { ...o, status: 'paid', guest_token: g, buyer_email: buyer }, d = await readJson(env, `${o.id}/order.json`) || {};
+      const sx = { ...(o.santa || {}), email: cleanEmail(d.guestEmail), sendAt: d.sendAt && Date.parse(d.sendAt) > Date.now() ? new Date(d.sendAt).toISOString() : null };
+      await db(env, 'PATCH', `orders?id=eq.${o.id}`, { santa: sx }); p.santa = sx;
+      if (!sx.sendAt) await sendToRecipient(env, p).catch((e) => console.error('mail', e));
+      if (buyer) await mailSanta(env, buyer, p).catch((e) => console.error('mail', e));
+    } else if (buyer) await mailBuyer(env, buyer, { ...o, guest_token: g }).catch((e) => console.error('mail', e));
     return json({ ok: true });
   },
 
@@ -169,7 +177,19 @@ const ROUTES = {
     const b = await body(req), o = await ownOrder(env, b); if (!o || o.product !== 'santa') return json({ error: 'order' }, 403);
     const sx = o.santa || {}, sign = (p) => storage(env, 'POST', `object/sign/${BUCKET}/${o.id}/${p}`, { expiresIn: 3600 }).then((r) => env.SUPABASE_URL + '/storage/v1' + r.signedURL);
     const media = {}; for (const k of SANTA_LATER) if ((o.files || []).includes(k)) media[k] = await sign(k);
-    return json({ status: o.status, guest: o.guest_name, lang: o.lang, openedAt: o.opened_at, guestUrl: o.status === 'paid' && o.guest_token ? guestUrl(env, o.guest_token, 'santa') : null, santa: sx, media });
+    const { email, ...pub } = sx; return json({ status: o.status, guest: o.guest_name, lang: o.lang, openedAt: o.opened_at, sent: sentInfo(o), santa: pub, media });
+  },
+  // send the recipient's link again, or to a corrected address (only before it was opened)
+  'POST santa/resend': async (req, env) => {
+    const b = await body(req), o = await ownOrder(env, b); if (!o || o.product !== 'santa' || o.status !== 'paid') return json({ error: 'order' }, 403);
+    const sx = { ...(o.santa || {}) };
+    if ((sx.resends || 0) >= 5) return json({ error: 'limit' }, 429);
+    if (sx.sentAt && Date.now() - Date.parse(sx.sentAt) < 5 * 60e3) return json({ error: 'wait' }, 429);
+    if (b.email) { const e = cleanEmail(b.email); if (!e) return json({ error: 'email' }, 400); if (o.opened_at && e !== sx.email) return json({ error: 'opened' }, 409); sx.email = e; }
+    if (!sx.email) return json({ error: 'email' }, 400);
+    sx.resends = (sx.resends || 0) + 1; sx.sendAt = null; await db(env, 'PATCH', `orders?id=eq.${o.id}`, { santa: sx });
+    await sendToRecipient(env, { ...o, santa: sx });
+    const n = await getOrder(env, o.id); return json({ ok: true, sent: sentInfo(n) });
   },
   'POST santa/answer-url': async (req, env) => {
     const b = await body(req), o = await ownOrder(env, b); if (!o || o.product !== 'santa' || o.status !== 'paid') return json({ error: 'order' }, 403);
@@ -283,7 +303,7 @@ async function mailSantaQuestion(env, to, o, q, day) {
 // Secret Santa: what a gift needs before it can be paid for
 function missingSanta(d) {
   const t = (s) => String(s || '').trim(), m = [];
-  if (!t(d.guest)) m.push('guest'); if (!t(d.from)) m.push('from'); if (!SANTA_VOICES.some((v) => d['v_' + v]) && !t(d.note1)) m.push('voice');
+  if (!t(d.guest)) m.push('guest'); if (!cleanEmail(d.guestEmail)) m.push('guestEmail'); if (!t(d.from)) m.push('from'); if (!SANTA_VOICES.some((v) => d['v_' + v]) && !t(d.note1)) m.push('voice');
   if (!t(d.clue1)) m.push('clue1'); if (!t(d.clue2)) m.push('clue2'); if (!t(d.clue3)) m.push('clue3'); if (!t(d.reveal)) m.push('reveal');
   return m;
 }
@@ -358,16 +378,47 @@ async function mailBuyer(env, to, o) {
       + (ka ? 'ბმული საიდუმლოდ შეინახე: ვისაც ექნება, ის შევა სასტუმროში. თავად ნუ გახსნი: პირველი საღამო იმ დღეს იწყება, როცა ბმული პირველად გაიხსნება. საჩუქრის სანახავად გახსენი giftspell.shop/hotel/ იმ ტელეფონზე, სადაც შეკვეთა შეავსე.' : 'Keep the link private: whoever has it can walk into the hotel. Don\'t open it yourself: the first evening starts on the day the link is first opened. To look at the gift, open giftspell.shop/hotel/ on the phone where you filled in the order.')),
   });
 }
-async function mailSanta(env, to, o) {
+function cleanEmail(e) { e = String(e || '').trim().toLowerCase(); return /^[^\s@<>"',;]+@[^\s@<>"',;]+\.[a-z]{2,}$/.test(e) && e.length < 120 ? e : null; }
+function maskEmail(e) { if (!e) return ''; const [u, d] = e.split('@'); return u.slice(0, Math.min(2, u.length - 1) || 1) + '•••@' + d; }
+function sentInfo(o) { const s = o.santa || {}; return { to: maskEmail(s.email), sentAt: s.sentAt || null, sendAt: s.sendAt || null, failed: !!s.sendError && !s.sentAt, resends: s.resends || 0 }; }
+// the recipient gets their link straight from us: no Santa name, nothing for the buyer to forward
+async function sendToRecipient(env, o) {
+  const sx = { ...(o.santa || {}) }; if (!sx.email || !o.guest_token) return;
   const ka = o.lang === 'ka', link = guestUrl(env, o.guest_token, 'santa'), g = esc(o.guest_name || '');
+  try {
+    await mail(env, {
+      to: sx.email, subject: ka ? 'შენ საიდუმლო სანტა გყავს' : 'You have a Secret Santa',
+      html: letterHtml(
+        ka ? `${g ? g + ', შენ' : 'შენ'} საიდუმლო სანტა გყავს.` : `${g ? g + ', you' : 'You'} have a Secret Santa.`,
+        (ka ? 'ვიღაცამ, ვინც კარგად გიცნობს, შენთვის საიდუმლო საქმე მოამზადა. სამი საღამოს განმავლობაში ყოველ დღე ახალი მინიშნება გაიხსნება: ზარი, მტკიცებულებები და სეიფი. მესამე საღამოს გაიგებ, ვინ არის.' : 'Someone who knows you well has prepared a secret case for you. Over three evenings a new clue opens each day: a phone call, the evidence and a safe. On the third evening you find out who it is.')
+        + `<p style="margin:22px 0"><a href="${link}" style="display:inline-block;padding:14px 22px;border-radius:12px;background:#e2c48a;color:#2a1018;text-decoration:none;font-weight:600">${ka ? 'საქმის გახსნა' : 'Open the case'}</a></p>`
+        + (ka ? 'პირველი საღამო იწყება, როცა ბმულს პირველად გახსნი. ბმული მხოლოდ შენთვისაა, ნუ გაუზიარებ.' : 'The first evening starts when you first open the link. The link is just for you, so keep it to yourself.')
+        + `<p style="margin:14px 0 0;font-size:13px;color:#bfa9b0;word-break:break-all">${link}</p>`).replace('The December Hotel', 'Secret Santa · Giftspell'),
+    });
+    sx.sentAt = new Date().toISOString(); sx.sendError = null; sx.sendAt = null;
+  } catch (e) { sx.sendError = String(e.message || e).slice(0, 200); sx.tries = (sx.tries || 0) + 1; throw e; }
+  finally { await db(env, 'PATCH', `orders?id=eq.${o.id}`, { santa: sx }); }
+}
+async function sendDueSantas(env) {
+  const rows = await db(env, 'GET', 'orders?product=eq.santa&status=eq.paid&select=*&santa->>sentAt=is.null&limit=100') || [];
+  for (const o of rows) {
+    const sx = o.santa || {}; if (!sx.email || (sx.tries || 0) >= 4) continue;
+    if (sx.sendAt && Date.parse(sx.sendAt) > Date.now()) continue;
+    await sendToRecipient(env, o).catch((e) => console.error('santa send', o.id, e));
+  }
+}
+async function mailSanta(env, to, o) {
+  const ka = o.lang === 'ka', sx = o.santa || {}, g = esc(o.guest_name || ''), who = esc(maskEmail(sx.email));
+  const when = sx.sendAt ? new Date(sx.sendAt).toLocaleString(ka ? 'ka-GE' : 'en-GB', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Tbilisi' }) : '';
   await mail(env, {
-    to, subject: ka ? 'შენი საიდუმლო სანტას ბმული' : 'Your Secret Santa link',
+    to, subject: ka ? 'შენი საიდუმლო სანტა მზადაა' : 'Your Secret Santa is ready',
     html: letterHtml(
       ka ? `მადლობა! ${g ? g + '-ის' : 'შენი'} საიდუმლო ამანათი მზადაა.` : `Thank you! ${g ? g + "'s" : 'Your'} secret parcel is ready.`,
-      (ka ? 'ეს არის შენი ადრესატის პირადი ბმული. გაუგზავნე ანონიმურად: სამი საღამოს განმავლობაში ყოველ დღე ახალი მინიშნება გაიხსნება, მესამე საღამოს კი საიდუმლო გაირკვევა.' : 'This is your recipient\'s private link. Send it anonymously: over three evenings a new clue opens every day, and on the third evening the secret is revealed.')
-      + `<p style="margin:22px 0"><a href="${link}" style="display:inline-block;padding:14px 22px;border-radius:12px;background:#e2c48a;color:#2a1018;text-decoration:none;font-weight:600">${link}</a></p>`
-      + (ka ? 'თავად ნუ გახსნი: პირველი საღამო იმ დღეს იწყება, როცა ბმული პირველად გაიხსნება. სანახავად გამოიყენე „ადრესატის თვალით ნახვა“ შეკვეთის გვერდზე.' : 'Don\'t open it yourself: the first evening starts on the day the link is first opened. To look, use "See it as your recipient" on the order page.')
-      + `<p style="margin:18px 0 0">${ka ? 'შენი სანტას მაგიდა: აქ ნახავ, ვის ეჭვობს ადრესატი, და უპასუხებ მის კითხვას.' : 'Your Santa desk: see who your recipient suspects and answer their question.'} <a href="${deskUrl(env, o)}" style="color:#f3d79a">${ka ? 'გახსნა' : 'Open'}</a></p>`).replace('The December Hotel', 'Secret Santa · Giftspell'),
+      (sx.sendAt ? (ka ? `ბმულს ჩვენ თვითონ გავუგზავნით ადრესატს (${who}) ${when}-ზე (თბილისის დროით), შენი სახელის გარეშე.` : `We will email the link to your recipient (${who}) ourselves on ${when} (Tbilisi time), without your name.`)
+        : (ka ? `ბმული ჩვენ თვითონ გავუგზავნეთ ადრესატს (${who}), შენი სახელის გარეშე. შენ არაფრის გადაგზავნა არ გჭირდება.` : `We have emailed the link to your recipient (${who}) ourselves, without your name. You don't need to forward anything.`))
+      + (ka ? ' თუ ადრესატმა ვერ იპოვა, სთხოვე Spam-ში ნახოს, ან შენი მაგიდიდან ხელახლა გაუგზავნე.' : ' If they can\'t find it, ask them to check Spam, or send it again from your desk.')
+      + `<p style="margin:22px 0"><a href="${deskUrl(env, o)}" style="display:inline-block;padding:14px 22px;border-radius:12px;background:#e2c48a;color:#2a1018;text-decoration:none;font-weight:600">${ka ? 'სანტას მაგიდა' : 'Your Santa desk'}</a></p>`
+      + (ka ? 'მაგიდაზე ნახავ, ვის ეჭვობს ადრესატი, და უპასუხებ მის კითხვებს. საჩუქრის სანახავად გამოიყენე „ადრესატის თვალით ნახვა“ შეკვეთის გვერდზე.' : 'On your desk you see who your recipient suspects and answer their questions. To look at the gift, use "See it as your recipient" on the order page.')).replace('The December Hotel', 'Secret Santa · Giftspell'),
   });
 }
 function letterHtml(title, text) {

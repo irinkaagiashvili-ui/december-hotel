@@ -13,7 +13,7 @@
     agent: { pitch: 0.86, radio: true },                           // a secret agent on a crackling radio
     cave: { pitch: 0.9, cave: true }                               // from deep inside an ice cave
   };
-  var ORDER = ['santa', 'elf', 'robot', 'opera', 'alien', 'agent', 'cave'];
+  var ORDER = ['elf', 'robot', 'opera', 'cave'];
 
   // time-stretch x by factor f (output ≈ x.length * f), waveform-similarity overlap-add
   function stretch(x, f, N) {

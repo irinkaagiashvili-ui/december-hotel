@@ -72,6 +72,19 @@
     if (n === 'NotAllowedError' || n === 'SecurityError') return S.L('მიკროფონზე წვდომა დაბლოკილია. iPhone-ზე: Settings → ამ ბრაუზერის აპი → Microphone, ან ატვირთე აუდიო ფაილი.', 'Microphone access is blocked. On iPhone: Settings → this browser app → Microphone, or upload an audio file.');
     return S.L('მიკროფონი ვერ ჩაირთო. ჩაიწერე Voice Memos-ით და ატვირთე აუდიო ფაილი.', "The microphone didn't start. Record with Voice Memos and upload the audio file.") + (n ? ' (' + n + ')' : '');
   };
+  // an emoji keyboard for laptops, where there is no emoji key: taps add to the input named by data-for
+  var EMO = '☕ 🍵 🍫 🍪 🎂 🍕 🍣 🥐 🍷 🐶 🐱 🦊 🐻 🐼 🦄 🌸 🌵 🎄 🎁 🎅 ❄️ ⛄ 🔥 ✨ ⭐ 🌙 ☀️ 🌈 🎵 🎧 🎸 🎨 📚 💻 📱 🎮 ⚽ 🏀 🚲 🚗 ✈️ 🏔️ 🏖️ 👓 🧣 👟 💄 💼 🏠 ❤️ 😂 😎 🤓 😴 🥳 🤫 🙈 🤔 👀 🕵️'.split(' ');
+  S.emojiPad = function (id) {
+    return '<div class="emopad" role="group" aria-label="emoji">' + EMO.map(function (e) { return '<button type="button" data-emo="' + e + '" data-for="' + id + '">' + e + '</button>'; }).join('') + '<button type="button" class="emoback" data-emo="⌫" data-for="' + id + '" aria-label="delete">⌫</button></div>';
+  };
+  function graphemes(t) { if (window.Intl && Intl.Segmenter) { var out = []; for (var x of new Intl.Segmenter().segment(t)) out.push(x.segment); return out; } return Array.from(t); }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-emo]'); if (!b) return; e.preventDefault();
+    var el = document.getElementById(b.getAttribute('data-for')); if (!el) return;
+    var k = b.getAttribute('data-emo'), g = graphemes(el.value);
+    if (k === '⌫') g.pop(); else if (g.length < 12) g.push(k);
+    el.value = g.join(''); el.dispatchEvent(new Event('input', { bubbles: true }));
+  });
   // a discount link (…/santa/?code=XYZ) is remembered for the checkout
   try { var m = /[?&]code=([A-Za-z0-9_-]{1,40})/.exec(location.search); if (m) localStorage.setItem('tds_code', m[1]); } catch (e) {}
 })(window);

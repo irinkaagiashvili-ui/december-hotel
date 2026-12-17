@@ -4,7 +4,7 @@
   var open = 1, opened = null, S = {}, server = { qs: {}, back: false }, view = 'home', entered = {};
   var L = function (ka, en) { return lang === 'ka' ? ka : en; };
   var T = function (s) { return String(s || '').trim(); };
-  var VOICES = [['santa', '🎅', 'სანტა', 'Santa'], ['elf', '🧝', 'ელფი', 'Elf'], ['robot', '🤖', 'რობოტი', 'Robot'], ['opera', '🎭', 'ოპერის მომღერალი', 'Opera singer'], ['alien', '👽', 'უცხოპლანეტელი', 'Alien'], ['agent', '🕵️', 'საიდუმლო აგენტი', 'Secret agent'], ['cave', '🧊', 'ყინულის გამოქვაბული', 'Ice cave']];
+  var VOICES = [['elf', '🧝', 'ელფი', 'Elf'], ['robot', '🤖', 'რობოტი', 'Robot'], ['opera', '🎭', 'ოპერის მომღერალი', 'Opera singer'], ['cave', '🧊', 'ყინულის გამოქვაბული', 'Ice cave']];
   var ZOOM = [7, 4.5, 3, 1.8, 1], HOTLINE = '1225';
 
   // ---------- this recipient's own progress, kept on the phone ----------
@@ -100,7 +100,7 @@
   }
 
   // ---------- day 1 ----------
-  function mainVoice() { return M['v_' + (O.voiceStyle || 'santa')] || null; }
+  function mainVoice() { if (M['v_' + O.voiceStyle]) return M['v_' + O.voiceStyle]; for (var i = 0; i < VOICES.length; i++) if (M['v_' + VOICES[i][0]]) return M['v_' + VOICES[i][0]]; return null; }
   function day1() {
     var s = top(L('დღე 1', 'Day 1'));
     s += stage('call', bg('call') + ly('call-phone', 'tel') + '<i class="ringwave"></i><i class="ringwave b"></i>' + ly('call-receiver', 'rcv') + ly('call-hand', 'hand'), { cls: S.call ? '' : 'ringing', act: S.call ? 'replay' : 'answer', kick: L('დღე 1', 'DAY 1'), title: L('ზარი', 'The Call'), cta: S.call ? L('ზარი დასრულდა · ხელახლა მოსასმენად შეეხე', 'Call ended · tap to listen again') : L('შეეხე, რომ უპასუხო', 'Tap to answer') });
@@ -108,7 +108,7 @@
     if (T(O.note1)) s += '<div class="card paper"><p class="hint" style="color:#7a6a55;margin:0 0 10px">' + L('კონვერტში ანონიმური წერილია:', 'Inside an envelope, an anonymous note:') + '</p>' + SS.ransom(O.note1, 22) + '</div>';
     var have = VOICES.filter(function (v) { return M['v_' + v[0]]; });
     if (have.length > 1) {
-      s += '<div class="card" style="text-align:center"><label class="f">🎡 ' + L('ხმების რულეტკა', 'Voice roulette') + '</label><p class="hint">' + L('დაატრიალე და სანტას შეტყობინება შემთხვევითი ხმით მოისმინე. ', "Spin and hear Santa's message in a random voice. ") + '<b>' + L('დარჩა: ', 'Spins left: ') + S.spins + '</b></p><div class="wheelwrap"><div class="wheel" id="wheel" style="transform:rotate(' + (S.rot || 0) + 'deg)"></div></div>' +
+      s += '<div class="card" style="text-align:center"><label class="f">🎡 ' + L('ხმების ბორბალი', 'Spin the voice') + '</label><p class="hint">' + L('დაატრიალე და სანტას შეტყობინება შემთხვევითი ხმით მოისმინე. ', "Spin and hear Santa's message in a random voice. ") + '<b>' + L('დარჩა: ', 'Spins left: ') + S.spins + '</b></p><div class="wheelwrap"><div class="wheel" id="wheel" style="transform:rotate(' + (S.rot || 0) + 'deg)"></div></div>' +
         (S.lastV ? '<p style="font-size:18px">' + S.lastV + '</p>' : '') + '<button class="btn wide" data-act="spin" ' + (S.spins > 0 ? '' : 'disabled') + '>' + (S.spins > 0 ? L('დატრიალება ✦', 'Spin ✦') : L('დატრიალებები ამოიწურა', 'No spins left')) + '</button></div>';
     }
     s += '<div class="card"><label class="f">🎟️ ' + L('გადასაფხეკი ბარათი', 'Scratch card') + '</label><p class="hint">' + L('თითით გადაფხეკე.', 'Scratch it with your finger.') + '</p><div class="ticket"><img src="/santa/art/s/extras-ticket.webp" alt="" draggable="false"><div class="win scratch" id="scratch"><div class="txt">' + esc(O.clue1) + '</div>' + (S.d0 ? '' : '<canvas id="scr1"></canvas>') + '</div></div>' + (S.d0 ? '<p class="digit">' + L('კოდის 1-ლი ციფრი: ', 'Code digit 1: ') + '<b>' + O.code[0] + '</b></p>' : '') + '</div>';
@@ -297,7 +297,7 @@
       (done ? '<p style="text-align:center;margin:0">' + L('შენი პასუხი: ', 'Your answer: ') + '<b>' + esc(done) + '</b></p><p class="hint" style="text-align:center">' + L('სანტამ უკვე ნახა ✓', 'Your Santa has it ✓') + '</p>'
         : ans.map(function (a) { return '<button class="btn ghost wide" data-act="reply" data-a="' + esc(a) + '" style="margin-bottom:8px;color:#3a2614;border-color:#b79a6c;background:#fffaf0">' + esc(a) + '</button>'; }).join('') + '<p class="hint" style="text-align:center;margin:0">' + L('ერთი პასუხი. სანტა მას ანონიმურად ნახავს.', 'One answer. Your Santa will see it.') + '</p>') + '</div></div>';
   }
-  // ---------- secret coordinates: a decoder wheel ----------
+  // ---------- secret coordinates: a cipher wheel ----------
   function cshift() { var k = +O.cshift; return k >= 1 && k <= 12 ? k : 5; }
   function rot(t, k) {
     return Array.from(String(t || '')).map(function (ch) {
@@ -313,7 +313,7 @@
     var k = S.cv || 0, ok = k === cshift(), enc = rot(T(O.cipher), cshift()), txt = rot(enc, -k);
     var abc = lang === 'ka' ? Array.from('აბგდევზთიკლმნოპჟრსტუფქღყშჩცძწჭხჯჰ') : Array.from('ABCDEFGHIJKLMNOPQRSTUVWXYZ'), n = abc.length;
     var ring = function (cls, ang) { return '<div class="' + cls + '" style="transform:rotate(' + ang + 'deg)">' + abc.map(function (ch, i) { return '<span style="transform:rotate(' + (i * 360 / n) + 'deg)">' + ch + '</span>'; }).join('') + '</div>'; };
-    return '<div class="card" style="text-align:center"><label class="f">🧭 ' + L('საიდუმლო კოორდინატები', 'Secret coordinates') + '</label><p class="hint">' + L('სანტამ შეტყობინება დაშიფრა. ატრიალე დეშიფრატორი, სანამ ტექსტი არ გაიხსნება.', 'Your Santa encrypted a message. Turn the decoder until it makes sense.') + '</p>' +
+    return '<div class="card" style="text-align:center"><label class="f">🧭 ' + L('საიდუმლო კოორდინატები', 'Secret coordinates') + '</label><p class="hint">' + L('სანტამ შეტყობინება დაშიფრა. ატრიალე შიფრის ბორბალი, სანამ ტექსტი არ გაიხსნება.', 'Your Santa encrypted a message. Turn the cipher wheel until it makes sense.') + '</p>' +
       '<div class="ciph' + (ok ? ' ok' : '') + '">' + esc(txt) + '</div>' +
       '<div class="wheelc">' + ring('outer', 0) + ring('inner', -k * 360 / n) + '<div class="hubc">' + (ok ? '✓' : k) + '</div></div>' +
       '<div class="row" style="justify-content:center;gap:14px"><button class="btn ghost" data-act="cw" data-v="-1" style="flex:none;width:64px">◀</button><button class="btn ghost" data-act="cw" data-v="1" style="flex:none;width:64px">▶</button></div>' +

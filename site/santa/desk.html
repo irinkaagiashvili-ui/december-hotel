@@ -15,8 +15,8 @@
 <div class="wrap" id="app"><p style="text-align:center;margin-top:40vh;color:#9fb0c4">…</p></div>
 <script>
 (function () {
-  var L = SS.L, esc = SS.esc, ui = SS.ui(), cred = null, D = null, M = {}, rec = null, ans3 = null, style = 'santa', opened = false;
-  var VOICES = [['santa', '🎅'], ['elf', '🧝'], ['robot', '🤖'], ['opera', '🎭'], ['alien', '👽'], ['agent', '🕵️'], ['cave', '🧊']];
+  var L = SS.L, esc = SS.esc, ui = SS.ui(), cred = null, D = null, M = {}, rec = null, ans3 = null, style = 'elf', opened = false;
+  var VOICES = [['elf', '🧝'], ['robot', '🤖'], ['opera', '🎭'], ['cave', '🧊']], DR = {};
   // the desk opens from the email link (#id.key) or from the order page on the same phone
   var h = (location.hash || '').slice(1).split('.');
   if (h.length === 2 && /^[0-9a-f-]{36}$/i.test(h[0])) cred = { id: h[0], edit: h[1] };
@@ -39,7 +39,7 @@
     [1, 2, 3].forEach(function (d) {
       var q = qs[d]; if (!q) return;
       s += '<div class="card"><label class="f">' + L('კითხვა, დღე ', 'Question, day ') + d + '</label><p style="font-size:19px">„' + esc(q.q) + '“</p><p class="hint">' + RULE[d - 1] + '</p>';
-      if (d < 3) s += '<div class="row"><input class="t" id="a' + d + '" maxlength="' + (d === 1 ? 40 : 60) + '" value="' + esc(q.a || '') + '" placeholder="' + (d === 1 ? '🤔🎁🙈' : L('მაგ. შესაძლოა, ალბათ', 'e.g. maybe, maybe not')) + '"><button class="btn" data-act="ans" data-d="' + d + '" style="flex:none">' + L('გაგზავნა', 'Send') + '</button></div>';
+      if (d < 3) s += '<div class="row"><input class="t" id="a' + d + '" maxlength="' + (d === 1 ? 40 : 60) + '" value="' + esc(q.a || DR[d] || '') + '" placeholder="' + (d === 1 ? '🤔🎁🙈' : L('მაგ. შესაძლოა, ალბათ', 'e.g. maybe, maybe not')) + '"><button class="btn" data-act="ans" data-d="' + d + '" style="flex:none">' + L('გაგზავნა', 'Send') + '</button></div>' + (d === 1 && !q.a ? SS.emojiPad('a1') : '');
       else {
         s += '<div class="chips">' + VOICES.map(function (v) { return '<button class="chip' + (style === v[0] ? ' on' : '') + '" data-act="style" data-v="' + v[0] + '">' + v[1] + '</button>'; }).join('') + '</div>' +
           '<div class="rec"><button class="recb' + (rec ? ' on' : '') + '" data-act="rec"></button><div>' + (rec ? L('იწერება… დასასრულებლად ისევ დააჭირე', 'Recording… tap again to stop') : ans3 ? '<b class="ok">✓ ' + L('ჩაწერილია', 'Recorded') + '</b> <button class="link" data-act="play">▶ ' + L('მოსმენა', 'Listen') + '</button>' : L('ჩაიწერე პასუხი', 'Record your answer')) + '</div></div>' +
@@ -50,11 +50,19 @@
     });
     if (!qs[1] && !qs[2] && !qs[3]) s += '<div class="card"><label class="f">' + L('კითხვები', 'Questions') + '</label><p class="hint" style="margin:0">' + L('ადრესატს ყოველ დღე ერთი კითხვის დასმა შეუძლია. მოსვლისას მეილით გაცნობებთ.', "Your recipient may ask one question a day. We'll email you when one arrives.") + '</p></div>';
     s += '<div class="card"><label class="f">' + L('ეჭვმიტანილთა დაფა', 'The suspect board') + '</label>' + (g.length ? g.map(function (x) { return '<div class="check"><span>' + esc(x.n) + ' <em>· ' + L('დღე ', 'day ') + x.d + (x.p ? ' · ' + x.p + '%' : '') + (x.f ? ' · ' + L('საბოლოო ვარაუდი', 'final guess') : '') + '</em></span></div>'; }).join('') : '<p class="hint" style="margin:0">' + L('ჯერ არავის ეჭვობს.', 'Nobody suspected yet.') + '</p>') + '</div>';
-    if (D.guestUrl) s += '<div class="card"><label class="f">' + L('ადრესატის ბმული', "Recipient's link") + '</label><p style="word-break:break-all">' + esc(D.guestUrl) + '</p><button class="btn ghost wide" data-act="copy">' + L('ბმულის კოპირება', 'Copy link') + '</button></div>';
+    var se = D.sent || {};
+    s += '<div class="card"><label class="f">📬 ' + L('ადრესატის ბმული', "Your recipient's link") + '</label><p style="margin:0 0 8px">' +
+      (se.sentAt ? L('გაეგზავნა: ', 'Sent to: ') + '<b>' + esc(se.to) + '</b> · ' + new Date(se.sentAt).toLocaleString(ui === 'ka' ? 'ka-GE' : 'en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
+        : se.sendAt ? L('გაეგზავნება: ', 'Will be sent to: ') + '<b>' + esc(se.to) + '</b> · ' + new Date(se.sendAt).toLocaleString(ui === 'ka' ? 'ka-GE' : 'en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
+        : se.failed ? '⚠️ ' + L('მეილი ვერ გაიგზავნა: ', "The email couldn't be sent: ") + '<b>' + esc(se.to) + '</b>' : L('იგზავნება…', 'Sending…')) + '</p>' +
+      '<p class="hint">' + L('ბმული შენი სახელის გარეშე მიდის ჩვენგან. თუ ადრესატმა ვერ იპოვა, სთხოვე Spam-ში ნახოს.', "The link comes from us, without your name. If your recipient can't find it, ask them to check Spam.") + '</p>' +
+      (D.openedAt ? '' : '<input class="t" id="newEmail" type="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="' + L('სხვა მეილი (თუ შეცდომა იყო)', 'A different email (if there was a typo)') + '" style="margin-bottom:8px">') +
+      '<button class="btn ghost wide" data-act="resend">' + (se.sendAt && !se.sentAt ? L('ახლავე გაგზავნა', 'Send it now') : L('ხელახლა გაგზავნა', 'Send it again')) + '</button></div>';
     var keepA = {}; [1, 2].forEach(function (d) { var el = document.getElementById('a' + d); if (el && el === document.activeElement) keepA[d] = el.value; });
     document.getElementById('app').innerHTML = s;
     Object.keys(keepA).forEach(function (d) { var el = document.getElementById('a' + d); if (el) { el.value = keepA[d]; el.focus(); } });
   }
+  document.addEventListener('input', function (e) { var m = /^a([12])$/.exec(e.target.id || ''); if (m) DR[m[1]] = e.target.value; });
   function loadDesk() { if (!cred) { render(); return; } if (document.activeElement && document.activeElement.id && /^a[12]$/.test(document.activeElement.id)) return; api('santa/desk', cred).then(function (d) { D = d; M = d.media || {}; render(); }, function () { D = null; render(); }); }
   function recToggle() {
     if (rec) { rec.stop(); return; }
@@ -67,7 +75,15 @@
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-act]'); if (!b) return; var a = b.getAttribute('data-act');
     if (a === 'ui') { ui = ui === 'ka' ? 'en' : 'ka'; SS.setUi(ui); location.reload(); }
-    if (a === 'copy') { navigator.clipboard && navigator.clipboard.writeText(D.guestUrl).then(function () { SS.toast(L('დაკოპირდა ✓', 'Copied ✓')); }); }
+    if (a === 'resend') {
+      var ne = document.getElementById('newEmail'), em = ne ? String(ne.value || '').trim() : '';
+      if (em && !/^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/.test(em)) { SS.toast(L('მეილი არასწორად ჩანს.', "That email doesn't look right.")); return; }
+      b.disabled = true;
+      api('santa/resend', Object.assign({ email: em || undefined }, cred)).then(function (r) { D.sent = r.sent; render(); SS.toast(L('გაიგზავნა ✓', 'Sent ✓')); }, function (e) {
+        b.disabled = false; var c = e && e.message;
+        SS.toast(c === 'wait' ? L('ცოტა დაიცადე და 5 წუთში სცადე.', 'Please wait 5 minutes before sending again.') : c === 'limit' ? L('ხელახლა გაგზავნის ლიმიტი ამოიწურა. მოგვწერე: hello@giftspell.shop', 'Resend limit reached. Write to hello@giftspell.shop') : c === 'opened' ? L('ადრესატმა ბმული უკვე გახსნა.', 'Your recipient has already opened the link.') : L('ვერ გაიგზავნა. სცადე მოგვიანებით.', "Couldn't send. Try again later."), 6000);
+      });
+    }
     if (a === 'openback') { opened = true; render(); }
     if (a === 'style') { style = b.getAttribute('data-v'); render(); }
     if (a === 'rec') recToggle();

@@ -136,3 +136,16 @@ input.t:focus,textarea.t:focus{border-color:var(--gold)}
 /* the porthole on the case file */
 .s-intro .env{position:absolute;inset:0;pointer-events:none}
 .s-photo .magv{animation:fadein .5s 1.4s both}@keyframes fadein{from{opacity:0}}
+
+.emopad{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:4px;margin-top:10px;max-height:168px;overflow:auto;padding:6px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+.emopad button{font-size:22px;line-height:1;height:38px;border:0;border-radius:8px;background:none;cursor:pointer;padding:0}
+.emopad button:hover{background:rgba(255,255,255,.12)}.emopad .emoback{font-size:18px;color:#f6ecd6;background:rgba(255,255,255,.08)}
+
+/* wide screens: the envelope fits the window instead of filling it */
+@media (min-aspect-ratio: 2/3){
+  #intro{background:radial-gradient(ellipse at 50% 40%,#1c3247 0,#0b1824 70%)}
+  #intro .stage{width:min(100vw,calc(100svh*9/16));border-radius:0;box-shadow:0 0 120px rgba(0,0,0,.6)}
+}
+#intro .cta{left:50%;right:auto;transform:translateX(-50%);bottom:4.5%;white-space:nowrap;padding:.7em 1.5em;border-radius:999px;border:1px solid rgba(246,236,214,.55);background:rgba(8,18,28,.5);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.s-door{width:min(100%,calc(58svh*9/16))}
+#intro .brandline{margin-bottom:2.2cqw}
