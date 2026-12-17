@@ -38,19 +38,36 @@
   function povs() { return [O.pov1, O.pov2, O.pov3].filter(Boolean); }
 
   // ---------- an illustrated scene with lettering and twinkling stars ----------
-  var STARS = { intro: [[18.3, 47.4], [87.6, 54.4], [82.1, 77.2]], day1: [[16.5, 34.2], [87.7, 79]], day2: [[82.8, 35.8], [12.6, 78.8]], day3: [[83.7, 36.1], [11.4, 79]] }, AR = { intro: 941 / 1672 };
-  function hero(img, kick, title, cta, act, extra) {
-    var art = img === 'home' ? 'intro' : img, stars = (STARS[art] || []).map(function (p, i) { return '<span class="tw" style="left:' + p[0] + '%;top:' + p[1] + '%;animation-delay:' + (i * 0.9) + 's"></span>'; }).join('');
-    var first = !entered[img]; entered[img] = 1;
-    return '<div class="hero ' + lang + (first ? ' enter' : '') + (extra || '') + '" id="hero_' + img + '"' + (act ? ' data-act="' + act + '" role="button"' : '') + '><div class="bg" style="--ar:' + (AR[art] || 0.62) + ';background-image:url(/santa/art/' + art + '.webp)">' + stars + (img === 'intro' ? '<div class="sealglow"></div>' : '') + '</div><div class="shade"></div>' +
-      '<div class="ttl"><div class="brandline">GiftSpell</div>' + (kick ? '<div class="kick">' + kick + '</div>' : '') + '<h1>' + title + '</h1></div>' + (cta ? '<div class="cta">' + cta + '</div>' : '') + '</div>';
+  var BOX = {"intro-envelope":[5.648,51.615,91.667,28.75],"intro-seal":[41.111,64.583,17.222,9.167],"call-phone":[11.481,45.208,70.0,31.458],"call-receiver":[12.685,30.312,67.778,14.479],"photo-frame":[4.815,25.156,78.426,49.323],"photo-lens":[26.111,37.188,51.204,29.063],"photo-lens-hand":[65.926,53.854,34.074,19.531],"safe-safe":[33.241,38.594,51.852,30.885],"safe-open":[0.741,38.438,84.444,32.083],"safe-key":[59.259,49.375,27.222,7.292],"safe-key-hand":[76.389,48.125,23.611,14.323],"intro-hand":[35.185,29.688,64.815,26.719],"call-hand":[33.981,22.188,66.019,18.073]};
+  var ART = '/santa/art/s/';
+  function ly(k, cls) { var m = BOX[k]; return '<img class="ly ' + (cls || '') + '" src="' + ART + k + '.webp" alt="" draggable="false" style="left:' + m[0] + '%;top:' + m[1] + '%;width:' + m[2] + '%;height:' + m[3] + '%">'; }
+  function bg(k, still) { return '<img class="ly full' + (still ? '' : ' bgly') + '" src="' + ART + k + '-bg.webp" alt="" draggable="false">'; }
+  var STARS = { intro: [[13, 47], [88, 43], [87, 87]], door: [[12, 27], [89, 77], [14, 84]], call: [[13, 39], [89, 84]], photo: [[89, 24], [10, 82]], safe: [[11, 40], [91, 31], [13, 80]] };
+  function stage(name, layers, o) {
+    var st = (STARS[name] || []).map(function (p, i) { return '<span class="tw" style="left:' + p[0] + '%;top:' + p[1] + '%;animation-delay:' + (i * 0.9) + 's"><i></i></span>'; }).join('');
+    return '<div class="stage s-' + name + ' ' + lang + ' ' + (o.cls || '') + '" id="st_' + name + '"' + (o.act ? ' data-act="' + o.act + '" role="button"' : '') + '>' + layers + '<div class="shade"></div>' + st +
+      '<div class="ttl"><div class="brandline">GiftSpell</div>' + (o.kick ? '<div class="kick">' + o.kick + '</div>' : '') + (o.foot ? '' : '<h1>' + o.title + '</h1>') + (o.sub ? '<div class="kick" style="letter-spacing:.06em">' + o.sub + '</div>' : '') + '</div>' +
+      (o.foot ? '<div class="foot"><h1>' + o.title + '</h1></div>' : '') + (o.cta ? '<div class="cta" id="cta_' + name + '">' + o.cta + '</div>' : '') + '</div>';
+  }
+  // when there's no mystery photo, the clue is written on it in tiny letters: readable only under the lens
+  var NOTE = null;
+  function notePic() {
+    if (NOTE) return NOTE;
+    var c = document.createElement('canvas'); c.width = c.height = 680; var x = c.getContext('2d');
+    x.fillStyle = '#efe4cc'; x.fillRect(0, 0, 680, 680); x.strokeStyle = 'rgba(90,60,30,.18)'; for (var i = 60; i < 680; i += 44) { x.beginPath(); x.moveTo(40, i); x.lineTo(640, i); x.stroke(); }
+    x.fillStyle = '#3a2614'; x.font = "600 30px 'Special Elite','Noto Serif Georgian',serif"; x.textAlign = 'center';
+    var words = T(O.clue2 || '').split(/\s+/), lines = [], ln = '';
+    words.forEach(function (w) { var t = ln ? ln + ' ' + w : w; if (x.measureText(t).width > 520 && ln) { lines.push(ln); ln = w; } else ln = t; }); if (ln) lines.push(ln);
+    var y0 = 340 - lines.length * 22; lines.forEach(function (l, i) { x.fillText(l, 340, y0 + i * 44); });
+    x.font = "40px serif"; x.fillText('✦', 340, 120); x.fillText('✦', 340, 600);
+    return (NOTE = c.toDataURL('image/jpeg', 0.9));
   }
 
   // ---------- shared pieces ----------
   function top(t) { return '<div class="top back"><button class="pill" data-go="home">‹ ' + L('საქმე', 'Case file') + '</button><div class="brand" style="font-size:19px;text-align:right">' + t + '</div></div>'; }
   function codeBox() { var c = O.code || '000'; return '<div class="code">' + [0, 1, 2].map(function (i) { return '<span>' + (S['d' + i] ? c[i] : '·') + '</span>'; }).join('') + '</div>'; }
   function board(day) {
-    var s = '<div class="card"><label class="f">📌 ' + L('ეჭვმიტანილთა დაფა', 'The suspect board') + '</label><p class="hint">' + L('დაამატე, ვინ შეიძლება იყოს შენი სანტა, და დააყენე ეჭვის დონე.', 'Add who your Santa might be and set how suspicious they are.') + '</p><div class="board">';
+    var s = '<div class="card"><label class="f">📌 ' + L('ეჭვმიტანილთა დაფა', 'The suspect board') + '</label><p class="hint">' + L('დაამატე, ვინ შეიძლება იყოს შენი სანტა, და დააყენე ეჭვის დონე.', 'Add who your Santa might be and set how suspicious they are.') + '</p><div class="board cork">';
     s += S.sus.length ? S.sus.map(function (x, i) {
       return '<div class="pin"><div class="row" style="justify-content:space-between"><b style="' + (x.x ? 'text-decoration:line-through;opacity:.5' : '') + '">' + esc(x.n) + '</b><span style="font:700 18px \'Special Elite\',monospace;color:#b3262e">' + (x.p | 0) + '%</span></div>' +
         '<input type="range" min="0" max="100" step="5" value="' + (x.p | 0) + '" data-sus="' + i + '" aria-label="' + esc(x.n) + '"><div class="row" style="justify-content:space-between;font-size:12px;color:#7a6a55"><span>' + L('დღე ', 'day ') + x.d + '</span><button class="link" style="color:#b3262e;padding:0" data-act="cross" data-i="' + i + '">' + (x.x ? L('დაბრუნება', 'undo') : L('გადახაზვა', 'cross out')) + '</button></div></div>';
@@ -60,7 +77,7 @@
   }
   function ask(day) {
     var q = (server.qs || {})[day], rule = [L('დღეს სანტას მხოლოდ ემოჯებით შეუძლია პასუხი.', 'Today Santa may only answer in emoji.'), L('დღეს სანტა მაქსიმუმ სამი სიტყვით პასუხობს.', 'Today Santa answers in three words at most.'), L('დღეს სანტა შეცვლილი ხმით გიპასუხებს.', 'Today Santa answers in a disguised voice.')][day - 1];
-    var s = '<div class="card"><label class="f">❓ ' + L('ჰკითხე სანტას ნებისმიერი რამ', 'Ask Santa anything') + '</label><p class="hint">' + L('დღეში ერთი კითხვა. ', 'One question a day. ') + rule + '</p>';
+    var s = '<div class="card"><label class="f">❓ ' + L('ჰკითხე სანტას ნებისმიერი რამ', 'Ask Santa anything') + '</label><div class="nb"><p class="hint">' + L('დღეში ერთი კითხვა. ', 'One question a day. ') + rule + '</p>';
     if (q && q.q) {
       s += '<p>„' + esc(q.q) + '“</p>';
       if (!q.a) s += '<p class="hint">' + L('გაგზავნილია. სანტა ანონიმურად გიპასუხებს, მოგვიანებით შემოიხედე.', 'Sent. Santa will answer anonymously; check back later.') + '</p>';
@@ -68,12 +85,12 @@
       else if (day === 2) s += '<p style="font:700 24px \'Special Elite\',serif;color:var(--gold);text-align:center">' + esc(q.a) + '</p>';
       else s += M.answer3 ? '<button class="btn wide" data-act="play3">▶ ' + L('სანტას პასუხის მოსმენა', "Hear Santa's answer") + '</button>' : '<p class="hint">' + L('პასუხი მოვიდა. გვერდი განაახლე.', 'The answer has arrived. Reload the page.') + '</p>';
     } else s += '<input class="t" id="qIn" maxlength="160" placeholder="' + L('მაგ. ერთ ოთახში ვმუშაობთ?', 'e.g. Do we work in the same room?') + '"><button class="btn wide" data-act="ask" data-d="' + day + '" style="margin-top:10px">' + L('გაგზავნა', 'Send') + '</button>';
-    return s + '</div>';
+    return s + '</div></div>';
   }
 
   // ---------- home ----------
   function home() {
-    var s = hero('home', L('საიდუმლო საქმე · ' + esc(O.guest), 'A CONFIDENTIAL CASE · ' + esc(O.guest).toUpperCase()), L('ვინ არის შენი სანტა?', "Who's your<br>Secret Santa?"), L('სამი დღე · სამი მინიშნება · ერთი სეიფი', 'Three days · three clues · one safe'));
+    var s = stage('door', bg('door'), { kick: L('საიდუმლო საქმე · ' + esc(O.guest), 'A CONFIDENTIAL CASE · ' + esc(O.guest).toUpperCase()), title: L('ვინ არის შენი სანტა?', "Who's your<br>Secret Santa?"), foot: 1, cta: L('სამი დღე · სამი მინიშნება · ერთი სეიფი', 'Three days · three clues · one safe') });
     [[1, L('ზარი', 'The Call')], [2, L('თვალწინ დამალული', 'Hidden in Plain Sight')], [3, L('საიდუმლოს გახსნა', 'The Reveal')]].forEach(function (d) {
       var lk = d[0] > open;
       s += '<button class="door' + (lk ? ' locked' : '') + '" data-go="d' + d[0] + '"><span class="n">' + d[0] + '</span><span><b>' + d[1] + '</b><span class="s">' + (lk ? '🔒 ' + (d[0] === open + 1 ? L('ხვალ გაიხსნება', 'Opens tomorrow') : L('ჯერ დაკეტილია', 'Still locked')) : S['done' + d[0]] ? L('გახსნილია ✓', 'Opened ✓') : L('გახსენი ✦', 'Open ✦')) + '</span></span></button>';
@@ -86,7 +103,7 @@
   function mainVoice() { return M['v_' + (O.voiceStyle || 'santa')] || null; }
   function day1() {
     var s = top(L('დღე 1', 'Day 1'));
-    s += hero('day1', L('დღე 1', 'DAY 1'), L('ზარი', 'The Call'), S.call ? L('ზარი დასრულდა · ხელახლა მოსასმენად შეეხე', 'Call ended · tap to listen again') : L('შეეხე, რომ უპასუხო', 'Tap to answer'), S.call ? 'replay' : 'answer', S.call ? '' : ' ring');
+    s += stage('call', bg('call') + ly('call-phone', 'tel') + '<i class="ringwave"></i><i class="ringwave b"></i>' + ly('call-receiver', 'rcv') + ly('call-hand', 'hand'), { cls: S.call ? '' : 'ringing', act: S.call ? 'replay' : 'answer', kick: L('დღე 1', 'DAY 1'), title: L('ზარი', 'The Call'), cta: S.call ? L('ზარი დასრულდა · ხელახლა მოსასმენად შეეხე', 'Call ended · tap to listen again') : L('შეეხე, რომ უპასუხო', 'Tap to answer') });
     s += '<div id="callbox"></div>';
     if (T(O.note1)) s += '<div class="card paper"><p class="hint" style="color:#7a6a55;margin:0 0 10px">' + L('კონვერტში ანონიმური წერილია:', 'Inside an envelope, an anonymous note:') + '</p>' + SS.ransom(O.note1, 22) + '</div>';
     var have = VOICES.filter(function (v) { return M['v_' + v[0]]; });
@@ -94,8 +111,8 @@
       s += '<div class="card" style="text-align:center"><label class="f">🎡 ' + L('ხმების რულეტკა', 'Voice roulette') + '</label><p class="hint">' + L('დაატრიალე და სანტას შეტყობინება შემთხვევითი ხმით მოისმინე. ', "Spin and hear Santa's message in a random voice. ") + '<b>' + L('დარჩა: ', 'Spins left: ') + S.spins + '</b></p><div class="wheelwrap"><div class="wheel" id="wheel" style="transform:rotate(' + (S.rot || 0) + 'deg)"></div></div>' +
         (S.lastV ? '<p style="font-size:18px">' + S.lastV + '</p>' : '') + '<button class="btn wide" data-act="spin" ' + (S.spins > 0 ? '' : 'disabled') + '>' + (S.spins > 0 ? L('დატრიალება ✦', 'Spin ✦') : L('დატრიალებები ამოიწურა', 'No spins left')) + '</button></div>';
     }
-    s += '<div class="card"><label class="f">🎟️ ' + L('გადასაფხეკი ბარათი', 'Scratch card') + '</label><p class="hint">' + L('თითით გადაფხეკე.', 'Scratch it with your finger.') + '</p><div class="scratch" id="scratch"><div class="txt">' + esc(O.clue1) + '<div style="font:600 13px \'Special Elite\',monospace;color:var(--red);margin-top:12px">' + L('კოდის 1-ლი ციფრი: ', 'Code digit 1: ') + O.code[0] + '</div></div>' + (S.d0 ? '' : '<canvas id="scr1"></canvas>') + '</div></div>';
-    s += '<div class="card" style="text-align:center"><label class="f">🥠 ' + L('ბედის ორცხობილა', 'Fortune cookie') + '</label>' + (S.cookie ? '<div class="slip">' + esc(fortune()) + '</div>' : '<p class="hint">' + L('გატეხე.', 'Crack it open.') + '</p><button class="cookie" data-act="cookie" aria-label="cookie">🥠</button>') + '</div>';
+    s += '<div class="card"><label class="f">🎟️ ' + L('გადასაფხეკი ბარათი', 'Scratch card') + '</label><p class="hint">' + L('თითით გადაფხეკე.', 'Scratch it with your finger.') + '</p><div class="ticket"><img src="/santa/art/s/extras-ticket.webp" alt="" draggable="false"><div class="win scratch" id="scratch"><div class="txt">' + esc(O.clue1) + '</div>' + (S.d0 ? '' : '<canvas id="scr1"></canvas>') + '</div></div>' + (S.d0 ? '<p class="digit">' + L('კოდის 1-ლი ციფრი: ', 'Code digit 1: ') + '<b>' + O.code[0] + '</b></p>' : '') + '</div>';
+    s += '<div class="card" style="text-align:center"><label class="f">🥠 ' + L('ბედის ორცხობილა', 'Fortune cookie') + '</label>' + (S.cookie ? '<img class="cookimg" src="/santa/art/s/extras-broken-cookie.webp" alt=""><div class="slip">' + esc(fortune()) + '</div>' : '<p class="hint">' + L('შეეხე და გატეხე.', 'Tap to crack it open.') + '</p><button class="cookie" data-act="cookie" aria-label="cookie"><img src="/santa/art/s/extras-cookie.webp" alt=""></button>') + '</div>';
     if (T(O.emoji)) s += '<div class="card" style="text-align:center"><label class="f">' + L('სანტა საკუთარ თავს ასე აღწერს:', 'Santa describes themselves like this:') + '</label><div style="font-size:44px;letter-spacing:6px">' + esc(O.emoji) + '</div></div>';
     s += faceBuilder() + board(1) + ask(1);
     return s;
@@ -115,10 +132,15 @@
   // ---------- day 2 ----------
   function day2() {
     var s = top(L('დღე 2', 'Day 2'));
-    s += hero('day2', L('დღე 2', 'DAY 2'), L('თვალწინ დამალული', 'Hidden in<br>Plain Sight'), O.mystery ? L('გადაატარე ლინზა ↓', 'Slide the lens ↓') : L('პაკეტი კარის ქვეშ შემოვიდა ↓', 'A parcel slid under the door ↓'), 'down');
-    if (O.mystery) s += '<div class="card" id="lensCard"><label class="f">🔍 ' + L('ფოტო ლინზის ქვეშ', 'The photo under the lens') + '</label><p class="hint">' + L('თითი ფოტოზე გადაატარე. რას ხედავ?', 'Move your finger across the photo. What do you see?') + '</p><div class="polaroid"><div class="mag" id="mag"><img src="' + O.mystery + '" alt=""><div class="lens" style="background-image:url(' + O.mystery + ')"></div></div></div></div>';
+    var pic = O.mystery || notePic();
+    s += stage('photo', bg('photo', 1) + '<img class="ly pic blur" src="' + pic + '" alt="">' + ly('photo-frame') +
+      '<div class="magv" id="magv"><div class="zoom" id="zoom">' + bg('photo', 1) + '<img class="ly pic" src="' + pic + '" alt="">' + ly('photo-frame') + '</div></div>' +
+      '<div class="lensg' + (entered.photo ? '' : ' in') + '" id="lensg">' + ly('photo-lens') + ly('photo-lens-hand') + '</div><div class="grab" id="grab"></div>',
+      { kick: L('დღე 2', 'DAY 2'), title: L('თვალწინ დამალული', 'Hidden in<br>Plain Sight'), cta: O.mystery ? L('გადაატარე ლინზა', 'Slide the lens') : L('გადაატარე ლინზა: ფოტოზე რაღაც წერია', 'Slide the lens: something is written on it') });
+    entered.photo = 1;
+    if (0) s += '<div class="card" id="lensCard"><label class="f">🔍 ' + L('ფოტო ლინზის ქვეშ', 'The photo under the lens') + '</label><p class="hint">' + L('თითი ფოტოზე გადაატარე. რას ხედავ?', 'Move your finger across the photo. What do you see?') + '</p><div class="polaroid"><div class="mag" id="mag"><img src="' + O.mystery + '" alt=""><div class="lens" style="background-image:url(' + O.mystery + ')"></div></div></div></div>';
     if (dossierHas()) s += dossier(2);
-    s += '<div class="card"><label class="f">🔦 ' + L('საიდუმლო მელანი', 'Secret ink') + '</label><p class="hint">' + L('ფურცელი ცარიელი ჩანს. UV ფანარი თითით გადაატარე.', 'The page looks blank. Move the UV torch over it with your finger.') + '</p><div class="uv" id="uv"><div class="glow"></div><div class="txt">' + esc(O.clue2) + '<div style="font-size:14px;margin-top:12px">' + L('კოდის მე-2 ციფრი: ', 'Code digit 2: ') + O.code[1] + '</div></div></div></div>';
+    s += '<div class="card"><label class="f">🔦 ' + L('საიდუმლო მელანი', 'Secret ink') + '</label><p class="hint">' + L('ფურცელი ცარიელი ჩანს. UV ფანარი თითით გადაატარე.', 'The page looks blank. Move the UV torch over it with your finger.') + '</p><div class="uv" id="uv"><div class="glow"></div><img class="torch" src="/santa/art/s/extras-uv.webp" alt="" draggable="false"><div class="txt">' + esc(O.clue2) + '<div style="font-size:14px;margin-top:12px">' + L('კოდის მე-2 ციფრი: ', 'Code digit 2: ') + O.code[1] + '</div></div></div></div>';
     var P = povs();
     if (P.length) {
       s += '<div class="card"><label class="f">📸 Santa\'s POV</label><p class="hint">' + L('ეს ფოტოები სანტას ყოველდღიურობიდანაა. ჯერ მხოლოდ პატარა ნაწილი ჩანს. ყოველი დაპატარავება 5 დეტექტივის ქულა ღირს.', "These photos are from Santa's day. You only see a tiny piece at first. Every zoom-out costs 5 detective points.") + ' <b>' + L('ქულა: ', 'Points: ') + povPoints() + '</b></p>';
@@ -143,8 +165,8 @@
     var F = [['dColor', L('საყვარელი ფერი', 'Favourite colour')], ['dFood', L('საყვარელი საჭმელი', 'Favourite food')], ['dTalent', L('ფარული ნიჭი', 'Hidden talent')], ['dHabit', L('ჩვევა', 'Habit')], ['dSecret', L('საიდუმლო', 'Secret')]].filter(function (x) { return T(O[x[0]]); });
     var max = day >= 3 ? F.length : Math.min(3, F.length), left = Math.max(0, max - S.dos.length);
     var s = '<div class="card"><label class="f">🗂️ ' + L('Top Secret დოსიე', 'Top Secret dossier') + '</label>';
-    if (!S.dosOpen) return s + '<p class="hint">' + L('დოსიე მხოლოდ დეტექტივის თითის ანაბეჭდით იხსნება. დაადე და გეჭიროს.', "The dossier only opens with a detective's fingerprint. Press and hold.") + '</p><div class="scan" id="fp">🫆</div><p class="hint" style="text-align:center" id="fpHint"></p></div>';
-    s += '<div class="folder"><span class="stampx">TOP SECRET</span><div style="font:700 16px \'Special Elite\',monospace;margin-bottom:10px">' + L('საქმე: საიდუმლო სანტა', 'FILE: SECRET SANTA') + '</div>';
+    if (!S.dosOpen) return s + '<p class="hint">' + L('დოსიე მხოლოდ დეტექტივის თითის ანაბეჭდით იხსნება. დაადე და გეჭიროს.', "The dossier only opens with a detective's fingerprint. Press and hold.") + '</p><div class="folderimg"><img src="/santa/art/s/extras-folder.webp" alt=""><span>TOP SECRET</span></div><div class="scan fpimg" id="fp"><img src="/santa/art/s/extras-fingerprint.webp" alt="" draggable="false"><i class="beam"></i></div><p class="hint" style="text-align:center" id="fpHint"></p></div>';
+    s += '<div class="folderimg sm"><img src="/santa/art/s/extras-folder.webp" alt=""><span>TOP SECRET</span></div><div class="folder"><div style="font:700 16px \'Special Elite\',monospace;margin-bottom:10px">' + L('საქმე: საიდუმლო სანტა', 'FILE: SECRET SANTA') + '</div>';
     F.forEach(function (x, i) { var shown = S.dos.indexOf(i) >= 0; s += '<div class="fact"><b>' + x[1] + ':</b>' + (shown ? '<span>' + esc(O[x[0]]) + '</span>' : '<button class="red" data-act="unred" data-i="' + i + '" ' + (left ? '' : 'disabled') + '>████████</button>') + '</div>'; });
     s += '</div><p class="hint" style="margin-top:8px">' + (left ? L('შეეხე შავ ზოლს. დღეს კიდევ ' + left + ' შეგიძლია.', 'Tap a black bar. ' + left + ' more today.') : (day < 3 && max < F.length ? L('დანარჩენი ხვალ.', 'The rest tomorrow.') : L('ყველაფერი გახსნილია.', 'All revealed.'))) + '</p></div>';
     return s;
@@ -154,7 +176,7 @@
     if (S.lie == null) {
       s += '<p class="hint">' + L('ორი სიმართლეა, ერთი ტყუილი. აირჩიე ერთი, დაადე თითი სკანერს და დაელოდე. მხოლოდ ერთი შემოწმება გაქვს.', 'Two truths, one lie. Pick one, hold your finger on the scanner and wait. You get one test.') + '</p>';
       facts.forEach(function (t, i) { s += '<button class="truth' + (S.pick === i ? ' true' : '') + '" data-act="pick" data-i="' + i + '">' + esc(t) + '</button>'; });
-      if (S.pick != null) s += '<div class="needle"><i id="ndl"></i></div><div class="scan" id="scan">🫆</div><p class="hint" style="text-align:center" id="scanHint">' + L('დაადე და გეჭიროს თითი…', 'Press and hold…') + '</p>';
+      if (S.pick != null) s += '<div class="needle"><i id="ndl"></i></div><div class="scan fpimg" id="scan"><img src="/santa/art/s/extras-fingerprint.webp" alt="" draggable="false"><i class="beam"></i></div><p class="hint" style="text-align:center" id="scanHint">' + L('დაადე და გეჭიროს თითი…', 'Press and hold…') + '</p>';
     } else {
       var hit = S.lie === +O.lie;
       facts.forEach(function (t, i) { s += '<button class="truth' + (i === +O.lie ? ' lie' : ' true') + '">' + esc(t) + (i === +O.lie ? ' · <b>' + L('ტყუილი', 'the lie') + '</b>' : '') + '</button>'; });
@@ -200,7 +222,7 @@
   }
   function crossword() {
     var c = cwLayout(), A = S.cwA || {}, done = S.cwDone;
-    var s = '<div class="card"><label class="f">✏️ ' + L('სანტას კროსვორდი', "Santa's crossword") + '</label><p class="hint">' + (done ? L('ამოხსნილია ✓ ბრავო, დეტექტივო!', 'Solved ✓ Well done, detective!') : L('შეავსე უჯრები და დააჭირე „შემოწმება“.', 'Fill in the squares and press "Check".')) + '</p><div class="cw" style="grid-template-columns:repeat(' + c.cols + ',30px)">';
+    var s = '<div class="card"><img class="cwdeco" src="/santa/art/s/extras-crossword.webp" alt=""><label class="f">✏️ ' + L('სანტას კროსვორდი', "Santa's crossword") + '</label><p class="hint">' + (done ? L('ამოხსნილია ✓ ბრავო, დეტექტივო!', 'Solved ✓ Well done, detective!') : L('შეავსე უჯრები და დააჭირე „შემოწმება“.', 'Fill in the squares and press "Check".')) + '</p><div class="cw" style="grid-template-columns:repeat(' + c.cols + ',30px)">';
     for (var r = 0; r < c.rows; r++) for (var col = 0; col < c.cols; col++) {
       var k = r + ',' + col;
       s += c.grid[k] ? '<div class="cell">' + (c.num[k] ? '<span class="num">' + c.num[k] + '</span>' : '') + '<input maxlength="1" data-cw="' + k + '" value="' + esc(A[k] || '') + '" class="' + (S.cwChecked && A[k] ? (A[k] === c.grid[k] ? 'ok' : 'no') : '') + '" ' + (done ? 'disabled' : '') + ' autocomplete="off" autocapitalize="off"></div>' : '<div class="blank"></div>';
@@ -227,7 +249,8 @@
   function day3() {
     var s = top(L('დღე 3', 'Day 3'));
     if (S.final) return s + finale();
-    s += hero('day3', L('დღე 3', 'DAY 3'), L('საიდუმლოს გახსნა', 'The Reveal'), S.safe ? L('სეიფი ღიაა', 'The safe is open') : L('მიიტანე გასაღები საკეტთან ↓', 'Drag the key to the lock ↓'), 'down');
+    s += stage('safe', bg('safe') + ly('safe-safe', 'shut') + ly('safe-open', 'open') + '<i class="flash"></i><div class="keyg' + (S.unlocked && !S.safe ? ' nudge' : '') + '">' + ly('safe-key', 'skey') + ly('safe-key-hand') + '</div>' + (S.unlocked && !S.safe ? '<div class="grab" id="kgrab"></div>' : ''),
+      { cls: S.safe ? 'opened' : S.unlocked ? 'ready' : '', kick: L('დღე 3', 'DAY 3'), title: L('საიდუმლოს გახსნა', 'The Reveal'), cta: S.safe ? L('სეიფი ღიაა ↓', 'The safe is open ↓') : S.unlocked ? L('მიიტანე გასაღები საკეტთან ←', 'Drag the key to the lock ←') : L('ჯერ სეიფის კოდი იპოვე ↓', 'First, find the safe code ↓') });
     if (O.puzzle) s += puzzle();
     if (dossierHas() && S.dosOpen) s += dossier(3);
     s += '<div class="wanted"><h3>' + L('იძებნება', 'WANTED') + '</h3><div style="letter-spacing:.2em;font-size:12px">' + L('საიდუმლო სანტა', 'SECRET SANTA') + '</div><div class="sil">?</div><ul style="padding-left:18px">' +
@@ -235,12 +258,12 @@
       '<div style="margin-top:10px;font-size:13px">' + L('კოდის მე-3 ციფრი: ', 'Code digit 3: ') + '<b style="font-size:20px">' + O.code[2] + '</b></div></div>';
     s += '<div class="card" style="margin-top:14px" id="safeCard"><label class="f" style="text-align:center">🔐 ' + (S.safe ? L('სეიფი გაიღო', 'The safe is open') : L('სეიფი', 'The safe')) + '</label>';
     if (!S.unlocked) {
-      s += '<div class="safe" id="safe"><div class="dial"></div></div><div class="code">' + [0, 1, 2].map(function (i) { return '<span>' + ((S.entry || '')[i] || '·') + '</span>'; }).join('') + '</div>' +
+      s += '<p class="hint" style="text-align:center">' + L('აკრიფე სამნიშნა კოდი, რომელიც სამ დღეში შეაგროვე.', 'Enter the three-digit code you collected over the three days.') + '</p><div class="code">' + [0, 1, 2].map(function (i) { return '<span>' + ((S.entry || '')[i] || '·') + '</span>'; }).join('') + '</div>' +
         '<div class="keys">' + '123456789'.split('').map(function (k) { return '<button data-act="key" data-k="' + k + '">' + k + '</button>'; }).join('') + '<button data-act="key" data-k="c">⌫</button><button data-act="key" data-k="0">0</button><button data-act="key" data-k="ok">✓</button></div>';
     } else if (!S.safe) {
-      s += '<p class="hint" style="text-align:center">' + L('კოდი სწორია! ახლა გასაღები საკეტთან მიიტანე.', 'The code is right! Now drag the key to the lock.') + '</p><div class="safe" id="safe"><div class="keyhole" id="hole"></div></div><div class="key" id="key">🗝️</div>';
+      s += '<p style="text-align:center">' + L('კოდი სწორია! ახლა ზემოთ, სურათზე, გასაღები საკეტთან მიიტანე.', 'The code is right! Now, in the picture above, drag the key to the lock.') + '</p><button class="btn ghost wide" data-act="tokey">↑ ' + L('სეიფთან', 'To the safe') + '</button>';
     } else {
-      s += '<div class="safe open"></div><p style="text-align:center;font:700 20px \'Special Elite\',serif">' + L('ეს შენი ბოლო შანსია.<br>ვინ არის შენი სანტა?', 'This is your final chance.<br>Who is your Secret Santa?') + '</p><input class="t" id="finalIn" maxlength="60" placeholder="' + L('სახელი', 'A name') + '"><button class="btn red wide" data-act="final" style="margin-top:10px">' + L('საბოლოო ვარაუდი', 'Make My Final Guess') + '</button>';
+      s += '<p style="text-align:center;font:700 20px \'Special Elite\',serif">' + L('ეს შენი ბოლო შანსია.<br>ვინ არის შენი სანტა?', 'This is your final chance.<br>Who is your Secret Santa?') + '</p><input class="t" id="finalIn" maxlength="60" placeholder="' + L('სახელი', 'A name') + '"><button class="btn red wide" data-act="final" style="margin-top:10px">' + L('საბოლოო ვარაუდი', 'Make My Final Guess') + '</button>';
     }
     s += '</div>' + board(3) + ask(3);
     return s;
@@ -354,23 +377,39 @@
     }
     var uv = document.getElementById('uv');
     if (uv) { var mv = function (e) { var b = uv.getBoundingClientRect(); uv.style.setProperty('--x', (e.clientX - b.left) + 'px'); uv.style.setProperty('--y', (e.clientY - b.top) + 'px'); if (!S.d1) { S.d1 = 1; keep(); } }; uv.onpointerdown = function (e) { uv.setPointerCapture(e.pointerId); mv(e); }; uv.onpointermove = mv; }
-    var mg = document.getElementById('mag');
-    if (mg) { var lens = mg.querySelector('.lens'), mm = function (e) { var b = mg.getBoundingClientRect(), px = e.clientX - b.left, py = e.clientY - b.top, z = 2.2; mg.style.setProperty('--x', px + 'px'); mg.style.setProperty('--y', py + 'px'); lens.style.backgroundSize = (b.width * z) + 'px ' + (b.height * z) + 'px'; lens.style.backgroundPosition = (65 - px * z) + 'px ' + (65 - py * z) + 'px'; }; mg.onpointerdown = function (e) { mg.setPointerCapture(e.pointerId); mm(e); }; mg.onpointermove = mm; var b0 = mg.getBoundingClientRect(); mm({ clientX: b0.left + b0.width / 2, clientY: b0.top + b0.height / 2 }); }
+    var sp = document.getElementById('st_photo');
+    if (sp) {
+      var lg = document.getElementById('lensg'), gb = document.getElementById('grab'), mgv = document.getElementById('magv'), zm = document.getElementById('zoom');
+      var place = function () {
+        var r = sp.getBoundingClientRect(), ox = (S.lx || 0) * r.width, oy = (S.ly || 0) * r.height, X = r.width * 0.4343 + ox, Y = r.height * 0.46875 + oy;
+        if (!lg.classList.contains('in') || lg.getAnimations && !lg.getAnimations().length) lg.style.transform = 'translate(' + ox + 'px,' + oy + 'px)';
+        gb.style.left = X + 'px'; gb.style.top = Y + 'px';
+        mgv.style.clipPath = mgv.style.webkitClipPath = 'circle(' + (r.width * 0.1463) + 'px at ' + X + 'px ' + Y + 'px)'; zm.style.transformOrigin = X + 'px ' + Y + 'px';
+      };
+      lg.addEventListener('animationend', function () { lg.classList.remove('in'); place(); });
+      var gx = null, gy, lx0, ly0;
+      gb.onpointerdown = function (e) { e.preventDefault(); gx = e.clientX; gy = e.clientY; lx0 = S.lx || 0; ly0 = S.ly || 0; lg.classList.remove('in'); gb.setPointerCapture(e.pointerId); };
+      gb.onpointermove = function (e) { if (gx == null) return; var r = sp.getBoundingClientRect(); S.lx = Math.max(-0.33, Math.min(0.36, lx0 + (e.clientX - gx) / r.width)); S.ly = Math.max(-0.2, Math.min(0.24, ly0 + (e.clientY - gy) / r.height)); place(); };
+      gb.onpointerup = gb.onpointercancel = function () { if (gx == null) return; gx = null; keep(); };
+      place(); window.onresize = place;
+    }
     var sc = document.getElementById('scan');
     if (sc) { var ndl = document.getElementById('ndl'); hold(sc, 2200, function () { S.lie = S.pick; keep(); var hit = S.lie === +O.lie; if (hit) buzz(); else tone(880, 0, 0.3, 0.2, 'triangle'); render(); var c2 = document.getElementById('ld'); if (c2) c2.classList.add(hit ? 'flash-red' : 'flash-green'); }, 'scanHint', function () { if (ndl) ndl.style.transform = 'rotate(' + (Math.random() * 120 - 60) + 'deg)'; tone(600 + Math.random() * 900, 0, 0.06, 0.08, 'square'); }); }
     var fp = document.getElementById('fp');
     if (fp) hold(fp, 1600, function () { S.dosOpen = 1; keep(); chime(); render(); }, 'fpHint');
     document.querySelectorAll('.report .bar i').forEach(function (b) { setTimeout(function () { b.style.width = b.getAttribute('data-w') + '%'; }, 200); });
-    var key = document.getElementById('key'), hole = document.getElementById('hole');
-    if (key && hole) {
-      var sx, sy, drag = false;
-      key.onpointerdown = function (e) { drag = true; sx = e.clientX; sy = e.clientY; key.setPointerCapture(e.pointerId); };
-      key.onpointermove = function (e) { if (!drag) return; key.style.transform = 'translate(' + (e.clientX - sx) + 'px,' + (e.clientY - sy) + 'px)'; };
-      key.onpointerup = function () {
-        drag = false; var h = hole.getBoundingClientRect(), k = key.getBoundingClientRect(), cx = k.left + k.width / 2, cy = k.top + k.height / 2;
-        if (Math.abs(cx - (h.left + h.width / 2)) < 60 && Math.abs(cy - (h.top + h.height / 2)) < 70) { tone(300, 0, 0.1, 0.3, 'square'); tone(200, 0.15, 0.2, 0.3, 'square'); S.safe = 1; S.d2 = 1; keep(); sparkle(); render(); }
-        else key.style.transform = '';
+    var kgb = document.getElementById('kgrab'), ss = document.getElementById('st_safe');
+    if (kgb && ss) {
+      var kg = ss.querySelector('.keyg'), kx = null, cur = 0.18, moved = 0;
+      var done = function () {
+        kg.style.transform = ''; kg.classList.remove('nudge'); ss.classList.remove('ready', 'drag'); ss.classList.add('turn'); kgb.remove();
+        tone(1400, 0.15, 0.05, 0.2, 'square'); tone(900, 0.5, 0.08, 0.25, 'square');
+        setTimeout(function () { ss.classList.add('opened'); var c3 = document.getElementById('cta_safe'); if (c3) c3.textContent = L('სეიფი იღება…', 'The safe is opening…'); tone(110, 0, 0.9, 0.25, 'sawtooth'); sparkle(); }, 900);
+        setTimeout(function () { chime(); S.safe = 1; S.d2 = 1; keep(); render(); var c = document.getElementById('safeCard'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 2600);
       };
+      kgb.onpointerdown = function (e) { e.preventDefault(); ac(); kx = e.clientX; moved = 0; kg.classList.remove('nudge'); ss.classList.add('drag'); kgb.setPointerCapture(e.pointerId); };
+      kgb.onpointermove = function (e) { if (kx == null) return; var w = ss.getBoundingClientRect().width; moved = Math.max(moved, Math.abs(e.clientX - kx)); cur = Math.max(0, Math.min(0.6, 0.18 + (e.clientX - kx) / w)); kg.style.transform = 'translateX(' + (cur * 100) + 'cqw)'; };
+      kgb.onpointerup = kgb.onpointercancel = function () { if (kx == null) return; kx = null; ss.classList.remove('drag'); if (cur < 0.05 || moved < 6) { cur = 0; done(); } else { kg.style.transform = ''; cur = 0.18; } };
     }
     var im = document.getElementById('cardImg'); if (im) blobOf(makeCard()).then(function (b) { im.src = URL.createObjectURL(b); });
     var vi = document.getElementById('vsImg'); if (vi) blobOf(makeVs()).then(function (b) { vi.src = URL.createObjectURL(b); });
@@ -388,11 +427,15 @@
   // ---------- the opening envelope ----------
   function intro() {
     var el = document.createElement('div'); el.id = 'intro';
-    el.innerHTML = hero('intro', '', L('საიდუმლო სანტა', 'Secret Santa'), L('შეეხე, რომ გახსნა', 'Tap to open'), 'openintro');
-    el.querySelector('.ttl h1').insertAdjacentHTML('afterend', '<div style="margin-top:12px;font:500 17px \'Noto Sans Georgian\',sans-serif;opacity:.9">' + L('ადრესატი: ', 'For: ') + esc(O.guest) + '</div>');
+    el.innerHTML = stage('intro', bg('intro') + '<div class="grp in"><div class="env">' + ly('intro-envelope') + ly('intro-seal', 'seal') + '</div>' + ly('intro-hand', 'hand') + '</div><i class="sealglow"></i>',
+      { act: 'openintro', title: L('საიდუმლო სანტა', 'Secret Santa'), sub: L('ადრესატი: ', 'For ') + esc(O.guest), cta: L('შეეხე, რომ გახსნა', 'Tap to open') });
     document.body.appendChild(el);
   }
-  function openIntro() { var el = document.getElementById('intro'); if (!el) return; ac(); tone(220, 0, 0.12, 0.3, 'square'); setTimeout(sparkle, 250); el.classList.add('open'); S.intro = 1; keep(); setTimeout(function () { el.remove(); }, 1700); }
+  function openIntro() {
+    var el = document.getElementById('intro'); if (!el || el.classList.contains('busy')) return; el.classList.add('busy'); ac();
+    el.querySelector('.stage').classList.add('open'); setTimeout(function () { tone(220, 0, 0.12, 0.3, 'square'); tone(160, 0.06, 0.1, 0.25, 'square'); }, 400); setTimeout(sparkle, 650);
+    S.intro = 1; keep(); setTimeout(function () { el.classList.add('gone'); }, 1500); setTimeout(function () { el.remove(); }, 2500);
+  }
 
   // ---------- recording the voice message for Santa ----------
   function backToggle() {
@@ -440,10 +483,11 @@
     if (a === 'openintro') openIntro();
     if (a === 'down') { var nx = b.nextElementSibling; if (nx) nx.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
     if (a === 'answer') {
-      ringStop(); ac(); b.classList.remove('ring');
+      ringStop(); ac(); b.classList.remove('ringing'); b.classList.add('pick'); b.removeAttribute('data-act'); setTimeout(function () { b.classList.remove('pick'); b.classList.add('talk'); }, 1500);
+      var ct = document.getElementById('cta_call'); if (ct) ct.textContent = L('საუბარი უცნობ ნომერთან…', 'On the line with an unknown number…');
       var box = document.getElementById('callbox'), fin = function () { S.call = 1; keep(); render(); };
       box.innerHTML = '<div class="card" style="text-align:center"><div style="font-size:13px;color:#a9b8c4">' + L('საუბარი უცნობ ნომერთან…', 'On the line with an unknown number…') + '</div><div style="font-size:40px;margin:6px 0">📞</div><div id="calltext"></div><button class="btn red" data-act="hang" style="margin-top:8px">' + L('ყურმილის დადება', 'Hang up') + '</button></div>';
-      if (mainVoice()) playUrl(mainVoice(), fin);
+      if (mainVoice()) setTimeout(function () { playUrl(mainVoice(), fin); }, 1100);
       else if (T(O.note1) && lang === 'en' && 'speechSynthesis' in window) { var u = new SpeechSynthesisUtterance(O.note1); u.pitch = 0.2; u.rate = 0.85; u.onend = fin; speechSynthesis.speak(u); }
       else { document.getElementById('calltext').innerHTML = '<div class="slip">' + esc(O.note1) + '</div>'; setTimeout(fin, 7000); }
     }
@@ -476,10 +520,11 @@
       api('santa/ask', { t: token, q: q, day: day }).then(function (r) { if (r.santa) server = r.santa; render(); });
     }
     if (a === 'play3' && M.answer3) playUrl(M.answer3);
+    if (a === 'tokey') { var st4 = document.getElementById('st_safe'); if (st4) st4.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
     if (a === 'key') {
       var k2 = b.getAttribute('data-k'); S.entry = S.entry || '';
       if (k2 === 'c') S.entry = S.entry.slice(0, -1); else if (k2 === 'ok') {
-        if (S.entry === O.code) { S.unlocked = 1; chime(); } else { buzz(); var sf = document.getElementById('safe'); if (sf) { sf.classList.remove('shake'); void sf.offsetWidth; sf.classList.add('shake'); } SS.toast(L('არასწორი კოდი. ციფრები სამივე დღეშია დამალული.', 'Wrong code. The digits are hidden across the three days.')); S.entry = ''; }
+        if (S.entry === O.code) { S.unlocked = 1; chime(); keep(); render(); var st3 = document.getElementById('st_safe'); if (st3) st3.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; } else { buzz(); setTimeout(function () { var sf = document.getElementById('st_safe'); if (sf) sf.classList.add('shake'); }, 30); SS.toast(L('არასწორი კოდი. ციფრები სამივე დღეშია დამალული.', 'Wrong code. The digits are hidden across the three days.')); S.entry = ''; }
       } else if (S.entry.length < 3) { S.entry += k2; tone(900, 0, 0.05, 0.1, 'square'); }
       keep(); render();
     }
