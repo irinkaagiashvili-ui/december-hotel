@@ -35,6 +35,7 @@
       else s += (sx.back.text ? '<div class="card paper" style="text-align:left"><div class="type">' + esc(sx.back.text).replace(/\n/g, '<br>') + '</div></div>' : '') + (sx.back.selfie ? '<img class="thumb" src="' + sx.back.selfie + '" alt="">' : '') + (M.back_voice ? '<audio controls src="' + M.back_voice + '" style="width:100%"></audio>' : '');
       s += '</div>';
     }
+    if (sx.reply) s += '<div class="card"><label class="f">💬 Message Back</label><p class="hint">„' + esc(sx.reply.q) + '“</p><p style="font:700 24px \'Special Elite\',\'Noto Serif Georgian\',serif;color:var(--gold);margin:0">' + esc(sx.reply.a) + '</p></div>';
     [1, 2, 3].forEach(function (d) {
       var q = qs[d]; if (!q) return;
       s += '<div class="card"><label class="f">' + L('კითხვა, დღე ', 'Question, day ') + d + '</label><p style="font-size:19px">„' + esc(q.q) + '“</p><p class="hint">' + RULE[d - 1] + '</p>';

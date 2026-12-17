@@ -138,6 +138,15 @@ const ROUTES = {
     sx.guesses = g; await db(env, 'PATCH', `orders?id=eq.${o.id}`, { santa: sx });
     return json({ ok: true });
   },
+  // Message Back: the recipient picks one of the Santa's preset answers
+  'POST santa/reply': async (req, env) => {
+    const b = await body(req), o = await santaByToken(env, b.t); if (!o) return json({ error: 'not_found' }, 404);
+    const sx = o.santa || {}; if (sx.reply) return json({ error: 'sent', santa: santaPublic(o) }, 409);
+    sx.reply = { q: String(b.q || '').trim().slice(0, 160), a: String(b.a || '').trim().slice(0, 80), at: new Date().toISOString() };
+    if (!sx.reply.a) return json({ error: 'empty' }, 400);
+    await db(env, 'PATCH', `orders?id=eq.${o.id}`, { santa: sx });
+    return json({ ok: true, santa: santaPublic({ ...o, santa: sx }) });
+  },
   // the recipient's surprise for the Santa: a note, a selfie and/or a voice message
   'POST santa/back-url': async (req, env) => {
     const b = await body(req), o = await santaByToken(env, b.t); if (!o) return json({ error: 'not_found' }, 404);
@@ -252,7 +261,7 @@ async function santaByToken(env, t) {
   const rows = await db(env, 'GET', `orders?guest_token=eq.${t}&status=eq.paid&select=*`); const o = rows && rows[0];
   return o && o.product === 'santa' ? o : null;
 }
-function santaPublic(o) { const s = o.santa || {}, qs = {}; for (const d of [1, 2, 3]) { const x = (s.qs || {})[d]; if (x) qs[d] = { q: x.q, a: x.a || null }; } return { qs, back: !!s.back }; }
+function santaPublic(o) { const s = o.santa || {}, qs = {}; for (const d of [1, 2, 3]) { const x = (s.qs || {})[d]; if (x) qs[d] = { q: x.q, a: x.a || null }; } return { qs, back: !!s.back, reply: s.reply ? s.reply.a : null }; }
 function deskUrl(env, o) { return (env.SITE_URL || '').replace(/\/$/, '') + '/santa/desk#' + o.id + '.' + o.edit_token; }
 async function mailSantaBack(env, to, o) {
   const ka = o.lang === 'ka', g = esc(o.guest_name || '');

@@ -114,7 +114,7 @@
     s += '<div class="card"><label class="f">🎟️ ' + L('გადასაფხეკი ბარათი', 'Scratch card') + '</label><p class="hint">' + L('თითით გადაფხეკე.', 'Scratch it with your finger.') + '</p><div class="ticket"><img src="/santa/art/s/extras-ticket.webp" alt="" draggable="false"><div class="win scratch" id="scratch"><div class="txt">' + esc(O.clue1) + '</div>' + (S.d0 ? '' : '<canvas id="scr1"></canvas>') + '</div></div>' + (S.d0 ? '<p class="digit">' + L('კოდის 1-ლი ციფრი: ', 'Code digit 1: ') + '<b>' + O.code[0] + '</b></p>' : '') + '</div>';
     s += '<div class="card" style="text-align:center"><label class="f">🥠 ' + L('ბედის ორცხობილა', 'Fortune cookie') + '</label>' + (S.cookie ? '<img class="cookimg" src="/santa/art/s/extras-broken-cookie.webp" alt=""><div class="slip">' + esc(fortune()) + '</div>' : '<p class="hint">' + L('შეეხე და გატეხე.', 'Tap to crack it open.') + '</p><button class="cookie" data-act="cookie" aria-label="cookie"><img src="/santa/art/s/extras-cookie.webp" alt=""></button>') + '</div>';
     if (T(O.emoji)) s += '<div class="card" style="text-align:center"><label class="f">' + L('სანტა საკუთარ თავს ასე აღწერს:', 'Santa describes themselves like this:') + '</label><div style="font-size:44px;letter-spacing:6px">' + esc(O.emoji) + '</div></div>';
-    s += faceBuilder() + board(1) + ask(1);
+    s += pixelCard(1) + faceBuilder() + board(1) + ask(1);
     return s;
   }
   function fortune() { if (T(O.fortune)) return O.fortune; return L('ის, ვისაც ყველაზე ნაკლებად ეჭვობ, ყველაზე ახლოსაა.', 'The one you suspect least is closer than you think.'); }
@@ -140,6 +140,7 @@
     entered.photo = 1;
     if (0) s += '<div class="card" id="lensCard"><label class="f">🔍 ' + L('ფოტო ლინზის ქვეშ', 'The photo under the lens') + '</label><p class="hint">' + L('თითი ფოტოზე გადაატარე. რას ხედავ?', 'Move your finger across the photo. What do you see?') + '</p><div class="polaroid"><div class="mag" id="mag"><img src="' + O.mystery + '" alt=""><div class="lens" style="background-image:url(' + O.mystery + ')"></div></div></div></div>';
     if (dossierHas()) s += dossier(2);
+    if (O.cctv) s += cctvCard();
     s += '<div class="card"><label class="f">🔦 ' + L('საიდუმლო მელანი', 'Secret ink') + '</label><p class="hint">' + L('ფურცელი ცარიელი ჩანს. UV ფანარი თითით გადაატარე.', 'The page looks blank. Move the UV torch over it with your finger.') + '</p><div class="uv" id="uv"><div class="glow"></div><img class="torch" src="/santa/art/s/extras-uv.webp" alt="" draggable="false"><div class="txt">' + esc(O.clue2) + '<div style="font-size:14px;margin-top:12px">' + L('კოდის მე-2 ციფრი: ', 'Code digit 2: ') + O.code[1] + '</div></div></div></div>';
     var P = povs();
     if (P.length) {
@@ -152,6 +153,7 @@
       s += '</div>';
     }
     if (T(O.t1) && T(O.t2) && T(O.t3)) s += lieDetector();
+    s += replyCard() + pixelCard(2);
     if (cwWords().length >= 2) s += crossword();
     if (M.hotline) s += hotline();
     s += report();
@@ -245,6 +247,100 @@
     return s;
   }
 
+  // ---------- pixel portrait: sharper every day ----------
+  var PX = [6, 10, 16, 26, 42, 64];
+  function pixelCard(day) {
+    if (!O.pixel) return '';
+    var lv = Math.min(PX.length - 1, [0, 0, 2, 3][day] + (S['pxe' + day] ? 1 : 0));
+    return '<div class="card" style="text-align:center"><label class="f">🟥 ' + L('პიქსელური პორტრეტი', 'Pixel portrait') + '</label><p class="hint">' + L('სანტამ რაღაც გამოგიგზავნა, რაც მას გასცემს. ყოველ დღე უფრო მკაფიო ხდება.', 'Your Santa sent something that gives them away. It gets sharper every day.') + '</p>' +
+      '<canvas id="pxc" class="pxc" width="480" height="480" data-n="' + PX[lv] + '"></canvas><div class="pxbar">' + PX.map(function (n, i) { return '<i class="' + (i <= lv ? 'on' : '') + '"></i>'; }).join('') + '</div>' +
+      (S['pxe' + day] ? '<p class="hint">' + L('დღევანდელი გამკაფიოება გამოყენებულია. ხვალ უფრო მკაფიო იქნება.', "Today's sharpen is used. It gets clearer tomorrow.") + '</p>' : '<button class="btn ghost wide" data-act="pxe" data-d="' + day + '">✨ ' + L('ერთხელ გამკაფიოება დღეს', 'Sharpen once today') + '</button>') + '</div>';
+  }
+  var PXI = null;
+  function drawPixels(c, n) {
+    var go = function (im) {
+      var x = c.getContext('2d'), t = document.createElement('canvas'), s = Math.min(im.width, im.height); t.width = t.height = n;
+      var tx = t.getContext('2d'); tx.imageSmoothingEnabled = true; tx.drawImage(im, (im.width - s) / 2, (im.height - s) / 2, s, s, 0, 0, n, n);
+      x.imageSmoothingEnabled = false; x.clearRect(0, 0, 480, 480); x.drawImage(t, 0, 0, n, n, 0, 0, 480, 480);
+      x.strokeStyle = 'rgba(0,0,0,.18)'; x.lineWidth = 1; for (var i = 1; i < n; i++) { var p = Math.round(i * 480 / n) + 0.5; x.beginPath(); x.moveTo(p, 0); x.lineTo(p, 480); x.moveTo(0, p); x.lineTo(480, p); x.stroke(); }
+    };
+    if (PXI && PXI.complete) return go(PXI);
+    PXI = new Image(); PXI.onload = function () { go(PXI); }; PXI.src = O.pixel;
+  }
+  // ---------- CCTV: grainy footage that clears with every "enhance" ----------
+  function cctvCard() {
+    var lv = S.cctv || 0, blur = [7, 4, 1.8, 0][lv], noise = [0.6, 0.42, 0.24, 0.1][lv], d = new Date(), pad = function (n) { return (n < 10 ? '0' : '') + n; };
+    return '<div class="card"><label class="f">📹 ' + L('უსაფრთხოების კამერის ჩანაწერი', 'Security camera footage') + '</label><p class="hint">' + L('ჩრდილოეთის პოლუსის დაცვამ ეს ჩანაწერი იპოვა. გაადიდე, სანამ რამეს გაარჩევ.', 'North Pole security found this footage. Enhance it until you can make something out.') + '</p>' +
+      '<div class="cctv"><img src="' + O.cctv + '" alt="" style="filter:grayscale(1) contrast(1.3) brightness(.9) blur(' + blur + 'px);transform:scale(' + (1.12 - lv * 0.04) + ')"><canvas id="noise" width="120" height="90" style="opacity:' + noise + '"></canvas><div class="scanl"></div>' +
+      '<div class="hud"><span class="rec">● REC</span><span>CAM 0' + (2 + (O.code ? +O.code[0] % 7 : 1)) + '</span></div><div class="hud bot"><span id="ctime">' + pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + '.' + d.getFullYear() + '</span><span>' + esc(O.cctvCap || L('ეჭვმიტანილი დაფიქსირდა', 'SUBJECT SPOTTED')) + '</span></div><div class="enh" id="enh">' + L('გადიდება…', 'ENHANCING…') + '</div></div>' +
+      (lv < 3 ? '<button class="btn wide" data-act="enhance" style="margin-top:10px">🔍 ' + L('გაადიდე!', 'Enhance!') + ' (' + lv + '/3)</button>' : '<p class="hint" style="text-align:center;margin-top:8px">' + L('მაქსიმალური ხარისხი ✓', 'Maximum quality ✓') + '</p>') + '</div>';
+  }
+  var CC = 0;
+  function cctvLoop() {
+    var id = ++CC, last = 0;
+    (function f(t) {
+      var c = document.getElementById('noise'); if (!c || id !== CC) return;
+      if (t - last > 70) {
+        last = t; var x = c.getContext('2d'), im = x.createImageData(120, 90), d = im.data;
+        for (var i = 0; i < d.length; i += 4) { var v = Math.random() * 255 | 0; d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255; }
+        x.putImageData(im, 0, 0);
+        var tm = document.getElementById('ctime'); if (tm) { var n = new Date(); tm.textContent = tm.textContent.slice(0, 10) + ' ' + [n.getHours(), n.getMinutes(), n.getSeconds()].map(function (k) { return (k < 10 ? '0' : '') + k; }).join(':'); }
+      }
+      requestAnimationFrame(f);
+    })(0);
+  }
+  // ---------- Message Back: the Santa's question with preset answers ----------
+  function replyCard() {
+    var ans = (O.mbA || []).map(T).filter(Boolean); if (!T(O.mbQ) || !ans.length) return '';
+    var done = server.reply || S.reply;
+    return '<div class="card"><label class="f">💬 ' + L('სანტა გეკითხება', 'Santa asks you') + '</label><div class="nb" style="padding-top:22%"><p style="font:700 20px/1.35 \'Special Elite\',\'Noto Serif Georgian\',serif;text-align:center;margin:0 0 12px">„' + esc(O.mbQ) + '“</p>' +
+      (done ? '<p style="text-align:center;margin:0">' + L('შენი პასუხი: ', 'Your answer: ') + '<b>' + esc(done) + '</b></p><p class="hint" style="text-align:center">' + L('სანტამ უკვე ნახა ✓', 'Your Santa has it ✓') + '</p>'
+        : ans.map(function (a) { return '<button class="btn ghost wide" data-act="reply" data-a="' + esc(a) + '" style="margin-bottom:8px;color:#3a2614;border-color:#b79a6c;background:#fffaf0">' + esc(a) + '</button>'; }).join('') + '<p class="hint" style="text-align:center;margin:0">' + L('ერთი პასუხი. სანტა მას ანონიმურად ნახავს.', 'One answer. Your Santa will see it.') + '</p>') + '</div></div>';
+  }
+  // ---------- secret coordinates: a decoder wheel ----------
+  function cshift() { var k = +O.cshift; return k >= 1 && k <= 12 ? k : 5; }
+  function rot(t, k) {
+    return Array.from(String(t || '')).map(function (ch) {
+      var c = ch.charCodeAt(0);
+      if (c >= 0x10D0 && c <= 0x10F0) return String.fromCharCode(0x10D0 + ((c - 0x10D0 + k) % 33 + 33) % 33);
+      if (c >= 97 && c <= 122) return String.fromCharCode(97 + ((c - 97 + k) % 26 + 26) % 26);
+      if (c >= 65 && c <= 90) return String.fromCharCode(65 + ((c - 65 + k) % 26 + 26) % 26);
+      return ch;
+    }).join('');
+  }
+  function cipherCard() {
+    if (!T(O.cipher)) return '';
+    var k = S.cv || 0, ok = k === cshift(), enc = rot(T(O.cipher), cshift()), txt = rot(enc, -k);
+    var abc = lang === 'ka' ? Array.from('აბგდევზთიკლმნოპჟრსტუფქღყშჩცძწჭხჯჰ') : Array.from('ABCDEFGHIJKLMNOPQRSTUVWXYZ'), n = abc.length;
+    var ring = function (cls, ang) { return '<div class="' + cls + '" style="transform:rotate(' + ang + 'deg)">' + abc.map(function (ch, i) { return '<span style="transform:rotate(' + (i * 360 / n) + 'deg)">' + ch + '</span>'; }).join('') + '</div>'; };
+    return '<div class="card" style="text-align:center"><label class="f">🧭 ' + L('საიდუმლო კოორდინატები', 'Secret coordinates') + '</label><p class="hint">' + L('სანტამ შეტყობინება დაშიფრა. ატრიალე დეშიფრატორი, სანამ ტექსტი არ გაიხსნება.', 'Your Santa encrypted a message. Turn the decoder until it makes sense.') + '</p>' +
+      '<div class="ciph' + (ok ? ' ok' : '') + '">' + esc(txt) + '</div>' +
+      '<div class="wheelc">' + ring('outer', 0) + ring('inner', -k * 360 / n) + '<div class="hubc">' + (ok ? '✓' : k) + '</div></div>' +
+      '<div class="row" style="justify-content:center;gap:14px"><button class="btn ghost" data-act="cw" data-v="-1" style="flex:none;width:64px">◀</button><button class="btn ghost" data-act="cw" data-v="1" style="flex:none;width:64px">▶</button></div>' +
+      (ok ? '<p class="ok" style="margin:10px 0 0">' + L('გაშიფრულია ✓', 'Decoded ✓') + '</p>' : '') + '</div>';
+  }
+  // ---------- detective certificate ----------
+  var OFF = null;
+  function makeCert() {
+    var st = stats(), cx = canvasBase(), c = cx[0], x = cx[1];
+    return new Promise(function (res) { if (OFF && OFF.complete) return res(OFF); OFF = new Image(); OFF.onload = function () { res(OFF); }; OFF.onerror = function () { res(null); }; OFF.src = '/santa/art/s/extras-official.webp'; }).then(function (im) {
+      var W = 940, H = im ? Math.round(W * im.height / im.width) : 1300, y = 300;
+      if (im) x.drawImage(im, 70, y, W, H); else { x.fillStyle = '#f4ead6'; x.fillRect(70, y, W, H); }
+      x.textAlign = 'center'; x.fillStyle = '#3a2614';
+      font(x, '700', 64, "'Playfair Display','Noto Serif Georgian',serif"); x.fillText(L('სერტიფიკატი', 'CERTIFICATE'), 540, y + 270);
+      font(x, '400', 38, "'Noto Sans Georgian','Special Elite',sans-serif"); x.fillText(L('დეტექტიური ოსტატობისთვის', 'of Detective Excellence'), 540, y + 330);
+      x.strokeStyle = '#a51f2a'; x.lineWidth = 3; x.beginPath(); x.moveTo(330, y + 368); x.lineTo(750, y + 368); x.stroke();
+      font(x, '400', 34, "'Noto Sans Georgian',sans-serif"); x.fillText(L('გადაეცემა', 'Awarded to'), 540, y + 435);
+      font(x, '600', 78, "'Noto Serif Georgian','Playfair Display',serif"); x.fillText(T(O.guest), 540, y + 525);
+      font(x, '400', 34, "'Noto Sans Georgian',sans-serif");
+      x.fillText(st.win ? L('საიდუმლო სანტას საქმის გახსნისთვის', 'for solving the case of the Secret Santa') : L('სამდღიანი თავდაუზოგავი გამოძიებისთვის', 'for three days of fearless investigation'), 540, y + 600);
+      font(x, '700', 46, "'Noto Sans Georgian','Special Elite',sans-serif"); x.fillStyle = '#a51f2a'; x.fillText('„' + st.title + '“', 540, y + 685);
+      x.fillStyle = '#3a2614'; font(x, '400', 34, "'Noto Sans Georgian','Special Elite',sans-serif"); x.fillText(L('დეტექტივის უნარი: ', 'Detective skills: ') + st.skill + '%', 540, y + 750);
+      var d = new Date(); font(x, 'italic 400', 32, "'Playfair Display','Noto Serif Georgian',serif"); x.fillText(L('ჩრდილოეთის საიდუმლო ფოსტა · ', 'North Pole Secret Post · ') + d.getDate() + '.' + (d.getMonth() + 1) + '.' + d.getFullYear(), 540, y + 815);
+      footer(x); return c;
+    });
+  }
+
   // ---------- day 3 ----------
   function day3() {
     var s = top(L('დღე 3', 'Day 3'));
@@ -253,6 +349,7 @@
       { cls: S.safe ? 'opened' : S.unlocked ? 'ready' : '', kick: L('დღე 3', 'DAY 3'), title: L('საიდუმლოს გახსნა', 'The Reveal'), cta: S.safe ? L('სეიფი ღიაა ↓', 'The safe is open ↓') : S.unlocked ? L('მიიტანე გასაღები საკეტთან ←', 'Drag the key to the lock ←') : L('ჯერ სეიფის კოდი იპოვე ↓', 'First, find the safe code ↓') });
     if (O.puzzle) s += puzzle();
     if (dossierHas() && S.dosOpen) s += dossier(3);
+    s += cipherCard() + pixelCard(3);
     s += '<div class="wanted"><h3>' + L('იძებნება', 'WANTED') + '</h3><div style="letter-spacing:.2em;font-size:12px">' + L('საიდუმლო სანტა', 'SECRET SANTA') + '</div><div class="sil">?</div><ul style="padding-left:18px">' +
       '<li>' + esc(O.clue1) + '</li><li>' + esc(O.clue2) + '</li>' + (S.lie === +O.lie && T(O.bonus) ? '<li>' + esc(O.bonus) + '</li>' : '') + (T(O.emoji) ? '<li>' + esc(O.emoji) + '</li>' : '') + '<li><b>' + esc(O.clue3) + '</b></li></ul>' +
       '<div style="margin-top:10px;font-size:13px">' + L('კოდის მე-3 ციფრი: ', 'Code digit 3: ') + '<b style="font-size:20px">' + O.code[2] + '</b></div></div>';
@@ -284,7 +381,7 @@
     if (M.video) s += '<video src="' + M.video + '" controls playsinline style="width:100%;border-radius:14px;margin:0 0 14px"></video>';
     if (T(O.giftWhere)) s += '<div class="card" style="border-color:var(--gold);text-align:center"><label class="f">🎁 ' + L('შენი ნამდვილი საჩუქარი', 'Your real gift') + '</label><p style="font-size:18px;margin:0">' + esc(O.giftWhere) + '</p></div>';
     if (S.sus.length) s += '<div class="card"><label class="f">' + L('როგორ იცვლებოდა შენი ეჭვები', 'How your suspicions changed') + '</label>' + [1, 2, 3].map(function (d) { var n = S.sus.filter(function (x) { return x.d === d; }).map(function (x) { return esc(x.n) + ' ' + (x.p | 0) + '%' + (same(x.n, O.from) ? ' ✓' : ''); }); return n.length ? '<div class="check"><span><strong>' + L('დღე ', 'Day ') + d + ':</strong> ' + n.join(', ') + '</span></div>' : ''; }).join('') + '</div>';
-    s += '<div class="card" style="text-align:center"><label class="f">' + L('Story-ს ბარათები', 'Story cards') + '</label><div class="row" style="gap:8px"><img id="cardImg" style="width:48%;border-radius:10px" alt=""><img id="vsImg" style="width:48%;border-radius:10px" alt=""></div><div style="display:flex;flex-direction:column;gap:8px;margin-top:10px"><button class="btn" data-act="share" data-c="card">' + L('დეტექტივის შედეგის გაზიარება ✦', 'Share detective results ✦') + '</button><button class="btn ghost" data-act="share" data-c="vs">' + L('„რაც წარმოვიდგინე“ ბარათის გაზიარება', 'Share "What I imagined"') + '</button><button class="link" data-act="save">' + L('ორივე სურათის შენახვა', 'Save both pictures') + '</button></div></div>';
+    s += '<div class="card" style="text-align:center"><label class="f">' + L('Story-ს ბარათები', 'Story cards') + '</label><div class="row" style="gap:6px"><img id="cardImg" style="width:32%;border-radius:10px" alt=""><img id="vsImg" style="width:32%;border-radius:10px" alt=""><img id="certImg" style="width:32%;border-radius:10px" alt=""></div><div style="display:flex;flex-direction:column;gap:8px;margin-top:10px"><button class="btn" data-act="share" data-c="card">' + L('დეტექტივის შედეგის გაზიარება ✦', 'Share detective results ✦') + '</button><button class="btn ghost" data-act="share" data-c="vs">' + L('„რაც წარმოვიდგინე“ ბარათის გაზიარება', 'Share "What I imagined"') + '</button><button class="btn ghost" data-act="share" data-c="cert">🏅 ' + L('დეტექტივის სერტიფიკატის გაზიარება', 'Share my detective certificate') + '</button><button class="link" data-act="save">' + L('სამივე სურათის შენახვა', 'Save all three pictures') + '</button></div></div>';
     s += sendBack();
     return s;
   }
@@ -300,7 +397,7 @@
   // ---------- Story cards ----------
   function stats() {
     var wrong = S.sus.filter(function (x) { return !same(x.n, O.from); }).length, win = same(S.final, O.from);
-    var clues = 3 + (S.lie === +O.lie && T(O.bonus) ? 1 : 0) + (T(O.emoji) ? 1 : 0) + povs().length + Object.keys(server.qs || {}).filter(function (d) { return server.qs[d].a; }).length + (T(O.note1) ? 1 : 0) + (S.cwDone ? 1 : 0) + (S.cookie ? 1 : 0) + S.dos.length + (S.hot ? 1 : 0);
+    var clues = 3 + (S.lie === +O.lie && T(O.bonus) ? 1 : 0) + (T(O.emoji) ? 1 : 0) + povs().length + Object.keys(server.qs || {}).filter(function (d) { return server.qs[d].a; }).length + (T(O.note1) ? 1 : 0) + (S.cwDone ? 1 : 0) + (S.cookie ? 1 : 0) + S.dos.length + (S.hot ? 1 : 0) + (S.cv === cshift() ? 1 : 0) + (S.cctv || 0 ? 1 : 0) + (O.pixel ? 1 : 0);
     var firstHit = S.sus.filter(function (x) { return same(x.n, O.from); }).map(function (x) { return x.d; })[0];
     var skill = win ? 100 - wrong * 7 - (firstHit ? (firstHit - 1) * 8 : 12) - (100 - povPoints()) / 4 + (S.lie === +O.lie ? 5 : -5) + (S.cwDone ? 4 : 0) : 38 - wrong * 6 + (S.lie === +O.lie ? 5 : 0) + (S.cwDone ? 4 : 0);
     skill = Math.max(3, Math.min(100, Math.round(skill)));
@@ -413,6 +510,9 @@
     }
     var im = document.getElementById('cardImg'); if (im) blobOf(makeCard()).then(function (b) { im.src = URL.createObjectURL(b); });
     var vi = document.getElementById('vsImg'); if (vi) blobOf(makeVs()).then(function (b) { vi.src = URL.createObjectURL(b); });
+    var ci = document.getElementById('certImg'); if (ci) blobOf(makeCert()).then(function (b) { ci.src = URL.createObjectURL(b); });
+    var pc = document.getElementById('pxc'); if (pc) drawPixels(pc, +pc.getAttribute('data-n'));
+    if (document.getElementById('noise')) cctvLoop();
   }
   var audio = null;
   function playUrl(u, end) { if (audio) audio.pause(); audio = new Audio(u); audio.onended = end || null; audio.play().catch(function () {}); }
@@ -520,6 +620,10 @@
       api('santa/ask', { t: token, q: q, day: day }).then(function (r) { if (r.santa) server = r.santa; render(); });
     }
     if (a === 'play3' && M.answer3) playUrl(M.answer3);
+    if (a === 'pxe') { S['pxe' + b.getAttribute('data-d')] = 1; keep(); sparkle(); render(); }
+    if (a === 'enhance' && (S.cctv || 0) < 3) { var en = document.getElementById('enh'); if (en) en.classList.add('on'); for (var ei = 0; ei < 8; ei++) tone(1200 + ei * 90, ei * 0.12, 0.05, 0.08, 'square'); b.disabled = true; setTimeout(function () { S.cctv = (S.cctv || 0) + 1; keep(); if (S.cctv === 3) chime(); render(); }, 1300); }
+    if (a === 'cw' && b.closest('.card').querySelector('.ciph')) { S.cv = Math.max(0, Math.min(12, (S.cv || 0) + +b.getAttribute('data-v'))); keep(); tone(900, 0, 0.04, 0.1, 'square'); if (S.cv === cshift()) chime(); render(); }
+    if (a === 'reply') { var ra = b.getAttribute('data-a'); if (preview || !token) { S.reply = ra; keep(); sparkle(); render(); return; } b.disabled = true; api('santa/reply', { t: token, q: O.mbQ, a: ra }).then(function (r) { if (r.santa) server = r.santa; S.reply = ra; keep(); sparkle(); render(); }, function () { b.disabled = false; SS.toast(L('ვერ გაიგზავნა. სცადე თავიდან.', "Couldn't send. Try again.")); }); }
     if (a === 'tokey') { var st4 = document.getElementById('st_safe'); if (st4) st4.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
     if (a === 'key') {
       var k2 = b.getAttribute('data-k'); S.entry = S.entry || '';
@@ -530,8 +634,8 @@
     }
     if (a === 'final') { var fg = T(document.getElementById('finalIn').value); if (!fg) return; S.final = fg; keep(); if (!preview && token) api('santa/guess', { t: token, name: fg, day: 3, final: true }); drama(function () { render(); scrollTo(0, 0); }); }
     if (a === 'real' && M.voiceReal) playUrl(M.voiceReal);
-    if (a === 'save') [['card', makeCard], ['vs', makeVs]].forEach(function (c) { blobOf(c[1]()).then(function (bl) { var l = document.createElement('a'); l.href = URL.createObjectURL(bl); l.download = 'secret-santa-' + c[0] + '.png'; document.body.appendChild(l); l.click(); l.remove(); }); });
-    if (a === 'share') { var which = b.getAttribute('data-c'); blobOf(which === 'vs' ? makeVs() : makeCard()).then(function (bl) { var file = new File([bl], 'secret-santa-' + which + '.png', { type: 'image/png' }); if (navigator.canShare && navigator.canShare({ files: [file] })) navigator.share({ files: [file] }).catch(function () {}); else SS.toast(L('შეინახე სურათი და Story-ში ატვირთე.', 'Save the picture and add it to your Story.')); }); }
+    if (a === 'save') [['card', makeCard], ['vs', makeVs], ['cert', makeCert]].forEach(function (c) { blobOf(c[1]()).then(function (bl) { var l = document.createElement('a'); l.href = URL.createObjectURL(bl); l.download = 'secret-santa-' + c[0] + '.png'; document.body.appendChild(l); l.click(); l.remove(); }); });
+    if (a === 'share') { var which = b.getAttribute('data-c'); blobOf(which === 'vs' ? makeVs() : which === 'cert' ? makeCert() : makeCard()).then(function (bl) { var file = new File([bl], 'secret-santa-' + which + '.png', { type: 'image/png' }); if (navigator.canShare && navigator.canShare({ files: [file] })) navigator.share({ files: [file] }).catch(function () {}); else SS.toast(L('შეინახე სურათი და Story-ში ატვირთე.', 'Save the picture and add it to your Story.')); }); }
     if (a === 'selfie') document.getElementById('selfieIn').click();
     if (a === 'backrec') backToggle();
     if (a === 'sendback') sendBackNow();

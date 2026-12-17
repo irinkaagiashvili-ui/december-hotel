@@ -127,6 +127,29 @@
 .nb{background:url(/santa/art/s/extras-notebook.webp) center/100% 100% no-repeat;padding:24% 11% 13%;color:#3a2614;filter:drop-shadow(0 10px 16px rgba(0,0,0,.4))}
 .nb .hint{color:#6b5a45}.nb .t{background:#fffdf5;color:#2b2018;border-color:#cdbb9a}
 .cwdeco{float:right;width:64px;margin:-6px -4px 6px 10px;transform:rotate(6deg);filter:drop-shadow(0 4px 8px rgba(0,0,0,.4))}
+
+/* pixel portrait */
+.pxc{display:block;width:min(100%,300px);aspect-ratio:1;margin:6px auto 10px;border-radius:6px;border:6px solid #e8d6ad;box-shadow:0 10px 22px rgba(0,0,0,.45);image-rendering:pixelated;background:#222}
+.pxbar{display:flex;gap:5px;justify-content:center;margin:0 0 10px}.pxbar i{width:22px;height:6px;border-radius:3px;background:rgba(255,255,255,.18)}.pxbar i.on{background:var(--gold)}
+/* cctv */
+.cctv{position:relative;aspect-ratio:4/3;border-radius:6px;overflow:hidden;background:#111;border:3px solid #2a2f35;box-shadow:inset 0 0 40px #000}
+.cctv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter 1s,transform 1s}
+.cctv canvas{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:overlay;image-rendering:pixelated;transition:opacity 1s}
+.cctv .scanl{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 2px,transparent 2px 4px);pointer-events:none;animation:roll 6s linear infinite}@keyframes roll{to{background-position:0 120px}}
+.cctv .hud{position:absolute;left:10px;right:10px;top:8px;display:flex;justify-content:space-between;font:700 13px/1.2 'Special Elite',monospace;color:#e8ffe8;text-shadow:0 0 4px #000;letter-spacing:.06em}
+.cctv .hud.bot{top:auto;bottom:8px;gap:10px}.cctv .hud.bot span:last-child{text-align:right}
+.cctv .rec{color:#ff4b4b;animation:blink 1s steps(2) infinite}@keyframes blink{50%{opacity:0}}
+.cctv .enh{position:absolute;inset:0;display:grid;place-items:center;font:700 22px 'Special Elite',monospace;color:#7dff9a;letter-spacing:.2em;background:rgba(0,20,0,.45);opacity:0;pointer-events:none}
+.cctv .enh.on{opacity:1;animation:blink .3s steps(2) infinite}
+/* decoder wheel */
+.ciph{font:700 22px/1.45 'Special Elite','Noto Serif Georgian',monospace;letter-spacing:.06em;color:#e8d6ad;background:#0a1320;border:1px dashed rgba(233,194,122,.4);border-radius:10px;padding:14px;margin:4px 0 14px;word-break:break-word;transition:color .4s}
+.ciph.ok{color:#ffe7a6;text-shadow:0 0 14px rgba(255,214,120,.7);border-style:solid}
+.wheelc{position:relative;width:230px;height:230px;margin:0 auto 12px;border-radius:50%;background:radial-gradient(circle,#2b2016 0 30%,#c39a5c 31% 62%,#8a6a3a 63% 64%,#e8d6ad 65% 100%);box-shadow:0 10px 24px rgba(0,0,0,.5),inset 0 0 0 4px #5b4318}
+.wheelc .outer,.wheelc .inner{position:absolute;inset:0;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.wheelc span{position:absolute;left:50%;top:0;height:50%;width:16px;margin-left:-8px;transform-origin:50% 100%;text-align:center;font:700 13px/1 'Noto Sans Georgian','DM Sans',sans-serif}
+.wheelc .outer span{color:#3a2614;padding-top:6px}
+.wheelc .inner{inset:37px}.wheelc .inner span{color:#2b2018;font-size:11px;padding-top:3px;width:14px;margin-left:-7px}
+.wheelc .hubc{position:absolute;inset:82px;border-radius:50%;display:grid;place-items:center;background:#a51f2a;color:#fff;font:700 22px 'Special Elite',monospace;box-shadow:inset 0 0 0 3px #e9c27a}
 </style>
 </head>
 <body>
