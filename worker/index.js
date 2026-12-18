@@ -102,7 +102,7 @@ const ROUTES = {
   // has it been paid yet? (the order page asks after the buyer comes back)
   'POST order/status': async (req, env) => {
     const b = await body(req); const o = await ownOrder(env, b); if (!o) return json({ error: 'order' }, 403);
-    if (o.product === 'santa') return json({ status: o.status, sent: sentInfo(o) });
+    if (o.product === 'santa' || (o.send && o.send.email)) return json({ status: o.status, sent: sentInfo(o) });
     return json({ status: o.status, guestUrl: o.status === 'paid' && o.guest_token ? guestUrl(env, o.guest_token, o.product) : null });
   },
 
@@ -125,7 +125,18 @@ const ROUTES = {
       await db(env, 'PATCH', `orders?id=eq.${o.id}`, { santa: sx }); p.santa = sx;
       if (!sx.sendAt) await sendToRecipient(env, p).catch((e) => console.error('mail', e));
       if (buyer) await mailSanta(env, buyer, p).catch((e) => console.error('mail', e));
-    } else if (buyer) await mailBuyer(env, buyer, { ...o, guest_token: g }).catch((e) => console.error('mail', e));
+    } else {
+      const p = { ...o, status: 'paid', guest_token: g, buyer_email: buyer }, d = await readJson(env, `${o.id}/order.json`) || {}, to = cleanEmail(d.sendTo);
+      if (to) {
+        // the guest gets the link from us: the buyer's email is never shown, only the name they chose for the gift
+        let sx = { email: to, from: String(d.from || '').trim().slice(0, 40), sendAt: d.sendAt && Date.parse(d.sendAt) > Date.now() ? new Date(d.sendAt).toISOString() : null };
+        const stored = await db(env, 'PATCH', `orders?id=eq.${o.id}`, { send: sx }).then(() => true, (e) => { console.error('send column', e); return false; });
+        if (!stored) sx.sendAt = null; // no place to keep a schedule: send right away
+        p.send = sx;
+        if (!sx.sendAt) await sendToRecipient(env, p).catch((e) => console.error('mail', e));
+        if (buyer) await mailBuyerSent(env, buyer, p).catch((e) => console.error('mail', e));
+      } else if (buyer) await mailBuyer(env, buyer, p).catch((e) => console.error('mail', e));
+    }
     return json({ ok: true });
   },
 
@@ -180,17 +191,8 @@ const ROUTES = {
     const { email, ...pub } = sx; return json({ status: o.status, guest: o.guest_name, lang: o.lang, openedAt: o.opened_at, sent: sentInfo(o), santa: pub, media });
   },
   // send the recipient's link again, or to a corrected address (only before it was opened)
-  'POST santa/resend': async (req, env) => {
-    const b = await body(req), o = await ownOrder(env, b); if (!o || o.product !== 'santa' || o.status !== 'paid') return json({ error: 'order' }, 403);
-    const sx = { ...(o.santa || {}) };
-    if ((sx.resends || 0) >= 5) return json({ error: 'limit' }, 429);
-    if (sx.sentAt && Date.now() - Date.parse(sx.sentAt) < 5 * 60e3) return json({ error: 'wait' }, 429);
-    if (b.email) { const e = cleanEmail(b.email); if (!e) return json({ error: 'email' }, 400); if (o.opened_at && e !== sx.email) return json({ error: 'opened' }, 409); sx.email = e; }
-    if (!sx.email) return json({ error: 'email' }, 400);
-    sx.resends = (sx.resends || 0) + 1; sx.sendAt = null; await db(env, 'PATCH', `orders?id=eq.${o.id}`, { santa: sx });
-    await sendToRecipient(env, { ...o, santa: sx });
-    const n = await getOrder(env, o.id); return json({ ok: true, sent: sentInfo(n) });
-  },
+  'POST santa/resend': (req, env) => resend(req, env),
+  'POST order/resend': (req, env) => resend(req, env),
   'POST santa/answer-url': async (req, env) => {
     const b = await body(req), o = await ownOrder(env, b); if (!o || o.product !== 'santa' || o.status !== 'paid') return json({ error: 'order' }, 403);
     const r = await storage(env, 'POST', `object/upload/sign/${BUCKET}/${o.id}/answer3`, {}, { 'x-upsert': 'true' });
@@ -380,32 +382,68 @@ async function mailBuyer(env, to, o) {
 }
 function cleanEmail(e) { e = String(e || '').trim().toLowerCase(); return /^[^\s@<>"',;]+@[^\s@<>"',;]+\.[a-z]{2,}$/.test(e) && e.length < 120 ? e : null; }
 function maskEmail(e) { if (!e) return ''; const [u, d] = e.split('@'); return u.slice(0, Math.min(2, u.length - 1) || 1) + '•••@' + d; }
-function sentInfo(o) { const s = o.santa || {}; return { to: maskEmail(s.email), sentAt: s.sentAt || null, sendAt: s.sendAt || null, failed: !!s.sendError && !s.sentAt, resends: s.resends || 0 }; }
+function sendKey(o) { return o.product === 'santa' ? 'santa' : 'send'; }
+function sentInfo(o) { const s = o[sendKey(o)] || {}; return { to: maskEmail(s.email), sentAt: s.sentAt || null, sendAt: s.sendAt || null, failed: !!s.sendError && !s.sentAt, resends: s.resends || 0 }; }
 // the recipient gets their link straight from us: no Santa name, nothing for the buyer to forward
+async function resend(req, env) {
+  const b = await body(req), o = await ownOrder(env, b); if (!o || o.status !== 'paid') return json({ error: 'order' }, 403);
+  const K = sendKey(o), sx = { ...(o[K] || {}) }; if (K === 'send' && !sx.email) return json({ error: 'order' }, 403);
+  if ((sx.resends || 0) >= 5) return json({ error: 'limit' }, 429);
+  if (sx.sentAt && Date.now() - Date.parse(sx.sentAt) < 5 * 60e3) return json({ error: 'wait' }, 429);
+  if (b.email) { const e = cleanEmail(b.email); if (!e) return json({ error: 'email' }, 400); if (o.opened_at && e !== sx.email) return json({ error: 'opened' }, 409); sx.email = e; }
+  if (!sx.email) return json({ error: 'email' }, 400);
+  sx.resends = (sx.resends || 0) + 1; sx.sendAt = null; await db(env, 'PATCH', `orders?id=eq.${o.id}`, { [K]: sx });
+  await sendToRecipient(env, { ...o, [K]: sx });
+  const n = await getOrder(env, o.id); return json({ ok: true, sent: sentInfo(n) });
+}
 async function sendToRecipient(env, o) {
-  const sx = { ...(o.santa || {}) }; if (!sx.email || !o.guest_token) return;
-  const ka = o.lang === 'ka', link = guestUrl(env, o.guest_token, 'santa'), g = esc(o.guest_name || '');
+  const K = sendKey(o), sx = { ...(o[K] || {}) }; if (!sx.email || !o.guest_token) return;
+  const ka = o.lang === 'ka', g = esc(o.guest_name || ''), btn = (u, t) => `<p style="margin:22px 0"><a href="${u}" style="display:inline-block;padding:14px 22px;border-radius:12px;background:#e2c48a;color:#2a1018;text-decoration:none;font-weight:600">${t}</a></p>`;
+  let msg;
+  if (K === 'santa') {
+    const link = guestUrl(env, o.guest_token, 'santa');
+    msg = { subject: ka ? 'შენ საიდუმლო სანტა გყავს' : 'You have a Secret Santa', html: letterHtml(
+      ka ? `${g ? g + ', შენ' : 'შენ'} საიდუმლო სანტა გყავს.` : `${g ? g + ', you' : 'You'} have a Secret Santa.`,
+      (ka ? 'ვიღაცამ, ვინც კარგად გიცნობს, შენთვის საიდუმლო საქმე მოამზადა. სამი საღამოს განმავლობაში ყოველ დღე ახალი მინიშნება გაიხსნება: ზარი, მტკიცებულებები და სეიფი. მესამე საღამოს გაიგებ, ვინ არის.' : 'Someone who knows you well has prepared a secret case for you. Over three evenings a new clue opens each day: a phone call, the evidence and a safe. On the third evening you find out who it is.')
+      + btn(link, ka ? 'საქმის გახსნა' : 'Open the case')
+      + (ka ? 'პირველი საღამო იწყება, როცა ბმულს პირველად გახსნი. ბმული მხოლოდ შენთვისაა, ნუ გაუზიარებ.' : 'The first evening starts when you first open the link. The link is just for you, so keep it to yourself.')
+      + `<p style="margin:14px 0 0;font-size:13px;color:#bfa9b0;word-break:break-all">${link}</p>`).replace('The December Hotel', 'Secret Santa · Giftspell') };
+  } else {
+    const link = guestUrl(env, o.guest_token), f = esc(sx.from || '');
+    msg = { subject: ka ? 'შენთვის საჩუქარი მზადაა: The December Hotel' : 'A gift is waiting for you: The December Hotel', html: letterHtml(
+      ka ? `${g ? g + ', შენთვის' : 'შენთვის'} პატარა სასტუმრო მოამზადეს.` : `${g ? g + ', a' : 'A'} little hotel has been prepared for you.`,
+      (f ? (ka ? `${f}-მა შენთვის საჩუქარი მოამზადა: ` : `${f} prepared a gift for you: `) : (ka ? 'ვიღაცამ შენთვის საჩუქარი მოამზადა: ' : 'Someone prepared a gift for you: '))
+      + (ka ? 'შვიდი საღამო The December Hotel-ში. ყოველ დღე ახალი ოთახი გაიხსნება, პირველ საღამოს კი ტელეფონი დარეკავს.' : 'seven evenings at The December Hotel. A new room opens every day, and on the first evening the phone rings.')
+      + btn(link, ka ? 'სასტუმროში შესვლა' : 'Enter the hotel')
+      + (ka ? 'პირველი საღამო იწყება, როცა ბმულს პირველად გახსნი. ყურსასმენები გამოგადგება. ბმული მხოლოდ შენთვისაა.' : 'The first evening starts when you first open the link. Headphones help. The link is just for you.')
+      + `<p style="margin:14px 0 0;font-size:13px;color:#bfa9b0;word-break:break-all">${link}</p>`) };
+  }
   try {
-    await mail(env, {
-      to: sx.email, subject: ka ? 'შენ საიდუმლო სანტა გყავს' : 'You have a Secret Santa',
-      html: letterHtml(
-        ka ? `${g ? g + ', შენ' : 'შენ'} საიდუმლო სანტა გყავს.` : `${g ? g + ', you' : 'You'} have a Secret Santa.`,
-        (ka ? 'ვიღაცამ, ვინც კარგად გიცნობს, შენთვის საიდუმლო საქმე მოამზადა. სამი საღამოს განმავლობაში ყოველ დღე ახალი მინიშნება გაიხსნება: ზარი, მტკიცებულებები და სეიფი. მესამე საღამოს გაიგებ, ვინ არის.' : 'Someone who knows you well has prepared a secret case for you. Over three evenings a new clue opens each day: a phone call, the evidence and a safe. On the third evening you find out who it is.')
-        + `<p style="margin:22px 0"><a href="${link}" style="display:inline-block;padding:14px 22px;border-radius:12px;background:#e2c48a;color:#2a1018;text-decoration:none;font-weight:600">${ka ? 'საქმის გახსნა' : 'Open the case'}</a></p>`
-        + (ka ? 'პირველი საღამო იწყება, როცა ბმულს პირველად გახსნი. ბმული მხოლოდ შენთვისაა, ნუ გაუზიარებ.' : 'The first evening starts when you first open the link. The link is just for you, so keep it to yourself.')
-        + `<p style="margin:14px 0 0;font-size:13px;color:#bfa9b0;word-break:break-all">${link}</p>`).replace('The December Hotel', 'Secret Santa · Giftspell'),
-    });
+    await mail(env, { to: sx.email, ...msg });
     sx.sentAt = new Date().toISOString(); sx.sendError = null; sx.sendAt = null;
   } catch (e) { sx.sendError = String(e.message || e).slice(0, 200); sx.tries = (sx.tries || 0) + 1; throw e; }
-  finally { await db(env, 'PATCH', `orders?id=eq.${o.id}`, { santa: sx }); }
+  finally { await db(env, 'PATCH', `orders?id=eq.${o.id}`, { [K]: sx }).catch((e) => console.error('send state', e)); }
 }
 async function sendDueSantas(env) {
-  const rows = await db(env, 'GET', 'orders?product=eq.santa&status=eq.paid&select=*&santa->>sentAt=is.null&limit=100') || [];
-  for (const o of rows) {
-    const sx = o.santa || {}; if (!sx.email || (sx.tries || 0) >= 4) continue;
+  const a = await db(env, 'GET', 'orders?product=eq.santa&status=eq.paid&select=*&santa->>sentAt=is.null&limit=100').catch(() => []) || [];
+  const b = await db(env, 'GET', 'orders?status=eq.paid&send=not.is.null&select=*&send->>sentAt=is.null&limit=100').catch(() => []) || [];
+  for (const o of a.concat(b)) {
+    const sx = o[sendKey(o)] || {}; if (!sx.email || (sx.tries || 0) >= 4) continue;
     if (sx.sendAt && Date.parse(sx.sendAt) > Date.now()) continue;
-    await sendToRecipient(env, o).catch((e) => console.error('santa send', o.id, e));
+    await sendToRecipient(env, o).catch((e) => console.error('recipient send', o.id, e));
   }
+}
+async function mailBuyerSent(env, to, o) {
+  const ka = o.lang === 'ka', sx = o.send || {}, g = esc(o.guest_name || ''), who = esc(maskEmail(sx.email));
+  const when = sx.sendAt ? new Date(sx.sendAt).toLocaleString(ka ? 'ka-GE' : 'en-GB', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Tbilisi' }) : '';
+  await mail(env, {
+    to, subject: ka ? 'შენი საჩუქარი მზადაა: The December Hotel' : 'Your gift is ready: The December Hotel',
+    html: letterHtml(
+      ka ? `მადლობა! ${g ? g + '-ის' : 'სტუმრის'} სასტუმრო მზადაა.` : `Thank you! ${g ? g + "'s" : 'Your guest\'s'} hotel is ready.`,
+      (sx.sendAt ? (ka ? `ბმულს ჩვენ თვითონ გავუგზავნით სტუმარს (${who}) ${when}-ზე (თბილისის დროით).` : `We will email the link to your guest (${who}) ourselves on ${when} (Tbilisi time).`)
+        : (ka ? `ბმული ჩვენ თვითონ გავუგზავნეთ სტუმარს (${who}). შენი მეილი წერილში არ ჩანს.` : `We have emailed the link to your guest (${who}) ourselves. Your email address is not shown to them.`))
+      + (ka ? ' თუ სტუმარმა ვერ იპოვა, Spam-ში ნახოს. ხელახლა გაგზავნა შეგიძლია შეკვეთის გვერდიდან: giftspell.shop/create იმ ტელეფონზე, სადაც შეკვეთა შეავსე.' : ' If your guest can\'t find it, they should check Spam. You can send it again from the order page: giftspell.shop/create on the phone where you filled in the order.')),
+  });
 }
 async function mailSanta(env, to, o) {
   const ka = o.lang === 'ka', sx = o.santa || {}, g = esc(o.guest_name || ''), who = esc(maskEmail(sx.email));
