@@ -19,7 +19,11 @@ const MEDIA = ['voice', 'voice2', 'voiceDesk', 'video'];          // files besid
 const SANTA_VOICES = ['elf', 'robot', 'opera', 'cave'];
 const SANTA_MEDIA = [...SANTA_VOICES.map((v) => 'v_' + v), 'hotline', 'voiceReal', 'video'];
 const SANTA_LATER = ['answer3', 'back_voice'];
-const mediaOf = (o) => (o && o.product === 'santa' ? SANTA_MEDIA : MEDIA);
+// Love Post: the call in disguised voices + its real last line, the heartbeat note, the letter read aloud
+const LOVE_PUBLIC = false;                                         // true = Love Post is live for everyone
+const LOVE_MEDIA = [...SANTA_VOICES.map((v) => 'v_' + v), 'callReal', 'heartVoice', 'letterVoice'];
+const mediaOf = (o) => (o && o.product === 'santa' ? SANTA_MEDIA : o && o.product === 'love' ? LOVE_MEDIA : MEDIA);
+const hidden = (p) => (!SANTA_PUBLIC && (p === '/santa' || p.startsWith('/santa/') || p.startsWith('/s/'))) || (!LOVE_PUBLIC && (p === '/love' || p.startsWith('/love/') || p.startsWith('/l/')));
 const MAX_CARDS = 10;                                             // postcards one guest may email
 
 export default {
@@ -27,7 +31,7 @@ export default {
     const url = new URL(req.url);
     try {
       // Secret Santa stays hidden until launch: only a browser that opened a Santa page once with ?pv=<preview key> gets in
-      if (!SANTA_PUBLIC && (url.pathname === '/santa' || url.pathname.startsWith('/santa/') || url.pathname.startsWith('/s/'))) {
+      if (hidden(url.pathname)) {
         const pv = url.searchParams.get('pv');
         if (pv && (await sha256(pv)) === SANTA_KEY_HASH) {
           url.searchParams.delete('pv');
@@ -35,9 +39,10 @@ export default {
         }
         const ck = /(?:^|;\s*)gs_pv=([A-Za-z0-9]+)/.exec(req.headers.get('Cookie') || '');
         if (!ck || (await sha256(ck[1])) !== SANTA_KEY_HASH) return new Response('Not found', { status: 404, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } });
-        if (url.pathname === '/santa' || url.pathname.startsWith('/santa/')) { const r = await env.ASSETS.fetch(req); const hd = new Headers(r.headers); hd.set('Cache-Control', 'no-store'); hd.set('X-Robots-Tag', 'noindex'); return new Response(r.body, { status: r.status, headers: hd }); }
+        if (/^\/(santa|love)(\/|$)/.test(url.pathname)) { const r = await env.ASSETS.fetch(req); const hd = new Headers(r.headers); hd.set('Cache-Control', 'no-store'); hd.set('X-Robots-Tag', 'noindex'); return new Response(r.body, { status: r.status, headers: hd }); }
       }
       if (url.pathname.startsWith('/s/')) { const r = await env.ASSETS.fetch(new Request(new URL('/santa/guest', url), { headers: req.headers })); return new Response(r.body, { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } }); }
+      if (url.pathname.startsWith('/l/')) { const r = await env.ASSETS.fetch(new Request(new URL('/love/guest', url), { headers: req.headers })); return new Response(r.body, { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } }); }
       if (url.pathname.startsWith('/g/')) { const r = await env.ASSETS.fetch(new Request(new URL('/g', url), { headers: req.headers })); return new Response(r.body, { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } }); }
       if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(req);
       const route = url.pathname.slice(5).replace(/\/+$/, '');
@@ -68,10 +73,10 @@ const ROUTES = {
   // start (or continue) an order: returns its id and a private edit key
   'POST order/start': async (req, env) => {
     const b = await body(req);
-    if (b.product === 'santa' && !SANTA_PUBLIC) { const ck = /(?:^|;\s*)gs_pv=([A-Za-z0-9]+)/.exec(req.headers.get('Cookie') || ''); if (!ck || (await sha256(ck[1])) !== SANTA_KEY_HASH) return json({ error: 'not_found' }, 404); }
+    if ((b.product === 'santa' && !SANTA_PUBLIC) || (b.product === 'love' && !LOVE_PUBLIC)) { const ck = /(?:^|;\s*)gs_pv=([A-Za-z0-9]+)/.exec(req.headers.get('Cookie') || ''); if (!ck || (await sha256(ck[1])) !== SANTA_KEY_HASH) return json({ error: 'not_found' }, 404); }
     if (b.id && b.edit) { const o = await getOrder(env, b.id); if (o && o.edit_token === b.edit && o.status !== 'paid') return json({ id: o.id, edit: o.edit_token }); }
     const edit = token(32);
-    const row = { status: 'draft', edit_token: edit }; if (b.product === 'santa') row.product = 'santa';
+    const row = { status: 'draft', edit_token: edit }; if (b.product === 'santa' || b.product === 'love') row.product = b.product;
     const rows = await db(env, 'POST', 'orders', [row], 'return=representation');
     return json({ id: rows[0].id, edit });
   },
@@ -88,10 +93,10 @@ const ROUTES = {
     const b = await body(req); const o = await ownOrder(env, b); if (!o) return json({ error: 'order' }, 403);
     const data = await readJson(env, `${o.id}/order.json`); if (!data) return json({ error: 'missing_order' }, 400);
     const santa = o.product === 'santa', M = mediaOf(o);
-    const lack = santa ? missingSanta(data) : missing(data); if (lack.length) return json({ error: 'incomplete', lack }, 400);
+    const lack = santa ? missingSanta(data) : o.product === 'love' ? missingLove(data) : missing(data); if (lack.length) return json({ error: 'incomplete', lack }, 400);
     for (const k of M) if (data[k] && !(await exists(env, `${o.id}/${k}`))) return json({ error: 'missing_file', file: k }, 400);
     if (o.status !== 'paid') await db(env, 'PATCH', `orders?id=eq.${o.id}`, { status: 'pending', lang: data.lang || 'en', guest_name: data.guest, from_name: data.from, files: M.filter((k) => data[k]) });
-    const shop = santa ? env.GUMROAD_SANTA_URL : env.GUMROAD_URL;
+    const shop = santa ? env.GUMROAD_SANTA_URL : o.product === 'love' ? env.GUMROAD_LOVE_URL : env.GUMROAD_URL;
     if (!shop) return json({ error: 'no_checkout' }, 503);
     const u = new URL(shop); u.searchParams.set('order_id', o.id); u.searchParams.set('wanted', 'true');
     // a friend's discount link (giftspell.shop/?code=XYZ) reaches Gumroad as /l/<product>/XYZ, which applies the code by itself
@@ -134,8 +139,8 @@ const ROUTES = {
         if (!stored) sx.sendAt = null; // no place to keep a schedule: send right away
         p.send = sx;
         if (!sx.sendAt) await sendToRecipient(env, p).catch((e) => console.error('mail', e));
-        if (buyer) await mailBuyerSent(env, buyer, p).catch((e) => console.error('mail', e));
-      } else if (buyer) await mailBuyer(env, buyer, p).catch((e) => console.error('mail', e));
+        if (buyer) await (o.product === 'love' ? mailLoveBuyer : mailBuyerSent)(env, buyer, p).catch((e) => console.error('mail', e));
+      } else if (buyer) await (o.product === 'love' ? mailLoveBuyer : mailBuyer)(env, buyer, p).catch((e) => console.error('mail', e));
     }
     return json({ ok: true });
   },
@@ -191,6 +196,61 @@ const ROUTES = {
     const { email, ...pub } = sx; return json({ status: o.status, guest: o.guest_name, lang: o.lang, openedAt: o.opened_at, sent: sentInfo(o), santa: pub, media });
   },
   // send the recipient's link again, or to a corrected address (only before it was opened)
+  /* ---------- Love Post: what the recipient does reaches the sender ---------- */
+  'POST love/redeem': async (req, env) => {
+    const b = await body(req), o = await byToken(env, b.t, 'love'); if (!o) return json({ error: 'not_found' }, 404);
+    const ix = o.santa || {}, i = Math.floor(+b.i); if (!(i >= 0 && i < 12)) return json({ error: 'i' }, 400);
+    ix.redeemed = ix.redeemed || {}; if (ix.redeemed[i]) return json({ ok: true, love: lovePublic(o) });
+    const what = String(b.text || '').trim().slice(0, 80); ix.redeemed[i] = { text: what, at: new Date().toISOString() };
+    await db(env, 'PATCH', `orders?id=eq.${o.id}`, { santa: ix });
+    if (o.buyer_email) await mailLoveNote(env, o.buyer_email, o, o.lang === 'ka' ? `${o.guest_name ? o.guest_name + (/[აეიოუ]$/.test(o.guest_name) ? 'მ' : 'მა') : 'შენმა ადრესატმა'} კუპონი გამოიყენა 🎫` : `${o.guest_name || 'Your Valentine'} used a coupon 🎫`, `<p style="font-size:20px;color:#fff;margin:0">„${esc(what)}“</p><p>${o.lang === 'ka' ? 'დანაპირები დანაპირებია 💌' : 'A promise is a promise 💌'}</p>`).catch((e) => console.error('mail', e));
+    return json({ ok: true, love: lovePublic({ ...o, santa: ix }) });
+  },
+  'POST love/tickets': async (req, env) => {
+    const b = await body(req), o = await byToken(env, b.t, 'love'); if (!o) return json({ error: 'not_found' }, 404);
+    const ix = o.santa || {}; if (ix.tickets) return json({ ok: true, love: lovePublic(o) });
+    const picks = (Array.isArray(b.picks) ? b.picks : []).map((x) => String(x || '').trim().slice(0, 60)).filter(Boolean).slice(0, 8);
+    ix.tickets = { picks, at: new Date().toISOString() }; await db(env, 'PATCH', `orders?id=eq.${o.id}`, { santa: ix });
+    if (o.buyer_email) await mailLoveNote(env, o.buyer_email, o, o.lang === 'ka' ? 'თქვენი საერთო მომავალი ✈️' : 'Your future, together ✈️', (o.lang === 'ka' ? `${esc(o.guest_name ? o.guest_name + (/[აეიოუ]$/.test(o.guest_name) ? 'მ' : 'მა') : 'შენმა ადრესატმა')} აირჩია, რაც ერთად უნდა:` : `${esc(o.guest_name || 'Your Valentine')} picked what they want with you:`) + `<ul style="font-size:17px;color:#fff">${picks.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`).catch((e) => console.error('mail', e));
+    return json({ ok: true, love: lovePublic({ ...o, santa: ix }) });
+  },
+  'POST love/yes': async (req, env) => {
+    const b = await body(req), o = await byToken(env, b.t, 'love'); if (!o) return json({ error: 'not_found' }, 404);
+    const ix = o.santa || {}; if (ix.yes) return json({ ok: true, love: lovePublic(o) });
+    ix.yes = { at: new Date().toISOString(), noTries: Math.max(0, Math.min(99, Math.floor(+b.no || 0))) }; await db(env, 'PATCH', `orders?id=eq.${o.id}`, { santa: ix });
+    if (o.buyer_email) await mailLoveNote(env, o.buyer_email, o, o.lang === 'ka' ? `${o.guest_name ? o.guest_name + (/[აეიოუ]$/.test(o.guest_name) ? 'მ' : 'მა') : 'მან'} თქვა კი! 💖` : `${o.guest_name || 'They'} said yes! 💖`, (o.lang === 'ka' ? 'შენს კითხვაზე პასუხი „კი“ იყო.' : 'The answer to your question was “yes”.') + (ix.yes.noTries ? (o.lang === 'ka' ? ` (მანამდე „არა“-ს ${ix.yes.noTries}-ჯერ დაედევნა 😄)` : ` (after chasing the “no” button ${ix.yes.noTries} times 😄)`) : '')).catch((e) => console.error('mail', e));
+    return json({ ok: true, love: lovePublic({ ...o, santa: ix }) });
+  },
+  // "our heart": the recipient adds their fingerprint to the sender's; the finished picture goes to the sender
+  'POST love/print': async (req, env) => {
+    const b = await body(req), o = await byToken(env, b.t, 'love'); if (!o) return json({ error: 'not_found' }, 404);
+    const ix = o.santa || {}; if (ix.print) return json({ ok: true, love: lovePublic(o) });
+    ix.print = { at: new Date().toISOString() }; await db(env, 'PATCH', `orders?id=eq.${o.id}`, { santa: ix });
+    const m = /^data:image\/(jpeg|png);base64,([A-Za-z0-9+/=]+)$/.exec(String(b.img || ''));
+    if (o.buyer_email) await mail(env, { to: o.buyer_email, subject: o.lang === 'ka' ? `${o.guest_name ? o.guest_name + (/[აეიოუ]$/.test(o.guest_name) ? 'მ' : 'მა') : 'მან'} თავისი ნახევარი დაამატა 💗` : `${o.guest_name || 'They'} added their half 💗`,
+      html: loveLetter(o.lang === 'ka' ? 'თქვენი გული მზადაა 💗' : 'Your heart is complete 💗', o.lang === 'ka' ? 'შენს თითის ანაბეჭდს მისიც დაემატა. სურათი წერილს ერთვის.' : 'Their fingerprint has joined yours. The picture is attached.'),
+      attachments: m && m[2].length < 900000 ? [{ filename: 'our-heart.' + (m[1] === 'png' ? 'png' : 'jpg'), content: m[2] }] : undefined }).catch((e) => console.error('mail', e));
+    return json({ ok: true, love: lovePublic({ ...o, santa: ix }) });
+  },
+  'POST love/back-url': async (req, env) => {
+    const b = await body(req), o = await byToken(env, b.t, 'love'); if (!o) return json({ error: 'not_found' }, 404);
+    const r = await storage(env, 'POST', `object/upload/sign/${BUCKET}/${o.id}/back_voice`, {}, { 'x-upsert': 'true' });
+    return json({ url: env.SUPABASE_URL + '/storage/v1' + r.url });
+  },
+  'POST love/back': async (req, env) => {
+    const b = await body(req), o = await byToken(env, b.t, 'love'); if (!o) return json({ error: 'not_found' }, 404);
+    const ix = o.santa || {}; if (ix.back) return json({ error: 'sent' }, 409);
+    const selfie = /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(String(b.selfie || '')) && b.selfie.length < 400000 ? b.selfie : null;
+    const voice = !!b.voice && (await exists(env, `${o.id}/back_voice`));
+    ix.back = { text: String(b.text || '').trim().slice(0, 800), at: new Date().toISOString(), voice, selfie: !!selfie };
+    await db(env, 'PATCH', `orders?id=eq.${o.id}`, { santa: ix });
+    if (o.buyer_email) {
+      const sign = voice ? await storage(env, 'POST', `object/sign/${BUCKET}/${o.id}/back_voice`, { expiresIn: 604800 }).then((r) => env.SUPABASE_URL + '/storage/v1' + r.signedURL).catch(() => null) : null, ka = o.lang === 'ka';
+      await mailLoveNote(env, o.buyer_email, o, ka ? `${o.guest_name ? o.guest_name + (/[აეიოუ]$/.test(o.guest_name) ? 'მ' : 'მა') : 'შენმა ვალენტინმა'} გიპასუხა 💌` : `${o.guest_name || 'Your Valentine'} wrote back 💌`,
+        (ix.back.text ? `<p style="font-size:17px;color:#fff;white-space:pre-wrap">${esc(ix.back.text)}</p>` : '') + (selfie ? `<p><img src="${selfie}" alt="" style="max-width:100%;border-radius:12px"></p>` : '') + (sign ? `<p><a href="${sign}" style="color:#f3d79a">${ka ? '▶ ხმოვანი შეტყობინების მოსმენა' : '▶ Listen to the voice message'}</a></p>` : '')).catch((e) => console.error('mail', e));
+    }
+    return json({ ok: true });
+  },
   'POST santa/resend': (req, env) => resend(req, env),
   'POST order/resend': (req, env) => resend(req, env),
   'POST santa/answer-url': async (req, env) => {
@@ -230,7 +290,7 @@ const ROUTES = {
     const media = {}; for (const k of (o.files || [])) media[k] = await sign(k);
     // the guest's browser downloads the whole folder now: add its size to this month's download total
     try { const ls = await storage(env, 'POST', `object/list/${BUCKET}`, { prefix: o.id + '/', limit: 100 }); await bump(env, 0, (ls || []).reduce((a, x) => a + (+((x.metadata || {}).size) || 0), 0)); } catch (e) { console.error('usage', e); }
-    return json({ order: await sign('order.json'), media, openedAt: opened, tz: o.guest_tz || null, lang: o.lang || 'en', product: o.product || 'hotel', santa: o.product === 'santa' ? santaPublic(o) : undefined });
+    return json({ order: await sign('order.json'), media, openedAt: opened, tz: o.guest_tz || null, lang: o.lang || 'en', product: o.product || 'hotel', santa: o.product === 'santa' ? santaPublic(o) : undefined, love: o.product === 'love' ? lovePublic(o) : undefined });
   },
   // evening reminders: the public key for the browser, then the guest's subscription
   'GET vapid': async (req, env) => json({ key: (await vapid(env)).pub }),
@@ -278,6 +338,30 @@ const ROUTES = {
 };
 
 /* ---------- checks ---------- */
+async function byToken(env, t, product) {
+  if (!/^[A-Za-z0-9_-]{10,64}$/.test(String(t || ''))) return null;
+  const rows = await db(env, 'GET', `orders?guest_token=eq.${t}&status=eq.paid&select=*`); const o = rows && rows[0];
+  return o && o.product === product ? o : null;
+}
+function lovePublic(o) { const s = o.santa || {}; return { redeemed: Object.keys(s.redeemed || {}).map(Number), tickets: s.tickets ? s.tickets.picks : null, yes: !!s.yes, back: !!s.back, print: !!s.print }; }
+function missingLove(d) {
+  const m = [], t = (x) => String(x || '').trim();
+  if (!t(d.guest)) m.push('guest'); if (!t(d.from)) m.push('from'); if (!t(d.letter)) m.push('letter');
+  if (!(d.reasons || []).filter((x) => t(x)).length) m.push('reasons');
+  if (d.sendTo != null && d.sendTo !== '' && !cleanEmail(d.sendTo)) m.push('sendTo');
+  return m;
+}
+const loveLetter = (title, text) => letterHtml(title, text).replace('<div style="font:italic 600 26px Georgia,serif;color:#f3d79a">The December Hotel</div>', '<div style="font:italic 600 26px Georgia,serif;color:#f3a6b8">Love Post</div>');
+async function mailLoveNote(env, to, o, subject, html) { await mail(env, { to, subject, html: loveLetter(esc(subject), html) }); }
+async function mailLoveBuyer(env, to, o) {
+  const ka = o.lang === 'ka', g = esc(o.guest_name || ''), sx = o.send || {}, link = guestUrl(env, o.guest_token, 'love');
+  const when = sx.sendAt ? new Date(sx.sendAt).toLocaleString(ka ? 'ka-GE' : 'en-GB', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Tbilisi' }) : '';
+  const body = sx.email
+    ? (sx.sendAt ? (ka ? `ბმულს ${g ? g + 'ს' : 'ადრესატს'} (${esc(maskEmail(sx.email))}) ჩვენ გავუგზავნით ${when}-ზე (თბილისის დროით).` : `We will email the link to ${g || 'your Valentine'} (${esc(maskEmail(sx.email))}) on ${when} (Tbilisi time).`)
+      : (ka ? `ბმული ${g ? g + 'ს' : 'ადრესატს'} (${esc(maskEmail(sx.email))}) უკვე გავუგზავნეთ.` : `We have emailed the link to ${g || 'your Valentine'} (${esc(maskEmail(sx.email))}).`))
+    : (ka ? 'ეს ბმული მისთვისაა. თავად ნუ გახსნი: სამი დღე მისი პირველი გახსნიდან იწყება.' : "This link is for them. Don't open it yourself: the three days start when it is first opened.") + `<p style="margin:22px 0"><a href="${link}" style="display:inline-block;padding:14px 22px;border-radius:12px;background:#f3a6b8;color:#3a0f1c;text-decoration:none;font-weight:600">${link}</a></p>`;
+  await mail(env, { to, subject: ka ? 'შენი Love Post მზადაა 💌' : 'Your Love Post is ready 💌', html: loveLetter(ka ? `მადლობა! ${g ? g + (/[აეიოუ]$/.test(g) ? 'ს' : 'ის') : 'შენი'} Love Post მზადაა.` : `Thank you! ${g ? g + "'s" : 'Your'} Love Post is ready.`, body + (ka ? '<p>როცა კუპონს გამოიყენებს, მომავლის ბილეთებს აირჩევს ან „კი“-ს იტყვის, მეილზე მოგწერთ 💖</p>' : '<p>When they use a coupon, pick your future tickets or say “yes”, we will email you 💖</p>')) });
+}
 async function santaByToken(env, t) {
   if (!/^[A-Za-z0-9_-]{10,64}$/.test(String(t || ''))) return null;
   const rows = await db(env, 'GET', `orders?guest_token=eq.${t}&status=eq.paid&select=*`); const o = rows && rows[0];
@@ -368,7 +452,7 @@ async function mail(env, { to, subject, html, attachments }) {
   if (!r.ok) throw new Error('mail ' + r.status + ' ' + await r.text());
   await bump(env, 1, 0);
 }
-function guestUrl(env, t, product) { return (env.SITE_URL || '').replace(/\/$/, '') + (product === 'santa' ? '/s/' : '/g/') + t; }
+function guestUrl(env, t, product) { return (env.SITE_URL || '').replace(/\/$/, '') + (product === 'santa' ? '/s/' : product === 'love' ? '/l/' : '/g/') + t; }
 async function mailBuyer(env, to, o) {
   const ka = o.lang === 'ka', link = guestUrl(env, o.guest_token), g = esc(o.guest_name || '');
   await mail(env, {
@@ -408,6 +492,14 @@ async function sendToRecipient(env, o) {
       + btn(link, ka ? 'საქმის გახსნა' : 'Open the case')
       + (ka ? 'პირველი საღამო იწყება, როცა ბმულს პირველად გახსნი. ბმული მხოლოდ შენთვისაა, ნუ გაუზიარებ.' : 'The first evening starts when you first open the link. The link is just for you, so keep it to yourself.')
       + `<p style="margin:14px 0 0;font-size:13px;color:#bfa9b0;word-break:break-all">${link}</p>`).replace('The December Hotel', 'Secret Santa · Giftspell') };
+  } else if (o.product === 'love') {
+    const link = guestUrl(env, o.guest_token, 'love'), f = esc(sx.from || '');
+    msg = { subject: ka ? `💌 ${sx.from ? sx.from + (/[აეიოუ]$/.test(sx.from) ? 'მ' : 'მა') : 'ვიღაცამ'} Love Post გამოგიგზავნა` : `💌 ${sx.from || 'Someone'} sent you a Love Post`, html: loveLetter(
+      ka ? `${g ? g + ', შენთვის' : 'შენთვის'} სიყვარულის ფოსტა მოვიდა.` : `${g ? g + ', you' : 'You'}'ve got love mail.`,
+      (ka ? `${f ? f + (/[აეიოუ]$/.test(f) ? 'მ' : 'მა') : 'ვიღაცამ'} შენთვის სამი პატარა დღე მოამზადა: ყოველ დღე ახალი კონვერტი მოვა ჩვენს ოთახში.` : `${f || 'Someone'} has prepared three little days for you: a new envelope arrives in our room every day.`)
+      + btn(link, ka ? 'კონვერტის გახსნა 💌' : 'Open the envelope 💌')
+      + (ka ? 'პირველი დღე იწყება, როცა ბმულს პირველად გახსნი. ხმა ჩართე 🔊' : 'The first day starts when you first open the link. Turn the sound on 🔊')
+      + `<p style="margin:14px 0 0;font-size:13px;color:#bfa9b0;word-break:break-all">${link}</p>`) };
   } else {
     const link = guestUrl(env, o.guest_token), f = esc(sx.from || '');
     msg = { subject: ka ? 'შენთვის საჩუქარი მზადაა: The December Hotel' : 'A gift is waiting for you: The December Hotel', html: letterHtml(
@@ -528,7 +620,7 @@ async function cleanup(env) {
     ...((await db(env, 'GET', `orders?status=neq.paid&created_at=lt.${iso(30)}&select=id,files&limit=100`)) || []),
   ];
   for (const o of old) {
-    const paths = [...new Set(['order.json', ...MEDIA, ...SANTA_MEDIA, ...SANTA_LATER])].map((k) => `${o.id}/${k}`);
+    const paths = [...new Set(['order.json', ...MEDIA, ...SANTA_MEDIA, ...SANTA_LATER, ...LOVE_MEDIA])].map((k) => `${o.id}/${k}`);
     await fetch(`${env.SUPABASE_URL}/storage/v1/object/${BUCKET}`, { method: 'DELETE', headers: sbHeaders(env, { 'Content-Type': 'application/json' }), body: JSON.stringify({ prefixes: paths }) });
     await db(env, 'PATCH', `future_letters?order_id=eq.${o.id}`, { order_id: null });
     await db(env, 'DELETE', `orders?id=eq.${o.id}`);

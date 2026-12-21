@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2a0f1c">
+<meta name="robots" content="noindex">
+<title>Love Post · Giftspell</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;600;700&family=Noto+Serif+Georgian:wght@500;600;700&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/love/love.css">
+<script src="/love/common.js"></script>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+(function () {
+  var L = SS.L, ui = SS.ui();
+  function render() {
+    document.getElementById('app').innerHTML = '<div class="top"><div class="brand">Love Post<small>Giftspell</small></div><button class="pill" id="ui">' + (ui === 'ka' ? 'EN' : 'ქართ') + '</button></div>' +
+      '<h1 style="font-size:34px">' + L('სამი პატარა დღე სიყვარულით 💌', 'Three little days of love 💌') + '</h1>' +
+      '<p class="lead">' + L('ციფრული საჩუქარი ვალენტინობისთვის. ყოველ დღე კარის ჭრილიდან ვარდისფერი კონვერტი შემოდის და თქვენი ოთახი მოგონებებით ივსება: როგორ დაიწყო, რატომ ის და რა გელით წინ. ბოლოს ორი თითის ანაბეჭდი ერთ გულად შეერთდება, შენ კი მთავარ კითხვას დაუსვამ.', 'A digital gift for Valentine\'s. Every day a pink envelope slips through the door and your room fills with memories: how it started, why them, and what lies ahead. At the end two fingerprints join into one heart, and you ask the big question.') + '</p>' +
+      '<div class="card">' + [['📞', L('ზარი, რომელიც სასაცილო ხმით იწყება და შენი ნამდვილი „მიყვარხარ“-ით მთავრდება', 'A call that starts in a silly voice and ends with your real "I love you"')], ['🫙', L('მიზეზების ქილა, პოლაროიდები და სიყვარულის კუპონები', 'A jar of reasons, polaroids and love coupons')], ['👆', L('„ჩვენი გული“: შენი და მისი თითის ანაბეჭდი', '"Our heart": your fingerprint and theirs')], ['❤️', L('„იქნები ჩემი ვალენტინი?“ და „არა“, რომელიც გარბის', '"Will you be my Valentine?" and a "no" that runs away')]].map(function (x) { return '<div class="check"><b class="y">' + x[0] + '</b><span>' + x[1] + '</span></div>'; }).join('') + '</div>' +
+      '<a class="btn wide" href="/love/create" style="display:grid;place-items:center;text-decoration:none">' + L('Love Post-ის შექმნა · €12 💌', 'Make a Love Post · €12 💌') + '</a>';
+    document.getElementById('ui').onclick = function () { ui = ui === 'ka' ? 'en' : 'ka'; SS.setUi(ui); render(); };
+  }
+  render(); SS.snow();
+})();
+</script>
+</body>
+</html>

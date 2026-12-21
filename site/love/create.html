@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2a0f1c">
+<meta name="robots" content="noindex">
+<title>Love Post · Giftspell</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;600;700&family=Noto+Serif+Georgian:wght@500;600;700&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/love/love.css">
+<style>
+.li{display:flex;gap:8px;align-items:flex-start;margin:0 0 8px}.li .t{flex:1}.li .x{flex:none;width:40px;height:46px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--mute);font-size:18px}
+.mini{width:64px;height:64px;border-radius:10px;object-fit:cover;flex:none;border:2px solid #fff3}
+.addph{flex:none;width:64px;height:64px;border-radius:10px;border:1px dashed var(--line);background:rgba(0,0,0,.2);color:var(--gold);font-size:22px}
+.tip{background:rgba(246,184,198,.12);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px;color:#f6dbe2;margin:0 0 14px}
+</style>
+<script src="/love/common.js"></script>
+<script src="/love/voice.js"></script>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div class="nav"><div class="in" id="nav"></div></div>
+<script>
+(function () {
+  var L = SS.L, esc = SS.esc, ui = SS.ui();
+  var STEPS = 6, step = 0, f = null, paidUrl = null, paidSent = null, paidPolls = 0, paying = null, rec = null, playing = null, fixEmail = '';
+  var VOICES = [['elf', '🧝 ელფი', '🧝 Elf'], ['robot', '🤖 რობოტი', '🤖 Robot'], ['opera', '🎭 ოპერის მომღერალი', '🎭 Opera singer'], ['cave', '🧊 ექო', '🧊 Echo']];
+  var VKEYS = VOICES.map(function (v) { return 'v_' + v[0]; }), RAW = ['callReal', 'heartVoice', 'letterVoice'];
+  var T = function (s) { return String(s || '').trim(); };
+  // ready-made ideas, in the gift's language
+  var PRE = {
+    firsts: [['პირველი პაემანი', 'Our first date'], ['პირველი მოგზაურობა', 'Our first trip'], ['პირველი „მიყვარხარ“', 'The first "I love you"'], ['პირველი ჩხუბი 🙈', 'Our first fight 🙈'], ['პირველი ფოტო ერთად', 'Our first photo together']],
+    reasons: [['იმიტომ, რომ შენთან ყველაფერი უფრო ადვილია.', 'Because everything is easier with you.'], ['იმიტომ, რომ ჩემს ყველაზე სულელურ ხუმრობებზეც იცინი.', 'Because you laugh even at my silliest jokes.'], ['იმიტომ, რომ ყავას ზუსტად ისე მიმზადებ, როგორც მიყვარს.', 'Because you make my coffee exactly the way I like it.'], ['იმიტომ, რომ შენთან სიჩუმეც კომფორტულია.', 'Because even silence is comfortable with you.'], ['იმიტომ, რომ ყოველთვის გჯერა ჩემი.', 'Because you always believe in me.']],
+    coupons: [['საუზმე საწოლში ☕', 'Breakfast in bed ☕'], ['ფილმი შენი არჩევანით 🎬', 'A movie of your choice 🎬'], ['ერთი ჩხუბის მოგება 🏆', 'Win one argument 🏆'], ['მასაჟი 💆', 'A massage 💆'], ['ჭურჭელს მე ვრეცხავ 🍽️', "I'll do the dishes 🍽️"], ['პაემანი, რომელსაც მე ვგეგმავ 🌹', 'A date I plan 🌹']],
+    dreams: [['მოგზაურობა პარიზში 🗼', 'A trip to Paris 🗼'], ['ჩვენი სახლი 🏡', 'Our own home 🏡'], ['ძაღლი ან კატა 🐶', 'A dog or a cat 🐶'], ['ზღვა, მხოლოდ ჩვენ ორნი 🌊', 'The sea, just the two of us 🌊'], ['ერთად ცეკვის კურსი 💃', 'Dance classes together 💃'], ['ჩრდილოეთის ციალი 🌌', 'The northern lights 🌌']]
+  };
+  function P(k, i) { var x = PRE[k][i]; return L(x[0], x[1], f.lang); }
+  function blank() {
+    return { lang: ui, guest: '', from: '', sendMode: 'email', sendWhen: 'now', sendTo: '', sendLocal: '', voice: false, voiceStyle: 'robot', callText: '', placeName: '', placeDate: '', placePhoto: '', placeStory: '',
+      firsts: [{ t: '', d: '', img: '' }], reasons: [''], pols: [], coupons: [], heartText: '', dreams: [], letter: '', question: '' };
+  }
+
+  // ---------- saving ----------
+  var st;
+  function save() { clearTimeout(st); st = setTimeout(function () { SS.put('form', f).catch(function () { SS.toast(L('ტელეფონის მეხსიერება გაივსო: ერთი ფოტო წაშალე.', "Your phone's storage is full: remove a photo."), 5000); }); }, 300); }
+  function srv() { try { return JSON.parse(localStorage.getItem('tdl_srv') || 'null'); } catch (e) { return null; } }
+  function api(p, b) { return fetch('/api/' + p, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b || {}) }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j.error || r.status); return j; }); }); }
+  function gifts() { try { return JSON.parse(localStorage.getItem('tdl_gifts') || '[]') || []; } catch (e) { return []; } }
+  function remember(u) { if (!u) return; var g = gifts().filter(function (x) { return x.u !== u; }); g.unshift({ u: u, g: T(f.guest), t: Date.now() }); try { localStorage.setItem('tdl_gifts', JSON.stringify(g.slice(0, 30))); } catch (e) {} }
+
+  // ---------- what is still missing ----------
+  function okEmail(e) { return /^[^\s@<>"',;]+@[^\s@<>"',;]+\.[a-zA-Z]{2,}$/.test(T(e)); }
+  function miss() {
+    var m = [];
+    if (!T(f.guest)) m.push([1, L('ვისთვისაა', 'Who it is for')]);
+    if (!T(f.from)) m.push([1, L('შენი სახელი', 'Your name')]);
+    if (f.sendMode === 'email' && !okEmail(f.sendTo)) m.push([1, L('მისი მეილი', 'Their email')]);
+    if (f.sendMode === 'email' && f.sendWhen === 'later' && !(Date.parse(f.sendLocal) > Date.now())) m.push([1, L('გაგზავნის დრო', 'Sending time')]);
+    if (!f.reasons.some(function (x) { return T(x); })) m.push([3, L('ერთი მიზეზი მაინც', 'At least one reason')]);
+    if (!T(f.letter)) m.push([4, L('წერილი', 'The letter')]);
+    return m;
+  }
+
+  // ---------- pieces ----------
+  function field(k, label, hint, ph, area, max, type) {
+    return '<div class="card"><label class="f" for="i_' + k + '">' + label + '</label>' + (hint ? '<p class="hint">' + hint + '</p>' : '') +
+      (area ? '<textarea class="t" id="i_' + k + '" data-k="' + k + '" maxlength="' + (max || 400) + '" placeholder="' + esc(ph) + '">' + esc(f[k]) + '</textarea>'
+            : '<input class="t" id="i_' + k + '" data-k="' + k + '"' + (type ? ' type="' + type + '"' : '') + ' maxlength="' + (max || 60) + '" placeholder="' + esc(ph) + '" value="' + esc(f[k]) + '">') + '</div>';
+  }
+  function voiceBox(k, label, hint, disguised) {
+    var on = rec && rec.k === k, has = !!f[k];
+    var s = '<div class="card"><label class="f">' + label + '</label><p class="hint">' + hint + '</p>';
+    s += '<div class="rec"><button class="recb' + (on ? ' on' : '') + '" data-act="rec" data-k="' + k + '" aria-label="' + L('ჩაწერა', 'Record') + '"></button><div>' +
+      (on ? '<b>' + L('იწერება…', 'Recording…') + '</b> <span id="rt">0:00</span><br><span class="hint">' + L('დასასრულებლად ისევ დააჭირე', 'Tap again to stop') + '</span>'
+          : has ? '<b class="ok">✓ ' + L('ჩაწერილია', 'Recorded') + '</b>' : L('დააჭირე და ილაპარაკე', 'Tap and speak')) + '</div></div>';
+    s += '<button class="link" data-act="upload" data-k="' + k + '">' + L('ან ატვირთე აუდიო ფაილი', 'or upload an audio file') + '</button><input type="file" accept="audio/*" hidden id="up_' + k + '">';
+    if (disguised) {
+      s += '<p class="hint" style="margin-top:10px">' + L('აირჩიე, რა ხმით დარეკოს ზარმა:', 'Pick the voice the call starts in:') + '</p><div class="chips">';
+      VOICES.forEach(function (v) { s += '<button class="chip' + (f.voiceStyle === v[0] ? ' on' : '') + '" data-act="style" data-v="' + v[0] + '">' + L(v[1], v[2]) + '</button>'; });
+      s += '</div>';
+    }
+    if (has) s += '<div class="row" style="margin-top:6px"><button class="btn ghost" data-act="play" data-k="' + k + '">' + (playing && playing.k === k ? '■ ' + L('გაჩერება', 'Stop') : '▶ ' + L('მოსმენა', 'Listen')) + '</button><button class="link" data-act="del" data-k="' + k + '">' + L('წაშლა', 'Delete') + '</button></div>';
+    return s + '</div>';
+  }
+  function photoBox(k, label, hint) {
+    return '<div class="card"><label class="f">' + label + '</label>' + (hint ? '<p class="hint">' + hint + '</p>' : '') +
+      (f[k] ? '<img class="thumb" src="' + f[k] + '" alt=""><button class="link" data-act="delimg" data-k="' + k + '">' + L('ფოტოს წაშლა', 'Remove photo') + '</button>'
+            : '<button class="btn ghost wide" data-act="img" data-k="' + k + '">＋ ' + L('ფოტოს დამატება', 'Add a photo') + '</button>') +
+      '<input type="file" accept="image/*" hidden id="img_' + k + '"></div>';
+  }
+  // a list of short lines (reasons, coupons, dreams) with ready-made ideas
+  function listBox(k, label, hint, max, ph) {
+    var a = f[k], s = '<div class="card"><label class="f">' + label + '</label>' + (hint ? '<p class="hint">' + hint + '</p>' : '');
+    a.forEach(function (x, i) { s += '<div class="li"><input class="t" data-arr="' + k + '" data-i="' + i + '" maxlength="140" placeholder="' + esc(ph) + '" value="' + esc(x) + '"><button class="x" data-act="rm" data-k="' + k + '" data-i="' + i + '" aria-label="' + L('წაშლა', 'Remove') + '">✕</button></div>'; });
+    if (a.length < max) s += '<button class="btn ghost wide" data-act="add" data-k="' + k + '">＋ ' + L('დამატება', 'Add') + '</button>';
+    if (PRE[k]) s += '<p class="hint" style="margin:12px 0 6px">' + L('ან აირჩიე მზა:', 'Or tap a ready-made one:') + '</p><div class="chips">' + PRE[k].map(function (x, i) { return '<button class="chip" data-act="pre" data-k="' + k + '" data-i="' + i + '">' + esc(P(k, i)) + '</button>'; }).join('') + '</div>';
+    return s + '</div>';
+  }
+  // "our firsts" and polaroids: a photo + a line each
+  function picList(k, label, hint, max, ph, withDate) {
+    var a = f[k], s = '<div class="card"><label class="f">' + label + '</label>' + (hint ? '<p class="hint">' + hint + '</p>' : '');
+    a.forEach(function (x, i) {
+      s += '<div class="li">' + (x.img ? '<img class="mini" src="' + x.img + '" alt="" data-act="pimg" data-k="' + k + '" data-i="' + i + '">' : '<button class="addph" data-act="pimg" data-k="' + k + '" data-i="' + i + '" aria-label="' + L('ფოტო', 'Photo') + '">📷</button>') +
+        '<div style="flex:1;display:flex;flex-direction:column;gap:6px"><input class="t" data-arr="' + k + '" data-i="' + i + '" data-f="t" maxlength="70" placeholder="' + esc(ph) + '" value="' + esc(x.t) + '">' +
+        (withDate ? '<input class="t" data-arr="' + k + '" data-i="' + i + '" data-f="d" maxlength="30" placeholder="' + L('როდის? მაგ. 2023 წლის მაისი', 'When? e.g. May 2023') + '" value="' + esc(x.d) + '">' : '') + '</div>' +
+        '<button class="x" data-act="rm" data-k="' + k + '" data-i="' + i + '" aria-label="' + L('წაშლა', 'Remove') + '">✕</button><input type="file" accept="image/*" hidden id="li_' + k + '_' + i + '"></div>';
+    });
+    if (a.length < max) s += '<button class="btn ghost wide" data-act="add" data-k="' + k + '">＋ ' + L('დამატება', 'Add') + '</button>';
+    if (PRE[k]) s += '<p class="hint" style="margin:12px 0 6px">' + L('იდეები:', 'Ideas:') + '</p><div class="chips">' + PRE[k].map(function (x, i) { return '<button class="chip" data-act="pre" data-k="' + k + '" data-i="' + i + '">' + esc(P(k, i)) + '</button>'; }).join('') + '</div>';
+    return s + '</div>';
+  }
+
+  var INKS = [['#e0566f', 'ვარდისფერი', 'Pink'], ['#c21d3a', 'წითელი', 'Red'], ['#c99532', 'ოქროსფერი', 'Gold'], ['#7c4dd6', 'იისფერი', 'Violet']];
+  function printBox() {
+    var p = f.print;
+    return '<div class="card" style="text-align:center"><label class="f">👆 ' + L('ჩვენი გული: შენი ნახევარი', 'Our heart: your half') + '</label><p class="hint">' + L('დაადე თითი და გეჭიროს. მესამე დღეს ისიც დაადებს თითს და ორი ანაბეჭდი ერთ გულად შეერთდება.', 'Press and hold your finger. On day three they add theirs, and the two prints join into one heart.') + '</p>' +
+      '<div id="fppad" style="position:relative;width:170px;height:210px;margin:6px auto 10px;border-radius:50% 50% 46% 46%;border:2px dashed ' + (p ? 'transparent' : 'var(--line)') + ';display:grid;place-items:center;touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none">' +
+      '<canvas id="fpc" width="340" height="420" style="position:absolute;inset:0;width:100%;height:100%"></canvas>' + (p ? '' : '<span style="color:var(--mute);font-size:13px;padding:0 20px">' + L('დაადე და გეჭიროს 👆', 'Press and hold 👆') + '</span>') + '</div>' +
+      '<div class="chips" style="justify-content:center">' + INKS.map(function (c) { return '<button class="chip' + ((p ? p.c : INKS[0][0]) === c[0] ? ' on' : '') + '" data-act="ink" data-v="' + c[0] + '"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:' + c[0] + ';margin-right:6px;vertical-align:-1px"></span>' + L(c[1], c[2]) + '</button>'; }).join('') + '</div>' +
+      (p ? '<button class="link" data-act="reprint">' + L('თავიდან დადება', 'Press again') + '</button>' : '') + '</div>';
+  }
+  function drawPrint(prog) {
+    var c = document.getElementById('fpc'); if (!c) return; var x = c.getContext('2d'); x.clearRect(0, 0, c.width, c.height);
+    var p = f.print; if (!p && prog == null) return;
+    SS.fingerprint(x, 170, 210, 300, 380, p ? p.seed : f._pending, p ? p.c : (f._ink || INKS[0][0]), 0, prog);
+  }
+  function wirePrint() {
+    var pad = document.getElementById('fppad'); if (!pad) return; drawPrint();
+    var tm = null, t0 = 0, raf = 0;
+    pad.onpointerdown = function (e) {
+      e.preventDefault(); if (f.print) return; f._pending = (Date.now() ^ Math.floor(Math.random() * 1e9) ^ (e.clientX * 7919 + e.clientY * 104729)) >>> 0; t0 = performance.now();
+      (function step(t) { var pr = Math.min(1, (t - t0) / 1300); drawPrint(pr); if (navigator.vibrate && pr < 1 && Math.random() < 0.08) navigator.vibrate(8); if (pr < 1) raf = requestAnimationFrame(step); else { f.print = { seed: f._pending, c: f._ink || INKS[0][0] }; save(); if (navigator.vibrate) navigator.vibrate(40); render(); SS.toast(L('შენი ნახევარი მზადაა 💗', 'Your half is ready 💗')); } })(t0);
+    };
+    pad.onpointerup = pad.onpointerleave = pad.onpointercancel = function () { if (!f.print) { cancelAnimationFrame(raf); drawPrint(null); var c = document.getElementById('fpc'); if (c) c.getContext('2d').clearRect(0, 0, c.width, c.height); } };
+  }
+
+  // ---------- steps ----------
+  function view() {
+    var s = '';
+    if (step === 0) {
+      s += '<h1>' + L('სამი პატარა დღე სიყვარულით', 'Three little days of love') + '</h1>' +
+        '<p class="lead">' + L('ჩვენი ოთახი. ყოველ დღე კარის ჭრილიდან ვარდისფერი კონვერტი შემოდის და ოთახი თქვენი მოგონებებით ივსება: როგორ დაიწყო, რატომ ის და რა გელით წინ. მესამე დღეს მთავარ კითხვას დაუსვამ.', 'Our room. Every day a pink envelope slips through the door and the room fills with your memories: how it started, why them, and what lies ahead. On the third day you ask the big question.') + '</p>' +
+        '<div class="card paper"><div class="type">' + L('1 · ზარი, რუკა „სადაც დაიწყო“, „ჩვენი პირველები“<br>2 · მიზეზების ქილა, პოლაროიდები, სიყვარულის კუპონები, გულისცემა<br>3 · ბილეთები მომავალში, დალუქული წერილი, „იქნები ჩემი ვალენტინი?“',
+          '1 · the call, the map of where it began, our firsts<br>2 · a jar of reasons, polaroids, love coupons, a heartbeat<br>3 · tickets to the future, a sealed letter, "Will you be my Valentine?"') + '</div></div>' +
+        '<div class="tip">⏱ ' + L('დაახლოებით 7 წუთი. სავალდებულოა მხოლოდ სახელები, ერთი მიზეზი და წერილი, დანარჩენი არჩევითია. ხმოვნებიც არჩევითია. ყველაფერი ამ ტელეფონზე ინახება, შეგიძლია შეწყვიტო და მერე გააგრძელო.', 'About 7 minutes. Only the names, one reason and the letter are required; everything else is optional, the voice notes too. It all saves on this phone, so you can stop and come back.') + '</div>';
+    }
+    if (step === 1) {
+      s += '<h2>' + L('ვისთვის და როდის', 'Who and when') + '</h2><p class="lead">' + L('სახელები და როგორ მიიღოს.', 'Names, and how it reaches them.') + '</p>';
+      s += '<div class="card"><label class="f">' + L('რა ენაზე ნახოს?', 'Which language will they see?') + '</label><div class="chips" style="margin:0">' +
+        [['ka', 'ქართული'], ['en', 'English']].map(function (x) { return '<button class="chip' + (f.lang === x[0] ? ' on' : '') + '" data-act="lang" data-v="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div></div>';
+      s += field('guest', L('ვისთვისაა? ★', 'Who is it for? ★'), L('როგორც მიმართავ: სახელი ან საყვარელი სახელი.', 'The way you call them: a name or a pet name.'), L('მაგ. ნინო', 'e.g. Nino'), false, 30);
+      s += field('from', L('შენი სახელი ★', 'Your name ★'), L('ასე გამოჩნდება: „ნიკამ შენთვის…“', 'Shown as: "From Nika…"'), L('მაგ. ნიკა', 'e.g. Nika'), false, 30);
+      s += '<div class="card"><label class="f">' + L('როგორ მიიღოს?', 'How should it reach them?') + '</label><div class="chips" style="margin:0 0 10px">' +
+        '<button class="chip' + (f.sendMode === 'email' ? ' on' : '') + '" data-act="send" data-v="email">' + L('მეილზე, ჩვენგან', 'By email, from us') + '</button><button class="chip' + (f.sendMode === 'self' ? ' on' : '') + '" data-act="send" data-v="self">' + L('ბმულს მე გავუგზავნი', "I'll send the link myself") + '</button></div>';
+      if (f.sendMode === 'email') {
+        s += '<input class="t" id="i_sendTo" data-k="sendTo" type="email" inputmode="email" autocapitalize="off" spellcheck="false" maxlength="110" placeholder="name@example.com" value="' + esc(f.sendTo) + '">' + (T(f.sendTo) && !okEmail(f.sendTo) ? '<p class="bad" style="margin:8px 0 0">' + L('მეილი არასწორად ჩანს.', "That email doesn't look right.") + '</p>' : '') +
+          '<p class="hint" style="margin-top:12px">' + L('როდის მიიღოს?', 'When should it arrive?') + '</p><div class="chips" style="margin:0">' +
+          '<button class="chip' + (f.sendWhen !== 'later' ? ' on' : '') + '" data-act="when" data-v="now">' + L('გადახდისთანავე', 'Right after paying') + '</button><button class="chip' + (f.sendWhen === 'later' ? ' on' : '') + '" data-act="when" data-v="later">' + L('კონკრეტულ დღეს', 'On a chosen day') + '</button></div>';
+        if (f.sendWhen === 'later') s += '<input class="t" type="datetime-local" data-k="sendLocal" value="' + esc(f.sendLocal) + '" style="margin-top:10px"><button class="link" data-act="feb12">💡 ' + L('12 თებერვალი, დილის 9 საათი: მესამე დღე 14-ს დაემთხვევა', '12 February, 9 am: day three lands on the 14th') + '</button>';
+      } else s += '<p class="hint" style="margin:0">' + L('გადახდის შემდეგ ბმულს მიიღებ. თავად ნუ გახსნი: სამი დღე მისი პირველი გახსნიდან იწყება.', "You'll get the link after paying. Don't open it yourself: the three days start when it is first opened.") + '</p>';
+      s += '</div>';
+    }
+    if (step === 2) {
+      s += '<span class="stamp">' + L('დღე 1', 'Day 1') + '</span><h2 style="margin-top:10px">' + L('როგორ დაიწყო', 'How it started') + '</h2><p class="lead">' + L('პირველ კონვერტში ტელეფონის ზარია, რუკა და თქვენი „პირველები“.', 'The first envelope holds a phone call, a map and your "firsts".') + '</p>';
+      s += voiceBox('voice', L('📞 ზარი (არჩევითი)', '📞 The call (optional)'), L('სასაცილო ხმით დაიწყება: რობოტი, ელფი… თქვი, მაგალითად: „გამარჯობა, ეს სიყვარულის ფოსტაა. თქვენთვის განსაკუთრებული ამანათი გვაქვს…“', 'It starts in a funny voice: a robot, an elf… Say something like: "Hello, this is Love Post. We have a very special delivery for you…"'), true);
+      s += voiceBox('callReal', L('💗 ზარის ბოლო, შენი ნამდვილი ხმით (არჩევითი)', "💗 The end of the call, in your real voice (optional)"), L('ხმა „გაფუჭდება“ და ეს ჩანაწერი ჩაირთვება. ერთი ფრაზა საკმარისია: „…კარგი, ახლა სერიოზულად: მიყვარხარ.“', 'The voice "breaks" and this plays. One line is enough: "…OK, seriously now: I love you."'), false);
+      if (!f.voice) s += field('callText', L('ან ტექსტი ზარისთვის', 'Or text for the call'), L('თუ ხმას არ ჩაწერ, ტელეფონის ეკრანზე ეს ტექსტი აიკრიფება.', "If you don't record, this types out on the phone's screen."), L('მაგ. „გამარჯობა, ეს შენი ყველაზე დიდი თაყვანისმცემელია…“', 'e.g. "Hello, this is your biggest fan…"'), true, 200);
+      s += '<div class="card"><label class="f">📍 ' + L('სადაც ყველაფერი დაიწყო (არჩევითი)', 'Where it all began (optional)') + '</label><p class="hint">' + L('რუკაზე გულის ქინძისთავი დაესობა. შეხებისას გაიხსნება ფოტო და შენი სიტყვები.', 'A heart pin goes on the map. Tap it and your photo and words open.') + '</p>' +
+        '<input class="t" data-k="placeName" maxlength="50" placeholder="' + L('ადგილი, მაგ. კაფე „ლურჯი“, ვაკე', 'The place, e.g. Blue Café, Vake') + '" value="' + esc(f.placeName) + '" style="margin-bottom:8px">' +
+        '<input class="t" data-k="placeDate" maxlength="30" placeholder="' + L('როდის, მაგ. 2021 წლის 3 მარტი', 'When, e.g. 3 March 2021') + '" value="' + esc(f.placeDate) + '" style="margin-bottom:8px">' +
+        '<textarea class="t" data-k="placeStory" maxlength="260" placeholder="' + L('ორი წინადადება: რა იფიქრე, როცა პირველად დაინახე?', 'Two lines: what did you think when you first saw them?') + '">' + esc(f.placeStory) + '</textarea></div>';
+      s += photoBox('placePhoto', L('ფოტო იმ ადგილიდან (არჩევითი)', 'A photo of that place (optional)'), '');
+      s += picList('firsts', '🎟️ ' + L('ჩვენი პირველები (არჩევითი)', 'Our firsts (optional)'), L('თითოეული გადასაფხეკ ბარათად იქცევა. 1–4 საკმარისია.', 'Each becomes a scratch card. 1–4 is plenty.'), 4, L('მაგ. პირველი პაემანი', 'e.g. Our first date'), true);
+    }
+    if (step === 3) {
+      s += '<span class="stamp">' + L('დღე 2', 'Day 2') + '</span><h2 style="margin-top:10px">' + L('რატომ შენ', 'Why you') + '</h2><p class="lead">' + L('მეორე კონვერტი: მიზეზები, ფოტოები, დაპირებები და გულისცემა.', 'The second envelope: reasons, photos, promises and a heartbeat.') + '</p>';
+      s += listBox('reasons', '🫙 ' + L('მიზეზების ქილა ★', 'The jar of reasons ★'), L('რატომ გიყვარს? ყოველ შეხებაზე ქილიდან ერთი ქაღალდის გული ამოფრინდება. მინიმუმ ერთი, რაც მეტი, მით უკეთესი.', 'Why do you love them? Every tap, a paper heart flies out of the jar. At least one; the more the better.'), 20, L('იმიტომ, რომ…', 'Because…'));
+      s += picList('pols', '📸 ' + L('პოლაროიდები (არჩევითი)', 'Polaroids (optional)'), L('ჩვენი პატარა რამეები: სასაცილო სახე, საერთო ხუმრობა, ჩვეულებრივი დღე. შუქის თოკზე ჩამოეკიდება.', 'Your little things: a funny face, an inside joke, an ordinary day. They hang on the string lights.'), 6, L('წარწერა ფოტოს ქვეშ', 'A caption'), false);
+      s += listBox('coupons', '🎫 ' + L('სიყვარულის კუპონები (არჩევითი)', 'Love coupons (optional)'), L('დაპირებები, რომლებსაც გამოიყენებს. როცა კუპონს „დაჭრის“, მეილზე მოგწერთ.', "Promises they can cash in. When they use one, we'll email you."), 6, L('მაგ. საუზმე საწოლში', 'e.g. Breakfast in bed'));
+      s += voiceBox('heartVoice', '💓 ' + L('გულისცემა + ხმოვანი (არჩევითი)', 'Heartbeat + a voice note (optional)'), L('თითს გულზე დაადებს, გულისცემა აჩქარდება და შენი ხმა ჩაირთვება: „მენატრები“.', 'They hold a finger on the heart, it beats faster and your voice plays: "I miss you".'), false);
+      if (!f.heartVoice) s += field('heartText', L('ან ტექსტი', 'Or text'), '', L('მაგ. „ყოველი დარტყმა შენზეა“', 'e.g. "Every beat is yours"'), false, 80);
+    }
+    if (step === 4) {
+      s += '<span class="stamp">' + L('დღე 3', 'Day 3') + '</span><h2 style="margin-top:10px">' + L('ჩვენი მომავალი', 'Our future') + '</h2><p class="lead">' + L('ბოლო კონვერტი: ბილეთები, წერილი და მთავარი კითხვა.', 'The last envelope: tickets, a letter and the big question.') + '</p>';
+      s += listBox('dreams', '✈️ ' + L('ბილეთები მომავალში (არჩევითი)', 'Tickets to the future (optional)'), L('ოცნებები, რომლებიც ერთად გინდათ. ის მონიშნავს, რომელი უნდა მასაც, და პასუხს მეილზე მიიღებ.', 'Dreams for the two of you. They tick the ones they want too and you get their answer by email.'), 6, L('მაგ. პარიზი, 2027', 'e.g. Paris, 2027'));
+      s += field('letter', '💌 ' + L('წერილი ★', 'The letter ★'), L('დალუქულ კონვერტში იქნება. გულიდან, რამდენიც გინდა.', 'It goes in a sealed envelope. From the heart, as long as you like.'), L('ჩემო…', 'My dear…'), true, 2500);
+      s += voiceBox('letterVoice', L('წერილი შენი ხმით (არჩევითი)', 'The letter in your voice (optional)'), L('წაიკითხე წერილი ხმამაღლა. წერილის გახსნისას ჩაირთვება.', 'Read the letter aloud. It plays as the letter opens.'), false);
+      s += printBox();
+      s += field('question', '❤️ ' + L('მთავარი კითხვა', 'The big question'), L('ორი ღილაკი გამოჩნდება: „კი“ და „არა“. „არა“ გაიქცევა 😄 თუ ცარიელს დატოვებ, იქნება: „იქნები ჩემი ვალენტინი?“', 'Two buttons appear: "yes" and "no". The "no" runs away 😄 Left empty, it reads: "Will you be my Valentine?"'), L('იქნები ჩემი ვალენტინი?', 'Will you be my Valentine?'), false, 70);
+    }
+    if (step === 5) {
+      var m = miss();
+      s += '<h2>' + L('ყველაფერი მზადაა?', 'Is everything ready?') + '</h2><p class="lead">' + L('შეამოწმე და ნახე ისე, როგორც ის დაინახავს.', 'Check it and see it the way they will.') + '</p><div class="card">';
+      var n = function (a) { return a.filter(function (x) { return T(x.t != null ? x.t : x) || x.img; }).length; };
+      [[L('სახელები', 'Names'), T(f.guest) && T(f.from)], [L('მიწოდება', 'Delivery'), f.sendMode === 'self' || okEmail(f.sendTo)], [L('ზარი', 'The call'), f.voice || f.callReal || T(f.callText), 1], [L('სადაც დაიწყო', 'Where it began'), T(f.placeName) || f.placePhoto, 1],
+       [L('ჩვენი პირველები', 'Our firsts') + ' · ' + n(f.firsts), n(f.firsts), 1], [L('მიზეზები', 'Reasons') + ' · ' + n(f.reasons), n(f.reasons)], [L('პოლაროიდები', 'Polaroids') + ' · ' + n(f.pols), n(f.pols), 1], [L('კუპონები', 'Coupons') + ' · ' + n(f.coupons), n(f.coupons), 1],
+       [L('გულისცემა', 'Heartbeat'), true, 1], [L('ბილეთები მომავალში', 'Tickets to the future') + ' · ' + n(f.dreams), n(f.dreams), 1], [L('წერილი', 'The letter'), T(f.letter)], [L('ჩვენი გული', 'Our heart'), !!f.print, 1], [L('მთავარი კითხვა', 'The big question'), true, 1]].forEach(function (c) {
+        s += '<div class="check"><b class="' + (c[1] ? 'y' : c[2] ? '' : 'n') + '">' + (c[1] ? '✓' : c[2] ? '–' : '!') + '</b><span>' + c[0] + '</span><em>' + (c[1] ? L('მზადაა', 'ready') : c[2] ? L('არ გამოჩნდება', "won't be shown") : L('სავალდებულოა', 'required')) + '</em></div>';
+      });
+      s += '</div>';
+      if (paidUrl) {
+        if (paidSent) {
+          var ps = paidSent, when = ps.sendAt ? new Date(ps.sendAt).toLocaleString(ui === 'ka' ? 'ka-GE' : 'en-GB', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) : '';
+          s += '<div class="card" style="border-color:#9be3b0"><b class="ok">' + L('გადახდილია ✓ Love Post მზადაა', 'Paid ✓ Your Love Post is ready') + '</b><p style="margin:10px 0 0">' +
+            (ps.sentAt ? '📬 ' + L('გაეგზავნა: ', 'Sent to: ') + '<b>' + esc(ps.to) + '</b>' : ps.sendAt ? '⏳ ' + L('გაეგზავნება: ', 'Will be sent to: ') + '<b>' + esc(ps.to) + '</b> · ' + when : ps.failed ? '⚠️ ' + L('მეილი ჯერ ვერ გაიგზავნა: ', "The email couldn't be sent yet: ") + esc(ps.to) : '⏳ ' + L('ვაგზავნით…', 'Sending…')) + '</p>' +
+            '<p class="hint">' + L('თუ ვერ იპოვა, Spam-ში ნახოს. თუ მეილი შეცდომით ჩაწერე, შეასწორე და ხელახლა გაგზავნე.', "If they can't find it, they should check Spam. If you mistyped the email, fix it and send again.") + '</p>' +
+            '<input class="t" id="fixEmail" type="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="' + L('სხვა მეილი (არჩევითი)', 'A different email (optional)') + '" value="' + esc(fixEmail) + '" style="margin-bottom:8px"><button class="btn ghost wide" data-act="resend">' + L('ხელახლა გაგზავნა', 'Send it again') + '</button>' +
+            '<p class="hint" style="margin-top:12px">' + L('როცა კუპონს გამოიყენებს, ბილეთებს აირჩევს ან „კი“-ს იტყვის, მეილზე მოგწერთ 💖', 'When they use a coupon, pick tickets or say "yes", we will email you 💖') + '</p></div>';
+        } else {
+          s += '<div class="card" style="border-color:#9be3b0"><b class="ok">' + L('გადახდილია ✓ Love Post მზადაა', 'Paid ✓ Your Love Post is ready') + '</b><p class="hint" style="margin-top:8px">' + L('ეს ბმული მისთვისაა. თავად ნუ გახსნი: სამი დღე მისი პირველი გახსნიდან იწყება.', "This link is for them. Don't open it yourself: the three days start when it is first opened.") + '</p>' +
+            '<input class="t" readonly value="' + esc(paidUrl) + '" onclick="this.select()"><div class="row" style="margin-top:10px"><button class="btn" data-act="share" style="flex:1">' + L('გაგზავნა 💌', 'Send 💌') + '</button><button class="btn ghost" data-act="copy" style="flex:1">' + L('კოპირება', 'Copy') + '</button></div></div>';
+        }
+        s += '<button class="btn ghost wide" data-act="new" style="border-style:dashed;margin-bottom:10px">' + L('კიდევ ერთი Love Post ✦', 'Make another Love Post ✦') + '</button>';
+      } else if (m.length) {
+        s += '<p class="bad">' + L('ყიდვამდე შეავსე: ', 'Before buying, fill in: ') + m.map(function (x) { return x[1]; }).join(', ') + '.</p>';
+      } else {
+        s += '<button class="btn wide" data-act="pay" ' + (paying ? 'disabled' : '') + '>' + (paying ? L('იტვირთება… ', 'Uploading… ') + paying : L('გადახდა · €12 💌', 'Pay · €12 💌')) + '</button>' +
+          '<p class="hint" style="margin-top:10px">' + L('გადახდა Gumroad-ით. ჯერ შენი ფაილები აიტვირთება, მერე გადახდის გვერდი გაიხსნება.', 'Payment is through Gumroad. Your files upload first, then the payment page opens.') + '</p>';
+      }
+      s += '<button class="btn ghost wide" data-act="preview" style="margin-top:10px">' + L('მისი თვალით ნახვა 💗', 'See it through their eyes 💗') + '</button>';
+      s += giftsList();
+      s += '<p style="text-align:center;margin-top:24px"><button class="link" data-act="clear">' + L('ყველაფრის წაშლა და თავიდან დაწყება', 'Delete everything and start over') + '</button></p>';
+    }
+    return s;
+  }
+  function giftsList() {
+    var g = gifts().filter(function (x) { return x.u !== paidUrl; }); if (!g.length) return '';
+    return '<div class="card"><label class="f">' + L('შენი Love Post-ები', 'Your Love Posts') + '</label>' + g.map(function (x) {
+      return '<div class="check"><span>' + esc(x.g || '💌') + ' <em>· ' + new Date(x.t).toLocaleDateString(ui === 'ka' ? 'ka-GE' : 'en-GB', { day: 'numeric', month: 'short' }) + '</em></span>' + (/^https?:/.test(x.u) ? '<button class="pill" data-act="copyu" data-v="' + esc(x.u) + '">' + L('ბმული', 'Link') + '</button>' : '') + '</div>';
+    }).join('') + '</div>';
+  }
+
+  function render() {
+    var dots = '<div class="dots">'; for (var i = 0; i < STEPS; i++) dots += '<i class="' + (i === step ? 'on' : i < step ? 'done' : '') + '"></i>'; dots += '</div>';
+    document.getElementById('app').innerHTML = '<div class="top"><div class="brand">Love Post<small>' + L('სიყვარულის ფოსტა · ', 'our room · ') + (step + 1) + ' / ' + STEPS + '</small></div><button class="pill" data-act="ui">' + (ui === 'ka' ? 'EN' : 'ქართ') + '</button></div>' + dots + view();
+    var nav = '';
+    if (step > 0) nav += '<button class="btn ghost" data-act="back">← ' + L('უკან', 'Back') + '</button>';
+    if (step === 0) nav += '<button class="btn" data-act="next">' + L('დავიწყოთ 💌', "Let's begin 💌") + '</button>';
+    else if (step < STEPS - 1) nav += '<button class="btn" data-act="next">' + L('შემდეგი →', 'Next →') + '</button>';
+    document.getElementById('nav').innerHTML = nav;
+    wirePrint();
+  }
+  function go(n) { step = Math.max(0, Math.min(STEPS - 1, n)); render(); scrollTo(0, 0); }
+
+  // ---------- voice ----------
+  function blobKey(k) { return k === 'voice' ? 'v_' + f.voiceStyle : k; }
+  function useRaw(k, blob) {
+    if (RAW.indexOf(k) >= 0) return SS.put(k, blob).then(function () { f[k] = true; save(); render(); });
+    SS.toast(L('ხმას ვცვლი… ', 'Changing the voice… '), 20000);
+    return SantaVoice.all(blob, function (i, n) { SS.toast(L('ხმას ვცვლი… ', 'Changing the voice… ') + i + ' / ' + n, 20000); })
+      .then(function (all) { return Promise.all(Object.keys(all).filter(function (v) { return VKEYS.indexOf('v_' + v) >= 0; }).map(function (v) { return SS.put('v_' + v, all[v]); })); })
+      .then(function () { f.voice = true; VKEYS.forEach(function (k) { f[k] = true; }); save(); render(); SS.toast(L('მზადაა 💗 მოუსმინე, როგორ ჟღერს.', 'Done 💗 Have a listen.')); })
+      .catch(function () { SS.toast(L('ამ ჩანაწერის დამუშავება ვერ მოხერხდა. სცადე თავიდან.', "Couldn't process this recording. Try again."), 5000); });
+  }
+  function recToggle(k) {
+    if (rec) { var was = rec.k; stopRec(); if (was === k) return; }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) { SS.toast(L('ეს ბრაუზერი ხმას ვერ იწერს. ატვირთე აუდიო ფაილი ან გახსენი Safari-ში ან Chrome-ში.', "This browser can't record. Upload an audio file or open it in Safari or Chrome."), 7000); return; }
+    stopPlay();
+    SS.mic().then(function (s) {
+      var types = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm'], type = types.filter(function (t) { return MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t); })[0];
+      var mr; try { mr = new MediaRecorder(s, type ? { mimeType: type } : undefined); } catch (e) { mr = new MediaRecorder(s); }
+      var chunks = [];
+      mr.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+      mr.onstop = function () { SS.micRelease(); var b = new Blob(chunks, { type: mr.mimeType || type || 'audio/webm' }); if (b.size > 2000 && !mr._cancel) useRaw(k, b); };
+      mr.start(); rec = { k: k, mr: mr, t0: Date.now() };
+      rec.timer = setInterval(function () { var t = Math.round((Date.now() - rec.t0) / 1000), el = document.getElementById('rt'); if (el) el.textContent = Math.floor(t / 60) + ':' + ('0' + t % 60).slice(-2); if (t >= (k === 'letterVoice' ? 180 : 45)) stopRec(); }, 250);
+      render();
+    }).catch(function (e) { SS.toast(SS.micError(e), 8000); });
+  }
+  function stopRec(cancel) { if (!rec) return; clearInterval(rec.timer); rec.mr._cancel = !!cancel; try { rec.mr.stop(); } catch (e) {} rec = null; render(); }
+  function stopPlay() { if (playing && playing.a) playing.a.pause(); playing = null; }
+  function play(k) {
+    if (playing && playing.k === k) { stopPlay(); render(); return; }
+    stopPlay();
+    SS.get(blobKey(k)).then(function (b) { if (!b) return; var a = new Audio(URL.createObjectURL(b)); playing = { k: k, a: a }; a.onended = function () { playing = null; render(); }; a.play(); render(); });
+  }
+
+  // ---------- paying ----------
+  function pay() {
+    if (paying) return; stopRec(true); paying = '…'; render();
+    var s;
+    api('order/start', Object.assign({ product: 'love' }, srv() || {})).then(function (r) {
+      s = r; localStorage.setItem('tdl_srv', JSON.stringify(s));
+      var data = Object.assign({ v: 1, product: 'love', ready: true }, f, {
+        reasons: f.reasons.map(T).filter(Boolean), coupons: f.coupons.map(T).filter(Boolean), dreams: f.dreams.map(T).filter(Boolean),
+        firsts: f.firsts.filter(function (x) { return T(x.t) || x.img; }), pols: f.pols.filter(function (x) { return x.img; }),
+        sendTo: f.sendMode === 'email' ? T(f.sendTo).toLowerCase() : null, sendAt: f.sendMode === 'email' && f.sendWhen === 'later' && Date.parse(f.sendLocal) > Date.now() ? new Date(f.sendLocal).toISOString() : null });
+      var files = [['order.json', new Blob([JSON.stringify(data)], { type: 'application/json' })]];
+      return Promise.all(VKEYS.concat(RAW).filter(function (k) { return f[k]; }).map(function (k) { return SS.get(k).then(function (b) { if (!b) throw new Error('file:' + k); files.push([k, b]); }); })).then(function () { return files; });
+    }).then(function (files) {
+      var n = 0;
+      return files.reduce(function (p, it) {
+        return p.then(function () {
+          n++; paying = n + ' / ' + files.length; render();
+          return api('order/upload-url', Object.assign({}, s, { name: it[0] })).then(function (u) { return fetch(u.url, { method: 'PUT', headers: { 'Content-Type': it[1].type || 'application/octet-stream', 'x-upsert': 'true' }, body: it[1] }); })
+            .then(function (r) { if (!r.ok) throw new Error('upload:' + it[0]); });
+        });
+      }, Promise.resolve());
+    }).then(function () {
+      var code = ''; try { code = localStorage.getItem('tdl_code') || ''; } catch (e) {}
+      return api('order/submit', Object.assign({}, s, { code: code }));
+    }).then(function (d) { location.href = d.checkout; })
+      .catch(function (e) { paying = null; render(); SS.toast(e.message === 'no_checkout' ? L('გადახდა ჯერ არ არის ჩართული. ყველაფერი შენახულია.', "Payment isn't switched on yet. Everything is saved.") : e.message === 'paid' ? L('უკვე გადახდილია ✓', 'Already paid ✓') : L('ატვირთვა ვერ მოხერხდა. შეამოწმე ინტერნეტი და სცადე თავიდან.', "Upload failed. Check the connection and try again."), 6000); });
+  }
+  function checkPaid() {
+    var s = srv(); if (!s) return;
+    api('order/status', s).then(function (r) {
+      if (r.status !== 'paid') return;
+      if (r.sent) { paidUrl = 'mail:' + s.id; paidSent = r.sent; if (!r.sent.sentAt && !r.sent.sendAt && !r.sent.failed && (paidPolls = paidPolls + 1) < 6) setTimeout(checkPaid, 4000); }
+      else if (r.guestUrl) { paidUrl = r.guestUrl; paidSent = null; remember(paidUrl); }
+      step = STEPS - 1; render();
+    }).catch(function () {});
+  }
+  function reset(keepName) {
+    var from = f.from, lang = f.lang; stopRec(true); stopPlay();
+    return Promise.all(['form'].concat(VKEYS, RAW).map(function (k) { return SS.put(k, undefined); })).then(function () {
+      try { localStorage.removeItem('tdl_srv'); } catch (e) {}
+      f = blank(); if (keepName) { f.from = from; f.lang = lang; } paidUrl = null; paidSent = null; paidPolls = 0; save(); go(0);
+    });
+  }
+  function copy(u) { (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function () { SS.toast(L('ბმული დაკოპირდა ✓', 'Link copied ✓')); }, function () { prompt(L('დააკოპირე ბმული:', 'Copy the link:'), u); }); }
+
+  // ---------- events ----------
+  var pick = null;
+  document.addEventListener('input', function (e) {
+    var t = e.target, k = t.getAttribute && t.getAttribute('data-k'); if (k) { f[k] = t.value; save(); return; }
+    if (t.id === 'fixEmail') { fixEmail = t.value; return; }
+    var a = t.getAttribute && t.getAttribute('data-arr'); if (a) { var i = +t.getAttribute('data-i'), fl = t.getAttribute('data-f'); if (fl) f[a][i][fl] = t.value; else f[a][i] = t.value; save(); }
+  });
+  document.addEventListener('change', function (e) {
+    var id = e.target.id || '', file = e.target.files && e.target.files[0]; if (!file) return;
+    if (id.indexOf('up_') === 0) useRaw(id.slice(3), file);
+    if (id.indexOf('img_') === 0) { var k = id.slice(4); SS.readImg(file, 1400).then(function (u) { if (u) { f[k] = u; save(); render(); } }); }
+    if (id.indexOf('li_') === 0) { var p = id.split('_'), arr = p[1], i = +p[2]; SS.readImg(file, 1200).then(function (u) { if (u && f[arr][i]) { f[arr][i].img = u; save(); render(); } }); }
+    e.target.value = '';
+  });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-act]'); if (!b) return;
+    var a = b.getAttribute('data-act'), k = b.getAttribute('data-k'), v = b.getAttribute('data-v'), i = +b.getAttribute('data-i');
+    if (a === 'next') go(step + 1); if (a === 'back') go(step - 1);
+    if (a === 'ui') { ui = ui === 'ka' ? 'en' : 'ka'; SS.setUi(ui); document.documentElement.lang = ui; render(); }
+    if (a === 'lang') { f.lang = v; save(); render(); }
+    if (a === 'send') { f.sendMode = v; save(); render(); }
+    if (a === 'when') { f.sendWhen = v; save(); render(); }
+    if (a === 'feb12') { var y = new Date().getFullYear(), d = new Date(y, 1, 12, 9, 0); if (d < new Date()) d = new Date(y + 1, 1, 12, 9, 0); f.sendLocal = d.getFullYear() + '-02-12T09:00'; save(); render(); }
+    if (a === 'rec') recToggle(k);
+    if (a === 'upload') document.getElementById('up_' + k).click();
+    if (a === 'img') document.getElementById('img_' + k).click();
+    if (a === 'delimg') { f[k] = ''; save(); render(); }
+    if (a === 'pimg') document.getElementById('li_' + k + '_' + i).click();
+    if (a === 'play') play(k);
+    if (a === 'del') { stopPlay(); if (k === 'voice') VKEYS.forEach(function (x) { SS.put(x, undefined); f[x] = false; }); else SS.put(k, undefined); f[k] = false; save(); render(); }
+    if (a === 'style') { stopPlay(); f.voiceStyle = v; save(); render(); if (f.voice) play('voice'); }
+    if (a === 'add') { f[k].push(k === 'firsts' || k === 'pols' ? { t: '', d: '', img: '' } : ''); save(); render(); var ins = document.querySelectorAll('[data-arr="' + k + '"]'); if (ins.length) ins[ins.length - (k === 'firsts' ? 2 : 1)].focus(); }
+    if (a === 'rm') { f[k].splice(i, 1); if (k === 'reasons' && !f.reasons.length) f.reasons.push(''); save(); render(); }
+    if (a === 'pre') {
+      var txt = P(k, i), arr = f[k];
+      if (k === 'firsts') { var e1 = arr.filter(function (x) { return !T(x.t); })[0]; if (e1) e1.t = txt; else if (arr.length < 4) arr.push({ t: txt, d: '', img: '' }); }
+      else { var j = arr.indexOf(''); if (arr.indexOf(txt) < 0) { if (j >= 0) arr[j] = txt; else if (arr.length < (k === 'reasons' ? 20 : 6)) arr.push(txt); } }
+      save(); render();
+    }
+    if (a === 'ink') { f._ink = v; if (f.print) f.print.c = v; save(); render(); }
+    if (a === 'reprint') { f.print = null; save(); render(); }
+    if (a === 'pay') pay();
+    if (a === 'preview') { stopRec(true); stopPlay(); SS.put('form', f).then(function () { location.href = '/love/guest?preview=1'; }); }
+    if (a === 'share') { if (navigator.share) navigator.share({ title: 'Love Post 💌', url: paidUrl }).catch(function () {}); else copy(paidUrl); }
+    if (a === 'copy') copy(paidUrl);
+    if (a === 'copyu') copy(v);
+    if (a === 'resend') {
+      var sv = srv(), em = T(fixEmail); if (!sv) return; if (em && !okEmail(em)) { SS.toast(L('მეილი არასწორად ჩანს.', "That email doesn't look right.")); return; } b.disabled = true;
+      api('order/resend', Object.assign({ email: em || undefined }, sv)).then(function (r) { paidSent = r.sent; fixEmail = ''; render(); SS.toast(L('გაიგზავნა ✓', 'Sent ✓')); }, function (er) {
+        b.disabled = false; var c = er.message; SS.toast(c === 'wait' ? L('ხელახლა გაგზავნა 5 წუთში შეიძლება.', 'You can send it again in 5 minutes.') : c === 'limit' ? L('ლიმიტი ამოიწურა. მოგვწერე: hello@giftspell.shop', 'Limit reached. Write to hello@giftspell.shop') : c === 'opened' ? L('უკვე გახსნა 💗', 'They already opened it 💗') : L('ვერ გაიგზავნა. სცადე მოგვიანებით.', "Couldn't send. Try again later."), 6000);
+      });
+    }
+    if (a === 'new') { if (paidUrl && !paidSent) remember(paidUrl); reset(true).then(function () { SS.toast(L('ახალი Love Post 💌', 'A new Love Post 💌'), 3500); }); }
+    if (a === 'clear') { if (confirm(L('წავშალო ყველაფერი ამ ტელეფონზე?', 'Delete everything on this phone?'))) { if (paidUrl && !paidSent) remember(paidUrl); reset(false); } }
+  });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) checkPaid(); });
+
+  // ---------- start ----------
+  document.documentElement.lang = ui;
+  SS.get('form').then(function (saved) {
+    f = Object.assign(blank(), saved || {}); var b0 = blank(); ['firsts', 'reasons', 'pols', 'coupons', 'dreams'].forEach(function (k) { if (!Array.isArray(f[k])) f[k] = b0[k]; });
+    if (!VOICES.some(function (v) { return v[0] === f.voiceStyle; })) f.voiceStyle = 'robot';
+    if (location.hash === '#review') step = STEPS - 1; render(); checkPaid();
+  }, function () { f = blank(); render(); });
+  SS.snow();
+})();
+</script>
+</body>
+</html>
