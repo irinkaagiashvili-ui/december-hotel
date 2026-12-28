@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B161E">
+<meta name="robots" content="noindex">
+<title>The Forgotten Spell · Moonhollow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;600&family=Noto+Serif+Georgian:wght@500;600;700&family=Cormorant+Garamond:ital,wght@1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/academy/academy.css">
+</head>
+<body>
+<div id="backdrop"></div>
+<div id="app">
+  <div id="stage" aria-hidden="true">
+    <!-- 1 · the window -->
+    <div class="scene" id="sc-window">
+      <img class="bg" src="/academy/img/window-bg.webp" alt="">
+      <div id="win3d"><div id="sash"><canvas id="rain"></canvas><img src="/academy/img/window-sash.webp" alt="" class="full"></div></div>
+      <img id="wing" class="obj" src="/academy/img/owl-wing.webp" alt="">
+      <img id="owl" class="obj" src="/academy/img/owl.webp" alt="">
+      <div id="warm"></div>
+      <img id="candle" class="obj" src="/academy/img/candle.webp" alt="">
+      <div id="flame"><i></i></div>
+      <div id="smoke"></div>
+      <img id="envSealed" class="obj" src="/academy/img/envelope-sealed.webp" alt="">
+      <img id="envOpen" class="obj" src="/academy/img/envelope-open.webp" alt="">
+      <img id="wax" class="obj" src="/academy/img/wax-seal.webp" alt="">
+      <img id="waxL" class="obj" src="/academy/img/wax-seal-broken-left.webp" alt="">
+      <img id="waxR" class="obj" src="/academy/img/wax-seal-broken-right.webp" alt="">
+      <div id="dark"></div>
+      <div id="ember"></div>
+    </div>
+    <!-- 2 · the living mirror -->
+    <div class="scene" id="sc-mirror">
+      <img class="bg" src="/academy/img/mirror-bg.webp" alt="">
+      <div id="glass"><div class="sheen"></div><svg id="gold" viewBox="0 0 298 472"></svg><div id="qtext"></div><div id="crests"></div></div>
+      <img id="frame" class="obj" src="/academy/img/mirror-frame.webp" alt="">
+      <img id="hand" class="obj" src="/academy/img/handprint.webp" alt="">
+    </div>
+    <!-- 3 · the house hall -->
+    <div class="scene" id="sc-hall">
+      <img class="bg" src="/academy/img/hall-bg.webp" alt="">
+      <img id="banner" class="obj" src="/academy/img/banner-caeloris.webp" alt="">
+      <div id="rune"></div>
+    </div>
+    <!-- 4 · the broken bridge -->
+    <div class="scene" id="sc-bridge">
+      <img class="bg" src="/academy/img/bridge-bg.webp" alt="">
+      <img id="bwhole" class="obj" src="/academy/img/bridge-whole.webp" alt="">
+      <img id="roots" class="obj" src="/academy/img/roots.webp" alt="">
+      <div id="mech"></div>
+      <img id="egg" class="obj" src="/academy/img/egg.webp" alt="">
+    </div>
+    <div id="water"></div>
+  </div>
+
+  <div id="ui">
+    <div id="top">
+      <button id="snd" class="ic" aria-label="ხმა">♪</button>
+      <button id="help" class="ic" aria-label="დახმარება">?</button>
+    </div>
+    <button id="bag" aria-label="ჩანთა"><img src="/academy/img/satchel.webp" alt=""><b id="bagN">0</b></button>
+    <div id="panel" aria-live="polite">
+      <div id="say"></div>
+      <div id="acts"></div>
+    </div>
+    <div id="toast" role="status"></div>
+    <div id="modal" hidden><div id="sheet"></div></div>
+  </div>
+</div>
+<noscript>ამ საჩუქრის სანახავად ბრაუზერში JavaScript უნდა იყოს ჩართული.</noscript>
+<script src="/academy/content-ka.js"></script>
+<script src="/academy/academy.js"></script>
+</body>
+</html>

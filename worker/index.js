@@ -21,9 +21,10 @@ const SANTA_MEDIA = [...SANTA_VOICES.map((v) => 'v_' + v), 'hotline', 'voiceReal
 const SANTA_LATER = ['answer3', 'back_voice'];
 // Love Post: the call in disguised voices + its real last line, the heartbeat note, the letter read aloud
 const LOVE_PUBLIC = false;                                         // true = Love Post is live for everyone
+const ACADEMY_PUBLIC = false;                                      // true = The Forgotten Spell (Moonhollow) is live
 const LOVE_MEDIA = [...SANTA_VOICES.map((v) => 'v_' + v), 'callReal', 'heartVoice', 'letterVoice'];
 const mediaOf = (o) => (o && o.product === 'santa' ? SANTA_MEDIA : o && o.product === 'love' ? LOVE_MEDIA : MEDIA);
-const hidden = (p) => (!SANTA_PUBLIC && (p === '/santa' || p.startsWith('/santa/') || p.startsWith('/s/'))) || (!LOVE_PUBLIC && (p === '/love' || p.startsWith('/love/') || p.startsWith('/l/')));
+const hidden = (p) => (!SANTA_PUBLIC && (p === '/santa' || p.startsWith('/santa/') || p.startsWith('/s/'))) || (!LOVE_PUBLIC && (p === '/love' || p.startsWith('/love/') || p.startsWith('/l/'))) || (!ACADEMY_PUBLIC && (p === '/academy' || p.startsWith('/academy/')));
 const MAX_CARDS = 10;                                             // postcards one guest may email
 
 export default {
