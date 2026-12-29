@@ -105,47 +105,160 @@
     for (var k in scenes) scenes[k].classList.toggle('on', k === name);
     $('#backdrop').style.backgroundImage = 'url(/academy/img/' + bgs[name] + '.webp)';
     rainSound(name === 'window');
-    if (name === 'window') startRain();
+    if (name !== 'window') vStop();
+    fxStart();
   }
 
-  // rain on the window glass
-  var rc = $('#rain'), rx = rc.getContext('2d'), drops = [], rainOn = false;
-  rc.width = 760; rc.height = 920;
-  var ro = $('#rainOut'), rox = ro.getContext('2d'), streaks = [];
-  ro.width = 844; ro.height = 1000;
-  for (var si = 0; si < 150; si++) streaks.push({ x: Math.random() * 900, y: Math.random() * 1000, l: 22 + Math.random() * 34, v: 16 + Math.random() * 14, a: 0.16 + Math.random() * 0.3 });
-  function startRain() { if (rainOn) return; rainOn = true; requestAnimationFrame(rainLoop); }
-  function rainLoop() {
-    if (cur !== 'window' || document.hidden) { rainOn = false; return; }
-    rox.clearRect(0, 0, ro.width, ro.height); rox.lineWidth = 1.6; rox.lineCap = 'round';
-    for (var q = 0; q < streaks.length; q++) {
-      var k = streaks[q]; k.y += k.v; k.x -= k.v * 0.12;
-      if (k.y > ro.height + 40) { k.y = -40 - Math.random() * 200; k.x = Math.random() * 920; }
-      rox.strokeStyle = 'rgba(205,222,240,' + k.a.toFixed(2) + ')'; rox.beginPath(); rox.moveTo(k.x, k.y); rox.lineTo(k.x + k.l * 0.12, k.y - k.l); rox.stroke();
-    }
-    var W = rc.width, Hh = rc.height;
-    rx.clearRect(0, 0, W, Hh);
-    if (drops.length < 140 && Math.random() < 0.6) drops.push({ x: Math.random() * W, y: Math.random() * Hh * 0.9, r: 2 + Math.random() * 5, v: 0, slide: Math.random() < 0.25 });
-    rx.strokeStyle = 'rgba(200,220,240,0.07)'; rx.lineWidth = 1.2;
-    for (var s = 0; s < 14; s++) { var sx = Math.random() * W, sy = Math.random() * Hh; rx.beginPath(); rx.moveTo(sx, sy); rx.lineTo(sx - 6, sy + 38); rx.stroke(); }
-    for (var i = drops.length - 1; i >= 0; i--) {
-      var d = drops[i];
-      if (d.slide) { d.v = Math.min(d.v + 0.06, 4 + d.r * 0.5); d.y += d.v; d.x += Math.sin(d.y / 23) * 0.3; }
-      if (d.y > Hh + 10) { drops.splice(i, 1); continue; }
-      if (d.slide) { rx.strokeStyle = 'rgba(210,230,245,0.10)'; rx.lineWidth = d.r * 0.7; rx.beginPath(); rx.moveTo(d.x, d.y - d.r); rx.lineTo(d.x, d.y - d.r - d.v * 9); rx.stroke(); }
-      var g = rx.createRadialGradient(d.x - d.r * 0.3, d.y - d.r * 0.3, 0.5, d.x, d.y, d.r);
-      g.addColorStop(0, 'rgba(255,255,255,0.6)'); g.addColorStop(0.5, 'rgba(170,200,220,0.16)'); g.addColorStop(1, 'rgba(235,245,255,0.5)');
-      rx.fillStyle = g; rx.beginPath(); rx.arc(d.x, d.y, d.r, 0, 6.283); rx.fill();
-    }
-    requestAnimationFrame(rainLoop);
+  // ---------- the window: owl videos (made in Higgsfield), two <video> layers for seamless cuts ----------
+  var VP = { els: [$('#vA'), $('#vB')], front: -1, cur: null, ok: true };
+  var poster = $('#winPoster'), vids = $('#vids');
+  function vSrc(n) { return '/academy/video/' + n + '.mp4'; }
+  function vPrep(n) {
+    var v = VP.els[VP.front === 0 ? 1 : 0];
+    if (v.dataset.n !== n) { v.dataset.n = n; v.src = vSrc(n); try { v.load(); } catch (e) {} }
+    return v;
   }
+  // play clip n; when its first frame is on screen, it covers the other layer; onEnd fires at its end (not for loops)
+  function vPlay(n, loop, onEnd, onShow) {
+    if (reduce || !VP.ok) { if (onShow) onShow(); if (onEnd) later(onEnd, 400); return; }
+    var i = VP.front === 0 ? 1 : 0, v = VP.els[i], o = VP.els[1 - i], shown = false, guard;
+    vPrep(n); v.loop = !!loop; v.onended = null;
+    try { v.currentTime = 0; } catch (e) {}
+    function show() {
+      if (shown) return; shown = true; clearTimeout(guard);
+      v.classList.add('on'); o.classList.remove('on');
+      setTimeout(function () { if (!o.classList.contains('on')) try { o.pause(); } catch (e) {} }, 120);
+      if (onShow) onShow();
+    }
+    v.onplaying = function () { if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(show); else setTimeout(show, 40); };
+    v.onended = onEnd ? function () { v.onended = null; onEnd(); } : null;
+    v.onerror = function () { VP.ok = false; show(); if (onEnd) onEnd(); };
+    guard = setTimeout(function () { if (!shown) { VP.ok = false; show(); if (onEnd) onEnd(); } }, 6000);
+    var pr = v.play(); if (pr && pr.catch) pr.catch(function () { VP.ok = false; show(); if (onEnd) onEnd(); });
+    VP.front = i; VP.cur = n;
+  }
+  function vStop() { VP.els.forEach(function (v) { try { v.pause(); } catch (e) {} v.onended = v.onplaying = null; }); }
+  function vFront() { return VP.els[VP.front] || null; }
+  function vHideAll() { vStop(); VP.els.forEach(function (v) { v.classList.remove('on'); }); VP.cur = null; }
+  function shake(cls) { vids.classList.remove('thud', 'tick'); void vids.offsetWidth; vids.classList.add(cls); }
+
+  // ---------- small ambient effects, drawn only for the scene on screen ----------
+  var FX = { on: false, t0: performance.now() }, fxScenes = {};
+  function fxStart() { if (FX.on || reduce) return; FX.on = true; requestAnimationFrame(fxLoop); }
+  function fxLoop(now) {
+    if (document.hidden || !fxScenes[cur]) { FX.on = false; return; }
+    fxScenes[cur]((now - FX.t0) / 1000);
+    requestAnimationFrame(fxLoop);
+  }
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) fxStart(); });
+  function fxCanvas(id, w, h) {
+    var c = $('#' + id), r = Math.min(2, (window.devicePixelRatio || 1) * Math.max(1, SCALE));
+    c.width = Math.round(w * r * 0.75); c.height = Math.round(h * r * 0.75);
+    var x = c.getContext('2d'); x.setTransform(c.width / w, 0, 0, c.height / h, 0, 0); return x;
+  }
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+
+  // mirror hall: floating candles + flicker
+  (function () {
+    var F = $('#floaters');
+    [[150, 26, 1], [205, 54, .8], [298, 34, 1], [352, 60, .85], [410, 30, .95], [98, 66, .9], [446, 78, .8], [40, 140, .75], [497, 150, .8], [28, 270, .9], [507, 236, .7], [56, 392, .8], [484, 380, .9], [250, 96, .6], [328, 112, .55]].forEach(function (c, i) {
+      var d = el('div', 'fc', F); px(d, c[0], c[1], 15 * c[2]);
+      d.style.setProperty('--d', rnd(4.5, 7.5).toFixed(2) + 's'); d.style.setProperty('--dl', (-rnd(0, 7)).toFixed(2) + 's'); d.style.opacity = (0.55 + c[2] * 0.45).toFixed(2);
+      var g = el('i', '', d); g.style.setProperty('--f', rnd(0.9, 1.7).toFixed(2) + 's'); g.style.setProperty('--dl', (-rnd(0, 2)).toFixed(2) + 's');
+      var im = el('img', '', d); im.src = '/academy/img/candle-float.webp'; im.alt = '';
+    });
+    var G = el('div', 'glows', $('#sc-mirror')); $('#sc-mirror').insertBefore(G, F);
+    [[273, 85], [135, 109], [90, 136], [50, 173], [55, 240], [497, 252], [480, 313], [67, 296], [29, 354]].forEach(function (p) { glowAt(G, p[0], p[1], 46); });
+    var H2 = $('#hallGlows');
+    [[265, 69], [440, 86], [210, 130], [316, 133], [418, 136], [108, 154], [59, 162], [470, 168], [399, 176]].forEach(function (p) { glowAt(H2, p[0], p[1], 70); });
+    var floor = el('i', '', H2); px(floor, 20, 640, 500); floor.style.height = '300px'; floor.style.opacity = .5; floor.style.setProperty('--f', '2.4s');
+    floor.style.background = 'radial-gradient(ellipse at 50% 30%,rgba(255,170,80,.22),transparent 70%)';
+  })();
+  function glowAt(box, x, y, r) { var g = el('i', '', box); px(g, x - r / 2, y - r / 2, r); g.style.height = r + 'px'; g.style.setProperty('--f', rnd(0.8, 1.6).toFixed(2) + 's'); g.style.setProperty('--dl', (-rnd(0, 2)).toFixed(2) + 's'); }
+
+  // the mirror's glass: slow mist; GLOW (0..1) grows while the finger is held
+  var GLOW = { v: 0, touch: null, burst: 0 }, mistX = null, motes = [], blobs = [];
+  for (var bi = 0; bi < 7; bi++) blobs.push({ a: rnd(0, 6.28), r: rnd(40, 120), s: rnd(0.05, 0.14) * (bi % 2 ? 1 : -1), sz: rnd(70, 140), y: rnd(-0.3, 0.3) });
+  function mistDraw(t) {
+    if (!mistX) mistX = fxCanvas('mist', 274, 406);
+    var x = mistX, g = GLOW.v, awake = M.glass.classList.contains('awake');
+    x.clearRect(0, 0, 274, 406);
+    x.globalCompositeOperation = 'lighter';
+    blobs.forEach(function (b) {
+      var a = b.a + t * b.s, cx = 137 + Math.cos(a) * b.r * 0.7, cy = 203 + Math.sin(a) * b.r + b.y * 140;
+      var gr = x.createRadialGradient(cx, cy, 0, cx, cy, b.sz), al = 0.05 + g * 0.07 + (awake ? 0.03 : 0);
+      gr.addColorStop(0, 'rgba(160,220,225,' + al.toFixed(3) + ')'); gr.addColorStop(1, 'rgba(160,220,225,0)');
+      x.fillStyle = gr; x.fillRect(cx - b.sz, cy - b.sz, b.sz * 2, b.sz * 2);
+    });
+    if (GLOW.decay) GLOW.v = Math.max(0, GLOW.v - 0.02);
+    var tp = GLOW.touch || [137, 203];
+    if (g > 0.01 || GLOW.burst > 0) {
+      var R = 40 + g * 170, gr2 = x.createRadialGradient(tp[0], tp[1], 0, tp[0], tp[1], R);
+      gr2.addColorStop(0, 'rgba(255,226,160,' + (0.15 + g * 0.45).toFixed(3) + ')'); gr2.addColorStop(1, 'rgba(255,200,120,0)');
+      x.fillStyle = gr2; x.fillRect(0, 0, 274, 406);
+      if (Math.random() < g * 0.9) { var an = rnd(0, 6.28), d = rnd(90, 190); motes.push({ x: tp[0] + Math.cos(an) * d, y: tp[1] + Math.sin(an) * d * 1.3, life: 1, an: an }); }
+    }
+    if (awake && Math.random() < 0.12) motes.push({ x: rnd(30, 244), y: rnd(60, 360), life: 1, an: null });
+    for (var i = motes.length - 1; i >= 0; i--) {
+      var m = motes[i];
+      if (m.an != null) { m.x += (tp[0] - m.x) * 0.05; m.y += (tp[1] - m.y) * 0.05; m.x += Math.cos(m.an + 1.6) * 1.2; m.y += Math.sin(m.an + 1.6) * 1.2; m.life -= 0.022; }
+      else { m.y -= 0.35; m.life -= 0.008; }
+      if (m.life <= 0) { motes.splice(i, 1); continue; }
+      x.fillStyle = 'rgba(255,225,160,' + (m.life * 0.85).toFixed(2) + ')'; x.beginPath(); x.arc(m.x, m.y, 1.2 + m.life * 1.3, 0, 6.283); x.fill();
+    }
+    if (GLOW.burst > 0) { var bb = GLOW.burst; x.fillStyle = 'rgba(255,240,205,' + (bb * 0.6).toFixed(3) + ')'; x.fillRect(0, 0, 274, 406); GLOW.burst = Math.max(0, bb - 0.025); }
+    x.globalCompositeOperation = 'source-over';
+  }
+  fxScenes.mirror = mistDraw;
+
+  // common room: dust in the lamplight
+  var hallX = null, dust = [];
+  fxScenes.hall = function (t) {
+    if (!hallX) { hallX = fxCanvas('fxHall', 540, 960); for (var i = 0; i < 55; i++) dust.push({ x: rnd(40, 500), y: rnd(80, 760), v: rnd(0.05, 0.25), p: rnd(0, 6.28), s: rnd(0.6, 1.8) }); }
+    var x = hallX; x.clearRect(0, 0, 540, 960);
+    dust.forEach(function (d) {
+      d.y -= d.v; d.x += Math.sin(t * 0.4 + d.p) * 0.15; if (d.y < 60) { d.y = 780; d.x = rnd(40, 500); }
+      x.fillStyle = 'rgba(255,220,160,' + (0.25 + 0.25 * Math.sin(t * 1.3 + d.p)).toFixed(2) + ')'; x.beginPath(); x.arc(d.x, d.y, d.s, 0, 6.283); x.fill();
+    });
+  };
+
+  // bridge: twinkling stars, drifting mist, fireflies, a shimmering waterfall
+  var brX = null, stars = [], flies = [], fall = [];
+  fxScenes.bridge = function (t) {
+    if (!brX) {
+      brX = fxCanvas('fxBridge', 540, 960);
+      for (var i = 0; i < 45; i++) stars.push({ x: rnd(0, 540), y: rnd(0, 230), p: rnd(0, 6.28), s: rnd(0.5, 1.4), f: rnd(0.8, 2.2) });
+      for (var j = 0; j < 22; j++) flies.push({ x: rnd(90, 450), y: rnd(560, 920), a: rnd(0, 6.28), v: rnd(0.15, 0.4), p: rnd(0, 6.28) });
+      for (var k = 0; k < 26; k++) fall.push({ x: rnd(-6, 6), y: rnd(0, 150), v: rnd(1.2, 2.4) });
+    }
+    var x = brX; x.clearRect(0, 0, 540, 960);
+    stars.forEach(function (s) { var a = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(t * s.f + s.p)); x.fillStyle = 'rgba(235,240,255,' + a.toFixed(2) + ')'; x.beginPath(); x.arc(s.x, s.y, s.s, 0, 6.283); x.fill(); });
+    [[0.012, 360, 120, 0.10], [-0.009, 470, 150, 0.08], [0.007, 560, 110, 0.07]].forEach(function (m, i) {
+      var off = ((t * m[0] * 540) % 760 + 760) % 760 - 380;
+      for (var r = -1; r <= 1; r++) {
+        var cx = 270 + off + r * 760, gr = x.createRadialGradient(cx, m[1], 0, cx, m[1], 380);
+        gr.addColorStop(0, 'rgba(190,210,230,' + m[3] + ')'); gr.addColorStop(1, 'rgba(190,210,230,0)');
+        x.save(); x.translate(cx, m[1]); x.scale(1, m[2] / 380); x.translate(-cx, -m[1]); x.fillStyle = gr; x.fillRect(cx - 380, m[1] - 380, 760, 760); x.restore();
+      }
+    });
+    x.strokeStyle = 'rgba(220,240,255,.22)'; x.lineWidth = 1.1;
+    fall.forEach(function (f) { f.y += f.v; if (f.y > 160) { f.y = 0; f.x = rnd(-6, 6); } x.beginPath(); x.moveTo(333 + f.x, 630 + f.y); x.lineTo(333 + f.x, 642 + f.y); x.stroke(); });
+    flies.forEach(function (f) {
+      f.a += rnd(-0.08, 0.08); f.x += Math.cos(f.a) * f.v; f.y += Math.sin(f.a) * f.v * 0.6;
+      if (f.x < 80 || f.x > 460) f.a = Math.PI - f.a; if (f.y < 540 || f.y > 930) f.a = -f.a;
+      var a = 0.35 + 0.65 * Math.max(0, Math.sin(t * 1.7 + f.p)), gr = x.createRadialGradient(f.x, f.y, 0, f.x, f.y, 7);
+      gr.addColorStop(0, 'rgba(180,255,220,' + a.toFixed(2) + ')'); gr.addColorStop(1, 'rgba(120,230,190,0)');
+      x.fillStyle = gr; x.fillRect(f.x - 7, f.y - 7, 14, 14);
+    });
+  };
 
   // window scene states
-  var W = { sash: $('#sash'), fly: $('#flyer'), owl: $('#owl'), flame: $('#flame'), warm: $('#warm'), sealed: $('#envSealed'), open: $('#envOpen'), wax: $('#wax'), waxL: $('#waxL'), waxR: $('#waxR'), dark: $('#dark'), ember: $('#ember'), smoke: $('#smoke') };
+  var W = { flame: $('#flame'), warm: $('#warm'), sealed: $('#envSealed'), open: $('#envOpen'), wax: $('#wax'), waxL: $('#waxL'), waxR: $('#waxR'), dark: $('#dark'), ember: $('#ember'), smoke: $('#smoke'), hit: $('#winHit') };
   function windowState(st) {
     var order = ['closed', 'open', 'sealed', 'opened', 'dark'], n = order.indexOf(st);
-    W.sash.classList.toggle('open', n >= 1); W.fly.style.opacity = 0; W.fly.getAnimations && W.fly.getAnimations().forEach(function (a) { a.cancel(); });
-    W.owl.classList.toggle('in', n >= 1); W.owl.classList.toggle('bob', n >= 1);
+    poster.src = '/academy/img/' + (n >= 1 ? 'window-sill' : 'window-bg') + '.webp';
+    if (n >= 1) { if (VP.cur !== 'sill-loop') vPlay('sill-loop', true); } else vHideAll();
+    tapOff(W.hit);
     W.sealed.classList.toggle('in', n === 2); W.wax.classList.toggle('in', n === 2);
     W.open.style.opacity = n >= 3 ? 1 : 0;
     W.waxL.classList.remove('fly', 'vis'); W.waxR.classList.remove('fly', 'vis');
@@ -203,60 +316,57 @@
   };
 
   function thud() { tone(70, 0, 0.35, 0.5); tone(140, 0, 0.2, 0.2, 'triangle'); tone(1450, 0.02, 0.25, 0.05); }
-  function feathers(cx, cy) {
-    var box = $('#outside');
-    for (var i = 0; i < 5; i++) {
-      var f = el('div', 'feather', box); px(f, cx - 20 + Math.random() * 40, cy - 30 + Math.random() * 40);
-      if (f.animate) f.animate([{ transform: 'rotate(' + (Math.random() * 90 - 45) + 'deg)', opacity: 0.95 }, { transform: 'translate(' + (Math.random() * 90 - 45) + 'px,' + (140 + Math.random() * 80) + 'px) rotate(' + (Math.random() * 360 - 180) + 'deg)', opacity: 0 }], { duration: 1800 + Math.random() * 900, easing: 'ease-in', fill: 'forwards' });
-      setTimeout(function (n) { n.remove(); }.bind(null, f), 2800);
+  function feathers(cx, cy, n) {
+    var box = $('#feathers');
+    for (var i = 0; i < (n || 6); i++) {
+      var f = el('div', 'feather', box); px(f, cx - 62 - 30 + Math.random() * 60, cy - 88 - 20 + Math.random() * 40);
+      if (f.animate) f.animate([{ transform: 'rotate(' + rnd(-45, 45) + 'deg)', opacity: 0.95 }, { transform: 'translate(' + rnd(-25, 25) + 'px,90px) rotate(' + rnd(-120, 120) + 'deg)', opacity: 0.9, offset: 0.55 }, { transform: 'translate(' + rnd(-45, 45) + 'px,' + rnd(170, 230) + 'px) rotate(' + rnd(-200, 200) + 'deg)', opacity: 0 }], { duration: rnd(2200, 3200), easing: 'ease-in', fill: 'forwards' });
+      setTimeout(function (n) { n.remove(); }.bind(null, f), 3400);
     }
   }
 
   STEPS.R01 = function () {
     scene('window'); windowState('closed'); talk('');
-    var fl = W.fly, win = $('#win3d');
-    var T = function (cx, cy, sc, r, sx, sy) { return 'translate(' + (cx - 75) + 'px,' + (cy - 117) + 'px) rotate(' + (r || 0) + 'deg) scale(' + (sc * (sx || 1)).toFixed(3) + ',' + (sc * (sy || 1)).toFixed(3) + ')'; };
-    var hitAt = T(205, 250, 1, 0), dazed = T(205, 268, 1, 0);
-    fl.classList.remove('folded'); fl.style.opacity = 1;
-    if (reduce || !fl.animate) { fl.classList.add('folded'); fl.style.transform = dazed; knocks(); return; }
-    fl.style.transform = T(340, 110, 0.08, 0);
-    later(function () { whoosh(2.4); }, 600);
-    var a = fl.animate([
-      { transform: T(345, 105, 0.07, 0), opacity: 0 },
-      { transform: T(318, 128, 0.12, -4), opacity: 1, offset: 0.12 },
-      { transform: T(112, 178, 0.3, -12), opacity: 1, offset: 0.45 },
-      { transform: T(272, 150, 0.58, 9), opacity: 1, offset: 0.75 },
-      { transform: hitAt, opacity: 1 }
-    ], { duration: 2900, easing: 'cubic-bezier(.4,0,.85,.55)', fill: 'forwards' });
-    a.onfinish = function () {
-      fl.style.transform = hitAt; a.cancel();
-      fl.classList.add('folded'); thud(); feathers(205, 230);
-      win.classList.remove('thud'); void win.offsetWidth; win.classList.add('thud');
-      fl.animate([{ transform: hitAt }, { transform: T(205, 252, 1, 0, 1.14, 0.84) }, { transform: hitAt }], { duration: 330, easing: 'ease-out' });
+    later(function () { whoosh(2.6); }, 1500);
+    // 1) the owl flies in from the castle
+    vPlay('c1-intro', false, atGlass, function () { vPrep('c1-loop'); });
+    // 2) it reaches the glass: bump, feathers, then the hover loop while it knocks
+    function atGlass() {
+      vPlay('c1-loop', true, null, function () { vPrep('c1-enter'); });
+      thud(); shake('thud'); feathers(290, 400, 7);
       talk('უი! ბუ პირდაპირ ფანჯარას შეასკდა…');
-      later(function () {
-        fl.animate([{ transform: hitAt }, { transform: T(205, 258, 1, -8) }, { transform: T(205, 264, 1, 7) }, { transform: T(205, 267, 1, -3) }, { transform: dazed }], { duration: 1300, easing: 'ease-in-out', fill: 'forwards' }).onfinish = function () { fl.style.transform = dazed; };
-      }, 450);
-      later(knocks, 2000);
-    };
-    function knocks() {
-      knock();
-      if (fl.animate && !reduce) [0, 420, 840].forEach(function (d) { later(function () { fl.animate([{ transform: dazed }, { transform: T(205, 262, 1.05, 0) }, { transform: dazed }], { duration: 230 }); }, d); });
-      later(function () {
-        talk('თავს შეუძლოდ გრძნობს, მაგრამ ფანჯარაზე მაინც აკაკუნებს. <em>შეეხე ფანჯარას და გაუღე.</em>');
-        setHint('შეეხე ფანჯარას, რომ გააღო.', openWin);
-        tapOn(W.sash, openWin); W.sash.classList.add('glowpulse');
-      }, 1400);
+      later(knocks, 1300);
     }
+    var asked = false;
+    function knocks() {
+      knock(); [0, 420, 840].forEach(function (d) { later(function () { shake('tick'); }, d); });
+      if (!asked) {
+        asked = true;
+        later(function () {
+          talk('ცოტა თავბრუ ეხვევა, მაგრამ ფანჯარაზე მაინც აკაკუნებს. <em>შეეხე ფანჯარას და შემოუშვი.</em>');
+          setHint('შეეხე ფანჯარას, რომ ბუ შემოუშვა.', openWin);
+          tapOn(W.hit, openWin);
+        }, 1300);
+      }
+      later(knocks, 6500);
+    }
+    // 3) on tap: let the current loop finish, then the window opens and the owl lands on the sill
     function openWin() {
-      tapOff(W.sash); W.sash.classList.add('open'); whoosh(1.4); talk('');
-      fl.style.transition = 'opacity .4s'; fl.style.opacity = 0;
-      later(function () {
-        W.owl.classList.add('in'); whoosh(0.6);
-        if (W.owl.animate && !reduce) W.owl.animate([{ transform: 'translate(-132px,-185px) scale(.98)' }, { transform: 'translate(-70px,-245px) scale(1)', offset: 0.45 }, { transform: 'none' }], { duration: 1050, easing: 'ease-out' });
-      }, 700);
-      later(function () { fl.style.transition = ''; W.owl.classList.add('bob'); W.sealed.classList.add('in'); W.wax.classList.add('in'); tone(180, 0, 0.25, 0.2); }, 2000);
-      later(function () { go('R02'); }, 2700);
+      tapOff(W.hit); clearTimers(); talk(''); setHint('');
+      var v = vFront();
+      if (v && VP.cur === 'c1-loop' && VP.ok && !reduce) { v.loop = false; v.onended = function () { v.onended = null; enter(); }; if (v.ended || v.paused) enter(); }
+      else enter();
+    }
+    function enter() {
+      later(function () { whoosh(1.4); }, 400);
+      vPlay('c1-enter', false, landed, function () { vPrep('sill-loop'); });
+    }
+    // 4) on the sill: it drops the letter onto the desk
+    function landed() {
+      vPlay('sill-loop', true); poster.src = '/academy/img/window-sill.webp';
+      later(function () { W.sealed.classList.add('in'); whoosh(0.5); }, 500);
+      later(function () { W.wax.classList.add('in'); tone(180, 0, 0.25, 0.2); }, 1300);
+      later(function () { go('R02'); }, 1900);
     }
   };
 
@@ -326,7 +436,7 @@
     tapOn(W.flame, blowOut);
     function blowOut() {
       tapOff(W.flame); W.flame.classList.add('out'); W.warm.style.opacity = 0; whoosh(0.5);
-      for (var i = 0; i < 4; i++) { var s = el('span', '', W.smoke); s.style.animationDelay = (i * 0.25) + 's'; }
+      for (var i = 0; i < 9; i++) { var sm = el('span', '', W.smoke); sm.style.animationDelay = (i * 0.22) + 's'; sm.style.setProperty('--dx', rnd(-18, 30).toFixed(0) + 'px'); }
       W.dark.style.opacity = 0.82; W.ember.style.opacity = 1; talk('');
       later(function () { W.smoke.innerHTML = ''; go('R05'); }, 2400);
     }
@@ -334,12 +444,13 @@
 
   STEPS.R05 = function () {
     scene('mirror'); M.glass.className = ''; M.q.className = ''; M.crests.innerHTML = ''; M.hand.classList.remove('hide', 'faint'); M.hand.classList.add('pulse'); goldTo(0);
-    talk('სიბნელეში სარკე გამოჩნდა და მინაზე ვიღაცის ხელის კვალია. <em>დაადე თითი</em> და ცოტა ხანს გააჩერე.', [{ t: 'გააღვიძე სარკე', ghost: true, small: true, fn: wake }]);
+    talk('სიბნელეში სარკე გამოჩნდა. მინაზე ვიღაცის ოქროსფერი თითის ანაბეჭდია. <em>დაადე შენი თითი</em> და ცოტა ხანს გააჩერე.', [{ t: 'გააღვიძე სარკე', ghost: true, small: true, fn: wake }]);
     setHint('დაადე თითი სარკეს და გააჩერე, სანამ ოქროს ხაზები არ აივსება.', wake);
     var hit = $('#handHit'), glow = $('#touchGlow') || el('div', '', $('#sc-mirror')); glow.id = 'touchGlow';
     var t0 = 0, raf = 0, p = 0, holding = false, done = false;
     hit.classList.add('on');
-    function place(e) { var u = toStage(e); glow.style.left = u[0] + 'px'; glow.style.top = u[1] + 'px'; }
+    GLOW.v = 0; GLOW.decay = false; GLOW.touch = null;
+    function place(e) { var u = toStage(e); glow.style.left = u[0] + 'px'; glow.style.top = u[1] + 'px'; GLOW.touch = [u[0] - 129, u[1] - 243]; }
     hit.onpointerdown = function (e) { e.preventDefault(); ac(); try { hit.setPointerCapture(e.pointerId); } catch (x) {} holding = true; t0 = performance.now() - p * P.holdMs; place(e); glow.style.opacity = 1; tone(220, 0, P.holdMs / 1000, 0.05, 'triangle'); loop(); };
     hit.onpointermove = function (e) { if (holding) place(e); };
     hit.onpointerup = hit.onpointercancel = function () { holding = false; glow.style.opacity = 0; };
@@ -348,7 +459,7 @@
       raf = requestAnimationFrame(function step() {
         if (done) return;
         if (holding) p = Math.min(1, (performance.now() - t0) / P.holdMs); else p = Math.max(0, p - 0.03);
-        goldTo(p); if (navigator.vibrate && holding && Math.random() < 0.05) navigator.vibrate(8);
+        goldTo(p); GLOW.v = p; if (navigator.vibrate && holding && Math.random() < 0.05) navigator.vibrate(8);
         if (p >= 1) { wake(); return; }
         if (holding || p > 0) raf = requestAnimationFrame(step);
       });
@@ -357,7 +468,7 @@
       if (done) return; done = true; cancelAnimationFrame(raf); goldTo(1); glow.style.opacity = 0;
       hit.classList.remove('on'); hit.onpointerdown = hit.onpointermove = hit.onpointerup = hit.onpointercancel = null;
       M.hand.classList.remove('pulse'); M.hand.classList.add('faint');
-      M.glass.classList.add('awake', 'ripple'); chime(660); later(function () { chime(990); }, 250);
+      M.glass.classList.add('awake', 'ripple'); GLOW.burst = 1; GLOW.decay = true; chime(660); later(function () { chime(990); }, 250);
       talk('');
       later(function () { go('R06'); }, 1400);
     }
@@ -587,7 +698,7 @@
       var spots = [];
       function give() {
         if (trust) return; trust = true; acts.innerHTML = ''; talk('უკან დაიხიე და დაელოდე…');
-        later(function () { cr.src = '/academy/img/shy-creature-trusting.webp'; px(cr, 420, 431); sparkle(); talk('არსებამ გაგიღიმა და ნიშანი დაგიტოვა. <em>იპოვე მისი თათის კვალი.</em>'); showSpots(); }, 1700);
+        later(function () { cr.src = '/academy/img/shy-creature-trusting.webp'; px(cr, 420, 446); sparkle(); talk('არსებამ გაგიღიმა და ნიშანი დაგიტოვა. <em>იპოვე მისი თათის კვალი.</em>'); showSpots(); }, 1700);
       }
       var PS = [[452, 500], [458, 552], [450, 604]], right = 0;
       function showSpots() {

@@ -12,6 +12,20 @@
 const BUCKET = 'orders';
 const SANTA_PUBLIC = false;                                        // true = Secret Santa is live for everyone
 const SANTA_KEY_HASH = '4a9664c2c0dcf7e9513d1959a31dddeb36ff88662d82ece0a89070dfabb4b6bd';
+// small videos: answer "Range: bytes=a-b" with 206 Partial Content (static assets alone may not)
+async function byteRange(req, env) {
+  const r = await env.ASSETS.fetch(new Request(req.url, { method: 'GET' }));
+  if (!r.ok) return r;
+  const buf = await r.arrayBuffer(), size = buf.byteLength;
+  const hd = new Headers({ 'Content-Type': 'video/mp4', 'Accept-Ranges': 'bytes', 'Cache-Control': 'public, max-age=86400', 'X-Robots-Tag': 'noindex' });
+  const m = /^bytes=(\d*)-(\d*)$/.exec(req.headers.get('Range') || '');
+  if (!m || (m[1] === '' && m[2] === '')) { hd.set('Content-Length', String(size)); return new Response(req.method === 'HEAD' ? null : buf, { status: 200, headers: hd }); }
+  let a, b;
+  if (m[1] === '') { a = Math.max(0, size - Number(m[2])); b = size - 1; } else { a = Number(m[1]); b = m[2] === '' ? size - 1 : Math.min(Number(m[2]), size - 1); }
+  if (a >= size || a > b) { hd.set('Content-Range', `bytes */${size}`); return new Response(null, { status: 416, headers: hd }); }
+  hd.set('Content-Range', `bytes ${a}-${b}/${size}`); hd.set('Content-Length', String(b - a + 1));
+  return new Response(req.method === 'HEAD' ? null : buf.slice(a, b + 1), { status: 206, headers: hd });
+}
 async function sha256(t) { const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)); return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, '0')).join(''); }
 const MEDIA = ['voice', 'voice2', 'voiceDesk', 'video'];          // files beside order.json
 // Secret Santa: the message in seven disguised voices, the real voice and a video for the reveal,
@@ -45,6 +59,7 @@ export default {
       if (url.pathname.startsWith('/s/')) { const r = await env.ASSETS.fetch(new Request(new URL('/santa/guest', url), { headers: req.headers })); return new Response(r.body, { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } }); }
       if (url.pathname.startsWith('/l/')) { const r = await env.ASSETS.fetch(new Request(new URL('/love/guest', url), { headers: req.headers })); return new Response(r.body, { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } }); }
       if (url.pathname.startsWith('/g/')) { const r = await env.ASSETS.fetch(new Request(new URL('/g', url), { headers: req.headers })); return new Response(r.body, { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } }); }
+      if (url.pathname.endsWith('.mp4')) return await byteRange(req, env);   // iPhones play video only with Range support
       if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(req);
       const route = url.pathname.slice(5).replace(/\/+$/, '');
       if (req.method === 'OPTIONS') return new Response(null, { status: 204 });
