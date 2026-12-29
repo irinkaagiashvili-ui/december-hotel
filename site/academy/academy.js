@@ -588,15 +588,50 @@
   };
   function houseVars() { document.documentElement.style.setProperty('--house', H[S.house].color); }
 
+  // the common room: a ceiling full of floating candles that light up one by one
+  var HC = [];
+  (function () {
+    var box = $('#hallCandles'), seed = 7;
+    function r() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+    var tries = 0;
+    while (HC.length < 34 && tries++ < 2000) {
+      var x = 28 + r() * 484, y = 28 + r() * 400, far = r();
+      if (y > 215 && x > 140 && x < 400) continue;          // keep the banner clear
+      if (y > 260 && x > 120 && x < 420) continue;
+      if (HC.some(function (c) { return Math.abs(c.x - x) < 34 && Math.abs(c.y - y) < 46; })) continue;
+      var w = far < 0.45 ? 7 + r() * 3 : 11 + r() * 6, d = el('div', 'hc', box);
+      px(d, x, y); d.style.setProperty('--w', w.toFixed(1) + 'px'); d.style.setProperty('--d', (4.5 + r() * 3.5).toFixed(2) + 's'); d.style.setProperty('--dl', (-r() * 7).toFixed(2) + 's'); d.style.setProperty('--f', (0.8 + r() * 0.8).toFixed(2) + 's');
+      d.style.opacity = (0.6 + w / 45).toFixed(2); d.style.zIndex = Math.round(w);
+      el('span', 'hal', d); var f = el('span', 'fl', d); el('i', '', f); el('b', '', d);
+      HC.push({ x: x, y: y, el: d });
+    }
+  })();
+  function hallLight(done) {
+    var ban = $('#banner'), warm = $('#hallWarm');
+    HC.forEach(function (c) { c.el.classList.remove('lit'); }); warm.classList.remove('on');
+    ban.classList.remove('unfurl'); ban.classList.add('furled');
+    var order = HC.slice().sort(function (a, b) { return Math.hypot(a.x - 270, a.y - 90) - Math.hypot(b.x - 270, b.y - 90); });
+    later(function () { warm.classList.add('on'); }, 300);
+    order.forEach(function (c, i) {
+      later(function () { c.el.classList.add('lit'); if (i % 4 === 0) tone(1180 + (i % 8) * 90, 0, 0.5, 0.025); }, 400 + i * 65);
+    });
+    var t = 400 + order.length * 65;
+    later(function () { ban.classList.remove('furled'); ban.classList.add('unfurl'); whoosh(1.4); }, t + 100);
+    later(function () { chime(523); later(function () { chime(784); }, 200); sparkle(); if (done) done(); }, t + 1500);
+  }
+
   STEPS.R09 = function () {
     var h = S.house, x = H[h]; houseVars();
     var go9 = function () {
       scene('hall'); $('#banner').src = '/academy/img/banner-' + h + '.webp';
       var rune = $('#rune'); rune.innerHTML = '<svg viewBox="0 0 100 100">' + RUNES[h] + '</svg>'; rune.className = '';
-      later(function () { rune.className = 'on glowpulse'; }, 700);
-      talk('<small>' + x.name + '</small>ესაა შენი სახლი! აქ შენი მაგია ცხოვრობს: <em>' + esc(x.magic) + '</em>. შეეხე რუნას, რომ გაიღვიძოს.');
-      setHint('შეეხე მანათობელ ნიშანს იატაკზე.', fire);
-      tapOn(rune, fire);
+      talk('');
+      hallLight(function () {
+        rune.className = 'on glowpulse';
+        talk('<small>' + x.name + '</small>ესაა შენი სახლი! აქ შენი მაგია ცხოვრობს: <em>' + esc(x.magic) + '</em>. შეეხე რუნას, რომ გაიღვიძოს.');
+        setHint('შეეხე მანათობელ ნიშანს იატაკზე.', fire);
+        tapOn(rune, fire);
+      });
       function fire() { tapOff(rune); rune.className = 'on lit'; chime(523); later(function () { chime(784); }, 180); sparkle(); later(function () { go('R10'); }, 1500); talk('<em>' + x.spell + '</em>'); }
     };
     if (cur === 'mirror') { M.glass.classList.add('melt'); $('#water').classList.add('on'); whoosh(1.4); later(function () { go9(); later(function () { $('#water').classList.remove('on'); }, 200); }, 1300); }
