@@ -35,6 +35,7 @@ const SANTA_MEDIA = [...SANTA_VOICES.map((v) => 'v_' + v), 'hotline', 'voiceReal
 const SANTA_LATER = ['answer3', 'back_voice'];
 // Love Post: the call in disguised voices + its real last line, the heartbeat note, the letter read aloud
 const LOVE_PUBLIC = false;                                         // true = Love Post is live for everyone
+const ACADEMY_DEMO_HASH = '87fadc356ca2999c8264aefad6c1389580fa0547f9e1ebd5fc99c835355271cb';  // sha256 of the shareable academy demo key (opens /academy only)
 const ACADEMY_PUBLIC = false;                                      // true = The Forgotten Spell (Moonhollow) is live
 const LOVE_MEDIA = [...SANTA_VOICES.map((v) => 'v_' + v), 'callReal', 'heartVoice', 'letterVoice'];
 const mediaOf = (o) => (o && o.product === 'santa' ? SANTA_MEDIA : o && o.product === 'love' ? LOVE_MEDIA : MEDIA);
@@ -45,6 +46,23 @@ export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
     try {
+      // Moonhollow demo: the page needs the preview key or the academy-only demo key (?demo=…); its images and videos are open,
+      // so the demo works even in in-app browsers that drop cookies
+      if (!ACADEMY_PUBLIC && (url.pathname === '/academy' || url.pathname.startsWith('/academy/'))) {
+        if (url.pathname === '/academy' || url.pathname === '/academy/' || url.pathname.endsWith('.html')) {
+          const cookie = req.headers.get('Cookie') || '';
+          const cands = [url.searchParams.get('demo'), url.searchParams.get('pv'), (/(?:^|;\s*)gs_demo=([A-Za-z0-9]+)/.exec(cookie) || [])[1], (/(?:^|;\s*)gs_pv=([A-Za-z0-9]+)/.exec(cookie) || [])[1]];
+          let ok = null;
+          for (const k of cands) { if (k && /^[A-Za-z0-9]{6,40}$/.test(k)) { const h = await sha256(k); if (h === SANTA_KEY_HASH || h === ACADEMY_DEMO_HASH) { ok = k; break; } } }
+          if (!ok) return new Response('Not found', { status: 404, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } });
+          const r = await env.ASSETS.fetch(new Request(new URL('/academy/', url), { method: 'GET' }));
+          const hd = new Headers({ 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' });
+          if (url.searchParams.get('demo') === ok || url.searchParams.get('pv') === ok) hd.append('Set-Cookie', `gs_demo=${ok}; Path=/academy; Max-Age=2592000; Secure; SameSite=Lax`);
+          return new Response(r.body, { status: 200, headers: hd });
+        }
+        if (url.pathname.endsWith('.mp4')) return await byteRange(req, env);
+        return env.ASSETS.fetch(req);
+      }
       // Secret Santa stays hidden until launch: only a browser that opened a Santa page once with ?pv=<preview key> gets in
       if (hidden(url.pathname)) {
         const pv = url.searchParams.get('pv');
