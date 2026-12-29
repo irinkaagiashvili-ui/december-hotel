@@ -289,6 +289,7 @@
     var h = '<div class="card"><h3>ჩანთა</h3>';
     if (S.items.indexOf('frag1') >= 0) h += '<div class="item"><img src="/academy/img/paper.webp" alt=""><div><b>პირველი ფრაგმენტი</b><p>„' + esc(D.part1) + '“</p></div></div>';
     if (S.items.indexOf('crest') >= 0 && S.house) h += '<div class="item"><img src="/academy/img/crest-' + S.house + '.webp" alt=""><div><b>' + H[S.house].name + '</b><p>' + esc(H[S.house].strength) + ' · ' + esc(H[S.house].magic) + '</p></div></div>';
+    if (S.items.indexOf('key') >= 0) h += '<div class="item"><span style="width:46px;height:70px;display:block;flex:none">' + keySvg(true) + '</span><div><b>ძველი გასაღები</b><p>ზედ ამოტვიფრულია ' + esc(D.guestInitial) + ' და ' + esc(D.giverInitial) + '. მეორე ღამის კარს გააღებს.</p></div></div>';
     h += '<div class="sheetActs"><button class="btn small" type="button" data-x>დახურვა</button></div></div>';
     openSheet(h);
   };
@@ -639,9 +640,9 @@
   };
 
   // ---------- R10: the broken bridge, five ways across ----------
-  var mech = $('#mech'), bwhole = $('#bwhole'), roots = $('#roots'), egg = $('#egg');
+  var mech = $('#mech'), bwhole = $('#bwhole'), roots = $('#roots'), keyEl = $('#key');
   STEPS.R10 = function () {
-    houseVars(); scene('bridge'); mech.innerHTML = ''; bwhole.className = 'obj'; roots.className = 'obj'; egg.className = 'obj';
+    houseVars(); scene('bridge'); mech.innerHTML = ''; bwhole.className = 'obj'; roots.className = 'obj'; keyEl.className = '';
     var h = S.house, x = H[h], fails = 0, finished = false, api = MECH[h]();
     talk(esc(x.bridge));
     setHint(api.hint, function () { api.assist(); });
@@ -813,11 +814,23 @@
     houseVars(); scene('bridge'); var x = H[S.house];
     if (!bwhole.classList.contains('in') && !roots.classList.contains('grow') && S.house !== 'aurelia') { if (S.house === 'verdantis') roots.classList.add('grow'); else bwhole.classList.add('in'); }
     if (S.house === 'aurelia' && !mech.querySelector('.crescent')) { var m = el('img', 'crescent', mech); m.src = '/academy/img/crescent.webp'; m.alt = ''; px(m, 106, 470, 327); }
-    egg.className = 'obj in'; tone(330, 0, 0.5, 0.06);
-    setHint('ეს პირველი ღამის ბოლოა. კვერცხი მეორე ღამეს გაიჩეკება.');
+    keyEl.className = ''; keyEl.innerHTML = keySvg();
+    setHint('ეს პირველი ღამის ბოლოა.');
     talk('დღეს შენ ' + esc(x.recap.charAt(0).toLowerCase() + x.recap.slice(1)) + ' ამას ერთი სიტყვა ჰქვია:<span class="big">ვამჩნევ</span>ეს შენი დავიწყებული შელოცვის პირველი სიტყვაა.', [{ t: 'შემდეგ', fn: function () { end(); } }]);
     function end() {
-      talk('ხიდის ქვეშ რაღაც ირხევა… კვერცხია! ზედ ორი ასო აწერია: <em>' + esc(D.guestInitial) + '</em> და <em>' + esc(D.giverInitial) + '</em>. რა გამოიჩეკება, ხვალ ნახავ.<br>მეორე ღამე ხვალ, ' + P.nextOpenHour + ':00-ზე გაიხსნება.',
+      if (S.items.indexOf('key') >= 0) { taken(); return; }
+      keyEl.classList.add('in'); tone(330, 0, 0.5, 0.06); later(sparkle, 900);
+      talk('ხიდის ქვეშ რაღაც ბრწყინავს… ძველი გასაღებია! <em>აიღე.</em>');
+      setHint('შეეხე გასაღებს, რომ ჩანთაში ჩადო.', take);
+      later(function () { tapOn(keyEl, take); }, 1200);
+    }
+    function take() {
+      tapOff(keyEl); keyEl.classList.add('take'); px(keyEl, 10, -40); whoosh(0.8);
+      later(function () { addItem('key'); taken(); }, 1000);
+    }
+    function taken() {
+      setHint('გასაღები ჩანთაშია. მეორე ღამის კარს ის გააღებს.');
+      talk('გასაღებზე ორი ასოა ამოტვიფრული: <em>' + esc(D.guestInitial) + '</em> და <em>' + esc(D.giverInitial) + '</em>. რომელ კარს გააღებს, ხვალ გაიგებ.<br>მეორე ღამე ხვალ, ' + P.nextOpenHour + ':00-ზე გაიხსნება.',
         [{ t: 'ბუს გავატან', ghost: true, fn: owl }, { t: 'პირველი ღამე დასრულდა', fn: fin }]);
     }
     function owl() {
@@ -832,6 +845,16 @@
       talk('<small>პირველი ღამე დასრულდა</small>პირველი სიტყვა უკვე შენია. ხვალამდე, ' + esc(D.guest) + '!', [{ t: 'დემო თავიდან', ghost: true, fn: restart }]);
     }
   };
+
+  function keySvg(small) {
+    var g = '<linearGradient id="kg' + (small ? 's' : '') + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3d2"/><stop offset=".45" stop-color="#e7c27c"/><stop offset="1" stop-color="#9c6d34"/></linearGradient>', f = 'url(#kg' + (small ? 's' : '') + ')';
+    return '<svg viewBox="0 0 68 180" aria-hidden="true"><defs>' + g + '</defs><g fill="' + f + '" stroke="#5e3f1c" stroke-width="1">' +
+      '<path d="M34 4c17 0 30 13 30 30S51 64 34 64 4 51 4 34 17 4 34 4zm0 9c-12 0-21 9-21 21s9 21 21 21 21-9 21-21-9-21-21-21z" fill-rule="evenodd"/>' +
+      '<path d="M34 0l3 6-3 3-3-3z"/><circle cx="6" cy="34" r="3"/><circle cx="62" cy="34" r="3"/>' +
+      '<rect x="30" y="62" width="8" height="98" rx="2"/><rect x="25" y="70" width="18" height="6" rx="3"/><rect x="26" y="80" width="16" height="4" rx="2"/>' +
+      '<path d="M38 132h18v8h-8v6h8v8H38z"/><path d="M38 156h12v8H38z"/><path d="M34 160l4 14h-8z"/></g>' +
+      '<text x="34" y="40" text-anchor="middle" font-family="Noto Serif Georgian,serif" font-weight="700" font-size="16" fill="#7a4f20">' + esc(D.guestInitial) + '·' + esc(D.giverInitial) + '</text></svg>';
+  }
 
   function restart() { var snd = S.sound; S = fresh(); S.sound = snd; save(); paintBag(false); location.replace(location.pathname); }
 

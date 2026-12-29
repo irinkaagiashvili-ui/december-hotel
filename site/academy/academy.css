@@ -138,8 +138,14 @@ html,body{margin:0;height:100%;background:var(--night);color:#f1e6d2;overflow:hi
 #mech .spot{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;cursor:pointer;background:radial-gradient(circle,rgba(170,240,190,.6),rgba(80,170,110,0) 70%);animation:gp 1.6s infinite}
 #mech .ring{position:absolute;left:230px;top:600px;width:80px;height:80px;border-radius:50%;border:3px solid var(--house);box-shadow:0 0 18px var(--house),inset 0 0 18px var(--house);cursor:pointer;transition:transform 1.4s ease-out,opacity 1.4s}
 #mech .ring.go{transform:scale(7);opacity:0}
-#egg{left:240px;top:560px;width:58px;opacity:0;transform-origin:50% 90%}
-#egg.in{opacity:1;animation:wob 2.4s ease-in-out infinite;filter:drop-shadow(0 0 12px rgba(255,220,160,.7))}
+#key{position:absolute;left:236px;top:548px;width:68px;height:180px;opacity:0;transform:translateY(70px) scale(.8);transition:opacity 1.2s,transform 1.8s cubic-bezier(.3,.8,.3,1);pointer-events:none}
+#key svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 10px rgba(255,214,140,.75)) drop-shadow(0 6px 8px rgba(0,0,0,.5))}
+#key.in{opacity:1;transform:none}
+#key.in svg{animation:keyf 3.6s ease-in-out infinite}
+#key.tap{pointer-events:auto;cursor:pointer}
+#key.tap svg{animation:keyf 3.6s ease-in-out infinite,gp 1.6s ease-in-out infinite}
+#key.take{transition:left 1s cubic-bezier(.5,0,.3,1),top 1s cubic-bezier(.5,0,.3,1),transform 1s,opacity .4s .8s;opacity:0;transform:scale(.25) rotate(-30deg)}
+@keyframes keyf{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-8px) rotate(4deg)}}
 @keyframes wob{0%,60%,100%{transform:rotate(0)}68%{transform:rotate(-9deg)}76%{transform:rotate(7deg)}84%{transform:rotate(-4deg)}}
 
 /* UI */
