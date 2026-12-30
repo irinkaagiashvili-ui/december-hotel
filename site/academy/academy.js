@@ -1,7 +1,6 @@
 /* The Forgotten Spell · Moonhollow — Night 1 (demo). Vanilla JS, no build step. */
 (function () {
   'use strict';
-  var C = window.MH, H = C.houses, D = C.demo, P = C.params, ORDER = C.order;
   var $ = function (s) { return document.querySelector(s); };
   var stage = $('#stage'), say = $('#say'), acts = $('#acts'), panel = $('#panel'), toastEl = $('#toast'), modal = $('#modal'), sheet = $('#sheet');
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -13,6 +12,21 @@
   function save() { try { sessionStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { mem = JSON.parse(JSON.stringify(S)); } }
   if (/[?&]reset=1/.test(location.search)) { try { sessionStorage.removeItem(KEY); } catch (e) {} }
   var S = load() || fresh();
+
+  // ---------- language: Georgian or English (the giver picks it; in the demo, the EN/ქა button) ----------
+  var LANG = (function () { var m = /[?&]l=(ka|en)\b/.exec(location.search); if (m) { S.lang = m[1]; save(); } return S.lang === 'en' ? 'en' : 'ka'; })();
+  function L(ka, en) { return LANG === 'en' ? en : ka; }
+  document.documentElement.lang = LANG;
+  var C = (function (base, en) {
+    if (LANG !== 'en' || !en) return base;
+    var c = JSON.parse(JSON.stringify(base));
+    for (var h in en.houses) for (var k in en.houses[h]) c.houses[h][k] = en.houses[h][k];
+    c.scale = en.scale; c.skipLabel = en.skipLabel;
+    c.questions.forEach(function (q) { if (en.questions[q.id]) q.text = en.questions[q.id]; });
+    for (var d in en.demo) c.demo[d] = en.demo[d];
+    return c;
+  })(window.MH, window.MH_EN);
+  var H = C.houses, D = C.demo, P = C.params, ORDER = C.order;
 
   // ---------- layout: the 540×960 stage, fitted to the screen ----------
   function fit() {
@@ -92,13 +106,18 @@
     }
   }
   var sndBtn = $('#snd');
-  function paintSnd() { sndBtn.classList.toggle('off', !S.sound); sndBtn.setAttribute('aria-label', S.sound ? 'ხმის გამორთვა' : 'ხმის ჩართვა'); }
+  function paintSnd() { sndBtn.classList.toggle('off', !S.sound); sndBtn.setAttribute('aria-label', S.sound ? L('ხმის გამორთვა', 'Sound off') : L('ხმის ჩართვა', 'Sound on')); }
   sndBtn.onclick = function () { S.sound = !S.sound; save(); paintSnd(); ac(); rainSound(S.sound && cur === 'window'); };
   paintSnd();
+  var langBtn = $('#lang');
+  langBtn.textContent = LANG === 'en' ? 'ქა' : 'EN';
+  langBtn.setAttribute('aria-label', LANG === 'en' ? 'ქართულად' : 'In English');
+  $('#help').setAttribute('aria-label', L('დახმარება', 'Help')); $('#bag').setAttribute('aria-label', L('ჩანთა', 'Satchel'));
+  langBtn.onclick = function () { S.lang = LANG === 'en' ? 'ka' : 'en'; save(); location.replace(location.pathname); };
 
   // ---------- scenes ----------
-  var cur = null, scenes = { window: $('#sc-window'), mirror: $('#sc-mirror'), hall: $('#sc-hall'), bridge: $('#sc-bridge') };
-  var bgs = { window: 'window-bg', mirror: 'mirror-bg', hall: 'hall-bg', bridge: 'bridge-bg' };
+  var cur = null, scenes = { window: $('#sc-window'), mirror: $('#sc-mirror'), hall: $('#sc-hall'), bridge: $('#sc-bridge'), door: $('#sc-door'), lab: $('#sc-lab') };
+  var bgs = { window: 'window-bg', mirror: 'mirror-bg', hall: 'hall-bg', bridge: 'bridge-bg', door: 'door-bg', lab: 'lab-bg' };
   function scene(name) {
     if (cur === name) return;
     cur = name;
@@ -286,15 +305,19 @@
   function paintBag(pop) { bag.classList.toggle('on', S.items.length > 0); $('#bagN').textContent = S.items.length; if (pop) { bag.classList.remove('pop'); void bag.offsetWidth; bag.classList.add('pop'); } }
   function addItem(id) { if (S.items.indexOf(id) < 0) { S.items.push(id); save(); paintBag(true); sparkle(); } }
   bag.onclick = function () {
-    var h = '<div class="card"><h3>ჩანთა</h3>';
-    if (S.items.indexOf('frag1') >= 0) h += '<div class="item"><img src="/academy/img/paper.webp" alt=""><div><b>პირველი ფრაგმენტი</b><p>„' + esc(D.part1) + '“</p></div></div>';
+    var h = L('<div class="card"><h3>ჩანთა</h3>', '<div class="card"><h3>Satchel</h3>');
+    if (S.items.indexOf('frag1') >= 0) h += L('<div class="item"><img src="/academy/img/paper.webp" alt=""><div><b>პირველი ფრაგმენტი</b><p>„', '<div class="item"><img src="/academy/img/paper.webp" alt=""><div><b>The first fragment</b><p>“') + esc(D.part1) + L('“', '”') + '</p></div></div>';
     if (S.items.indexOf('crest') >= 0 && S.house) h += '<div class="item"><img src="/academy/img/crest-' + S.house + '.webp" alt=""><div><b>' + H[S.house].name + '</b><p>' + esc(H[S.house].strength) + ' · ' + esc(H[S.house].magic) + '</p></div></div>';
-    if (S.items.indexOf('key') >= 0) h += '<div class="item"><span style="width:46px;height:70px;display:block;flex:none">' + keySvg(true) + '</span><div><b>ძველი გასაღები</b><p>ზედ ამოტვიფრულია ' + esc(D.guestInitial) + ' და ' + esc(D.giverInitial) + '. მეორე ღამის კარს გააღებს.</p></div></div>';
-    h += '<div class="sheetActs"><button class="btn small" type="button" data-x>დახურვა</button></div></div>';
+    if (S.items.indexOf('key') >= 0) h += '<div class="item"><span style="width:46px;height:70px;display:block;flex:none">' + keySvg(true) + L('</span><div><b>ძველი გასაღები</b><p>ზედ ამოტვიფრულია ', '</span><div><b>An old key</b><p>Engraved with ') + esc(D.guestInitial) + L(' და ', ' and ') + esc(D.giverInitial) + L('. მეორე ღამის კარს გააღებს.</p></div></div>', '. It will open the door of night two.</p></div></div>');
+    if (S.stars) h += '<div class="item">' + starSvg(S.stars, 46) + '<div><b>' + L('დაკარგული ვარსკვლავი', 'The lost star') + '</b><p>' + L('ნაპოვნია ' + S.stars + ' ნაწილი რვიდან.', S.stars + ' of 8 pieces found.') + '</p></div></div>';
+    if (S.items.indexOf('pet') >= 0 && S.pet) h += '<div class="item"><img src="/academy/img/' + PETS[S.pet].img + '.webp" alt=""><div><b>' + esc(petName()) + '</b><p>' + esc(PETS[S.pet].name) + '. ' + esc(PETS[S.pet].fact) + '</p></div></div>';
+    if (S.items.indexOf('flask') >= 0) h += '<div class="item"><img src="/academy/img/flask.webp" alt=""><div><b>' + L('ოქროსფერი ფლაკონი', 'The golden flask') + '</b><p>' + L('„', '“') + esc(D.part2) + L('“', '”') + '</p></div></div>';
+    if (S.items.indexOf('map') >= 0) h += '<div class="item"><img src="/academy/img/map-left.webp" alt=""><div><b>' + L('რუკის ნახევარი', 'Half of a map') + '</b><p>' + L('მეორე ნახევარი ' + esc(D.giver) + '-თანაა.', 'The other half is with ' + esc(D.giver) + '.') + '</p></div></div>';
+    h += '<div class="sheetActs"><button class="btn small" type="button" data-x>' + L('დახურვა', 'Close') + '</button></div></div>';
     openSheet(h);
   };
   function openSheet(html) { sheet.innerHTML = html; modal.hidden = false; var x = sheet.querySelector('[data-x]'); if (x) x.onclick = closeSheet; var f = sheet.querySelector('button'); if (f) f.focus(); }
-  function closeSheet() { modal.hidden = true; sheet.innerHTML = ''; }
+  function closeSheet() { modal.hidden = true; sheet.innerHTML = ''; sheet.classList.remove('wide'); delete modal.dataset.lock; document.onkeydown = null; }
   modal.addEventListener('click', function (e) { if (e.target === modal && !modal.dataset.lock) closeSheet(); });
 
   // ---------- help ----------
@@ -302,9 +325,9 @@
   function setHint(text, assist) { hint = { text: text, assist: assist || null, shown: 0 }; }
   $('#help').onclick = function () {
     ac();
-    if (!hint.text) { toast('აქ ყველაფერი შენს ტემპზეა. ქვემოთ წერია, რა გააკეთო.'); return; }
+    if (!hint.text) { toast(L('აქ ყველაფერი შენს ტემპზეა. ქვემოთ წერია, რა გააკეთო.', 'Everything here goes at your pace. The text below says what to do.')); return; }
     hint.shown++;
-    toast(esc(hint.text), hint.assist && hint.shown >= 1 ? { t: 'დამეხმარე', fn: hint.assist } : null);
+    toast(esc(hint.text), hint.assist && hint.shown >= 1 ? { t: L('დამეხმარე', 'Help me'), fn: hint.assist } : null);
   };
 
   // ---------- the steps ----------
@@ -312,8 +335,8 @@
   function go(id) { clearTimers(); hideToast(); S.step = id; save(); STEPS[id](); }
 
   STEPS.R00 = function () {
-    scene('window'); windowState('closed'); setHint('დააჭირე „ვნახოთ“.');
-    talk('<span class="brand">Moonhollow</span>' + esc(D.guest) + ', გამარჯობა! შენთვის წერილი მოფრინავს.', [{ t: 'ვნახოთ', fn: function () { ac(); rainSound(true); go('R01'); } }]);
+    scene('window'); windowState('closed'); setHint(L('დააჭირე „ვნახოთ“.', 'Tap “Let’s see”.'));
+    talk('<span class="brand">Moonhollow</span>' + esc(D.guest) + L(', გამარჯობა! შენთვის წერილი მოფრინავს.', ', hello! A letter is flying your way.'), [{ t: L('ვნახოთ', 'Let’s see'), fn: function () { ac(); rainSound(true); go('R01'); } }]);
   };
 
   function thud() { tone(70, 0, 0.35, 0.5); tone(140, 0, 0.2, 0.2, 'triangle'); tone(1450, 0.02, 0.25, 0.05); }
@@ -335,7 +358,7 @@
     function atGlass() {
       vPlay('c1-loop', true, null, function () { vPrep('c1-enter'); });
       thud(); shake('thud'); feathers(290, 400, 7);
-      talk('უი! ბუ პირდაპირ ფანჯარას შეასკდა…');
+      talk(L('უი! ბუ პირდაპირ ფანჯარას შეასკდა…', 'Oops! The owl flew straight into the window…'));
       later(knocks, 1300);
     }
     var asked = false;
@@ -344,8 +367,8 @@
       if (!asked) {
         asked = true;
         later(function () {
-          talk('ცოტა თავბრუ ეხვევა, მაგრამ ფანჯარაზე მაინც აკაკუნებს. <em>შეეხე ფანჯარას და შემოუშვი.</em>');
-          setHint('შეეხე ფანჯარას, რომ ბუ შემოუშვა.', openWin);
+          talk(L('ცოტა თავბრუ ეხვევა, მაგრამ ფანჯარაზე მაინც აკაკუნებს. <em>შეეხე ფანჯარას და შემოუშვი.</em>', 'It’s a little dizzy, but it’s still knocking on the glass. <em>Tap the window to let it in.</em>'));
+          setHint(L('შეეხე ფანჯარას, რომ ბუ შემოუშვა.', 'Tap the window to let the owl in.'), openWin);
           tapOn(W.hit, openWin);
         }, 1300);
       }
@@ -373,8 +396,8 @@
 
   STEPS.R02 = function () {
     scene('window'); windowState('sealed');
-    talk('ბუ ცოტა დაიბნა: გზა აერია და წერილმა რამდენიმე წლით დაიგვიანა. <em>გატეხე ბეჭედი</em> და ნახე, რა მოგიტანა.');
-    setHint('შეეხე წითელ ბეჭედს კონვერტზე.', breakSeal);
+    talk(L('ბუ ცოტა დაიბნა: გზა აერია და წერილმა რამდენიმე წლით დაიგვიანა. <em>გატეხე ბეჭედი</em> და ნახე, რა მოგიტანა.', 'The owl got a bit lost: it took a wrong turn and the letter is a few years late. <em>Break the seal</em> and see what it brought you.'));
+    setHint(L('შეეხე წითელ ბეჭედს კონვერტზე.', 'Tap the red seal on the envelope.'), breakSeal);
     tapOn(W.wax, breakSeal); W.wax.classList.add('glowpulse');
     function breakSeal() {
       tapOff(W.wax); crack();
@@ -382,22 +405,22 @@
       void W.waxL.offsetWidth; W.waxL.classList.replace('vis', 'fly'); W.waxR.classList.replace('vis', 'fly');
       later(function () { W.sealed.classList.remove('in'); W.open.style.opacity = 1; tone(520, 0, 0.4, 0.05, 'triangle'); }, 500);
       later(function () {
-        talk('შიგნით წერილია. ამოიღე და წაიკითხე.', [{ t: 'წავიკითხო', fn: function () { go('R03'); } }]);
+        talk(L('შიგნით წერილია. ამოიღე და წაიკითხე.', 'There’s a letter inside. Take it out and read it.'), [{ t: L('წავიკითხო', 'Read it'), fn: function () { go('R03'); } }]);
       }, 1300);
     }
   };
 
   STEPS.R03 = function () {
     scene('window'); windowState('opened'); talk('');
-    setHint('თითი გადაუსვი მტვერს. ან დააჭირე „გამოაჩინე“.', reveal);
+    setHint(L('თითი გადაუსვი მტვერს. ან დააჭირე „გამოაჩინე“.', 'Rub the dust away with your finger. Or tap “Reveal”.'), reveal);
     modal.dataset.lock = '1';
     openSheet('<div class="paper"><img class="crest" src="/academy/img/star.webp" alt=""><h3>Moonhollow</h3>' +
-      '<p>' + esc(D.guest) + ', გამარჯობა!</p><p>ეს წერილი დიდი ხნის წინ უნდა მოგსვლოდა, მაგრამ ჩვენმა ბუმ გზა აერია. ბოდიში!</p>' +
-      '<p>ჩვენს აკადემიაში ვინახავთ პატარა წამებს, როცა ვიღაცამ სხვის ცხოვრებაში რაღაც კარგი შეცვალა და თვითონ ვერც შეამჩნია. ერთი ასეთი წამი შენია. მტვერი გადაწმინდე და ნახე:</p>' +
-      '<div class="frag" id="frag">„' + esc(D.part1) + '“<canvas id="dust"></canvas></div>' +
-      '<div class="sig">ვინ დაწერა? ჯერ საიდუმლოა.</div></div>' +
-      '<div class="sheetActs" id="paperActs"><button class="btn small ghost" type="button" id="revealBtn">გამოაჩინე</button></div>');
-    say.innerHTML = 'თითი გადაუსვი მტვერს.';
+      '<p>' + esc(D.guest) + L(', გამარჯობა!</p><p>ეს წერილი დიდი ხნის წინ უნდა მოგსვლოდა, მაგრამ ჩვენმა ბუმ გზა აერია. ბოდიში!</p>', ', hello!</p><p>This letter should have reached you long ago, but our owl lost its way. Sorry!</p>') +
+      L('<p>ჩვენს აკადემიაში ვინახავთ პატარა წამებს, როცა ვიღაცამ სხვის ცხოვრებაში რაღაც კარგი შეცვალა და თვითონ ვერც შეამჩნია. ერთი ასეთი წამი შენია. მტვერი გადაწმინდე და ნახე:</p>', '<p>At our academy we keep the small moments when someone changed something good in another person’s life without even noticing. One of those moments is yours. Wipe away the dust and see:</p>') +
+      '<div class="frag" id="frag">' + L('„', '“') + esc(D.part1) + L('“', '”') + '<canvas id="dust"></canvas></div>' +
+      L('<div class="sig">ვინ დაწერა? ჯერ საიდუმლოა.</div></div>', '<div class="sig">Who wrote it? That’s still a secret.</div></div>') +
+      L('<div class="sheetActs" id="paperActs"><button class="btn small ghost" type="button" id="revealBtn">გამოაჩინე</button></div>', '<div class="sheetActs" id="paperActs"><button class="btn small ghost" type="button" id="revealBtn">Reveal</button></div>'));
+    say.innerHTML = L('თითი გადაუსვი მტვერს.', 'Rub the dust away with your finger.');
     var cv = $('#dust'), frag = $('#frag'), done = false;
     requestAnimationFrame(function () {
       var r = frag.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -423,8 +446,8 @@
       if (done) return; done = true;
       cv.style.transition = 'opacity 1s'; cv.style.opacity = 0; chime(784);
       addItem('frag1');
-      $('#paperActs').innerHTML = '<button class="btn" type="button" id="goOn">გაგრძელება</button>';
-      say.innerHTML = 'ეს ამბავი ჩანთაში შევინახე. ზედა კუთხეში იპოვი.';
+      $('#paperActs').innerHTML = L('<button class="btn" type="button" id="goOn">გაგრძელება</button>', '<button class="btn" type="button" id="goOn">Continue</button>');
+      say.innerHTML = L('ეს ამბავი ჩანთაში შევინახე. ზედა კუთხეში იპოვი.', 'I’ve put this story in your satchel. You’ll find it in the top corner.');
       $('#goOn').onclick = function () { delete modal.dataset.lock; closeSheet(); go('R04'); };
       $('#goOn').focus();
     }
@@ -432,8 +455,8 @@
 
   STEPS.R04 = function () {
     scene('window'); windowState('opened');
-    talk('ახლა ერთი უცნაური თხოვნა: <em>ჩააქრე სანთელი.</em> ზოგი რამ მხოლოდ სიბნელეში ჩანს.');
-    setHint('შეეხე სანთლის ალს.', blowOut);
+    talk(L('ახლა ერთი უცნაური თხოვნა: <em>ჩააქრე სანთელი.</em> ზოგი რამ მხოლოდ სიბნელეში ჩანს.', 'Now a strange request: <em>blow out the candle.</em> Some things can only be seen in the dark.'));
+    setHint(L('შეეხე სანთლის ალს.', 'Tap the candle flame.'), blowOut);
     tapOn(W.flame, blowOut);
     function blowOut() {
       tapOff(W.flame); W.flame.classList.add('out'); W.warm.style.opacity = 0; whoosh(0.5);
@@ -445,8 +468,8 @@
 
   STEPS.R05 = function () {
     scene('mirror'); M.glass.className = ''; M.q.className = ''; M.crests.innerHTML = ''; M.hand.classList.remove('hide', 'faint'); M.hand.classList.add('pulse'); goldTo(0);
-    talk('სიბნელეში სარკე გამოჩნდა. მინაზე ვიღაცის ოქროსფერი თითის ანაბეჭდია. <em>დაადე შენი თითი</em> და ცოტა ხანს გააჩერე.', [{ t: 'გააღვიძე სარკე', ghost: true, small: true, fn: wake }]);
-    setHint('დაადე თითი სარკეს და გააჩერე, სანამ ოქროს ხაზები არ აივსება.', wake);
+    talk(L('სიბნელეში სარკე გამოჩნდა. მინაზე ვიღაცის ოქროსფერი თითის ანაბეჭდია. <em>დაადე შენი თითი</em> და ცოტა ხანს გააჩერე.', 'In the dark, a mirror appears. On the glass is someone’s golden fingerprint. <em>Place your finger on it</em> and hold it there for a moment.'), [{ t: L('გააღვიძე სარკე', 'Wake the mirror'), ghost: true, small: true, fn: wake }]);
+    setHint(L('დაადე თითი სარკეს და გააჩერე, სანამ ოქროს ხაზები არ აივსება.', 'Hold your finger on the mirror until the golden lines fill up.'), wake);
     var hit = $('#handHit'), glow = $('#touchGlow') || el('div', '', $('#sc-mirror')); glow.id = 'touchGlow';
     var t0 = 0, raf = 0, p = 0, holding = false, done = false;
     hit.classList.add('on');
@@ -477,10 +500,10 @@
 
   STEPS.R06 = function () {
     scene('mirror'); M.glass.className = 'awake'; M.hand.classList.add('faint'); M.crests.innerHTML = ''; goldTo(1);
-    M.q.innerHTML = 'გამარჯობა, ' + esc(D.guest) + '. მე ცოცხალი სარკე ვარ. მოდი, ცოტა გავიცნოთ ერთმანეთი.'; M.q.className = 'on';
-    setHint('სარკე 10 მოკლე სიტუაციას გაჩვენებს. ყველაზე სწორი პასუხი გულწრფელია.');
-    talk('10 პატარა სიტუაციას გაჩვენებ. გაიხსენე ბოლო ერთი თვე და მითხარი, <em>რამდენად ხშირად მოქცეულხარ ასე</em>. სწორი და არასწორი პასუხი არ არსებობს.<br><small style="margin-top:8px;letter-spacing:0">პასუხებს მხოლოდ შენ ხედავ. არავის ვუგზავნი და ფანჯრის დახურვისას ვივიწყებ.</small>',
-      [{ t: 'დავიწყოთ', fn: function () { S.qi = 0; go('R07'); } }, { t: 'სახლს თვითონ ავირჩევ', ghost: true, fn: function () { S.direct = true; go('R08'); } }]);
+    M.q.innerHTML = L('გამარჯობა, ', 'Hello, ') + esc(D.guest) + L('. მე ცოცხალი სარკე ვარ. მოდი, ცოტა გავიცნოთ ერთმანეთი.', '. I am the living mirror. Let’s get to know each other a little.'); M.q.className = 'on';
+    setHint(L('სარკე 10 მოკლე სიტუაციას გაჩვენებს. ყველაზე სწორი პასუხი გულწრფელია.', 'The mirror will show you 10 short situations. The best answer is the honest one.'));
+    talk(L('10 პატარა სიტუაციას გაჩვენებ. გაიხსენე ბოლო ერთი თვე და მითხარი, <em>რამდენად ხშირად მოქცეულხარ ასე</em>. სწორი და არასწორი პასუხი არ არსებობს.<br><small style="margin-top:8px;letter-spacing:0">პასუხებს მხოლოდ შენ ხედავ. არავის ვუგზავნი და ფანჯრის დახურვისას ვივიწყებ.</small>', 'I’ll show you 10 small situations. Think back over the last month and tell me <em>how often you acted like this</em>. There are no right or wrong answers.<br><small style="margin-top:8px;letter-spacing:0">Only you see your answers. I don’t send them to anyone, and I forget them when you close the window.</small>'),
+      [{ t: L('დავიწყოთ', 'Let’s begin'), fn: function () { S.qi = 0; go('R07'); } }, { t: L('სახლს თვითონ ავირჩევ', 'I’ll choose my house myself'), ghost: true, fn: function () { S.direct = true; go('R08'); } }]);
   };
 
   STEPS.R07 = function () {
@@ -492,7 +515,7 @@
     var i = S.qi, q = C.questions[i], n = C.questions.length;
     M.glass.className = 'awake' + (i >= 5 ? ' deep' : '');
     M.q.className = ''; later(function () { M.q.innerHTML = esc(q.text); M.q.className = 'on'; }, 180);
-    setHint('აირჩიე, რამდენად ხშირად მოიქეცი ასე. თუ ასეთი შემთხვევა არ გქონია, დააჭირე „' + C.skipLabel + '“.');
+    setHint(L('აირჩიე, რამდენად ხშირად მოიქეცი ასე. თუ ასეთი შემთხვევა არ გქონია, დააჭირე „', 'Choose how often you acted like this. If it never came up, tap “') + C.skipLabel + '“.');
     say.innerHTML = '<small>' + (i + 1) + ' / ' + n + '</small>';
     acts.innerHTML = '';
     var row = el('div', 'orbs', acts);
@@ -503,7 +526,7 @@
       b.onclick = function () { ac(); answer(sc.value); };
     });
     var r2 = el('div', 'row2', acts);
-    if (i > 0) { var bk = el('button', 'btn small ghost', r2); bk.type = 'button'; bk.textContent = '← უკან'; bk.onclick = function () { S.qi--; save(); ask(); }; }
+    if (i > 0) { var bk = el('button', 'btn small ghost', r2); bk.type = 'button'; bk.textContent = L('← უკან', '← Back'); bk.onclick = function () { S.qi--; save(); ask(); }; }
     var sk = el('button', 'btn small ghost', r2); sk.type = 'button'; sk.textContent = C.skipLabel; sk.onclick = function () { answer(null); };
     panel.classList.remove('empty');
   }
@@ -513,7 +536,7 @@
     S.ans[i] = v; S.qi++; save();
     M.glass.classList.remove('ripple'); void M.glass.offsetWidth; M.glass.classList.add('ripple');
     tone(440 + (v == null ? 0 : v * 110), 0, 0.9, 0.07);
-    if (S.qi === 5) { chime(523); toast('ნახევარი გავიარეთ! სარკე უფრო ღრმად იხედება.'); }
+    if (S.qi === 5) { chime(523); toast(L('ნახევარი გავიარეთ! სარკე უფრო ღრმად იხედება.', 'Halfway there! The mirror is looking deeper.')); }
     if (S.qi >= C.questions.length) { M.q.className = ''; later(function () { go('R08'); }, 600); }
     else ask();
   }
@@ -556,27 +579,27 @@
     }
     function intro() {
       var html;
-      if (r.mode === 'direct') html = 'აირჩიე, რომელ კარს გააღებ. ყველა გზა კარგია.';
-      else if (r.mode === 'free') html = 'შენს პასუხებში ყველა გზა თითქმის თანაბრად ჩანს. ამიტომ დღეს შენ აირჩიე, რომელ მაგიას მოსინჯავ.';
-      else html = 'აი, რა დავინახე შენს პასუხებში. ' + (r.candidates.length > 1 ? 'რამდენიმე კარი განათდა.' : 'ერთი კარი განათდა.') + ' <em>შეეხე გერბს</em> და გაიგე მეტი.';
-      if (S.changed && r.mode !== 'direct') html += '<br><small style="margin-top:6px;letter-spacing:0">ერთ კითხვას დაუბრუნდი და პასუხი შეცვალე. ესეც შევამჩნიე.</small>';
+      if (r.mode === 'direct') html = L('აირჩიე, რომელ კარს გააღებ. ყველა გზა კარგია.', 'Choose which door to open. Every path is a good one.');
+      else if (r.mode === 'free') html = L('შენს პასუხებში ყველა გზა თითქმის თანაბრად ჩანს. ამიტომ დღეს შენ აირჩიე, რომელ მაგიას მოსინჯავ.', 'In your answers every path shows almost equally. So today you choose which magic to try.');
+      else html = L('აი, რა დავინახე შენს პასუხებში. ', 'Here’s what I saw in your answers. ') + (r.candidates.length > 1 ? L('რამდენიმე კარი განათდა.', 'Several doors lit up.') : L('ერთი კარი განათდა.', 'One door lit up.')) + L(' <em>შეეხე გერბს</em> და გაიგე მეტი.', ' <em>Tap a crest</em> to learn more.');
+      if (S.changed && r.mode !== 'direct') html += L('<br><small style="margin-top:6px;letter-spacing:0">ერთ კითხვას დაუბრუნდი და პასუხი შეცვალე. ესეც შევამჩნიე.</small>', '<br><small style="margin-top:6px;letter-spacing:0">You went back to a question and changed your answer. I noticed that too.</small>');
       var b = [];
-      if (!showAll) b.push({ t: 'სხვა კარიც მაჩვენე', ghost: true, small: true, fn: function () { showAll = true; draw(); } });
-      if (r.mode !== 'direct') b.push({ t: 'ჩემი პასუხები', ghost: true, small: true, fn: means });
+      if (!showAll) b.push({ t: L('სხვა კარიც მაჩვენე', 'Show me another door'), ghost: true, small: true, fn: function () { showAll = true; draw(); } });
+      if (r.mode !== 'direct') b.push({ t: L('ჩემი პასუხები', 'My answers'), ghost: true, small: true, fn: means });
       talk(html, b);
     }
     function means() {
-      var t = '<b>შენი საშუალოები (0–4)</b><br>' + ORDER.map(function (h) { return H[h].name + ': ' + (r.mean[h] == null ? 'არასაკმარისი პასუხი' : r.mean[h].toFixed(2)); }).join('<br>') + '<br><small>ეს ციფრები მხოლოდ შენ ჩანს.</small>';
+      var t = L('<b>შენი საშუალოები (0–4)</b><br>', '<b>Your averages (0–4)</b><br>') + ORDER.map(function (h) { return H[h].name + ': ' + (r.mean[h] == null ? L('არასაკმარისი პასუხი', 'not enough answers') : r.mean[h].toFixed(2)); }).join('<br>') + L('<br><small>ეს ციფრები მხოლოდ შენ ჩანს.</small>', '<br><small>Only you can see these numbers.</small>');
       toast(t);
     }
     function pick(h) {
       picked = h; draw(); chime(700);
       var x = H[h], q = quoteFor(h), html = '<small>' + x.name + '</small><b>' + esc(x.strength) + '</b>: ' + esc(x.behavior) + '.';
-      if (q && S.suggested.indexOf(h) >= 0) html += '<br>ეს შენ თვითონ მითხარი: „' + esc(q) + '“';
-      else if (S.suggested.length && S.suggested.indexOf(h) < 0) html += '<br>შენ აირჩიე ' + x.name + '.';
-      talk(html, [{ t: 'ეს ჩემი კარია', fn: function () { S.house = h; save(); go('R09'); } }, { t: 'უკან', ghost: true, small: true, fn: function () { picked = null; draw(); intro(); } }]);
+      if (q && S.suggested.indexOf(h) >= 0) html += L('<br>ეს შენ თვითონ მითხარი: „', '<br>You told me this yourself: “') + esc(q) + '“';
+      else if (S.suggested.length && S.suggested.indexOf(h) < 0) html += L('<br>შენ აირჩიე ', '<br>You chose ') + x.name + '.';
+      talk(html, [{ t: L('ეს ჩემი კარია', 'This is my door'), fn: function () { S.house = h; save(); go('R09'); } }, { t: L('უკან', 'Back'), ghost: true, small: true, fn: function () { picked = null; draw(); intro(); } }]);
     }
-    setHint('შეეხე გერბს, წაიკითხე და აირჩიე შენი კარი. ნებისმიერი სახლის არჩევა შეგიძლია.');
+    setHint(L('შეეხე გერბს, წაიკითხე და აირჩიე შენი კარი. ნებისმიერი სახლის არჩევა შეგიძლია.', 'Tap a crest, read it, and choose your door. You may choose any house.'));
     draw(); intro();
   };
 
@@ -629,8 +652,8 @@
       talk('');
       hallLight(function () {
         rune.className = 'on glowpulse';
-        talk('<small>' + x.name + '</small>ესაა შენი სახლი! აქ შენი მაგია ცხოვრობს: <em>' + esc(x.magic) + '</em>. შეეხე რუნას, რომ გაიღვიძოს.');
-        setHint('შეეხე მანათობელ ნიშანს იატაკზე.', fire);
+        talk('<small>' + x.name + L('</small>ესაა შენი სახლი! აქ შენი მაგია ცხოვრობს: <em>', '</small>This is your house! Your magic lives here: <em>') + esc(x.magic) + L('</em>. შეეხე რუნას, რომ გაიღვიძოს.', '</em>. Tap the rune to wake it.'));
+        setHint(L('შეეხე მანათობელ ნიშანს იატაკზე.', 'Tap the glowing sign on the floor.'), fire);
         tapOn(rune, fire);
       });
       function fire() { tapOff(rune); rune.className = 'on lit'; chime(523); later(function () { chime(784); }, 180); sparkle(); later(function () { go('R10'); }, 1500); talk('<em>' + x.spell + '</em>'); }
@@ -654,8 +677,8 @@
     api.win = function (helped) {
       if (finished) return; finished = true;
       chime(523); later(function () { chime(659); }, 160); later(function () { chime(784); }, 320); sparkle();
-      talk('<em>' + esc(x.done) + '</em>' + (helped ? '<br><small style="margin-top:6px;letter-spacing:0">დახმარებითაც ითვლება. ეს შენი გზაა.</small>' : ''));
-      later(function () { addItem('crest'); toast('<img src="/academy/img/crest-' + h + '.webp" alt="" style="width:34px;vertical-align:middle"> გერბი ჩანთაშია.'); }, 1200);
+      talk('<em>' + esc(x.done) + '</em>' + (helped ? L('<br><small style="margin-top:6px;letter-spacing:0">დახმარებითაც ითვლება. ეს შენი გზაა.</small>', '<br><small style="margin-top:6px;letter-spacing:0">It counts with help too. This is your way.</small>') : ''));
+      later(function () { addItem('crest'); toast('<img src="/academy/img/crest-' + h + L('.webp" alt="" style="width:34px;vertical-align:middle"> გერბი ჩანთაშია.', '.webp" alt="" style="width:34px;vertical-align:middle"> The crest is in your satchel.')); }, 1200);
       later(function () { go('R11'); }, 3600);
     };
   };
@@ -666,7 +689,7 @@
   var MECH = {
     ignivar: function () {
       var pos = [[120, 440], [222, 432], [324, 440]], k = 0, api = {};
-      gapCatcher(function () { api.fail('ჯერ უახლოესი ფილა. ყოველი ნაბიჯი შემდეგს გამოაჩენს.'); });
+      gapCatcher(function () { api.fail(L('ჯერ უახლოესი ფილა. ყოველი ნაბიჯი შემდეგს გამოაჩენს.', 'The nearest tile first. Each step reveals the next.')); });
       var tiles = pos.map(function (p, i) {
         var t = el('img', 'tile', mech); t.src = '/academy/img/tile-dark.webp'; t.alt = ''; px(t, p[0], p[1]);
         if (i > 0) t.style.opacity = 0;
@@ -678,10 +701,10 @@
       function light(i) {
         var t = tiles[i]; t.classList.remove('glowpulse'); t.src = '/academy/img/tile-lit.webp'; t.style.filter = 'drop-shadow(0 0 12px rgba(255,200,110,.9))';
         spark(pos[i][0] + 48, pos[i][1] + 30); tone(392 + i * 130, 0, 0.8, 0.1); k++;
-        if (k < tiles.length) { tiles[k].style.opacity = 1; talk('ფილა აინთო. ახლა შემდეგი გამოჩნდა.'); }
+        if (k < tiles.length) { tiles[k].style.opacity = 1; talk(L('ფილა აინთო. ახლა შემდეგი გამოჩნდა.', 'The tile is lit. Now the next one has appeared.')); }
         else { later(function () { bwhole.classList.add('in'); tiles.forEach(function (t) { t.style.opacity = 0; }); }, 500); api.win(api.helped); }
       }
-      api.hint = 'შეეხე ყველაზე ახლო, ვარსკვლავიან ფილას. მერე შემდეგს.';
+      api.hint = L('შეეხე ყველაზე ახლო, ვარსკვლავიან ფილას. მერე შემდეგს.', 'Tap the nearest tile, the one with the star. Then the next.');
       api.highlight = function () { if (tiles[k]) tiles[k].classList.add('glowpulse'); };
       api.assist = function () { api.helped = true; light(k); };
       return api;
@@ -708,14 +731,14 @@
         requestAnimationFrame(anim);
       })(t0);
       function tapR(r) {
-        if (!r.frozen) { r.frozen = true; chime(r.ok ? 880 : 830); r.p.setAttribute('fill', 'rgba(255,255,255,.98)'); talk(R.every(function (z) { return z.frozen; }) ? 'ორივე გაჩერდა. <em>რომელი ემთხვევა რუკას?</em> შეეხე მას.' : 'ერთი გაჩერდა. ახლა მეორეც.'); return; }
+        if (!r.frozen) { r.frozen = true; chime(r.ok ? 880 : 830); r.p.setAttribute('fill', 'rgba(255,255,255,.98)'); talk(R.every(function (z) { return z.frozen; }) ? L('ორივე გაჩერდა. <em>რომელი ემთხვევა რუკას?</em> შეეხე მას.', 'Both have stopped. <em>Which one matches the map?</em> Tap it.') : L('ერთი გაჩერდა. ახლა მეორეც.', 'One has stopped. Now the other.')); return; }
         if (r.ok) { alive = false; R.forEach(function (z) { z.g.style.transition = 'opacity .8s'; z.g.style.opacity = 0; }); later(function () { bwhole.classList.add('in'); }, 300); api.win(api.helped); }
-        else api.fail('ეს ანარეკლი სარკისებურადაა შებრუნებული. შეადარე რუკაზე დახატულ მთვარეს.');
+        else api.fail(L('ეს ანარეკლი სარკისებურადაა შებრუნებული. შეადარე რუკაზე დახატულ მთვარეს.', 'This reflection is mirrored. Compare it with the moon drawn on the map.'));
       }
-      gapCatcher(function () { api.fail('ჯერ ნისლში მოძრავ ანარეკლებს შეეხე, რომ გაჩერდნენ.'); });
-      api.hint = 'შეეხე ორივე მოძრავ ანარეკლს, რომ გაჩერდნენ. მერე აირჩიე ის, რომელიც რუკის მთვარეს ჰგავს.';
+      gapCatcher(function () { api.fail(L('ჯერ ნისლში მოძრავ ანარეკლებს შეეხე, რომ გაჩერდნენ.', 'First tap the reflections moving in the mist to stop them.')); });
+      api.hint = L('შეეხე ორივე მოძრავ ანარეკლს, რომ გაჩერდნენ. მერე აირჩიე ის, რომელიც რუკის მთვარეს ჰგავს.', 'Tap both moving reflections to stop them. Then choose the one that looks like the moon on the map.');
       api.highlight = function () { R[0].p.setAttribute('style', 'filter:drop-shadow(0 0 14px #fff)'); };
-      api.assist = function () { api.helped = true; R.forEach(function (z) { z.frozen = true; }); R[0].p.setAttribute('fill', '#fff'); talk('ორივე გაჩერდა. ზედა ემთხვევა რუკას. შეეხე მას.'); api.highlight(); };
+      api.assist = function () { api.helped = true; R.forEach(function (z) { z.frozen = true; }); R[0].p.setAttribute('fill', '#fff'); talk(L('ორივე გაჩერდა. ზედა ემთხვევა რუკას. შეეხე მას.', 'Both have stopped. The upper one matches the map. Tap it.')); api.highlight(); };
       return api;
     },
 
@@ -726,27 +749,27 @@
         e.stopPropagation(); ac();
         if (trust) return;
         cr.classList.remove('shake'); void cr.offsetWidth; cr.classList.add('shake');
-        api.fail('ის კიდევ უფრო შეშინდა და დაიმალა. იქნებ ახლა სივრცე სჭირდება?');
+        api.fail(L('ის კიდევ უფრო შეშინდა და დაიმალა. იქნებ ახლა სივრცე სჭირდება?', 'It got even more frightened and hid. Maybe it needs some space right now?'));
         acts.innerHTML = ''; addSpace();
       };
-      function addSpace() { var b = el('button', 'btn', acts); b.type = 'button'; b.textContent = 'სივრცე მივცე და დაველოდო'; b.onclick = function () { ac(); give(); }; }
+      function addSpace() { var b = el('button', 'btn', acts); b.type = 'button'; b.textContent = L('სივრცე მივცე და დაველოდო', 'Give it space and wait'); b.onclick = function () { ac(); give(); }; }
       later(addSpace, 600);
       var spots = [];
       function give() {
-        if (trust) return; trust = true; acts.innerHTML = ''; talk('უკან დაიხიე და დაელოდე…');
-        later(function () { cr.src = '/academy/img/shy-creature-trusting.webp'; px(cr, 420, 446); sparkle(); talk('არსებამ გაგიღიმა და ნიშანი დაგიტოვა. <em>იპოვე მისი თათის კვალი.</em>'); showSpots(); }, 1700);
+        if (trust) return; trust = true; acts.innerHTML = ''; talk(L('უკან დაიხიე და დაელოდე…', 'You step back and wait…'));
+        later(function () { cr.src = '/academy/img/shy-creature-trusting.webp'; px(cr, 420, 446); sparkle(); talk(L('არსებამ გაგიღიმა და ნიშანი დაგიტოვა. <em>იპოვე მისი თათის კვალი.</em>', 'The creature smiles at you and leaves a sign. <em>Find its paw print.</em>')); showSpots(); }, 1700);
       }
       var PS = [[452, 500], [458, 552], [450, 604]], right = 0;
       function showSpots() {
         PS.forEach(function (p, i) {
           var s = el('div', 'spot', mech); px(s, p[0], p[1]); spots.push(s);
           if (i === right) s.innerHTML = '<svg viewBox="0 0 30 30" style="width:30px;height:30px"><g fill="#dff5d8"><ellipse cx="15" cy="19" rx="5.5" ry="4.5"/><circle cx="9" cy="12" r="2.3"/><circle cx="13.5" cy="9.5" r="2.3"/><circle cx="18" cy="10" r="2.3"/><circle cx="21.5" cy="13" r="2.1"/></g></svg>';
-          s.onclick = function (e) { e.stopPropagation(); ac(); if (i === right) grow(); else api.fail('აქ მისი ნიშანი არ არის. დააკვირდი, სად დატოვა თათის კვალი.'); };
+          s.onclick = function (e) { e.stopPropagation(); ac(); if (i === right) grow(); else api.fail(L('აქ მისი ნიშანი არ არის. დააკვირდი, სად დატოვა თათის კვალი.', 'Its sign isn’t here. Look for where it left its paw print.')); };
         });
       }
       function grow() { spots.forEach(function (s) { s.remove(); }); roots.classList.add('grow'); whoosh(2); api.win(api.helped); }
-      gapCatcher(function () { api.fail(trust ? 'ფესვები იქიდან გაიზრდება, სადაც არსებამ ნიშანი დატოვა.' : 'არსება ჯერ არ გენდობა. ხიდი მისი ნდობის გარეშე არ გაიდება.'); });
-      api.hint = 'ნუ მიუახლოვდები. მიეცი სივრცე, მერე იპოვე მისი თათის კვალი მეორე ნაპირზე.';
+      gapCatcher(function () { api.fail(trust ? L('ფესვები იქიდან გაიზრდება, სადაც არსებამ ნიშანი დატოვა.', 'The roots will grow from where the creature left its sign.') : L('არსება ჯერ არ გენდობა. ხიდი მისი ნდობის გარეშე არ გაიდება.', 'The creature doesn’t trust you yet. The bridge won’t form without its trust.')); });
+      api.hint = L('ნუ მიუახლოვდები. მიეცი სივრცე, მერე იპოვე მისი თათის კვალი მეორე ნაპირზე.', 'Don’t come closer. Give it space, then find its paw print on the far side.');
       api.highlight = function () { if (spots[right]) spots[right].style.boxShadow = '0 0 0 3px #fff'; };
       api.assist = function () { api.helped = true; if (!trust) { give(); later(function () { api.highlight(); }, 1900); } else api.highlight(); };
       return api;
@@ -766,25 +789,25 @@
       });
       var alive = true;
       (function fl() { if (!alive || !mech.contains(svg)) return; paths.forEach(function (o) { if (o.gone) return; o.p.style.opacity = quiet && o.steady ? 1 : (0.25 + Math.random() * 0.75).toFixed(2); }); setTimeout(function () { requestAnimationFrame(fl); }, 90); })();
-      var ring = el('div', 'ring', mech); ring.title = 'სიჩუმის წრე'; ring.classList.add('glowpulse');
+      var ring = el('div', 'ring', mech); ring.title = L('სიჩუმის წრე', 'Circle of silence'); ring.classList.add('glowpulse');
       ring.onclick = function (e) {
         e.stopPropagation(); ac(); if (quiet) return; quiet = true; ring.classList.add('go'); whoosh(1.6); tone(196, 0, 2, 0.06);
         paths.forEach(function (o) { if (o.extra) { o.gone = true; o.g.style.transition = 'opacity 1s'; o.g.style.opacity = 0; o.g.style.pointerEvents = 'none'; } });
-        talk('სიჩუმეში ორი შუქი ისევ ციმციმებს, ერთი კი უძრავია. <em>ჩააქრე მოციმციმეები.</em>');
+        talk(L('სიჩუმეში ორი შუქი ისევ ციმციმებს, ერთი კი უძრავია. <em>ჩააქრე მოციმციმეები.</em>', 'In the silence two lights still flicker, but one is steady. <em>Put out the flickering ones.</em>'));
       };
       function tapP(o) {
-        if (!quiet) { api.fail('შუქები ძალიან ირევა. ჯერ სიჩუმის წრე ჩართე.'); return; }
+        if (!quiet) { api.fail(L('შუქები ძალიან ირევა. ჯერ სიჩუმის წრე ჩართე.', 'The lights are too tangled. Cast the circle of silence first.')); return; }
         if (o.gone) return;
         if (!o.steady) { o.gone = true; o.g.style.transition = 'opacity .6s'; o.g.style.opacity = 0; o.g.style.pointerEvents = 'none'; tone(330, 0, 0.6, 0.06);
-          if (paths.every(function (z) { return z.steady || z.gone; })) talk('დარჩა მხოლოდ უძრავი კვალი. <em>შეეხე მას.</em>');
+          if (paths.every(function (z) { return z.steady || z.gone; })) talk(L('დარჩა მხოლოდ უძრავი კვალი. <em>შეეხე მას.</em>', 'Only the steady trail is left. <em>Tap it.</em>'));
           return; }
-        if (paths.some(function (z) { return !z.steady && !z.gone; })) { api.fail('ჯერ ზედმეტი შუქი ჩააქრე. მერე უძრავ კვალს შეეხე.'); return; }
+        if (paths.some(function (z) { return !z.steady && !z.gone; })) { api.fail(L('ჯერ ზედმეტი შუქი ჩააქრე. მერე უძრავ კვალს შეეხე.', 'Put out the extra lights first. Then tap the steady trail.')); return; }
         alive = false; o.p.setAttribute('stroke-width', 6); later(function () { o.g.style.transition = 'opacity 1s'; o.g.style.opacity = 0; bwhole.classList.add('in'); }, 400); api.win(api.helped);
       }
-      gapCatcher(function () { api.fail(quiet ? 'შეეხე თვითონ შუქის ბილიკებს.' : 'ჯერ სიჩუმის წრე ჩართე: ის ქვემოთ ანათებს.'); });
-      api.hint = 'ჯერ ქვემოთ მანათობელ წრეს შეეხე. მერე ჩააქრე მოციმციმე ბილიკები და ბოლოს შეეხე უძრავს.';
+      gapCatcher(function () { api.fail(quiet ? L('შეეხე თვითონ შუქის ბილიკებს.', 'Tap the light paths themselves.') : L('ჯერ სიჩუმის წრე ჩართე: ის ქვემოთ ანათებს.', 'Cast the circle of silence first: it glows below.')); });
+      api.hint = L('ჯერ ქვემოთ მანათობელ წრეს შეეხე. მერე ჩააქრე მოციმციმე ბილიკები და ბოლოს შეეხე უძრავს.', 'First tap the glowing circle below. Then put out the flickering paths, and finally tap the steady one.');
       api.highlight = function () { if (!quiet) ring.classList.add('glowpulse'); else paths.forEach(function (o) { if (!o.gone && !o.steady) o.p.setAttribute('stroke', '#fff'); }); };
-      api.assist = function () { api.helped = true; if (!quiet) ring.onclick({ stopPropagation: function () {} }); later(function () { paths.forEach(function (o) { if (!o.steady && !o.gone) tapP(o); }); talk('დარჩა მხოლოდ უძრავი კვალი. <em>შეეხე მას.</em>'); }, 900); };
+      api.assist = function () { api.helped = true; if (!quiet) ring.onclick({ stopPropagation: function () {} }); later(function () { paths.forEach(function (o) { if (!o.steady && !o.gone) tapP(o); }); talk(L('დარჩა მხოლოდ უძრავი კვალი. <em>შეეხე მას.</em>', 'Only the steady trail is left. <em>Tap it.</em>')); }, 900); };
       return api;
     },
 
@@ -794,16 +817,16 @@
       m.classList.add('glowpulse');
       m.onclick = function (e) {
         e.stopPropagation(); ac();
-        if (ph === 0) { ph = 1; m.classList.remove('glowpulse'); px(m, 190, 400, 160); whoosh(1); talk('მთვარე ხელში გაქვს. მაგრამ ასე გადაბრუნებული რას დაიჭერს? <em>შეეხე, რომ მოატრიალო.</em>'); }
-        else if (ph === 1) { ph = 2; m.style.transform = 'rotate(0deg)'; chime(660); talk('ახლა ნავს ჰგავს! <em>დასვი ხევზე.</em>'); }
+        if (ph === 0) { ph = 1; m.classList.remove('glowpulse'); px(m, 190, 400, 160); whoosh(1); talk(L('მთვარე ხელში გაქვს. მაგრამ ასე გადაბრუნებული რას დაიჭერს? <em>შეეხე, რომ მოატრიალო.</em>', 'You’re holding the moon. But upside down like this, what could it carry? <em>Tap to turn it over.</em>')); }
+        else if (ph === 1) { ph = 2; m.style.transform = 'rotate(0deg)'; chime(660); talk(L('ახლა ნავს ჰგავს! <em>დასვი ხევზე.</em>', 'Now it looks like a boat! <em>Set it on the gorge.</em>')); }
       };
       gapCatcher(function () {
-        if (ph === 0) api.fail('ხიდი აღარ არის. შეხედე ცას: იქნებ რამე სხვა დანიშნულებით გამოიყენო?');
-        else if (ph === 1) api.fail('ასე გადაბრუნებული ვერაფერს დაიჭერს. ჯერ მოატრიალე.');
+        if (ph === 0) api.fail(L('ხიდი აღარ არის. შეხედე ცას: იქნებ რამე სხვა დანიშნულებით გამოიყენო?', 'The bridge is gone. Look at the sky: could you use something for a different purpose?'));
+        else if (ph === 1) api.fail(L('ასე გადაბრუნებული ვერაფერს დაიჭერს. ჯერ მოატრიალე.', 'Upside down it can’t carry anything. Turn it over first.'));
         else place();
       });
       function place() { ph = 3; px(m, 106, 470, 327); whoosh(1.2); later(function () { api.win(api.helped); }, 600); }
-      api.hint = 'შეეხე ნახევარმთვარეს ცაზე, მერე მოატრიალე და დასვი ხევზე.';
+      api.hint = L('შეეხე ნახევარმთვარეს ცაზე, მერე მოატრიალე და დასვი ხევზე.', 'Tap the crescent moon in the sky, then turn it over and set it on the gorge.');
       api.highlight = function () { m.classList.add('glowpulse'); };
       api.assist = function () { api.helped = true; if (ph === 0) m.onclick({ stopPropagation: function () {} }); later(function () { if (ph === 1) m.onclick({ stopPropagation: function () {} }); later(place, 900); }, 1300); };
       return api;
@@ -815,34 +838,443 @@
     if (!bwhole.classList.contains('in') && !roots.classList.contains('grow') && S.house !== 'aurelia') { if (S.house === 'verdantis') roots.classList.add('grow'); else bwhole.classList.add('in'); }
     if (S.house === 'aurelia' && !mech.querySelector('.crescent')) { var m = el('img', 'crescent', mech); m.src = '/academy/img/crescent.webp'; m.alt = ''; px(m, 106, 470, 327); }
     keyEl.className = ''; keyEl.innerHTML = keySvg();
-    setHint('ეს პირველი ღამის ბოლოა.');
-    talk('დღეს შენ ' + esc(x.recap.charAt(0).toLowerCase() + x.recap.slice(1)) + ' ამას ერთი სიტყვა ჰქვია:<span class="big">ვამჩნევ</span>ეს შენი დავიწყებული შელოცვის პირველი სიტყვაა.', [{ t: 'შემდეგ', fn: function () { end(); } }]);
+    setHint(L('ეს პირველი ღამის ბოლოა.', 'This is the end of night one.'));
+    talk(L('დღეს შენ ', 'Today you ') + esc(x.recap.charAt(0).toLowerCase() + x.recap.slice(1)) + L(' ამას ერთი სიტყვა ჰქვია:<span class="big">ვამჩნევ</span>ეს შენი დავიწყებული შელოცვის პირველი სიტყვაა.', ' There’s a word for that:<span class="big">I notice</span>the first word of your forgotten spell.'), [{ t: L('შემდეგ', 'Next'), fn: function () { end(); } }]);
     function end() {
       if (S.items.indexOf('key') >= 0) { taken(); return; }
       keyEl.classList.add('in'); tone(330, 0, 0.5, 0.06); later(sparkle, 900);
-      talk('ხიდის ქვეშ რაღაც ბრწყინავს… ძველი გასაღებია! <em>აიღე.</em>');
-      setHint('შეეხე გასაღებს, რომ ჩანთაში ჩადო.', take);
+      talk(L('ხიდის ქვეშ რაღაც ბრწყინავს… ძველი გასაღებია! <em>აიღე.</em>', 'Something glitters under the bridge… an old key! <em>Pick it up.</em>'));
+      setHint(L('შეეხე გასაღებს, რომ ჩანთაში ჩადო.', 'Tap the key to put it in your satchel.'), take);
       later(function () { tapOn(keyEl, take); }, 1200);
     }
     function take() {
       tapOff(keyEl); keyEl.classList.add('take'); px(keyEl, 10, -40); whoosh(0.8);
-      later(function () { addItem('key'); taken(); }, 1000);
+      later(function () { addItem('key'); S.stars = Math.max(S.stars || 0, 2); save(); taken(); }, 1000);
     }
     function taken() {
-      setHint('გასაღები ჩანთაშია. მეორე ღამის კარს ის გააღებს.');
-      talk('გასაღებზე ორი ასოა ამოტვიფრული: <em>' + esc(D.guestInitial) + '</em> და <em>' + esc(D.giverInitial) + '</em>. რომელ კარს გააღებს, ხვალ გაიგებ.<br>მეორე ღამე ხვალ, ' + P.nextOpenHour + ':00-ზე გაიხსნება.',
-        [{ t: 'ბუს გავატან', ghost: true, fn: owl }, { t: 'პირველი ღამე დასრულდა', fn: fin }]);
+      setHint(L('გასაღები ჩანთაშია. მეორე ღამის კარს ის გააღებს.', 'The key is in your satchel. It will open the door of night two.'));
+      talk(L('გასაღებზე ორი ასოა ამოტვიფრული: <em>', 'Two letters are engraved on the key: <em>') + esc(D.guestInitial) + L('</em> და <em>', '</em> and <em>') + esc(D.giverInitial) + L('</em>. რომელ კარს გააღებს, ხვალ გაიგებ.<br>მეორე ღამე ხვალ, ', '</em>. Which door it opens, you’ll find out tomorrow.<br>Night two opens tomorrow at ') + P.nextOpenHour + L(':00-ზე გაიხსნება.', ':00.'),
+        [{ t: L('ბუს გავატან', 'Send with the owl'), ghost: true, fn: owl }, { t: L('პირველი ღამე დასრულდა', 'Night one is over'), fn: fin }]);
     }
     function owl() {
-      openSheet('<div class="card"><h3>ბუს ფოსტა</h3><p>' + esc(D.giver) + ' მიიღებს მხოლოდ იმას, რასაც შენ აირჩევ.</p>' +
-        '<div class="item"><img src="/academy/img/crest-' + S.house + '.webp" alt=""><div><b>„' + esc(D.guest) + ' ხიდზე გადავიდა.“</b><p>სახლი: ' + x.name + '</p></div></div>' +
-        '<p style="opacity:.75;font-size:14px">ეს დემოა: აქედან ჯერ არაფერი იგზავნება.</p>' +
-        '<div class="sheetActs"><button class="btn small ghost" type="button" data-x>ჩემთვის დავტოვებ</button><button class="btn small" type="button" id="owlOk">ვაჩვენო, როგორ გაფრინდება</button></div></div>');
-      $('#owlOk').onclick = function () { closeSheet(); whoosh(1.2); toast('ბუმ წერილი აიღო. (დემო: არაფერი გაგზავნილა.)'); };
+      openSheet(L('<div class="card"><h3>ბუს ფოსტა</h3><p>', '<div class="card"><h3>Owl post</h3><p>') + esc(D.giver) + L(' მიიღებს მხოლოდ იმას, რასაც შენ აირჩევ.</p>', ' will only receive what you choose.</p>') +
+        '<div class="item"><img src="/academy/img/crest-' + S.house + '.webp" alt=""><div><b>„' + esc(D.guest) + L(' ხიდზე გადავიდა.“</b><p>სახლი: ', ' crossed the bridge.”</b><p>House: ') + x.name + '</p></div></div>' +
+        L('<p style="opacity:.75;font-size:14px">ეს დემოა: აქედან ჯერ არაფერი იგზავნება.</p>', '<p style="opacity:.75;font-size:14px">This is a demo: nothing is sent from here yet.</p>') +
+        L('<div class="sheetActs"><button class="btn small ghost" type="button" data-x>ჩემთვის დავტოვებ</button><button class="btn small" type="button" id="owlOk">ვაჩვენო, როგორ გაფრინდება</button></div></div>', '<div class="sheetActs"><button class="btn small ghost" type="button" data-x>I’ll keep it to myself</button><button class="btn small" type="button" id="owlOk">Show me how it flies</button></div></div>'));
+      $('#owlOk').onclick = function () { closeSheet(); whoosh(1.2); toast(L('ბუმ წერილი აიღო. (დემო: არაფერი გაგზავნილა.)', 'The owl took your letter. (Demo: nothing was sent.)')); };
     }
     function fin() {
       S.done1 = true; save(); setHint('');
-      talk('<small>პირველი ღამე დასრულდა</small>პირველი სიტყვა უკვე შენია. ხვალამდე, ' + esc(D.guest) + '!', [{ t: 'დემო თავიდან', ghost: true, fn: restart }]);
+      talk(L('<small>პირველი ღამე დასრულდა</small>პირველი სიტყვა უკვე შენია. ხვალამდე, ', '<small>Night one is over</small>The first word is already yours. Until tomorrow, ') + esc(D.guest) + '!', [{ t: L('დემო თავიდან', 'Restart the demo'), ghost: true, fn: restart }, { t: L('მეორე ღამე (დემო)', 'Night two (demo)'), fn: function () { go('N00'); } }]);
+    }
+  };
+
+  // =====================================================================
+  // NIGHT 2 · The Potion Laboratory (gazette, crossword, little door, companion, potion)
+  // =====================================================================
+
+  // ---------- three magical helps + "let the magic do it" (same for every task) ----------
+  var OWL_LINES = [
+    L('პასუხი თავიდანვე ვიცოდი. უბრალოდ გამოგცდიდი.', 'I knew the answer all along. I was just testing you.'),
+    L('ოღონდ პროფესორებს არ უთხრა, რომ დაგეხმარე.', 'Please don’t tell the professors I helped you.'),
+    L('ჰმ… (სათვალეს ისწორებს) ეს ხომ ძალიან ადვილია.', 'Hmm… (adjusts spectacles) this one is easy.')
+  ];
+  function hintRow(box, cfg) {
+    var used = 0, defs = [
+      ['lumina', '✦ Lumina', L('ანათებს, სად დააკვირდე', 'lights up where to look')],
+      ['revelia', '✦ Revelia', L('ნაწილს ამხელს', 'reveals a part')],
+      ['owl', L('🦉 ბუს რჩევა', '🦉 Owl’s wisdom'), L('ბუ პირდაპირ გეტყვის', 'the owl just tells you')]
+    ];
+    function paint() {
+      box.innerHTML = ''; box.classList.add('hintrow');
+      if (used < 3) {
+        var d = defs[used], b = el('button', 'hint', box);
+        b.type = 'button'; b.innerHTML = '<b>' + d[1] + '</b><small>' + d[2] + '</small><i>' + (used + 1) + '/3</i>';
+        b.onclick = function () { ac(); used++; chime(990); if (d[0] === 'owl') toast(esc(OWL_LINES[Math.floor(Math.random() * OWL_LINES.length)])); if (cfg[d[0]]) cfg[d[0]](); paint(); };
+      } else {
+        var m = el('button', 'hint magic', box); m.type = 'button'; m.textContent = L('დაე, ჯადომ გააკეთოს ✨', 'Let the magic do it ✨');
+        m.onclick = function () { ac(); sparkle(); box.innerHTML = ''; cfg.magic(); };
+      }
+    }
+    paint();
+    return { clear: function () { box.innerHTML = ''; box.classList.remove('hintrow'); } };
+  }
+  var dock = $('#hintDock');
+  function dockHints(cfg) { dock.hidden = false; return hintRow(dock, cfg); }
+  function undock() { dock.innerHTML = ''; dock.hidden = true; }
+
+  // ---------- the eight-pointed star ----------
+  function starSvg(n, size) {
+    var p = '', cx = 50, cy = 50, R = 46, r = 19;
+    for (var k = 0; k < 8; k++) {
+      var a = (k * 45 - 90) * Math.PI / 180, a1 = a - Math.PI / 8, a2 = a + Math.PI / 8;
+      var pts = [[cx, cy], [cx + r * Math.cos(a1), cy + r * Math.sin(a1)], [cx + R * Math.cos(a), cy + R * Math.sin(a)], [cx + r * Math.cos(a2), cy + r * Math.sin(a2)]];
+      p += '<path d="M' + pts.map(function (q) { return q[0].toFixed(1) + ' ' + q[1].toFixed(1); }).join('L') + 'Z" class="' + (k < n ? 'on' : '') + '"/>';
+    }
+    return '<svg class="star8" viewBox="0 0 100 100" style="width:' + (size || 64) + 'px;height:' + (size || 64) + 'px" aria-hidden="true">' + p + '</svg>';
+  }
+  function gainStar(n) {
+    S.stars = Math.max(S.stars || 0, n); save(); paintBag(true); sparkle();
+    toast(starSvg(S.stars, 46) + '<span>' + L('ვარსკვლავის ნაწილები: ', 'Star pieces: ') + S.stars + '/8</span>');
+  }
+
+  // ---------- night 2 data ----------
+  var ING = {
+    rain: { img: 'jar-rainwater', color: '#4f8fb8', name: L('წვიმის წყალი', 'rain water'), riddle: L('ციდან ეცემა და სახურავებზე აკაკუნებს.', 'It falls from the sky and drums on the rooftops.') },
+    mint: { img: 'jar-mint', color: '#3fa27a', name: L('პიტნა', 'mint'), riddle: L('ფოთლებად იზრდება და გრილი სურნელი აქვს.', 'It grows as leaves and smells cool and fresh.') },
+    star: { img: 'jar-stardust', color: '#e8c46a', name: L('ვარსკვლავის მტვერი', 'star dust'), riddle: L('ღამით ცას ანათებს, მაგრამ ხელისგულზეც ეტევა.', 'It lights the night sky, yet fits in your palm.') },
+    breeze: { img: 'jar-breeze', color: '#a9c9dc', name: L('ნიავი', 'breeze'), riddle: L('არ ჩანს, მაგრამ ფოთლებს არხევს.', 'You can’t see it, but it moves the leaves.') },
+    dew: { img: 'jar-dew', color: '#bfe3e8', name: L('დილის ნამი', 'morning dew'), riddle: L('დილით ბალახზე ჩნდება, თუმცა ღამით არ უწვიმია.', 'It appears on the grass at dawn, though it never rained.') }
+  };
+  var RECIPE = (D.recipe || ['rain', 'mint', 'star']).slice(0, 3);
+  var PETS = {
+    dragon: { img: 'pet-dragon', meet: L('ცეცხლს მოვუნთებ', 'I’ll light a small fire for it'), name: L('ჯიბის დრაკონი', 'pocket dragon'),
+      fact: L('ნამდვილი „დრაკონი“ კომოდოს ვარანია: ყველაზე დიდი ხვლიკი დედამიწაზე, სამ მეტრამდე იზრდება.', 'The real-world “dragon” is the Komodo dragon: the largest lizard on Earth, growing up to three metres long.') },
+    owl: { img: 'pet-owl', meet: L('წერილს დავუტოვებ', 'I’ll leave it a letter'), name: L('თეთრი ბუ', 'snowy owl'),
+      fact: L('ბუს თვალები ადგილიდან არ იძვრის, ამიტომ თავს 270 გრადუსით აბრუნებს.', 'An owl’s eyes can’t move in their sockets, so it turns its head up to 270 degrees instead.') },
+    kitten: { img: 'pet-kitten', meet: L('გვერდით ჩუმად დავჯდები', 'I’ll sit quietly beside it'), name: L('შავი კნუტი', 'black kitten'),
+      fact: L('კატებს დასანახად ადამიანზე დაახლოებით ექვსჯერ ნაკლები შუქი სჭირდებათ.', 'Cats need about six times less light than we do to see.') },
+    otter: { img: 'pet-otter', meet: L('თამაშს შევთავაზებ', 'I’ll invite it to play'), name: L('წავი', 'otter'),
+      fact: L('ზღვის წავები ძილში ერთმანეთს თათებს უჭერენ, რომ დინებამ არ დააშოროს.', 'Sea otters hold paws while they sleep so the current won’t drift them apart.') },
+    rabbit: { img: 'pet-rabbit', meet: L('ბუდეს ავუშენებ', 'I’ll build it a nest'), name: L('ვარსკვლავიანი კურდღელი', 'starry rabbit'),
+      fact: L('კურდღელი თითქმის 360 გრადუსით ხედავს, თავის მოუბრუნებლად.', 'A rabbit can see almost 360 degrees around without turning its head.') }
+  };
+  var XW = LANG === 'en'
+    ? { key: 'DOOR', abc: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', rows: [
+        { w: 'CANDLE', m: 3, c: 'What did you blow out in the dark?' },
+        { w: 'ENVELOPE', m: 5, c: 'What did your first letter arrive in?' },
+        { w: 'MIRROR', m: 4, c: 'Where did you see your house?' },
+        { w: 'BRIDGE', m: 1, c: 'What did you cross at the end of the night?' }] }
+    : { key: 'კარი', abc: 'აბგდევზთიკლმნოპჟრსტუფქღყშჩცძწჭხჯჰ', rows: [
+        { w: 'კონვერტი', m: 0, c: 'რაში მოფრინდა შენი პირველი წერილი?' },
+        { w: 'სანთელი', m: 1, c: 'რა ჩააქრე სიბნელეში სულის შებერვით?' },
+        { w: 'სარკე', m: 2, c: 'სად დაინახე შენი სახლი?' },
+        { w: 'ხიდი', m: 1, c: 'რა გადაკვეთე ღამის ბოლოს?' }] };
+  function petName() { return S.petName || (S.pet ? PETS[S.pet].name : L('ჩრდილი', 'the shadow')); }
+
+  // ---------- N00 · morning at the window: the owl brings the gazette ----------
+  STEPS.N00 = function () {
+    scene('window'); windowState('open'); undock();
+    setHint(L('დააჭირე „გაზეთს წავიკითხავ“.', 'Tap “Read the gazette”.'));
+    talk('<small>' + L('მეორე ღამე', 'Night two') + '</small>' + L('დილა მშვიდობისა, ' + esc(D.guest) + '! ბუმ ახალი გაზეთი მოგიტანა… და რატომღაც ძალიან ამაყად გამოიყურება.', 'Good morning, ' + esc(D.guest) + '! The owl has brought you a fresh gazette… and looks strangely proud of itself.'),
+      [{ t: L('გაზეთს წავიკითხავ', 'Read the gazette'), fn: function () { go('N01'); } }]);
+  };
+
+  // ---------- N01 · The Moonhollow Gazette ----------
+  STEPS.N01 = function () {
+    scene('window'); windowState('open'); talk(''); whoosh(0.6);
+    var hx = H[S.house || 'caeloris'];
+    var h = '<div class="gz"><div class="gzMast"><b>The Moonhollow Gazette</b><small>' + L('მთვარის მაცნე · მეორე დილა', 'Second morning · one silver coin') + '</small></div>' +
+      '<div class="gzHead"><b>' + L('ადგილობრივი ბუ ფანჯრის ინციდენტს უარყოფს', 'LOCAL OWL DENIES WINDOW INCIDENT') + '</b><i>' + L('„ფანჯარა პირველი შემეჯახა,“ — განაცხადა მან.', '“The window moved first,” he claims.') + '</i></div>' +
+      '<div class="gzL"><h4>' + L('ახალმა მოსწავლემ ხიდი გადალახა', 'New student crosses the fallen bridge') + '</h4><p>' +
+      L(esc(D.guest) + ' გუშინ ღამით ჩამონგრეულ ხიდზე გადავიდა. ' + hx.name + '-ის სახლი ამბობს, რომ მისი ხერხი ასე ჟღერს: „' + esc(hx.recap) + '“', esc(D.guest) + ' crossed the fallen bridge last night. House ' + hx.name + ' describes the method as follows: “' + esc(hx.recap) + '”') + '</p>' +
+      '<h4>' + L('დღის ფაქტი', 'Fact of the day') + '</h4><p>' + L('ბუ თითქმის უხმაუროდ დაფრინავს: მისი ფრთის კიდე სავარცხელივით დაკბილულია და ჰაერის შრიალს აქრობს.', 'Owls fly almost silently: the front edge of their wing is serrated like a comb and breaks up the rush of air.') + '</p></div>' +
+      '<div class="gzPhoto"><video muted playsinline loop autoplay src="/academy/video/sill-loop.mp4"></video></div>' +
+      '<div class="gzCap">' + L('ბუ (სურათზე) კომენტარს არ აკეთებს.', 'The owl (pictured) declined to comment.') + '</div>' +
+      '<div class="gzR"><h4>' + L('საიდუმლო განცხადება', 'Private notice') + '</h4><p>' + esc(D.giver) + ': ' + L('„', '“') + esc(D.notice) + L('“', '”') + '</p>' +
+      '<h4>' + L('დღის კროსვორდი', 'Daily crossword') + '</h4><p>' + L('ამოხსენი და გაიგებ, რა უნდა მოძებნო ამაღამ.', 'Solve it to find out what to look for tonight.') + '</p>' +
+      '<button class="btn small" type="button" id="gzGo">' + L('ამოვხსნი', 'Solve it') + '</button></div></div>';
+    openSheet(h); modal.dataset.lock = '1'; sheet.classList.add('wide');
+    var box = sheet.querySelector('.gzPhoto'), v = box.querySelector('video');
+    function place() { var w = box.clientWidth, hh = box.clientHeight, vw = w / 0.42, vh = vw * 16 / 9; v.style.width = vw + 'px'; v.style.height = vh + 'px'; v.style.left = (-0.29 * vw) + 'px'; v.style.top = (-(0.545 * vh) + hh / 2) + 'px'; }
+    place(); try { v.play(); } catch (e) {}
+    $('#gzGo').onclick = function () { ac(); delete modal.dataset.lock; sheet.classList.remove('wide'); closeSheet(); go('N02'); };
+    setHint(L('ჩამოსქროლე და დააჭირე „ამოვხსნი“.', 'Scroll down and tap “Solve it”.'));
+  };
+
+  // ---------- N02 · the crossword: the marked letters spell the word to look for ----------
+  STEPS.N02 = function () {
+    scene('window'); windowState('open'); talk('');
+    var rows = XW.rows, K = Math.max.apply(null, rows.map(function (r) { return r.m; }));
+    var off = rows.map(function (r) { return K - r.m; }), W = Math.max.apply(null, rows.map(function (r, i) { return off[i] + Array.from(r.w).length; }));
+    var grid = rows.map(function (r) { return Array.from(r.w).map(function () { return ''; }); }), ok = rows.map(function () { return false; });
+    var sel = 0, pos = 0;
+    openSheet('<div class="card xw"><h3>' + L('დღის კროსვორდი', 'Daily crossword') + '</h3><p class="xsub">' + L('ოქროსფერი სვეტი საიდუმლო სიტყვას ქმნის.', 'The golden column spells a secret word.') + '</p>' +
+      '<div class="xgrid" style="--n:' + W + '"></div><p class="xclue"></p><div class="xkeys"></div><div class="xhelp"></div></div>');
+    modal.dataset.lock = '1';
+    var G = sheet.querySelector('.xgrid'), clue = sheet.querySelector('.xclue'), keys = sheet.querySelector('.xkeys');
+    function paint() {
+      G.innerHTML = '';
+      rows.forEach(function (r, i) {
+        for (var c = 0; c < W; c++) {
+          var j = c - off[i], cell = el('div', 'xc', G);
+          if (j < 0 || j >= grid[i].length) { cell.classList.add('void'); continue; }
+          cell.textContent = grid[i][j];
+          if (j === r.m) cell.classList.add('key');
+          if (ok[i]) cell.classList.add('ok');
+          if (i === sel && !ok[i]) cell.classList.add('row');
+          if (i === sel && j === pos && !ok[i]) cell.classList.add('cur');
+          cell.onclick = (function (i, j) { return function () { if (ok[i]) return; sel = i; pos = j; paint(); }; })(i, j);
+        }
+      });
+      clue.innerHTML = ok.every(Boolean) ? '' : '<b>' + (sel + 1) + '.</b> ' + esc(rows[sel].c);
+    }
+    function next() { for (var k = 0; k < rows.length; k++) { var i = (sel + k) % rows.length; if (!ok[i]) { sel = i; pos = Math.max(0, grid[i].indexOf('')); if (pos < 0) pos = 0; return; } } }
+    function type(ch) {
+      if (ok[sel]) return; grid[sel][pos] = ch; tone(1200, 0, 0.08, 0.03);
+      if (pos < grid[sel].length - 1) pos++;
+      if (grid[sel].every(function (x) { return x; })) check(sel);
+      paint();
+    }
+    function back() { if (ok[sel]) return; if (!grid[sel][pos] && pos > 0) pos--; grid[sel][pos] = ''; paint(); }
+    function check(i) {
+      if (grid[i].join('') === rows[i].w) { ok[i] = true; chime(784); if (ok.every(Boolean)) return solved(); next(); }
+      else { var bad = i; tone(160, 0, 0.25, 0.08, 'triangle'); G.classList.add('shake'); setTimeout(function () { G.classList.remove('shake'); grid[bad] = grid[bad].map(function (x, k) { return x === Array.from(rows[bad].w)[k] ? x : ''; }); pos = Math.max(0, grid[bad].indexOf('')); paint(); }, 450); }
+    }
+    function fillRow(i, n) { var w = Array.from(rows[i].w), idx = []; for (var k = 0; k < w.length; k++) if (grid[i][k] !== w[k]) idx.push(k); idx.sort(function (a, b) { return (a === rows[i].m ? -1 : 0) - (b === rows[i].m ? -1 : 0); }); idx.slice(0, n).forEach(function (k) { grid[i][k] = w[k]; }); if (grid[i].join('') === rows[i].w) check(i); paint(); }
+    Array.from(XW.abc).forEach(function (ch) { var b = el('button', 'xk', keys); b.type = 'button'; b.textContent = ch; b.onclick = function () { ac(); type(ch); }; });
+    var bk = el('button', 'xk wide', keys); bk.type = 'button'; bk.textContent = '⌫'; bk.setAttribute('aria-label', L('წაშლა', 'Delete')); bk.onclick = back;
+    document.onkeydown = function (e) { if (modal.hidden) return; var k = e.key.length === 1 ? e.key.toUpperCase() : e.key; if (XW.abc.indexOf(k) >= 0 && k.length === 1) { e.preventDefault(); type(k); } else if (k === 'Backspace') { e.preventDefault(); back(); } };
+    var hr = hintRow(sheet.querySelector('.xhelp'), {
+      lumina: function () { fillRow(sel, 1); },
+      revelia: function () { fillRow(sel, Math.ceil(Array.from(rows[sel].w).length / 2)); },
+      owl: function () { fillRow(sel, 99); },
+      magic: function () { rows.forEach(function (r, i) { if (!ok[i]) { grid[i] = Array.from(r.w); ok[i] = true; } }); paint(); solved(); }
+    });
+    paint();
+    setHint(L('შეეხე უჯრას და აკრიფე ასოები ქვემოთ. ჩარჩენისას გამოიყენე დახმარება.', 'Tap a square and type with the letters below. Stuck? Use a help.'));
+    var done = false;
+    function solved() {
+      if (done) return; done = true; hr.clear(); document.onkeydown = null; paint(); G.classList.add('win'); sparkle(); later(function () { chime(523); }, 300);
+      clue.innerHTML = L('საიდუმლო სიტყვა: ', 'Secret word: ') + '<b class="xword">' + XW.key + '</b>';
+      var a = el('div', 'sheetActs', sheet.querySelector('.card')); var b = el('button', 'btn small', a); b.type = 'button'; b.textContent = L('კარს მოვძებნი', 'Find the door');
+      b.onclick = function () { ac(); delete modal.dataset.lock; closeSheet(); go('N03'); };
+    }
+  };
+
+  // ---------- N03 · the little round door ----------
+  var DR = { open: $('#doorOpen'), hole: $('#keyhole'), key: $('#key2'), smoke: $('#shade'), pet: $('#petNew'), hit: $('#trustHit'), spot: $('#trustSpot') };
+  STEPS.N03 = function () {
+    scene('door'); undock(); DR.open.classList.remove('in'); DR.smoke.className = 'obj pet'; DR.pet.className = 'obj pet'; DR.key.className = ''; DR.key.innerHTML = keySvg(true);
+    talk(L('დერეფნის ბოლოს, კედელში, პატარა მრგვალი კარია. საკეტი ოქროსფრად ანათებს… <em>შეეხე საკეტს, რომ გასაღები ჩადო.</em>', 'At the end of the corridor, low in the wall, there is a tiny round door. Its keyhole glows gold… <em>Tap the keyhole to use your key.</em>'));
+    setHint(L('შეეხე ოქროსფერ საკეტს კარზე.', 'Tap the golden keyhole on the door.'), unlock);
+    later(function () { tapOn(DR.hole, unlock); DR.hole.classList.add('glowpulse'); }, 700);
+    function unlock() {
+      tapOff(DR.hole); DR.key.classList.add('in'); whoosh(0.6);
+      later(function () { DR.key.classList.add('turn'); tone(420, 0, 0.12, 0.2, 'square'); tone(260, 0.1, 0.12, 0.15, 'square'); }, 900);
+      later(function () { DR.key.className = ''; DR.open.classList.add('in'); whoosh(1.2); chime(587); }, 1700);
+      later(function () { go('N04'); }, 2900);
+    }
+  };
+
+  // ---------- N04 · the shy shadow: earn its trust by keeping still ----------
+  STEPS.N04 = function () {
+    scene('door'); DR.open.classList.add('in'); DR.pet.className = 'obj pet';
+    var sm = DR.smoke, home = [240, 612], at = home.slice(), size = 64, trust = 0, held = null, last = null, still = 0, raf = 0, done = false;
+    function place() { sm.style.left = at[0] + 'px'; sm.style.top = at[1] + 'px'; sm.style.width = size + 'px'; }
+    sm.className = 'obj pet peek'; place();
+    talk(L('კარის მიღმა ორი ოქროსფერი თვალი გამოჩნდა. პატარა ჩრდილი ძალიან მორცხვია. <em>დაადე თითი ეკრანზე და გააჩერე.</em> თუ არ ამოძრავებ, ის თავად მოვა.', 'Two golden eyes appear behind the door. The little shadow is very shy. <em>Rest a finger on the screen and keep it still.</em> If you don’t move, it will come to you.'));
+    setHint(L('თითი სადმე ქვედა ნაწილში დაადე და არ ამოძრაო.', 'Put a finger somewhere low on the screen and don’t move it.'));
+    DR.hit.classList.add('on');
+    function down(e) { if (done) return; e.preventDefault(); var u = toStage(e); held = u; last = u; still = 0; DR.spot.classList.remove('on'); }
+    function move(e) { if (!held) return; var u = toStage(e), d = Math.hypot(u[0] - last[0], u[1] - last[1]); if (d > 14) { scare(); last = u; held = u; } }
+    function up() { held = null; }
+    function scare() { trust = Math.max(0, trust - 0.35); still = 0; sm.classList.add('hide'); setTimeout(function () { sm.classList.remove('hide'); }, 500); tone(300, 0, 0.15, 0.04); }
+    DR.hit.onpointerdown = down; DR.hit.onpointermove = move; DR.hit.onpointerup = DR.hit.onpointercancel = DR.hit.onpointerleave = up;
+    var hr = dockHints({
+      lumina: function () { DR.spot.classList.add('on'); },
+      revelia: function () { toast(L('ჩრდილს სიჩქარე აშინებს. თითი ერთ ადგილას გააჩერე და მოითმინე.', 'Speed frightens it. Keep your finger in one place and be patient.')); },
+      owl: function () { trust = Math.max(trust, 0.6); },
+      magic: function () { trust = 1; befriend(); }
+    });
+    var t0 = performance.now();
+    function tick(now) {
+      if (done) return; var dt = Math.min(0.05, (now - t0) / 1000); t0 = now;
+      var target = held ? [Math.max(60, Math.min(420, held[0] - size / 2)), Math.max(600, Math.min(780, held[1] - size * 0.8))] : home;
+      if (held) { still += dt; trust = Math.min(1, trust + dt * 0.22); } else trust = Math.max(0, trust - dt * 0.05);
+      var k = held ? 0.012 + trust * 0.03 : 0.04;
+      at[0] += (target[0] - at[0]) * k; at[1] += (target[1] - at[1]) * k; size = 64 + trust * 56; place();
+      sm.style.opacity = (0.55 + trust * 0.45).toFixed(2);
+      if (held && trust > 0.95 && Math.hypot(at[0] + size / 2 - held[0], at[1] + size * 0.8 - held[1]) < 60) return befriend();
+      raf = requestAnimationFrame(tick);
+    }
+    raf = requestAnimationFrame(tick);
+    function befriend() {
+      if (done) return; done = true; cancelAnimationFrame(raf); hr.clear(); undock(); DR.hit.classList.remove('on'); DR.hit.onpointerdown = DR.hit.onpointermove = DR.hit.onpointerup = null; DR.spot.classList.remove('on');
+      sm.classList.add('trust'); tone(220, 0, 1.2, 0.06); tone(330, 0.1, 1.2, 0.04); sparkle();
+      S.petPos = at.concat([size]); save();
+      later(function () { go('N05'); }, 1400);
+    }
+  };
+
+  // ---------- N05 · how you meet it decides what it becomes; then you name it ----------
+  STEPS.N05 = function () {
+    scene('door'); DR.open.classList.add('in'); undock();
+    var p = S.petPos || [200, 680, 120], sm = DR.smoke; sm.className = 'obj pet trust'; px(sm, p[0], p[1], p[2]); sm.style.opacity = 1;
+    talk(L('ჩრდილი თითთან დაგიჯდა. მას ჯერ ფორმა არ აქვს: ის იმად იქცევა, როგორც შენ შეხვდები.', 'The shadow settles by your finger. It has no shape yet: it will become whatever your welcome makes it.'),
+      [{ t: L('როგორ შევხვდე?', 'How do I welcome it?'), fn: choose }]);
+    setHint(L('აირჩიე, როგორ შეხვდები ჩრდილს.', 'Choose how you welcome the shadow.'), choose);
+    if (S.pet) return named();
+    function choose() {
+      var h = '<div class="card"><h3>' + L('როგორ შეხვდები?', 'How will you welcome it?') + '</h3><div class="meet">';
+      ['dragon', 'owl', 'kitten', 'otter', 'rabbit'].forEach(function (k) { h += '<button type="button" class="btn ghost meetB" data-k="' + k + '">' + esc(PETS[k].meet) + '</button>'; });
+      openSheet(h + '</div></div>');
+      Array.prototype.forEach.call(sheet.querySelectorAll('.meetB'), function (b) { b.onclick = function () { ac(); closeSheet(); become(b.dataset.k); }; });
+    }
+    function become(k) {
+      S.pet = k; save(); talk(''); setHint('');
+      sm.classList.add('morph'); whoosh(1.4);
+      var pe = DR.pet; pe.src = '/academy/img/' + PETS[k].img + '.webp'; px(pe, p[0] - 10, p[1] - 30, p[2] + 30); pe.className = 'obj pet';
+      later(function () { pe.classList.add('born'); sparkle(); chime(659); }, 900);
+      later(function () { sm.className = 'obj pet'; sm.style.opacity = 0; }, 1300);
+      later(function () {
+        openSheet('<div class="card"><h3>' + esc(PETS[k].name) + '</h3><div class="item"><img src="/academy/img/' + PETS[k].img + '.webp" alt=""><div><b>' + L('ნამდვილი ფაქტი', 'A real fact') + '</b><p>' + esc(PETS[k].fact) + '</p></div></div>' +
+          '<p>' + L('რა სახელს დაარქმევ?', 'What will you call it?') + '</p><input id="petIn" maxlength="14" autocomplete="off" placeholder="' + L('სახელი', 'A name') + '">' +
+          '<div class="chips">' + (LANG === 'en' ? ['Lumi', 'Pip', 'Ember', 'Misty'] : ['ლუმი', 'ფიფქი', 'ნისლა', 'ჯუჯი']).map(function (n) { return '<button type="button" class="chip">' + n + '</button>'; }).join('') + '</div>' +
+          '<div class="sheetActs"><button class="btn small" type="button" id="petOk">' + L('ამ სახელს ვარქმევ', 'That’s its name') + '</button></div></div>');
+        modal.dataset.lock = '1';
+        var inp = $('#petIn');
+        Array.prototype.forEach.call(sheet.querySelectorAll('.chip'), function (c) { c.onclick = function () { inp.value = c.textContent; }; });
+        $('#petOk').onclick = function () { var v = inp.value.trim(); if (!v) { inp.focus(); inp.classList.add('need'); return; } S.petName = v.slice(0, 14); addItem('pet'); delete modal.dataset.lock; closeSheet(); named(); };
+      }, 2400);
+    }
+    function named() {
+      var k = S.pet, pe = DR.pet; pe.src = '/academy/img/' + PETS[k].img + '.webp'; if (!pe.classList.contains('born')) { px(pe, p[0] - 10, p[1] - 30, p[2] + 30); pe.className = 'obj pet born'; } sm.style.opacity = 0;
+      talk(L('<em>' + esc(petName()) + '</em> ახლა შენი თანამგზავრია. დღეიდან ის დაგეხმარება, თუ სადმე გაიჭედები. ახლა კი ლაბორატორიისკენ მიგიძღვება: იქ ' + esc(D.giver) + '-ს რეცეპტი გელოდება.', '<em>' + esc(petName()) + '</em> is your companion now, and will help whenever you get stuck. Right now it’s leading you to the laboratory, where ' + esc(D.giver) + '’s recipe is waiting.'),
+        [{ t: L('ლაბორატორიაში', 'To the laboratory'), fn: function () { go('N06'); } }]);
+      setHint('');
+    }
+  };
+
+  // ---------- N06 · the potion: riddles from the giver, jars, cauldron ----------
+  var LB = { recipe: $('#recipe'), pet: $('#labPet'), jars: $('#jars'), caul: $('#cauldron'), brew: $('#brew'), bub: $('#bubbles'), guide: $('#stirGuide'), flask: $('#flaskBox'), fill: $('#flaskFill') };
+  var JAR_AT = [[40, 600], [105, 652], [237, 497], [369, 652], [434, 600]];
+  function labSetup() {
+    scene('lab'); undock();
+    LB.pet.src = '/academy/img/' + (S.pet ? PETS[S.pet].img : 'pet-smoke') + '.webp'; LB.pet.className = 'obj pet';
+    LB.flask.className = ''; LB.guide.className = ''; LB.fill.style.setProperty('--e', '100%');
+    LB.jars.innerHTML = '';
+    ['rain', 'mint', 'star', 'breeze', 'dew'].forEach(function (k, i) {
+      var j = el('img', 'jar obj', LB.jars); j.src = '/academy/img/' + ING[k].img + '.webp'; j.alt = ING[k].name; j.dataset.k = k; px(j, JAR_AT[i][0], JAR_AT[i][1], 66);
+    });
+  }
+  function paintRecipe(step) {
+    var h = '<h4>' + L(esc(D.giver) + '-ს რეცეპტი', esc(D.giver) + '’s recipe') + '</h4><ol>';
+    RECIPE.forEach(function (k, i) { h += '<li class="' + (i < step ? 'done' : i === step ? 'now' : '') + '">' + (i < step ? esc(ING[k].name) + ' ✓' : esc(ING[k].riddle)) + '</li>'; });
+    LB.recipe.innerHTML = h + '</ol>';
+  }
+  function bubbles(color, n) {
+    for (var i = 0; i < (n || 8); i++) { var b = el('i', '', LB.bub); b.style.left = rnd(10, 90) + '%'; b.style.background = color; b.style.animationDelay = rnd(0, 0.5).toFixed(2) + 's'; b.style.width = b.style.height = rnd(6, 14).toFixed(0) + 'px'; setTimeout(function (x) { x.remove(); }.bind(null, b), 2000); }
+  }
+  STEPS.N06 = function () {
+    labSetup(); var step = 0, busy = false; S.brew = 0; save();
+    LB.brew.style.setProperty('--c', '#2e3f3c');
+    paintRecipe(0);
+    talk(L(esc(D.giver) + '-მა ელექსირის რეცეპტი დაგიტოვა, მაგრამ ინგრედიენტების სახელები არ დაუწერია: მხოლოდ გამოცანები. <em>იპოვე სწორი ქილა და შეეხე მას.</em>', esc(D.giver) + ' left you a potion recipe, but wrote no names: only riddles. <em>Find the right jar and tap it.</em>'));
+    setHint(L('წაიკითხე ანთებული გამოცანა რეცეპტში და შეეხე შესაბამის ქილას.', 'Read the glowing riddle on the recipe and tap the matching jar.'));
+    var hr;
+    function helps() {
+      if (hr) hr.clear();
+      hr = dockHints({
+        lumina: function () { jarEl(RECIPE[step]).classList.add('glowpulse'); },
+        revelia: function () { var wrong = Array.prototype.filter.call(LB.jars.children, function (j) { return j.dataset.k !== RECIPE[step] && !j.classList.contains('used'); }); wrong.slice(0, 2).forEach(function (j) { j.classList.add('dim'); }); },
+        owl: function () { later(function () { toast(L('ეს <b>' + esc(ING[RECIPE[step]].name) + '</b>-ია.', 'It’s the <b>' + esc(ING[RECIPE[step]].name) + '</b>.')); }, 1500); },
+        magic: function () { pick(jarEl(RECIPE[step])); }
+      });
+    }
+    function jarEl(k) { return LB.jars.querySelector('[data-k="' + k + '"]'); }
+    Array.prototype.forEach.call(LB.jars.children, function (j) { tapOn(j, function () { pick(j); }); });
+    helps();
+    function pick(j) {
+      if (busy || j.classList.contains('used')) return;
+      var k = j.dataset.k;
+      if (k !== RECIPE[step]) {
+        busy = true; j.classList.add('nope'); bubbles('#7be08a', 12); tone(140, 0, 0.4, 0.1, 'triangle'); tone(95, 0.15, 0.4, 0.08, 'triangle');
+        LB.pet.classList.add('green');
+        talk(L('ქვაბმა ბუყბუყი დაიწყო და ' + esc(petName()) + ' წამით გამწვანდა! სხვა ქილა სცადე.', 'The cauldron burps and ' + esc(petName()) + ' turns green for a moment! Try another jar.'));
+        setTimeout(function () { j.classList.remove('nope'); LB.pet.classList.remove('green'); busy = false; }, 2200);
+        return;
+      }
+      busy = true; Array.prototype.forEach.call(LB.jars.children, function (x) { x.classList.remove('dim', 'glowpulse'); });
+      var x0 = parseFloat(j.style.left), y0 = parseFloat(j.style.top), dx = 238 - x0, dy = 520 - y0;
+      if (j.animate) j.animate([{ transform: 'none' }, { transform: 'translate(' + dx + 'px,' + (dy - 40) + 'px) rotate(0deg)', offset: 0.45 }, { transform: 'translate(' + dx + 'px,' + dy + 'px) rotate(-115deg)', offset: 0.75 }, { transform: 'translate(' + dx + 'px,' + dy + 'px) rotate(-115deg)' }], { duration: 1500, easing: 'ease-in-out' });
+      later(function () { LB.brew.style.setProperty('--c', ING[k].color); bubbles(ING[k].color, 10); tone(520, 0, 0.3, 0.06); tone(780, 0.1, 0.4, 0.05); }, 1050);
+      later(function () {
+        j.classList.add('used'); tapOff(j); step++; S.brew = step; save(); paintRecipe(step); busy = false; chime(659 + step * 60);
+        if (step >= RECIPE.length) { if (hr) hr.clear(); undock(); go('N07'); }
+        else { talk(L('სწორია! შემდეგი გამოცანა რეცეპტშია.', 'Right! The next riddle is on the recipe.')); helps(); }
+      }, 1550);
+    }
+  };
+
+  // ---------- N07 · stir three times, then fill the flask ----------
+  STEPS.N07 = function () {
+    labSetup(); paintRecipe(RECIPE.length);
+    Array.prototype.forEach.call(LB.jars.children, function (j) { if (RECIPE.indexOf(j.dataset.k) >= 0) j.classList.add('used'); });
+    LB.brew.style.setProperty('--c', ING[RECIPE[RECIPE.length - 1]].color);
+    var turns = 0, lastA = null, done = false, cx = 271, cy = 607;
+    LB.guide.className = 'on';
+    talk(L('ახლა ქვაბი მოურიე: <em>თითით სამჯერ შემოუარე წრეზე.</em>', 'Now stir the cauldron: <em>trace three circles around it with your finger.</em>'));
+    setHint(L('თითი ქვაბზე დაადე და წრიულად ატრიალე.', 'Put a finger on the cauldron and move it in circles.'));
+    function ang(e) { var u = toStage(e); return Math.atan2(u[1] - cy, u[0] - cx); }
+    LB.guide.onpointerdown = function (e) { e.preventDefault(); lastA = ang(e); try { LB.guide.setPointerCapture(e.pointerId); } catch (x) {} };
+    LB.guide.onpointermove = function (e) {
+      if (lastA === null || done) return; var a = ang(e), d = a - lastA; if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI; lastA = a;
+      turns += Math.abs(d) / (2 * Math.PI); LB.brew.style.setProperty('--r', (turns * 360).toFixed(0) + 'deg'); LB.guide.style.setProperty('--p', Math.min(1, turns / 3).toFixed(3));
+      if (Math.random() < 0.08) bubbles(ING[RECIPE[2]].color, 2);
+      if (turns >= 3) stirred();
+    };
+    LB.guide.onpointerup = LB.guide.onpointercancel = function () { lastA = null; };
+    var hr = dockHints({
+      lumina: function () { LB.guide.classList.add('pulse'); },
+      revelia: function () { turns = Math.max(turns, 1.5); LB.guide.style.setProperty('--p', '0.5'); },
+      owl: function () { turns = Math.max(turns, 2.5); LB.guide.style.setProperty('--p', '0.83'); },
+      magic: function () { turns = 3; stirred(); }
+    });
+    function stirred() {
+      if (done) return; done = true; hr.clear(); undock(); LB.guide.className = ''; LB.guide.onpointermove = LB.guide.onpointerdown = null;
+      LB.brew.classList.add('gold'); bubbles('#ffe9a8', 16); chime(784); later(sparkle, 300);
+      later(pour, 900);
+    }
+    function pour() {
+      LB.flask.className = 'in';
+      talk(L('ელექსირი მზადაა! <em>დააჭირე ფლაკონს და გააჩერე</em>, სანამ შეივსება.', 'The potion is ready! <em>Press and hold the flask</em> until it’s full.'));
+      setHint(L('ფლაკონზე თითი დაადე და არ აუშვა.', 'Keep your finger on the flask.'), function () { fillTo(1); });
+      var f = 0, hold = false, raf2 = 0, t1 = performance.now();
+      function fillTo(v) { f = v; LB.fill.style.setProperty('--e', (100 - f * 88).toFixed(1) + '%'); if (f >= 1) full(); }
+      LB.flask.onpointerdown = function (e) { e.preventDefault(); hold = true; LB.flask.classList.add('pour'); t1 = performance.now(); raf2 = requestAnimationFrame(step); };
+      LB.flask.onpointerup = LB.flask.onpointercancel = LB.flask.onpointerleave = function () { hold = false; LB.flask.classList.remove('pour'); };
+      function step(now) { if (!hold || f >= 1) return; var dt = (now - t1) / 1000; t1 = now; fillTo(Math.min(1, f + dt / 2.2)); if (Math.random() < 0.3) tone(900 + f * 600, 0, 0.06, 0.015); raf2 = requestAnimationFrame(step); }
+      var poured = false;
+      function full() { if (poured) return; poured = true; hold = false; LB.flask.onpointerdown = null; LB.flask.classList.remove('pour'); LB.flask.classList.add('glow'); chime(880); later(sparkle, 200); later(function () { go('N08'); }, 1400); }
+    }
+  };
+
+  // ---------- N08 · the story's second part, two star pieces, the half map ----------
+  STEPS.N08 = function () {
+    labSetup(); paintRecipe(RECIPE.length); LB.flask.className = 'in glow'; LB.fill.style.setProperty('--e', '12%'); LB.brew.classList.add('gold');
+    Array.prototype.forEach.call(LB.jars.children, function (j) { if (RECIPE.indexOf(j.dataset.k) >= 0) j.classList.add('used'); });
+    talk(L('ფლაკონში ოქროსფერი შუქი ტრიალებს და სიტყვები ჩნდება…', 'Golden light swirls in the flask, and words begin to appear…'), [{ t: L('წავიკითხო', 'Read it'), fn: story }]);
+    setHint(L('დააჭირე „წავიკითხო“.', 'Tap “Read it”.'), story);
+    function story() {
+      openSheet('<div class="paper"><div class="ink"><h3>' + L('ამბის მეორე ნაწილი', 'The story, part two') + '</h3><p>' + L('„', '“') + esc(D.part2) + L('“', '”') + '</p><p class="sig">— ' + esc(D.giver) + '</p></div></div><div class="sheetActs"><button class="btn small" type="button" data-x>' + L('შემდეგ', 'Next') + '</button></div>');
+      addItem('flask');
+      sheet.querySelector('[data-x]').onclick = function () { closeSheet(); stars(); };
+    }
+    function stars() {
+      gainStar(4);
+      later(function () {
+        openSheet('<div class="card"><h3>' + L('ფლაკონის ფსკერზე', 'At the bottom of the flask') + '</h3><div class="item"><img src="/academy/img/map-left.webp" alt=""><div><b>' + L('რუკის ნახევარი', 'Half of a map') + '</b><p>' + L('მარჯვენა ნახევარი ' + esc(D.giver) + '-თანაა. მესამე ღამეს ერთად დაგჭირდებათ.', 'The right half is with ' + esc(D.giver) + '. You’ll need it together on the third night.') + '</p></div></div>' +
+          '<div class="sheetActs"><button class="btn small" type="button" data-x>' + L('ჩანთაში ჩავდებ', 'Put it in my satchel') + '</button></div></div>');
+        sheet.querySelector('[data-x]').onclick = function () { closeSheet(); addItem('map'); end(); };
+      }, 1600);
+    }
+    function end() {
+      setHint(L('ეს მეორე ღამის ბოლოა.', 'This is the end of night two.'));
+      talk(L('დღეს შენ ' + esc(petName()) + ' მოიშინაურე და ' + esc(D.giver) + '-ს გამოცანები ამოხსენი. ამას ერთი სიტყვა ჰქვია:<span class="big">ვცდი</span>შენი დავიწყებული შელოცვის მეორე სიტყვა. ვარსკვლავის ოთხი ნაწილი უკვე შენთანაა.',
+        'Today you won ' + esc(petName()) + '’s trust and solved ' + esc(D.giver) + '’s riddles. There’s a word for that:<span class="big">I try</span>the second word of your forgotten spell. Four pieces of the star are already yours.'),
+        [{ t: L('ბუს გავატან', 'Send with the owl'), ghost: true, fn: owlPost }, { t: L('მეორე ღამე დასრულდა', 'Night two is over'), fn: fin2 }]);
+    }
+    function owlPost() {
+      openSheet('<div class="card"><h3>' + L('ბუს ფოსტა', 'Owl post') + '</h3><p>' + L('რას მისწერ ' + esc(D.giver) + '-ს?', 'What will you write to ' + esc(D.giver) + '?') + '</p><div class="chips col">' +
+        [L('გამოიცანი, ვინ გახდა ჩემი თანამგზავრი!', 'Guess who my companion is!'), L('შენი გამოცანები ამოვხსენი.', 'I solved your riddles.'), L('დღეს რაღაც გავიგე შენზე.', 'I learned something about you today.')].map(function (t) { return '<button type="button" class="chip">' + esc(t) + '</button>'; }).join('') +
+        '</div><p style="opacity:.75;font-size:14px">' + L('ეს დემოა: აქედან ჯერ არაფერი იგზავნება.', 'This is a demo: nothing is sent from here yet.') + '</p><div class="sheetActs"><button class="btn small ghost" type="button" data-x>' + L('დახურვა', 'Close') + '</button></div></div>');
+      Array.prototype.forEach.call(sheet.querySelectorAll('.chip'), function (c) { c.onclick = function () { closeSheet(); whoosh(1.2); toast(L('ბუმ წერილი აიღო. (დემო: არაფერი გაგზავნილა.)', 'The owl took your letter. (Demo: nothing was sent.)')); }; });
+    }
+    function fin2() {
+      S.done2 = true; save(); setHint('');
+      talk('<small>' + L('მეორე ღამე დასრულდა', 'Night two is over') + '</small>' + L('მესამე ღამე ხვალ, ' + P.nextOpenHour + ':00-ზე გაიხსნება: საიდუმლო ბიბლიოთეკა გელოდება. ხვალამდე, ' + esc(D.guest) + '!', 'Night three opens tomorrow at ' + P.nextOpenHour + ':00: the forbidden library is waiting. Until tomorrow, ' + esc(D.guest) + '!'),
+        [{ t: L('დემო თავიდან', 'Restart the demo'), ghost: true, fn: restart }]);
     }
   };
 
@@ -856,7 +1288,7 @@
       '<text x="34" y="40" text-anchor="middle" font-family="Noto Serif Georgian,serif" font-weight="700" font-size="16" fill="#7a4f20">' + esc(D.guestInitial) + '·' + esc(D.giverInitial) + '</text></svg>';
   }
 
-  function restart() { var snd = S.sound; S = fresh(); S.sound = snd; save(); paintBag(false); location.replace(location.pathname); }
+  function restart() { var snd = S.sound, lg = S.lang; S = fresh(); S.sound = snd; S.lang = lg; save(); paintBag(false); location.replace(location.pathname); }
 
   // keyboard: Enter/Space on stage hotspots
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden && !modal.dataset.lock) closeSheet(); });
@@ -865,6 +1297,12 @@
   paintBag(false);
   if (S.house) houseVars();
   if (S.step === 'R03') S.step = S.items.indexOf('frag1') >= 0 ? 'R04' : 'R03';
+  if (/[?&]night=2\b/.test(location.search) && S.step.charAt(0) !== 'N') {
+    if (!S.house) S.house = 'caeloris';
+    ['frag1', 'crest', 'key'].forEach(function (k) { if (S.items.indexOf(k) < 0) S.items.push(k); });
+    S.stars = Math.max(S.stars || 0, 2); S.done1 = true; S.step = 'N00'; save(); paintBag(false); houseVars();
+  }
+  if (S.step === 'N04' && !S.petPos) S.step = 'N03';
   if (!STEPS[S.step]) S.step = 'R00';
   if (S.step === 'R07' && S.qi >= C.questions.length) S.step = 'R08';
   go(S.step);
