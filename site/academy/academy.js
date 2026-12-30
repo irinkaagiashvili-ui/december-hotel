@@ -16,6 +16,10 @@
   // ---------- language: Georgian or English (the giver picks it; in the demo, the EN/ქა button) ----------
   var LANG = (function () { var m = /[?&]l=(ka|en)\b/.exec(location.search); if (m) { S.lang = m[1]; save(); } return S.lang === 'en' ? 'en' : 'ka'; })();
   function L(ka, en) { return LANG === 'en' ? en : ka; }
+  // Georgian name endings: genitive (გოგის, დავითის) and ergative (გოგიმ, დავითმა)
+  function kaGen(n) { return /[აეიოუ]$/.test(n) ? n + 'ს' : n + 'ის'; }
+  function kaWith(n) { return /[აეიოუ]$/.test(n) ? n + 'სთან' : n + 'თან'; }
+  function kaErg(n) { return /[აეიოუ]$/.test(n) ? n + 'მ' : n + 'მა'; }
   document.documentElement.lang = LANG;
   var C = (function (base, en) {
     if (LANG !== 'en' || !en) return base;
@@ -312,7 +316,7 @@
     if (S.stars) h += '<div class="item">' + starSvg(S.stars, 46) + '<div><b>' + L('დაკარგული ვარსკვლავი', 'The lost star') + '</b><p>' + L('ნაპოვნია ' + S.stars + ' ნაწილი რვიდან.', S.stars + ' of 8 pieces found.') + '</p></div></div>';
     if (S.items.indexOf('pet') >= 0 && S.pet) h += '<div class="item"><img src="/academy/img/' + PETS[S.pet].img + '.webp" alt=""><div><b>' + esc(petName()) + '</b><p>' + esc(PETS[S.pet].name) + '. ' + esc(PETS[S.pet].fact) + '</p></div></div>';
     if (S.items.indexOf('flask') >= 0) h += '<div class="item"><img src="/academy/img/flask.webp" alt=""><div><b>' + L('ოქროსფერი ფლაკონი', 'The golden flask') + '</b><p>' + L('„', '“') + esc(D.part2) + L('“', '”') + '</p></div></div>';
-    if (S.items.indexOf('map') >= 0) h += '<div class="item"><img src="/academy/img/map-left.webp" alt=""><div><b>' + L('რუკის ნახევარი', 'Half of a map') + '</b><p>' + L('მეორე ნახევარი ' + esc(D.giver) + '-თანაა.', 'The other half is with ' + esc(D.giver) + '.') + '</p></div></div>';
+    if (S.items.indexOf('map') >= 0) h += '<div class="item"><img src="/academy/img/map-left.webp" alt=""><div><b>' + L('რუკის ნახევარი', 'Half of a map') + '</b><p>' + L('მეორე ნახევარი ' + esc(kaWith(D.giver)) + 'აა.', 'The other half is with ' + esc(D.giver) + '.') + '</p></div></div>';
     h += '<div class="sheetActs"><button class="btn small" type="button" data-x>' + L('დახურვა', 'Close') + '</button></div></div>';
     openSheet(h);
   };
@@ -1130,7 +1134,7 @@
     }
     function named() {
       var k = S.pet, pe = DR.pet; pe.src = '/academy/img/' + PETS[k].img + '.webp'; if (!pe.classList.contains('born')) { px(pe, p[0] - 10, p[1] - 30, p[2] + 30); pe.className = 'obj pet born'; } sm.style.opacity = 0;
-      talk(L('<em>' + esc(petName()) + '</em> ახლა შენი თანამგზავრია. დღეიდან ის დაგეხმარება, თუ სადმე გაიჭედები. ახლა კი ლაბორატორიისკენ მიგიძღვება: იქ ' + esc(D.giver) + '-ს რეცეპტი გელოდება.', '<em>' + esc(petName()) + '</em> is your companion now, and will help whenever you get stuck. Right now it’s leading you to the laboratory, where ' + esc(D.giver) + '’s recipe is waiting.'),
+      talk(L('<em>' + esc(petName()) + '</em> ახლა შენი თანამგზავრია. დღეიდან ის დაგეხმარება, თუ სადმე გაიჭედები. ახლა კი ლაბორატორიისკენ მიგიძღვება: იქ ' + esc(kaGen(D.giver)) + ' რეცეპტი გელოდება.', '<em>' + esc(petName()) + '</em> is your companion now, and will help whenever you get stuck. Right now it’s leading you to the laboratory, where ' + esc(D.giver) + '’s recipe is waiting.'),
         [{ t: L('ლაბორატორიაში', 'To the laboratory'), fn: function () { go('N06'); } }]);
       setHint('');
     }
@@ -1149,7 +1153,7 @@
     });
   }
   function paintRecipe(step) {
-    var h = '<h4>' + L(esc(D.giver) + '-ს რეცეპტი', esc(D.giver) + '’s recipe') + '</h4><ol>';
+    var h = '<h4>' + L(esc(kaGen(D.giver)) + ' რეცეპტი', esc(D.giver) + '’s recipe') + '</h4><ol>';
     RECIPE.forEach(function (k, i) { h += '<li class="' + (i < step ? 'done' : i === step ? 'now' : '') + '">' + (i < step ? esc(ING[k].name) + ' ✓' : esc(ING[k].riddle)) + '</li>'; });
     LB.recipe.innerHTML = h + '</ol>';
   }
@@ -1160,7 +1164,7 @@
     labSetup(); var step = 0, busy = false; S.brew = 0; save();
     LB.brew.style.setProperty('--c', '#2e3f3c');
     paintRecipe(0);
-    talk(L(esc(D.giver) + '-მა ელექსირის რეცეპტი დაგიტოვა, მაგრამ ინგრედიენტების სახელები არ დაუწერია: მხოლოდ გამოცანები. <em>იპოვე სწორი ქილა და შეეხე მას.</em>', esc(D.giver) + ' left you a potion recipe, but wrote no names: only riddles. <em>Find the right jar and tap it.</em>'));
+    talk(L(esc(kaErg(D.giver)) + ' ელექსირის რეცეპტი დაგიტოვა, მაგრამ ინგრედიენტების სახელები არ დაუწერია: მხოლოდ გამოცანები. <em>იპოვე სწორი ქილა და შეეხე მას.</em>', esc(D.giver) + ' left you a potion recipe, but wrote no names: only riddles. <em>Find the right jar and tap it.</em>'));
     setHint(L('წაიკითხე ანთებული გამოცანა რეცეპტში და შეეხე შესაბამის ქილას.', 'Read the glowing riddle on the recipe and tap the matching jar.'));
     var hr;
     function helps() {
@@ -1254,19 +1258,19 @@
     function stars() {
       gainStar(4);
       later(function () {
-        openSheet('<div class="card"><h3>' + L('ფლაკონის ფსკერზე', 'At the bottom of the flask') + '</h3><div class="item"><img src="/academy/img/map-left.webp" alt=""><div><b>' + L('რუკის ნახევარი', 'Half of a map') + '</b><p>' + L('მარჯვენა ნახევარი ' + esc(D.giver) + '-თანაა. მესამე ღამეს ერთად დაგჭირდებათ.', 'The right half is with ' + esc(D.giver) + '. You’ll need it together on the third night.') + '</p></div></div>' +
+        openSheet('<div class="card"><h3>' + L('ფლაკონის ფსკერზე', 'At the bottom of the flask') + '</h3><div class="item"><img src="/academy/img/map-left.webp" alt=""><div><b>' + L('რუკის ნახევარი', 'Half of a map') + '</b><p>' + L('მარჯვენა ნახევარი ' + esc(kaWith(D.giver)) + 'აა. მესამე ღამეს ერთად დაგჭირდებათ.', 'The right half is with ' + esc(D.giver) + '. You’ll need it together on the third night.') + '</p></div></div>' +
           '<div class="sheetActs"><button class="btn small" type="button" data-x>' + L('ჩანთაში ჩავდებ', 'Put it in my satchel') + '</button></div></div>');
         sheet.querySelector('[data-x]').onclick = function () { closeSheet(); addItem('map'); end(); };
       }, 1600);
     }
     function end() {
       setHint(L('ეს მეორე ღამის ბოლოა.', 'This is the end of night two.'));
-      talk(L('დღეს შენ ' + esc(petName()) + ' მოიშინაურე და ' + esc(D.giver) + '-ს გამოცანები ამოხსენი. ამას ერთი სიტყვა ჰქვია:<span class="big">ვცდი</span>შენი დავიწყებული შელოცვის მეორე სიტყვა. ვარსკვლავის ოთხი ნაწილი უკვე შენთანაა.',
+      talk(L('დღეს შენ ' + esc(petName()) + ' მოიშინაურე და ' + esc(kaGen(D.giver)) + ' გამოცანები ამოხსენი. ამას ერთი სიტყვა ჰქვია:<span class="big">ვცდი</span>შენი დავიწყებული შელოცვის მეორე სიტყვა. ვარსკვლავის ოთხი ნაწილი უკვე შენთანაა.',
         'Today you won ' + esc(petName()) + '’s trust and solved ' + esc(D.giver) + '’s riddles. There’s a word for that:<span class="big">I try</span>the second word of your forgotten spell. Four pieces of the star are already yours.'),
         [{ t: L('ბუს გავატან', 'Send with the owl'), ghost: true, fn: owlPost }, { t: L('მეორე ღამე დასრულდა', 'Night two is over'), fn: fin2 }]);
     }
     function owlPost() {
-      openSheet('<div class="card"><h3>' + L('ბუს ფოსტა', 'Owl post') + '</h3><p>' + L('რას მისწერ ' + esc(D.giver) + '-ს?', 'What will you write to ' + esc(D.giver) + '?') + '</p><div class="chips col">' +
+      openSheet('<div class="card"><h3>' + L('ბუს ფოსტა', 'Owl post') + '</h3><p>' + L('რას მისწერ ' + esc(D.giver) + 'ს?', 'What will you write to ' + esc(D.giver) + '?') + '</p><div class="chips col">' +
         [L('გამოიცანი, ვინ გახდა ჩემი თანამგზავრი!', 'Guess who my companion is!'), L('შენი გამოცანები ამოვხსენი.', 'I solved your riddles.'), L('დღეს რაღაც გავიგე შენზე.', 'I learned something about you today.')].map(function (t) { return '<button type="button" class="chip">' + esc(t) + '</button>'; }).join('') +
         '</div><p style="opacity:.75;font-size:14px">' + L('ეს დემოა: აქედან ჯერ არაფერი იგზავნება.', 'This is a demo: nothing is sent from here yet.') + '</p><div class="sheetActs"><button class="btn small ghost" type="button" data-x>' + L('დახურვა', 'Close') + '</button></div></div>');
       Array.prototype.forEach.call(sheet.querySelectorAll('.chip'), function (c) { c.onclick = function () { closeSheet(); whoosh(1.2); toast(L('ბუმ წერილი აიღო. (დემო: არაფერი გაგზავნილა.)', 'The owl took your letter. (Demo: nothing was sent.)')); }; });

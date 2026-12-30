@@ -58,7 +58,7 @@ window.MH_EN = {
     Q07: 'I found a new use for a familiar object or material.'
   },
   demo: {
-    guest: 'Nia', giver: 'Luka', guestInitial: 'N', giverInitial: 'L',
+    guest: 'Nia', giver: 'Gogi', guestInitial: 'N', giverInitial: 'G',
     part1: 'At my first exhibition I was telling the guests about my paintings. I stopped in the middle of a sentence. You were sitting in the last row, on a blue chair.',
     part2: 'When I froze, you raised your hand and asked which painting was my very first. No one else had asked. I smiled and carried on as if nothing had happened.',
     notice: 'Some doors only open for those who keep looking for them.'
