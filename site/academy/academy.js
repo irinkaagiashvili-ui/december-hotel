@@ -120,8 +120,8 @@
   langBtn.onclick = function () { S.lang = LANG === 'en' ? 'ka' : 'en'; save(); location.replace(location.pathname); };
 
   // ---------- scenes ----------
-  var cur = null, scenes = { window: $('#sc-window'), mirror: $('#sc-mirror'), hall: $('#sc-hall'), bridge: $('#sc-bridge'), door: $('#sc-door'), lab: $('#sc-lab') };
-  var bgs = { window: 'window-bg', mirror: 'mirror-bg', hall: 'hall-bg', bridge: 'bridge-bg', door: 'door-bg', lab: 'lab-bg' };
+  var cur = null, scenes = { window: $('#sc-window'), mirror: $('#sc-mirror'), hall: $('#sc-hall'), bridge: $('#sc-bridge'), door: $('#sc-door'), lab: $('#sc-lab'), library: $('#sc-library'), shelf: $('#sc-shelf'), kdoor: $('#sc-kdoor'), obs: $('#sc-obs'), stardoors: $('#sc-stardoors'), academy: $('#sc-academy'), chamber: $('#sc-chamber') };
+  var bgs = { window: 'window-bg', mirror: 'mirror-bg', hall: 'hall-bg', bridge: 'bridge-bg', door: 'door-bg', lab: 'lab-bg', library: 'library-bg', shelf: 'shelf-bg', kdoor: 'kdoor-bg', obs: 'observatory-bg', stardoors: 'stardoors-bg', academy: 'academy-dark', chamber: 'chamber-bg' };
   function scene(name) {
     if (cur === name) return;
     cur = name;
@@ -317,6 +317,11 @@
     if (S.items.indexOf('pet') >= 0 && S.pet) h += '<div class="item"><img src="/academy/img/' + PETS[S.pet].img + '.webp" alt=""><div><b>' + esc(petName()) + '</b><p>' + esc(PETS[S.pet].name) + '. ' + esc(PETS[S.pet].fact) + '</p></div></div>';
     if (S.items.indexOf('flask') >= 0) h += '<div class="item"><img src="/academy/img/flask.webp" alt=""><div><b>' + L('ოქროსფერი ფლაკონი', 'The golden flask') + '</b><p>' + L('„', '“') + esc(D.part2) + L('“', '”') + '</p></div></div>';
     if (S.items.indexOf('map') >= 0) h += '<div class="item"><img src="/academy/img/map-left.webp" alt=""><div><b>' + L('რუკის ნახევარი', 'Half of a map') + '</b><p>' + L('მეორე ნახევარი ' + esc(kaWith(D.giver)) + 'აა.', 'The other half is with ' + esc(D.giver) + '.') + '</p></div></div>';
+    if (S.items.indexOf('photos') >= 0) h += '<div class="item"><img src="/academy/img/mem-exhibition.webp" alt=""><div><b>' + L('ცოცხალი ფოტოები', 'Living photographs') + '</b><p>' + D.photos.map(esc).join(' · ') + '</p></div></div>';
+    if (S.items.indexOf('seal') >= 0) h += '<div class="item"><img src="/academy/img/seal-blank.webp" alt=""><div><b>' + L('საერთო ბეჭედი', 'Our shared seal') + '</b><p>' + esc(D.guestInitial) + ' · ' + esc(D.giverInitial) + '</p></div></div>';
+    if (S.items.indexOf('passport') >= 0) h += '<div class="item"><img src="/academy/img/passport.webp" alt=""><div><b>' + L('სტუდენტის პასპორტი', 'Student passport') + '</b><p>' + L('ვამჩნევ · ვცდი · ვიხსენებ · ვირჩევ', 'I notice · I try · I remember · I choose') + '</p></div></div>';
+    if (S.facts && S.facts.length) h += '<details class="discover"><summary>📖 ' + L('აღმოჩენების წიგნი', 'The book of discoveries') + ' (' + S.facts.length + ')</summary><ul>' + S.facts.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul></details>';
+    if (S.ach && S.ach.length) h += '<p class="achs">🏆 ' + L('საიდუმლო მიღწევები: ', 'Secret achievements: ') + S.ach.length + '</p>';
     h += '<div class="sheetActs"><button class="btn small" type="button" data-x>' + L('დახურვა', 'Close') + '</button></div></div>';
     openSheet(h);
   };
@@ -392,17 +397,16 @@
     // 4) on the sill: it drops the letter onto the desk
     function landed() {
       vPlay('sill-loop', true); poster.src = '/academy/img/window-sill.webp';
-      later(function () { W.sealed.classList.add('in'); whoosh(0.5); }, 500);
-      later(function () { W.wax.classList.add('in'); tone(180, 0, 0.25, 0.2); }, 1300);
-      later(function () { go('R02'); }, 1900);
+      later(function () { go('R01b'); }, 900);
     }
   };
 
   STEPS.R02 = function () {
     scene('window'); windowState('sealed');
     talk(L('ბუ ცოტა დაიბნა: გზა აერია და წერილმა რამდენიმე წლით დაიგვიანა. <em>გატეხე ბეჭედი</em> და ნახე, რა მოგიტანა.', 'The owl got a bit lost: it took a wrong turn and the letter is a few years late. <em>Break the seal</em> and see what it brought you.'));
-    setHint(L('შეეხე წითელ ბეჭედს კონვერტზე.', 'Tap the red seal on the envelope.'), breakSeal);
-    tapOn(W.wax, breakSeal); W.wax.classList.add('glowpulse');
+    function draw() { tapOff(W.wax); drawStar(breakSeal); }
+    setHint(L('შეეხე წითელ ბეჭედს კონვერტზე.', 'Tap the red seal on the envelope.'), draw);
+    tapOn(W.wax, draw); W.wax.classList.add('glowpulse');
     function breakSeal() {
       tapOff(W.wax); crack();
       W.wax.classList.remove('in'); W.waxL.classList.add('vis'); W.waxR.classList.add('vis');
@@ -450,10 +454,15 @@
       if (done) return; done = true;
       cv.style.transition = 'opacity 1s'; cv.style.opacity = 0; chime(784);
       addItem('frag1');
-      $('#paperActs').innerHTML = L('<button class="btn" type="button" id="goOn">გაგრძელება</button>', '<button class="btn" type="button" id="goOn">Continue</button>');
-      say.innerHTML = L('ეს ამბავი ჩანთაში შევინახე. ზედა კუთხეში იპოვი.', 'I’ve put this story in your satchel. You’ll find it in the top corner.');
-      $('#goOn').onclick = function () { delete modal.dataset.lock; closeSheet(); go('R04'); };
-      $('#goOn').focus();
+      var paper = sheet.querySelector('.paper'), holder = document.createElement('div'); paper.insertBefore(holder, paper.querySelector('.sig'));
+      say.innerHTML = L('ამბავი ჩანთაში შევინახე. მაგრამ წერილის ბოლოს ცარიელი ხაზია… <em>მიიტანე სანთელთან: თითი დაადე ხაზს და გააჩერე.</em>', 'I’ve put the story in your satchel. But at the bottom of the letter there’s an empty line… <em>Bring it near the candle: hold your finger on the line.</em>');
+      $('#paperActs').innerHTML = '<button class="btn small ghost" type="button" id="inkBtn">' + L('გამოაჩინე', 'Reveal') + '</button>';
+      var ink = inkLine(holder, function () {
+        say.innerHTML = L('სითბოზე უხილავი მელანი გამოჩნდა. ეს ვიღაცის პირადი სიტყვებია.', 'The invisible ink appears with the warmth. These are someone’s own words.');
+        $('#paperActs').innerHTML = L('<button class="btn" type="button" id="goOn">გაგრძელება</button>', '<button class="btn" type="button" id="goOn">Continue</button>');
+        $('#goOn').onclick = function () { delete modal.dataset.lock; closeSheet(); go('R04'); };
+      });
+      $('#inkBtn').onclick = function () { ink.force(); };
     }
   };
 
@@ -601,7 +610,7 @@
       var x = H[h], q = quoteFor(h), html = '<small>' + x.name + '</small><b>' + esc(x.strength) + '</b>: ' + esc(x.behavior) + '.';
       if (q && S.suggested.indexOf(h) >= 0) html += L('<br>ეს შენ თვითონ მითხარი: „', '<br>You told me this yourself: “') + esc(q) + '“';
       else if (S.suggested.length && S.suggested.indexOf(h) < 0) html += L('<br>შენ აირჩიე ', '<br>You chose ') + x.name + '.';
-      talk(html, [{ t: L('ეს ჩემი კარია', 'This is my door'), fn: function () { S.house = h; save(); go('R09'); } }, { t: L('უკან', 'Back'), ghost: true, small: true, fn: function () { picked = null; draw(); intro(); } }]);
+      talk(html, [{ t: L('ეს ჩემი კარია', 'This is my door'), fn: function () { S.house = h; save(); go('R08b'); } }, { t: L('უკან', 'Back'), ghost: true, small: true, fn: function () { picked = null; draw(); intro(); } }]);
     }
     setHint(L('შეეხე გერბს, წაიკითხე და აირჩიე შენი კარი. ნებისმიერი სახლის არჩევა შეგიძლია.', 'Tap a crest, read it, and choose your door. You may choose any house.'));
     draw(); intro();
@@ -660,7 +669,7 @@
         setHint(L('შეეხე მანათობელ ნიშანს იატაკზე.', 'Tap the glowing sign on the floor.'), fire);
         tapOn(rune, fire);
       });
-      function fire() { tapOff(rune); rune.className = 'on lit'; chime(523); later(function () { chime(784); }, 180); sparkle(); later(function () { go('R10'); }, 1500); talk('<em>' + x.spell + '</em>'); }
+      function fire() { tapOff(rune); rune.className = 'on lit'; chime(523); later(function () { chime(784); }, 180); sparkle(); later(function () { go('R09b'); }, 1500); talk('<em>' + x.spell + '</em>'); }
     };
     if (cur === 'mirror') { M.glass.classList.add('melt'); $('#water').classList.add('on'); whoosh(1.4); later(function () { go9(); later(function () { $('#water').classList.remove('on'); }, 200); }, 1300); }
     else go9();
@@ -853,7 +862,7 @@
     }
     function take() {
       tapOff(keyEl); keyEl.classList.add('take'); px(keyEl, 10, -40); whoosh(0.8);
-      later(function () { addItem('key'); S.stars = Math.max(S.stars || 0, 2); save(); taken(); }, 1000);
+      later(function () { addItem('key'); S.stars = Math.max(S.stars || 0, 3); save(); taken(); }, 1000);
     }
     function taken() {
       setHint(L('გასაღები ჩანთაშია. მეორე ღამის კარს ის გააღებს.', 'The key is in your satchel. It will open the door of night two.'));
@@ -862,7 +871,7 @@
     }
     function owl() {
       openSheet(L('<div class="card"><h3>ბუს ფოსტა</h3><p>', '<div class="card"><h3>Owl post</h3><p>') + esc(D.giver) + L(' მიიღებს მხოლოდ იმას, რასაც შენ აირჩევ.</p>', ' will only receive what you choose.</p>') +
-        '<div class="item"><img src="/academy/img/crest-' + S.house + '.webp" alt=""><div><b>„' + esc(D.guest) + L(' ხიდზე გადავიდა.“</b><p>სახლი: ', ' crossed the bridge.”</b><p>House: ') + x.name + '</p></div></div>' +
+        '<div class="item"><img src="/academy/img/crest-' + S.house + '.webp" alt=""><div><b>' + L('„', '“') + esc(D.guest) + L(' ხიდზე გადავიდა.“</b><p>სახლი: ', ' crossed the bridge.”</b><p>House: ') + x.name + '</p></div></div>' +
         L('<p style="opacity:.75;font-size:14px">ეს დემოა: აქედან ჯერ არაფერი იგზავნება.</p>', '<p style="opacity:.75;font-size:14px">This is a demo: nothing is sent from here yet.</p>') +
         L('<div class="sheetActs"><button class="btn small ghost" type="button" data-x>ჩემთვის დავტოვებ</button><button class="btn small" type="button" id="owlOk">ვაჩვენო, როგორ გაფრინდება</button></div></div>', '<div class="sheetActs"><button class="btn small ghost" type="button" data-x>I’ll keep it to myself</button><button class="btn small" type="button" id="owlOk">Show me how it flies</button></div></div>'));
       $('#owlOk').onclick = function () { closeSheet(); whoosh(1.2); toast(L('ბუმ წერილი აიღო. (დემო: არაფერი გაგზავნილა.)', 'The owl took your letter. (Demo: nothing was sent.)')); };
@@ -884,12 +893,13 @@
     L('ჰმ… (სათვალეს ისწორებს) ეს ხომ ძალიან ადვილია.', 'Hmm… (adjusts spectacles) this one is easy.')
   ];
   function hintRow(box, cfg) {
-    var used = 0, defs = [
+    var used = 0, gone = false, defs = [
       ['lumina', '✦ Lumina', L('ანათებს, სად დააკვირდე', 'lights up where to look')],
       ['revelia', '✦ Revelia', L('ნაწილს ამხელს', 'reveals a part')],
       ['owl', L('🦉 ბუს რჩევა', '🦉 Owl’s wisdom'), L('ბუ პირდაპირ გეტყვის', 'the owl just tells you')]
     ];
     function paint() {
+      if (gone) return;
       box.innerHTML = ''; box.classList.add('hintrow');
       if (used < 3) {
         var d = defs[used], b = el('button', 'hint', box);
@@ -901,11 +911,12 @@
       }
     }
     paint();
-    return { clear: function () { box.innerHTML = ''; box.classList.remove('hintrow'); } };
+    return { clear: function () { gone = true; box.innerHTML = ''; box.classList.remove('hintrow'); } };
   }
   var dock = $('#hintDock');
-  function dockHints(cfg) { dock.hidden = false; return hintRow(dock, cfg); }
-  function undock() { dock.innerHTML = ''; dock.hidden = true; }
+  function qt(t) { return L('„', '“') + t + L('“', '”'); }
+  function dockHints(cfg, pos) { dock.hidden = false; dock.className = pos || ''; return hintRow(dock, cfg); }
+  function undock() { dock.innerHTML = ''; dock.hidden = true; dock.className = ''; }
 
   // ---------- the eight-pointed star ----------
   function starSvg(n, size) {
@@ -958,15 +969,17 @@
 
   // ---------- N00 · morning at the window: the owl brings the gazette ----------
   STEPS.N00 = function () {
-    scene('window'); windowState('open'); undock();
+    scene('door'); undock(); DR.open.classList.remove('in'); DR.smoke.className = 'obj pet'; DR.pet.className = 'obj pet';
+    var b = $('#pbird'); b.className = ''; void b.offsetWidth; b.className = 'fly'; later(function () { whoosh(1.6); }, 200);
+    later(function () { b.className = 'land'; tone(900, 0, 0.1, 0.04); }, 2600);
+    talk('<small>' + L('მეორე ღამე', 'Night two') + '</small>' + L('ღამე მშვიდობისა, ' + esc(D.guest) + '! დერეფანში ქაღალდის ჩიტი შემოფრინდა, ფეხებთან დაგიჯდა და… გაზეთად გაიშალა.', 'Good evening, ' + esc(D.guest) + '! A paper bird flutters down the corridor, lands at your feet and… unfolds into a gazette.'),
+      [{ t: L('გაზეთს წავიკითხავ', 'Read the gazette'), fn: function () { b.className = ''; go('N01'); } }]);
     setHint(L('დააჭირე „გაზეთს წავიკითხავ“.', 'Tap “Read the gazette”.'));
-    talk('<small>' + L('მეორე ღამე', 'Night two') + '</small>' + L('დილა მშვიდობისა, ' + esc(D.guest) + '! ბუმ ახალი გაზეთი მოგიტანა… და რატომღაც ძალიან ამაყად გამოიყურება.', 'Good morning, ' + esc(D.guest) + '! The owl has brought you a fresh gazette… and looks strangely proud of itself.'),
-      [{ t: L('გაზეთს წავიკითხავ', 'Read the gazette'), fn: function () { go('N01'); } }]);
   };
 
   // ---------- N01 · The Moonhollow Gazette ----------
   STEPS.N01 = function () {
-    scene('window'); windowState('open'); talk(''); whoosh(0.6);
+    scene('door'); DR.open.classList.remove('in'); talk(''); whoosh(0.6);
     var hx = H[S.house || 'caeloris'];
     var h = '<div class="gz"><div class="gzMast"><b>The Moonhollow Gazette</b><small>' + L('მთვარის მაცნე · მეორე დილა', 'Second morning · one silver coin') + '</small></div>' +
       '<div class="gzHead"><b>' + L('ადგილობრივი ბუ ფანჯრის ინციდენტს უარყოფს', 'LOCAL OWL DENIES WINDOW INCIDENT') + '</b><i>' + L('„ფანჯარა პირველი შემეჯახა,“ — განაცხადა მან.', '“The window moved first,” he claims.') + '</i></div>' +
@@ -988,7 +1001,7 @@
 
   // ---------- N02 · the crossword: the marked letters spell the word to look for ----------
   STEPS.N02 = function () {
-    scene('window'); windowState('open'); talk('');
+    scene('door'); DR.open.classList.remove('in'); talk('');
     var rows = XW.rows, K = Math.max.apply(null, rows.map(function (r) { return r.m; }));
     var off = rows.map(function (r) { return K - r.m; }), W = Math.max.apply(null, rows.map(function (r, i) { return off[i] + Array.from(r.w).length; }));
     var grid = rows.map(function (r) { return Array.from(r.w).map(function () { return ''; }); }), ok = rows.map(function () { return false; });
@@ -1095,7 +1108,7 @@
     raf = requestAnimationFrame(tick);
     function befriend() {
       if (done) return; done = true; cancelAnimationFrame(raf); hr.clear(); undock(); DR.hit.classList.remove('on'); DR.hit.onpointerdown = DR.hit.onpointermove = DR.hit.onpointerup = null; DR.spot.classList.remove('on');
-      sm.classList.add('trust'); tone(220, 0, 1.2, 0.06); tone(330, 0.1, 1.2, 0.04); sparkle();
+      sm.classList.add('trust'); achieve('trust', 'Animal Whisperer: ჩრდილის ნდობა მოიპოვე.', 'Animal Whisperer: you won the shadow’s trust.'); tone(220, 0, 1.2, 0.06); tone(330, 0.1, 1.2, 0.04); sparkle();
       S.petPos = at.concat([size]); save();
       later(function () { go('N05'); }, 1400);
     }
@@ -1116,7 +1129,7 @@
       Array.prototype.forEach.call(sheet.querySelectorAll('.meetB'), function (b) { b.onclick = function () { ac(); closeSheet(); become(b.dataset.k); }; });
     }
     function become(k) {
-      S.pet = k; save(); talk(''); setHint('');
+      S.pet = k; save(); learn(PETS[k].fact); talk(''); setHint('');
       sm.classList.add('morph'); whoosh(1.4);
       var pe = DR.pet; pe.src = '/academy/img/' + PETS[k].img + '.webp'; px(pe, p[0] - 10, p[1] - 30, p[2] + 30); pe.className = 'obj pet';
       later(function () { pe.classList.add('born'); sparkle(); chime(659); }, 900);
@@ -1184,7 +1197,7 @@
       var k = j.dataset.k;
       if (k !== RECIPE[step]) {
         busy = true; j.classList.add('nope'); bubbles('#7be08a', 12); tone(140, 0, 0.4, 0.1, 'triangle'); tone(95, 0.15, 0.4, 0.08, 'triangle');
-        LB.pet.classList.add('green');
+        LB.pet.classList.add('green'); achieve('potion', 'Potion Disaster: ქვაბმა იბუყბუყა.', 'Potion Disaster: the cauldron burped at you.');
         talk(L('ქვაბმა ბუყბუყი დაიწყო და ' + esc(petName()) + ' წამით გამწვანდა! სხვა ქილა სცადე.', 'The cauldron burps and ' + esc(petName()) + ' turns green for a moment! Try another jar.'));
         setTimeout(function () { j.classList.remove('nope'); LB.pet.classList.remove('green'); busy = false; }, 2200);
         return;
@@ -1260,7 +1273,7 @@
       later(function () {
         openSheet('<div class="card"><h3>' + L('ფლაკონის ფსკერზე', 'At the bottom of the flask') + '</h3><div class="item"><img src="/academy/img/map-left.webp" alt=""><div><b>' + L('რუკის ნახევარი', 'Half of a map') + '</b><p>' + L('მარჯვენა ნახევარი ' + esc(kaWith(D.giver)) + 'აა. მესამე ღამეს ერთად დაგჭირდებათ.', 'The right half is with ' + esc(D.giver) + '. You’ll need it together on the third night.') + '</p></div></div>' +
           '<div class="sheetActs"><button class="btn small" type="button" data-x>' + L('ჩანთაში ჩავდებ', 'Put it in my satchel') + '</button></div></div>');
-        sheet.querySelector('[data-x]').onclick = function () { closeSheet(); addItem('map'); end(); };
+        sheet.querySelector('[data-x]').onclick = function () { closeSheet(); addItem('map'); go('N09'); };
       }, 1600);
     }
     function end() {
@@ -1278,6 +1291,676 @@
     function fin2() {
       S.done2 = true; save(); setHint('');
       talk('<small>' + L('მეორე ღამე დასრულდა', 'Night two is over') + '</small>' + L('მესამე ღამე ხვალ, ' + P.nextOpenHour + ':00-ზე გაიხსნება: საიდუმლო ბიბლიოთეკა გელოდება. ხვალამდე, ' + esc(D.guest) + '!', 'Night three opens tomorrow at ' + P.nextOpenHour + ':00: the forbidden library is waiting. Until tomorrow, ' + esc(D.guest) + '!'),
+        [{ t: L('დემო თავიდან', 'Restart the demo'), ghost: true, fn: restart }]);
+    }
+  };
+
+  // =====================================================================
+  // NIGHT 1 · new games: the owl's lost things, the star on the seal, invisible ink,
+  // "through the eyes of someone who loves you", the first magical exam
+  // =====================================================================
+  function achieve(id, ka, en) {
+    S.ach = S.ach || []; if (S.ach.indexOf(id) >= 0) return; S.ach.push(id); save(); sparkle();
+    toast('🏆 <b>' + L('საიდუმლო მიღწევა', 'Secret achievement') + '</b><br>' + L(ka, en));
+  }
+  function learn(fact) { S.facts = S.facts || []; if (S.facts.indexOf(fact) < 0) { S.facts.push(fact); save(); } }
+  var FEATHER = '<svg viewBox="0 0 40 90"><defs><linearGradient id="fg" x1="0" x2="1"><stop offset="0" stop-color="#fff0c4"/><stop offset="1" stop-color="#c8913e"/></linearGradient></defs><path d="M20 2C34 18 36 44 24 70L20 88 17 70C4 44 7 18 20 2Z" fill="url(#fg)" stroke="#7a521f" stroke-width="1"/><path d="M20 8V86" stroke="#7a521f" stroke-width="1.2"/><path d="M20 26l-9-6M20 36l-11-6M20 46l-11-5M20 56l-9-4M20 26l9-6M20 36l11-6M20 46l11-5M20 56l9-4" stroke="#a87a3a" stroke-width=".8"/></svg>';
+  var STAMP = '<svg viewBox="0 0 50 70"><defs><linearGradient id="sg" x1="0" x2="1"><stop offset="0" stop-color="#e9cd8c"/><stop offset="1" stop-color="#8b5a22"/></linearGradient></defs><ellipse cx="25" cy="12" rx="10" ry="10" fill="url(#sg)" stroke="#5e3f1c"/><rect x="21" y="18" width="8" height="28" fill="#6b3f1e" stroke="#3a2210"/><path d="M8 46h34l4 14H4z" fill="url(#sg)" stroke="#5e3f1c"/><ellipse cx="25" cy="61" rx="21" ry="5" fill="#9b2f24" stroke="#5e1a14"/></svg>';
+  var SHARD = '<svg viewBox="0 0 40 60"><defs><linearGradient id="hg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#fff6cf"/><stop offset=".5" stop-color="#f1c45a"/><stop offset="1" stop-color="#b47a1e"/></linearGradient></defs><path d="M20 2L34 52 20 44 6 52Z" fill="url(#hg)" stroke="#8a5a14"/><path d="M20 2V44" stroke="#fff3c4" stroke-width=".8" opacity=".8"/></svg>';
+
+  // ---------- R01b · the owl lost three things on the way ----------
+  STEPS.R01b = function () {
+    scene('window'); windowState('open');
+    var box = $('#finds'); box.innerHTML = ''; box.className = 'on';
+    var items = [
+      { k: 'feather', svg: FEATHER, at: [66, 516, 30], ka: 'ოქროს ბუმბული', en: 'the golden feather', where: L('წიგნებთან, მარცხნივ', 'by the books on the left') },
+      { k: 'shard', svg: SHARD, at: [196, 676, 24], ka: 'ვარსკვლავის ნამსხვრევი', en: 'a star shard', where: L('სანთლის ახლოს, მაგიდაზე', 'on the desk, near the candle') },
+      { k: 'stamp', svg: STAMP, at: [436, 540, 30], ka: 'ბეჭდის საბეჭდავი', en: 'the seal stamp', where: L('ბოთლებთან, მარჯვნივ', 'by the bottles on the right') }
+    ];
+    var found = (S.found1 || []).slice(), owlTaps = 0;
+    var reactions = [L('ბოთლი ოდნავ შეირხა… აქ არაფერია.', 'A bottle wobbles a little… nothing here.'), L('წიგნიდან მტვერი ავარდა. აქ არა.', 'Dust puffs out of a book. Not here.'), L('ფარდა ოდნავ შეირხა, თითქოს ვიღაცამ ჩაიცინა.', 'The curtain sways, as if someone giggled.'), L('სანთლის ალი შენკენ გადაიხარა. ცივა.', 'The candle flame leans toward you. Cold.')];
+    items.forEach(function (it) {
+      var d = el('button', 'find', box); d.type = 'button'; d.innerHTML = it.svg; d.dataset.k = it.k; d.setAttribute('aria-label', L(it.ka, it.en));
+      px(d, it.at[0], it.at[1], it.at[2]); d.style.height = (it.at[2] * 1.6) + 'px';
+      if (found.indexOf(it.k) >= 0) d.classList.add('got');
+      d.onclick = function (e) { e.stopPropagation(); take(it, d); };
+    });
+    var hit = $('#findHit'); hit.className = 'on';
+    hit.onclick = function (e) {
+      ac(); var u = toStage(e);
+      if (u[0] > 170 && u[0] < 370 && u[1] > 280 && u[1] < 600) {
+        owlTaps++;
+        if (owlTaps < 5) toast(esc([L('ბუ სათვალეს ისწორებს და გიყურებს.', 'The owl adjusts its spectacles and stares at you.'), L('ბუ ბუმბულს იშლის: „ჰუ?“', 'The owl fluffs up: “Hoo?”'), L('ბუ თავს მეორე მხარეს აბრუნებს. ძალიან ამაყად.', 'The owl turns its head away. Very proudly.'), L('ბუ ღრმად ამოიოხრებს.', 'The owl sighs deeply.')][owlTaps - 1]));
+        else { achieve('owl', 'Owl Therapist: ბუს ხუთჯერ მოეფერე.', 'Owl Therapist: you comforted the owl five times.'); var st = items[2]; if (found.indexOf('stamp') < 0) { toast(L('ბუმ ჩაახველა და… საბეჭდავი გადმოაგდო!', 'The owl coughs and… out pops the seal stamp!')); take(st, box.querySelector('[data-k=stamp]')); } }
+        return;
+      }
+      var r = el('i', 'ripple', $('#finds')); px(r, u[0] - 20, u[1] - 20, 40); setTimeout(function () { r.remove(); }, 700); tone(700 + Math.random() * 300, 0, 0.12, 0.02);
+      toast(esc(reactions[Math.floor(Math.random() * reactions.length)]));
+    };
+    talk(L('ბუ რაფაზე დასხდა და ჩანთაში ფათურობს… <em>წერილი აქ არის, მაგრამ გზაში სამი ნივთი დაკარგა</em>, რომლის გარეშეც კონვერტი არ იხსნება. ოთახში მიმოიხედე და იპოვე: ოქროს ბუმბული, ვარსკვლავის ნამსხვრევი და ბეჭდის საბეჭდავი.', 'The owl settles on the sill and rummages in its satchel… <em>The letter is here, but it lost three things on the way</em>, and without them the envelope won’t open. Look around the room and find: a golden feather, a star shard and the seal stamp.'));
+    setHint(L('შეეხე ოთახის სხვადასხვა ადგილს. ნივთები პატარაა და ოდნავ ბრწყინავს.', 'Tap around the room. The things are small and shimmer a little.'));
+    var hr = dockHints({
+      lumina: function () { var n = next(); if (n) box.querySelector('[data-k=' + n.k + ']').classList.add('glowpulse'); },
+      revelia: function () { var n = next(); if (n) toast(esc(L(n.ka, n.en)) + ': ' + esc(n.where)); },
+      owl: function () { var n = next(); if (n) take(n, box.querySelector('[data-k=' + n.k + ']')); },
+      magic: function () { items.forEach(function (it) { if (found.indexOf(it.k) < 0) take(it, box.querySelector('[data-k=' + it.k + ']')); }); }
+    });
+    function next() { for (var i = 0; i < items.length; i++) if (found.indexOf(items[i].k) < 0) return items[i]; return null; }
+    function take(it, d) {
+      if (found.indexOf(it.k) >= 0) return; found.push(it.k); S.found1 = found; save();
+      d.classList.add('got'); chime(700 + found.length * 90); toast('✦ ' + esc(L(it.ka, it.en)) + ' (' + found.length + '/3)');
+      if (it.k === 'shard') later(function () { gainStar(1); }, 900);
+      if (found.length === 3) done();
+    }
+    var fin = false;
+    function done() {
+      if (fin) return; fin = true; hr.clear(); undock(); hit.className = ''; hit.onclick = null;
+      later(function () { box.className = ''; box.innerHTML = ''; W.sealed.classList.add('in'); whoosh(0.5); }, 1200);
+      later(function () { W.wax.classList.add('in'); tone(180, 0, 0.25, 0.2); }, 2000);
+      later(function () { go('R02'); }, 2600);
+    }
+    if (found.length === 3) done();
+  };
+
+  // ---------- the eight-pointed star drawn on the wax seal ----------
+  function drawStar(onDone) {
+    var N = 8, R = 92, cx = 120, cy = 120, order = [], pts = [];
+    for (var i = 0; i < N; i++) order.push((i * 3) % N);
+    for (var k = 0; k < N; k++) { var a = (k * 45 - 90) * Math.PI / 180; pts.push([cx + R * Math.cos(a), cy + R * Math.sin(a)]); }
+    openSheet('<div class="card starDraw"><h3>' + L('ბეჭედზე ვარსკვლავი გამოჩნდა', 'A star appears on the seal') + '</h3><p class="xsub">' + L('თითით შეაერთე წერტილები რიგრიგობით, ანთებულიდან დაწყებული.', 'Join the dots in order with your finger, starting from the glowing one.') + '</p>' +
+      '<div class="sdBox"><img src="/academy/img/wax-seal.webp" alt=""><svg viewBox="0 0 240 240"><path class="sdPath" d=""/><line class="sdLive" x1="0" y1="0" x2="0" y2="0"/></svg></div><div class="xhelp"></div></div>');
+    modal.dataset.lock = '1';
+    var box = sheet.querySelector('.sdBox'), svg = box.querySelector('svg'), path = svg.querySelector('.sdPath'), live = svg.querySelector('.sdLive'), step = 0, d = '', done = false, dragging = false;
+    var dots = pts.map(function (p, k) { var c = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); c.setAttribute('cx', p[0]); c.setAttribute('cy', p[1]); c.setAttribute('r', 11); c.setAttribute('class', 'sdDot'); svg.appendChild(c); return c; });
+    function paint() { dots.forEach(function (c, k) { c.classList.toggle('next', !done && k === order[step % N]); c.classList.toggle('on', order.slice(0, step).indexOf(k) >= 0); }); }
+    function local(e) { var r = svg.getBoundingClientRect(); return [(e.clientX - r.left) * 240 / r.width, (e.clientY - r.top) * 240 / r.height]; }
+    function hitNext(p) {
+      var t = pts[order[step % N]];
+      if (Math.hypot(p[0] - t[0], p[1] - t[1]) < 22) { connect(); return true; } return false;
+    }
+    function connect() {
+      var t = pts[order[step % N]]; d += (step ? 'L' : 'M') + t[0].toFixed(1) + ' ' + t[1].toFixed(1); step++; path.setAttribute('d', d); tone(600 + step * 70, 0, 0.18, 0.05);
+      if (step === N + 1) { d += 'Z'; path.setAttribute('d', d); finish(); }
+      else if (step === N) { /* close the star on the first dot */ }
+      paint();
+    }
+    svg.onpointerdown = function (e) { if (done) return; e.preventDefault(); ac(); dragging = true; try { svg.setPointerCapture(e.pointerId); } catch (x) {} hitNext(local(e)); };
+    svg.onpointermove = function (e) { if (!dragging || done || !step) return; var p = local(e), l = pts[order[(step - 1) % N]]; live.setAttribute('x1', l[0]); live.setAttribute('y1', l[1]); live.setAttribute('x2', p[0]); live.setAttribute('y2', p[1]); hitNext(p); };
+    svg.onpointerup = svg.onpointercancel = function () { dragging = false; live.setAttribute('x2', live.getAttribute('x1')); live.setAttribute('y2', live.getAttribute('y1')); };
+    var hr = hintRow(sheet.querySelector('.xhelp'), {
+      lumina: function () { box.classList.add('bright'); },
+      revelia: function () { for (var i = 0; i < 3 && step <= N; i++) connect(); },
+      owl: function () { while (!done && step <= N && step < N - 1) connect(); },
+      magic: function () { while (!done) connect(); }
+    });
+    paint();
+    function finish() {
+      if (done) return; done = true; hr.clear(); box.classList.add('lit'); chime(784); later(sparkle, 200);
+      later(function () { delete modal.dataset.lock; closeSheet(); onDone(); }, 1300);
+    }
+  }
+
+  // ---------- invisible ink: warm the bottom of the letter near the candle ----------
+  function inkLine(where, onDone) {
+    var w = el('div', 'inkLine', where); w.innerHTML = '<span>' + esc(D.ink) + '</span><i></i>';
+    var heat = 0, hold = false, raf = 0, t0 = 0, done = false, sp = w.querySelector('span'), glow = w.querySelector('i');
+    function stepH(now) { if (!hold || done) return; heat = Math.min(1, heat + (now - t0) / 2200); t0 = now; sp.style.opacity = (0.04 + heat * 0.96).toFixed(2); glow.style.opacity = heat.toFixed(2); if (Math.random() < 0.2) tone(200 + heat * 300, 0, 0.08, 0.012, 'triangle'); if (heat >= 1) finish(); else raf = requestAnimationFrame(stepH); }
+    w.onpointerdown = function (e) { e.preventDefault(); ac(); hold = true; t0 = performance.now(); w.classList.add('warm'); raf = requestAnimationFrame(stepH); };
+    w.onpointerup = w.onpointercancel = w.onpointerleave = function () { hold = false; w.classList.remove('warm'); };
+    function finish() { done = true; hold = false; w.classList.remove('warm'); w.classList.add('shown'); sp.style.opacity = 1; chime(659); learn(L('უხილავი მელანი სითბოზე ჩნდება: ასე წერდნენ ლიმონის წვენით.', 'Invisible ink appears with heat: people used to write it with lemon juice.')); onDone(); }
+    return { force: function () { heat = 1; finish(); } };
+  }
+
+  // ---------- R08b · through the eyes of someone who loves you ----------
+  STEPS.R08b = function () {
+    scene('mirror'); M.glass.className = 'awake'; M.crests.innerHTML = ''; goldTo(1);
+    var x = H[S.house];
+    M.q.className = ''; later(function () { M.q.innerHTML = L('ახლა დაინახე საკუთარი თავი იმის თვალით, ვისაც უყვარხარ.', 'Now see yourself through the eyes of someone who loves you.'); M.q.className = 'on'; }, 200);
+    later(function () {
+      talk(L('სარკემ შენში დაინახა: <em>' + esc(x.strength) + '</em>.<br>ადამიანი, რომელმაც აქ მოგიყვანა, შენში ყველაზე მეტად აფასებს: <em>' + esc(D.eyes.quality) + '</em>.', 'The mirror saw in you: <em>' + esc(x.strength) + '</em>.<br>The person who brought you here values most in you: <em>' + esc(D.eyes.quality) + '</em>.'),
+        [{ t: L('რატომ?', 'Why?'), fn: why }]);
+    }, 900);
+    setHint(L('დააჭირე „რატომ?“', 'Tap “Why?”'), why);
+    function why() {
+      M.q.className = ''; later(function () { M.q.innerHTML = '' + qt(esc(D.eyes.memory)) + '<br><small>— ' + esc(D.giver) + '</small>'; M.q.className = 'on small'; }, 200);
+      chime(587);
+      talk(L('სარკე ცოტა ხანს დუმს, თითქოს ამ სიტყვებს ინახავს.', 'The mirror is quiet for a moment, as if keeping these words safe.'), [{ t: L('გავაგრძელოთ', 'Let’s go on'), fn: function () { M.q.classList.remove('small'); go('R09'); } }]);
+    }
+  };
+
+  // ---------- R09b · the first magical exam (real facts) ----------
+  function quiz(qs, title, onDone) {
+    var i = 0;
+    function show() {
+      var q = qs[i], h = '<div class="card quiz"><h3>' + esc(title) + ' <small>' + (i + 1) + '/' + qs.length + '</small></h3><p class="qq">' + esc(q.q) + '</p><div class="qopts">';
+      q.o.forEach(function (o, k) { h += '<button type="button" class="btn ghost qo" data-k="' + k + '">' + esc(o) + '</button>'; });
+      openSheet(h + '</div><p class="qfact"></p><div class="xhelp"></div><div class="sheetActs" id="qNext"></div></div>'); modal.dataset.lock = '1';
+      var opts = sheet.querySelectorAll('.qo'), fact = sheet.querySelector('.qfact'), answered = false;
+      var hr = hintRow(sheet.querySelector('.xhelp'), {
+        lumina: function () { dim(1); }, revelia: function () { dim(2); },
+        owl: function () { opts[q.a].classList.add('glowpulse'); },
+        magic: function () { choose(q.a); }
+      });
+      function dim(n) { var w = []; opts.forEach(function (b, k) { if (k !== q.a && !b.classList.contains('dim')) w.push(b); }); w.slice(0, n - sheet.querySelectorAll('.qo.dim').length).forEach(function (b) { b.classList.add('dim'); b.disabled = true; }); }
+      function choose(k) {
+        if (answered) return;
+        if (k !== q.a) { opts[k].classList.add('nope', 'dim'); opts[k].disabled = true; tone(180, 0, 0.2, 0.05, 'triangle'); fact.textContent = L('ჯერ არა… სხვა სცადე.', 'Not quite… try another.'); setTimeout(function () { opts[k].classList.remove('nope'); }, 450); return; }
+        answered = true; hr.clear(); opts[k].classList.add('right'); chime(784); fact.innerHTML = '✦ ' + esc(q.f); learn(q.f);
+        var b = el('button', 'btn small', $('#qNext')); b.type = 'button'; b.textContent = i < qs.length - 1 ? L('შემდეგი', 'Next') : L('დასრულება', 'Finish');
+        b.onclick = function () { ac(); i++; if (i < qs.length) show(); else { delete modal.dataset.lock; closeSheet(); onDone(); } };
+      }
+      opts.forEach(function (b) { b.onclick = function () { ac(); choose(+b.dataset.k); }; });
+    }
+    show();
+  }
+  var EXAM1 = [
+    { q: L('რატომ დაფრინავს ბუ თითქმის უხმაუროდ?', 'Why does an owl fly almost silently?'), o: [L('ღამით ჰაერი მსუბუქია', 'The air is lighter at night'), L('მის ბუმბულს განსაკუთრებული აგებულება აქვს', 'Its feathers have a special structure'), L('ფრთებს ძალიან იშვიათად იქნევს', 'It hardly ever flaps its wings'), L('ფრენისას სუნთქვას იკავებს', 'It holds its breath while flying')], a: 1,
+      f: L('ბუს ფრთის წინა კიდე სავარცხელივით დაკბილულია, უკანა კიდე კი ფოჩიანია: ჰაერის შრიალი იშლება და ხმა ქრება.', 'The front edge of an owl’s wing is serrated like a comb and the back edge is fringed: the rush of air breaks up and the sound disappears.') },
+    { q: L('რატომ ვხედავთ დედამიწიდან მთვარის თითქმის ყოველთვის ერთსა და იმავე მხარეს?', 'Why do we almost always see the same side of the Moon?'), o: [L('მთვარე საერთოდ არ ბრუნავს', 'The Moon doesn’t rotate at all'), L('მეორე მხარეს სინათლე არ ხვდება', 'No light reaches the other side'), L('ღერძის გარშემო და დედამიწის გარშემო ბრუნვის დრო ემთხვევა', 'It turns once on its axis in the same time it takes to orbit Earth'), L('დედამიწა მეორე მხარეს ფარავს', 'Earth hides the other side')], a: 2,
+      f: L('ამას „მიქცევით ჩაკეტვას“ ეძახიან. მთვარის „ბნელი მხარე“ სინამდვილეში ისევე ნათდება, როგორც ჩვენკენ მიბრუნებული.', 'This is called tidal locking. The Moon’s “dark side” actually gets as much sunlight as the side facing us.') },
+    { q: L('საიდან ჩნდება დილის ნამი ფოთლებზე?', 'Where does morning dew on leaves come from?'), o: [L('ფოთლები წყალს გამოყოფენ', 'The leaves sweat water'), L('ჰაერის წყლის ორთქლი ცივ ზედაპირზე წვეთებად იქცევა', 'Water vapour in the air condenses on cool surfaces'), L('ღამით ყოველთვის მსუბუქად წვიმს', 'It always drizzles at night'), L('მთვარე წყალს იზიდავს', 'The Moon pulls water up')], a: 1,
+      f: L('ღამით ფოთლები ჰაერზე სწრაფად ცივდება და ორთქლი მათზე წვეთებად ილექება. ეს ფაქტი ხვალ ლაბორატორიაში გამოგადგება.', 'At night leaves cool faster than the air, and vapour settles on them as drops. This fact will come in handy in the laboratory tomorrow.') }
+  ];
+  STEPS.R09b = function () {
+    scene('hall'); houseVars(); $('#banner').src = '/academy/img/banner-' + S.house + '.webp'; $('#banner').classList.remove('furled'); $('#banner').classList.add('unfurl');
+    HC.forEach(function (c) { c.el.classList.add('lit'); }); $('#hallWarm').classList.add('on');
+    talk(L('სანამ ხიდისკენ წახვალ, აკადემია პირველ, პატარა გამოცდას გთავაზობს: სამი კითხვა ნამდვილ სამყაროზე. ჩაჭრა შეუძლებელია.', 'Before you head for the bridge, the academy offers a first small exam: three questions about the real world. You can’t fail it.'),
+      [{ t: L('გამოცდა', 'Take the exam'), fn: start }]);
+    setHint(L('დააჭირე „გამოცდა“.', 'Tap “Take the exam”.'), start);
+    function start() { quiz(EXAM1, L('პირველი გამოცდა', 'First exam'), function () { gainStar(2); later(function () { go('R10'); }, 1600); }); }
+  };
+
+  // ---------- N09 · "Do You Know Me?": guess what the giver answered ----------
+  STEPS.N09 = function () {
+    labSetup(); paintRecipe(RECIPE.length); LB.flask.className = 'in glow'; LB.fill.style.setProperty('--e', '12%'); LB.brew.classList.add('gold');
+    Array.prototype.forEach.call(LB.jars.children, function (j) { if (RECIPE.indexOf(j.dataset.k) >= 0) j.classList.add('used'); });
+    LB.pet.classList.add('hop');
+    talk(L(esc(petName()) + ' ფლაკონის ქვეშიდან დაკეცილ წერილს ითრევს. ზედ ' + esc(kaGen(D.giver)) + ' ხელწერაა: „ვნახოთ, რამდენად კარგად მიცნობ.“', esc(petName()) + ' tugs a folded letter out from under the flask. It’s in ' + esc(D.giver) + '’s handwriting: “Let’s see how well you know me.”'),
+      [{ t: L('წავიკითხო', 'Open it'), fn: start }]);
+    setHint(L('დააჭირე „წავიკითხო“.', 'Tap “Open it”.'), start);
+    var Q = D.dykm, i = 0, match = 0;
+    function start() {
+      var q = Q[i], h = '<div class="card dykm"><h3>Do You Know Me? <small>' + (i + 1) + '/' + Q.length + '</small></h3><p class="xsub">' + L('რა უპასუხა ' + esc(kaErg(D.giver)) + '?', 'What did ' + esc(D.giver) + ' answer?') + '</p><p class="qq">' + esc(q.q) + '</p><div class="qopts">';
+      q.o.forEach(function (o, k) { h += '<button type="button" class="btn ghost qo" data-k="' + k + '">' + esc(o) + '</button>'; });
+      openSheet(h + '</div><p class="qfact"></p><div class="sheetActs" id="qNext"></div></div>'); modal.dataset.lock = '1';
+      var opts = sheet.querySelectorAll('.qo');
+      opts.forEach(function (b) {
+        b.onclick = function () {
+          ac(); var k = +b.dataset.k; opts.forEach(function (x) { x.disabled = true; });
+          opts[q.a].classList.add('right'); if (k !== q.a) b.classList.add('mine');
+          if (k === q.a) { match++; chime(880); sparkle(); } else tone(440, 0, 0.3, 0.04);
+          sheet.querySelector('.qfact').innerHTML = (k === q.a ? L('დაემთხვა! ✨', 'A match! ✨') : L(esc(kaErg(D.giver)) + ' სხვა აირჩია, და ესეც საინტერესოა.', esc(D.giver) + ' picked another one, and that’s interesting too.')) + '<br><i>' + qt(esc(q.c)) + '</i>';
+          var n = el('button', 'btn small', $('#qNext')); n.type = 'button'; n.textContent = i < Q.length - 1 ? L('შემდეგი', 'Next') : L('დასრულება', 'Finish');
+          n.onclick = function () { ac(); i++; if (i < Q.length) start(); else { delete modal.dataset.lock; closeSheet(); finish(); } };
+        };
+      });
+    }
+    function finish() {
+      LB.pet.classList.remove('hop');
+      achieve('know', 'Secret Keeper: ' + 'მჩუქებლის ყველა პასუხი ნახე.', 'Secret Keeper: you saw all of the giver’s answers.');
+      gainStar(5);
+      later(function () { go('N10'); }, 1500);
+      talk(L('დაემთხვა ' + match + ' ' + Q.length + '-დან. ქულა აქ არაფერს ნიშნავს: ყველაზე საინტერესო ის პასუხებია, რომლებიც განსხვავდება.', match + ' of ' + Q.length + ' matched. The score means nothing here: the most interesting answers are the ones that differ.'));
+    }
+  };
+
+  // ---------- N10 · end of night two ----------
+  STEPS.N10 = function () {
+    labSetup(); paintRecipe(RECIPE.length); LB.flask.className = 'in glow'; LB.fill.style.setProperty('--e', '12%'); LB.brew.classList.add('gold');
+    Array.prototype.forEach.call(LB.jars.children, function (j) { if (RECIPE.indexOf(j.dataset.k) >= 0) j.classList.add('used'); });
+    setHint(L('ეს მეორე ღამის ბოლოა.', 'This is the end of night two.'));
+    talk(L('დღეს შენ ' + esc(petName()) + ' მოიშინაურე და ' + esc(kaGen(D.giver)) + ' გამოცანები ამოხსენი. ამას ერთი სიტყვა ჰქვია:<span class="big">ვცდი</span>შენი დავიწყებული შელოცვის მეორე სიტყვა. ვარსკვლავის ხუთი ნაწილი უკვე შენთანაა.',
+      'Today you won ' + esc(petName()) + '’s trust and solved ' + esc(D.giver) + '’s riddles. There’s a word for that:<span class="big">I try</span>the second word of your forgotten spell. Five pieces of the star are already yours.'),
+      [{ t: L('დამატებითი გამოწვევა', 'Extra challenge'), ghost: true, fn: function () { go('N11'); } }, { t: L('მეორე ღამე დასრულდა', 'Night two is over'), fn: fin2 }]);
+    function fin2() {
+      S.done2 = true; save(); setHint('');
+      talk('<small>' + L('მეორე ღამე დასრულდა', 'Night two is over') + '</small>' + L('მესამე ღამე ხვალ, ' + P.nextOpenHour + ':00-ზე გაიხსნება: საიდუმლო ბიბლიოთეკა გელოდება. ხვალამდე, ' + esc(D.guest) + '!', 'Night three opens tomorrow at ' + P.nextOpenHour + ':00: the forbidden library is waiting. Until tomorrow, ' + esc(D.guest) + '!'),
+        [{ t: L('ბუს გავატან', 'Send with the owl'), ghost: true, fn: owlPost2 }, { t: L('მესამე ღამე (დემო)', 'Night three (demo)'), fn: function () { go('T00'); } }]);
+    }
+  };
+  function owlPost2() {
+    openSheet('<div class="card"><h3>' + L('ბუს ფოსტა', 'Owl post') + '</h3><p>' + L('რას მისწერ ' + esc(D.giver) + 'ს?', 'What will you write to ' + esc(D.giver) + '?') + '</p><div class="chips col">' +
+      [L('გამოიცანი, ვინ გახდა ჩემი თანამგზავრი!', 'Guess who my companion is!'), L('შენი გამოცანები ამოვხსენი.', 'I solved your riddles.'), L('დღეს რაღაც გავიგე შენზე.', 'I learned something about you today.')].map(function (t) { return '<button type="button" class="chip">' + esc(t) + '</button>'; }).join('') +
+      '</div><p style="opacity:.75;font-size:14px">' + L('ეს დემოა: აქედან ჯერ არაფერი იგზავნება.', 'This is a demo: nothing is sent from here yet.') + '</p><div class="sheetActs"><button class="btn small ghost" type="button" data-x>' + L('დახურვა', 'Close') + '</button></div></div>');
+    Array.prototype.forEach.call(sheet.querySelectorAll('.chip'), function (c) { c.onclick = function () { closeSheet(); whoosh(1.2); toast(L('ბუმ წერილი აიღო. (დემო: არაფერი გაგზავნილა.)', 'The owl took your letter. (Demo: nothing was sent.)')); }; });
+  }
+
+  // ---------- N11 · extra challenge: magical connections (12 cards, 3 groups) ----------
+  var GROUPS = [
+    { n: L('ჯადოსნური ფოსტა', 'Magical post'), w: LANG === 'en' ? ['owl', 'letter', 'wax', 'feather'] : ['ბუ', 'წერილი', 'ცვილი', 'ბუმბული'] },
+    { n: L('ელექსირი', 'Potion-making'), w: LANG === 'en' ? ['cauldron', 'mint', 'flask', 'dew'] : ['ქვაბი', 'პიტნა', 'ფლაკონი', 'ნამი'] },
+    { n: L('ასტრონომია', 'Astronomy'), w: LANG === 'en' ? ['moon', 'star', 'telescope', 'constellation'] : ['მთვარე', 'ვარსკვლავი', 'ტელესკოპი', 'თანავარსკვლავედი'] }
+  ];
+  function connections(onDone) {
+    var cards = []; GROUPS.forEach(function (g, gi) { g.w.forEach(function (w) { cards.push({ w: w, g: gi }); }); });
+    cards.sort(function () { return Math.random() - 0.5; });
+    var solved = [], sel = [];
+    openSheet('<div class="card conn"><h3>' + L('ჯადოსნური ოთხეული', 'Magical connections') + '</h3><p class="xsub">' + L('აირჩიე ოთხი ბარათი, რომელთაც რაღაც აერთიანებს.', 'Pick four cards that share something.') + '</p><div class="cgroups"></div><div class="cgrid"></div><div class="xhelp"></div><div class="sheetActs" id="cActs"></div></div>');
+    var grid = sheet.querySelector('.cgrid'), gbox = sheet.querySelector('.cgroups');
+    function paint() {
+      grid.innerHTML = '';
+      cards.forEach(function (c, i) { if (solved.indexOf(c.g) >= 0) return; var b = el('button', 'ccard' + (sel.indexOf(i) >= 0 ? ' sel' : '') + (c.hint ? ' glowpulse' : ''), grid); b.type = 'button'; b.textContent = c.w; b.onclick = function () { ac(); var k = sel.indexOf(i); if (k >= 0) sel.splice(k, 1); else if (sel.length < 4) sel.push(i); tone(900, 0, 0.06, 0.03); if (sel.length === 4) check(); paint(); }; });
+    }
+    function check() {
+      var g = cards[sel[0]].g;
+      if (sel.every(function (i) { return cards[i].g === g; })) solve(g);
+      else { tone(180, 0, 0.25, 0.06, 'triangle'); grid.classList.add('shake'); var s = sel; setTimeout(function () { grid.classList.remove('shake'); }, 400); var same = {}; s.forEach(function (i) { same[cards[i].g] = (same[cards[i].g] || 0) + 1; }); if (Math.max.apply(null, Object.keys(same).map(function (k) { return same[k]; })) === 3) toast(L('თითქმის! ერთი ზედმეტია.', 'So close! One doesn’t belong.')); sel = []; }
+    }
+    function solve(g) { if (solved.indexOf(g) >= 0) return; solved.push(g); sel = []; chime(700 + solved.length * 90); var r = el('div', 'crow', gbox); r.innerHTML = '<b>' + esc(GROUPS[g].n) + '</b><span>' + GROUPS[g].w.map(esc).join(' · ') + '</span>'; paint(); if (solved.length === 3) done(); }
+    function next() { for (var g = 0; g < 3; g++) if (solved.indexOf(g) < 0) return g; return -1; }
+    var hr = hintRow(sheet.querySelector('.xhelp'), {
+      lumina: function () { var g = next(); cards.forEach(function (c) { c.hint = false; }); var c1 = cards.filter(function (c) { return c.g === g; }); c1[0].hint = c1[1].hint = true; paint(); },
+      revelia: function () { var g = next(); toast(L('ერთი ჯგუფია: ', 'One group is: ') + '<b>' + esc(GROUPS[g].n) + '</b>'); },
+      owl: function () { solve(next()); },
+      magic: function () { while (next() >= 0) solve(next()); }
+    });
+    paint();
+    var fin = false;
+    function done() { if (fin) return; fin = true; hr.clear(); sparkle(); var b = el('button', 'btn small', $('#cActs')); b.type = 'button'; b.textContent = L('მზადაა', 'Done'); b.onclick = function () { closeSheet(); onDone(); }; }
+  }
+  STEPS.N11 = function () {
+    labSetup(); paintRecipe(RECIPE.length); LB.flask.className = 'in glow'; LB.fill.style.setProperty('--e', '12%'); LB.brew.classList.add('gold');
+    talk(L('დამატებითი გამოწვევა: 12 ბარათი, სამი საიდუმლო ჯგუფი.', 'Extra challenge: 12 cards, three secret groups.'));
+    connections(function () { achieve('conn', 'Curious Mind: დამატებითი გამოწვევა შეასრულე.', 'Curious Mind: you completed an extra challenge.'); go('N10'); });
+  };
+
+  // =====================================================================
+  // NIGHT 3 · The Forbidden Library and the Final Spell
+  // =====================================================================
+  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function petImg() { return '/academy/img/' + (S.pet ? PETS[S.pet].img : 'pet-smoke') + '.webp'; }
+
+  // ---------- T00 · the companion wakes you; the forbidden library ----------
+  STEPS.T00 = function () {
+    scene('library'); undock();
+    var p = $('#libPet'); p.src = petImg(); p.className = 'obj pet in';
+    talk('<small>' + L('მესამე ღამე', 'Night three') + '</small>' + L(esc(petName()) + ' შუაღამისას გაღვიძებს და სადღაც მიგიძღვება… ბოლოს უზარმაზარ ბიბლიოთეკაში აღმოჩნდებით. წიგნები ჰაერში დაფრინავს, ერთი თარო კი უცნაურად ცარიელია.', esc(petName()) + ' wakes you at midnight and leads you somewhere… until you find yourselves in a vast library. Books drift through the air, and one shelf is strangely empty.'),
+      [{ t: L('თაროსთან მივალ', 'Go to the shelf'), fn: function () { go('T01'); } }]);
+    setHint(L('დააჭირე „თაროსთან მივალ“.', 'Tap “Go to the shelf”.'));
+  };
+
+  // ---------- T01 · the enchanted bookshelf: order five books by the rules ----------
+  var BOOKS = ['leaf', 'drop', 'crescent', 'star', 'feather'];
+  var SLOT_X = [97, 167, 237, 307, 377];
+  STEPS.T01 = function () {
+    scene('shelf'); undock();
+    var bx = $('#books'), dr = $('#drawer'), rules = $('#rules'); bx.innerHTML = ''; dr.className = 'obj'; $('#spineGlow').className = '';
+    var order = S.shelf && S.shelf.length === 5 ? S.shelf.slice() : ['star', 'feather', 'leaf', 'crescent', 'drop'];
+    var els = {}, sel = null, done = false;
+    BOOKS.forEach(function (k) { var b = el('img', 'book obj', bx); b.src = '/academy/img/book-' + k + '.webp'; b.alt = ''; b.dataset.k = k; els[k] = b; b.onclick = function () { ac(); tapBook(k); }; });
+    var R = [
+      { t: L('ფოთოლი ყველაზე მარცხნივ დგას.', 'The leaf stands furthest left.'), ok: function () { return order[0] === 'leaf'; } },
+      { t: L('ფოთოლი წვეთს ეხება.', 'The leaf touches the drop.'), ok: function () { return Math.abs(order.indexOf('leaf') - order.indexOf('drop')) === 1; } },
+      { t: L('მთვარე ვარსკვლავის მარცხნივ, ზედ მიყოლებით დგას.', 'The moon stands right before the star.'), ok: function () { return order.indexOf('star') - order.indexOf('crescent') === 1; } },
+      { t: L('ბუმბული ყოველთვის ბოლოშია.', 'The feather is always last.'), ok: function () { return order[4] === 'feather'; } }
+    ];
+    function place() {
+      order.forEach(function (k, i) { var b = els[k]; px(b, SLOT_X[i], k === sel ? 342 : 362, 62); b.classList.toggle('sel', k === sel); });
+      rules.innerHTML = '<h4>' + L('თაროს წესები', 'The shelf’s rules') + '</h4><ol>' + R.map(function (r) { return '<li class="' + (r.ok() ? 'done' : '') + '">' + esc(r.t) + (r.ok() ? ' ✓' : '') + '</li>'; }).join('') + '</ol>';
+      S.shelf = order.slice(); save();
+    }
+    function tapBook(k) {
+      if (done) return;
+      if (!sel) { sel = k; tone(700, 0, 0.08, 0.03); place(); return; }
+      if (sel === k) { sel = null; place(); return; }
+      var a = order.indexOf(sel), b = order.indexOf(k); order[a] = k; order[b] = sel; sel = null; whoosh(0.3); tone(520, 0, 0.12, 0.04); place(); check();
+    }
+    function check() { if (R.every(function (r) { return r.ok(); })) solved(); }
+    var mis = setInterval(function () { if (done || document.hidden) return; var k = BOOKS[Math.floor(Math.random() * 5)], b = els[k]; b.classList.remove('wig', 'hop'); void b.offsetWidth; b.classList.add(k === 'feather' && Math.random() < 0.5 ? 'hop' : 'wig'); if (k === 'feather' && b.classList.contains('hop') && Math.random() < 0.3) toast(L('ბუმბულიანი წიგნი გაქცევას ცდილობს!', 'The feather book is trying to escape!')); }, 2600);
+    talk(L('თაროზე ხუთი წიგნი არეულად დგას, თავზე კი ძველი ფურცელია წესებით. <em>შეეხე ორ წიგნს, რომ ადგილები გაუცვალო.</em>', 'Five books stand jumbled on the shelf, and an old note with rules hangs above. <em>Tap two books to swap them.</em>'));
+    setHint(L('ჯერ ერთ წიგნს შეეხე, მერე იმას, ვისთანაც უნდა გაცვალო. წესები ზემოთ წერია.', 'Tap one book, then the one to swap it with. The rules are above.'));
+    var target = ['leaf', 'drop', 'crescent', 'star', 'feather'];
+    function fixOne() { for (var i = 0; i < 5; i++) if (order[i] !== target[i]) { var j = order.indexOf(target[i]); order[j] = order[i]; order[i] = target[i]; sel = null; place(); check(); return; } }
+    var hr = dockHints({
+      lumina: function () { for (var i = 0; i < 5; i++) if (order[i] !== target[i]) { els[target[i]].classList.add('glowpulse'); return; } },
+      revelia: fixOne,
+      owl: function () { fixOne(); fixOne(); },
+      magic: function () { order = target.slice(); sel = null; place(); check(); }
+    }, 'mid');
+    place(); check();
+    function solved() {
+      if (done) return; done = true; clearInterval(mis); hr.clear(); undock(); Object.keys(els).forEach(function (k) { els[k].classList.remove('glowpulse', 'sel'); });
+      $('#spineGlow').className = 'on'; chime(659); later(sparkle, 300);
+      later(function () { dr.className = 'obj in'; whoosh(0.8); tone(240, 0, 0.3, 0.1, 'triangle'); }, 1300);
+      talk(L('ყუებზე ოქროს ხაზი გაიბა და თაროს ქვეშ საიდუმლო უჯრა გამოიწია. შიგნით ძველი ფოტოებია… ოღონდ დახეული.', 'A golden line runs across the spines, and a secret drawer slides out below. Inside are old photographs… torn to pieces.'),
+        [{ t: L('ფოტოებს ავაწყობ', 'Piece them together'), fn: function () { go('T02'); } }]);
+    }
+  };
+
+  // ---------- T02 · living photographs: rebuild the giver's memories ----------
+  var MEMS = ['mem-exhibition', 'mem-sunset-tea', 'mem-birthday'];
+  STEPS.T02 = function () {
+    scene('shelf'); $('#drawer').className = 'obj in'; $('#spineGlow').className = 'on'; $('#books').innerHTML = ''; $('#rules').innerHTML = '';
+    BOOKS.forEach(function (k, i) { var b = el('img', 'book obj', $('#books')); b.src = '/academy/img/book-' + k + '.webp'; b.alt = ''; px(b, SLOT_X[i], 362, 62); });
+    var pi = S.photo || 0;
+    talk(L(esc(kaGen(D.giver)) + ' მოგონებები ნაწილებად დაშლილა. <em>შეეხე ორ ნაწილს, რომ გაცვალო.</em>', esc(D.giver) + '’s memories have fallen to pieces. <em>Tap two pieces to swap them.</em>'));
+    setHint(L('ორ ნაწილს შეეხე, რომ ადგილები გაუცვალო.', 'Tap two pieces to swap them.'));
+    photo();
+    function photo() {
+      var tiles = shuffle([0, 1, 2, 3, 4, 5, 6, 7, 8]); if (tiles.every(function (t, i) { return t === i; })) tiles.reverse();
+      var sel = -1, done = false;
+      openSheet('<div class="card mem"><h3>' + L('ცოცხალი ფოტო', 'Living photograph') + ' <small>' + (pi + 1) + '/3</small></h3><div class="mframe"><div class="mgrid"></div><img class="mfr" src="/academy/img/gold-frame.webp" alt=""></div><p class="mcap"></p><div class="xhelp"></div><div class="sheetActs" id="mActs"></div></div>');
+      modal.dataset.lock = '1';
+      var g = sheet.querySelector('.mgrid');
+      function paint() {
+        g.innerHTML = '';
+        tiles.forEach(function (t, i) { var c = el('button', 'mt' + (i === sel ? ' sel' : ''), g); c.type = 'button'; c.style.backgroundImage = 'url(/academy/img/' + MEMS[pi] + '.webp)'; c.style.backgroundPosition = (t % 3) * 50 + '% ' + Math.floor(t / 3) * 50 + '%'; c.onclick = function () { ac(); tap(i); }; });
+      }
+      function tap(i) { if (done) return; if (sel < 0) { sel = i; paint(); return; } var t = tiles[sel]; tiles[sel] = tiles[i]; tiles[i] = t; sel = -1; tone(800, 0, 0.06, 0.03); paint(); if (tiles.every(function (t, k) { return t === k; })) solved(); }
+      function fix(n) { for (var k = 0; k < 9 && n > 0; k++) if (tiles[k] !== k) { var j = tiles.indexOf(k); tiles[j] = tiles[k]; tiles[k] = k; n--; } sel = -1; paint(); if (tiles.every(function (t, k) { return t === k; })) solved(); }
+      var hr = hintRow(sheet.querySelector('.xhelp'), {
+        lumina: function () { fix(1); }, revelia: function () { fix(3); }, owl: function () { var wrong = tiles.filter(function (t, k) { return t !== k; }).length; fix(Math.max(0, wrong - 2)); },
+        magic: function () { fix(9); }
+      });
+      paint();
+      function solved() {
+        if (done) return; done = true; hr.clear(); g.classList.add('alive'); chime(659 + pi * 80); later(sparkle, 200);
+        sheet.querySelector('.mcap').innerHTML = '' + qt(esc(D.photos[pi])) + '<br><small>— ' + esc(D.giver) + '</small>';
+        var b = el('button', 'btn small', $('#mActs')); b.type = 'button'; b.textContent = pi < 2 ? L('შემდეგი ფოტო', 'Next photo') : L('დასრულება', 'Finish');
+        b.onclick = function () { ac(); pi++; S.photo = pi; save(); if (pi < 3) photo(); else { delete modal.dataset.lock; closeSheet(); end(); } };
+      }
+    }
+    function end() {
+      addItem('photos');
+      talk(L('სამივე მოგონება ცოცხლდება. ამას ერთი სიტყვა ჰქვია:<span class="big">ვიხსენებ</span>შენი დავიწყებული შელოცვის მესამე სიტყვა.', 'All three memories come alive. There’s a word for that:<span class="big">I remember</span>the third word of your forgotten spell.'),
+        [{ t: L('გავაგრძელოთ', 'Go on'), fn: function () { go('T03'); } }]);
+    }
+  };
+
+  // ---------- T03 · the two halves of the map (the giver helps) ----------
+  STEPS.T03 = function () {
+    scene('library'); var p = $('#libPet'); p.src = petImg(); p.className = 'obj pet in';
+    talk(L('უჯრის ფსკერზე წარწერაა: „საიდუმლო კარის გზა რუკის ორივე ნახევარზეა.“ შენი ნახევარი ჩანთაშია. მეორე ' + esc(kaWith(D.giver)) + 'აა.', 'At the bottom of the drawer, a note: “The way to the secret door is on both halves of the map.” Your half is in your satchel. The other is with ' + esc(D.giver) + '.'),
+      [{ t: L(esc(D.giver) + 'ს დავუძახებ', 'Call ' + esc(D.giver)), fn: call }]);
+    setHint(L('დააჭირე და დაუძახე მჩუქებელს.', 'Tap to call the giver.'), call);
+    function call() {
+      talk(L('ბუ ღამეში გაფრინდა. ' + esc(D.giver) + 'ს შეტყობინება მიუვიდა: <em>„შენს ადამიანს შენი დახმარება სჭირდება. ბუ გელოდება.“</em>', 'The owl flies off into the night. ' + esc(D.giver) + ' gets a message: <em>“Your person needs your help. An owl is waiting for you.”</em>'));
+      whoosh(1.4);
+      later(function () { toast(L('ნამდვილ საჩუქარში აქ მჩუქებელი ცოცხლად გპასუხობს; თუ სძინავს, მისი წინასწარ მომზადებული პასუხი იხსნება. დემოში ეს მზა პასუხია.', 'In the real gift the giver answers live here; if they are asleep, their prepared answer opens. In the demo it is the prepared one.')); }, 1200);
+      later(join, 3400);
+    }
+    function join() {
+      chime(587);
+      openSheet('<div class="card mapj"><h3>' + L('რუკის ორი ნახევარი', 'Two halves of the map') + '</h3><p class="xsub">' + L(esc(kaErg(D.giver)) + ' თავისი ნახევარი ბუს გამოატანა. <em>გადაათრიე და მიუერთე შენსას.</em>', esc(D.giver) + ' sent their half with the owl. <em>Drag it to join yours.</em>') + '</p>' +
+        '<div class="mjBox"><img class="mjL" src="/academy/img/map-left-full.webp" alt=""><div class="mjSlot"></div><img class="mjR" src="/academy/img/map-right.webp" alt=""><svg class="mjPath" viewBox="0 0 100 70"><path d="M27 41 C 33 36, 40 37, 47 33 S 60 27, 66 22 S 74 18, 79.5 19.5"/></svg></div><div class="xhelp"></div><div class="sheetActs" id="mjActs"></div></div>');
+      modal.dataset.lock = '1';
+      var box = sheet.querySelector('.mjBox'), R = sheet.querySelector('.mjR'), off = [14, 26], drag = null, done = false;
+      function pos() { R.style.transform = 'translate(' + off[0] + '%,' + off[1] + '%)'; }
+      pos();
+      R.onpointerdown = function (e) { if (done) return; e.preventDefault(); ac(); var r = box.getBoundingClientRect(); drag = [e.clientX, e.clientY, off[0], off[1], r.width / 2, r.height]; try { R.setPointerCapture(e.pointerId); } catch (x) {} };
+      R.onpointermove = function (e) { if (!drag) return; off[0] = drag[2] + (e.clientX - drag[0]) / drag[4] * 100; off[1] = drag[3] + (e.clientY - drag[1]) / drag[5] * 100; pos(); if (Math.abs(off[0]) < 5 && Math.abs(off[1]) < 5) snap(); };
+      R.onpointerup = R.onpointercancel = function () { drag = null; };
+      var hr = hintRow(sheet.querySelector('.xhelp'), {
+        lumina: function () { box.classList.add('show'); },
+        revelia: function () { off = [off[0] / 2, off[1] / 2]; pos(); },
+        owl: snap, magic: snap
+      });
+      function snap() {
+        if (done) return; done = true; drag = null; off = [0, 0]; pos(); hr.clear(); box.classList.add('joined'); chime(659); later(sparkle, 300);
+        later(function () { box.classList.add('path'); tone(880, 0, 0.6, 0.04); }, 700);
+        sheet.querySelector('.xsub').innerHTML = L('ნახევრები ერთმანეთს მოერგო და ოქროსფერი გზა გამოჩნდა: ხიდიდან კოშკამდე, ვარსკვლავის ნიშნამდე.', 'The halves fit together and a golden path appears: from the bridge to the tower, to the star mark.');
+        var b = el('button', 'btn small', $('#mjActs')); b.type = 'button'; b.textContent = L('გზას გავყვები', 'Follow the path');
+        b.onclick = function () { ac(); delete modal.dataset.lock; closeSheet(); addItem('map2'); gainStar(6); later(function () { go('T04'); }, 1400); };
+      }
+    }
+  };
+
+  // ---------- T04 · the secret knock (the giver's rhythm) ----------
+  STEPS.T04 = function () {
+    scene('kdoor'); undock(); var kn = $('#knocker'), op = $('#kdoorOpen'), beats = $('#beats'); op.className = 'obj'; kn.className = '';
+    var pat = (D.knock || [0, 260, 520, 1100, 1360]).slice(), taps = [], done = false, playing = false;
+    beats.innerHTML = pat.map(function () { return '<i></i>'; }).join('');
+    talk(L('გზამ მთვარის ფორმის კაკუნიან კარამდე მოგიყვანა. ' + esc(kaErg(D.giver)) + ' თავისი საიდუმლო რიტმი დატოვა. <em>მოუსმინე და გაიმეორე კაკუნზე შეხებით.</em>', 'The path leads to a door with a crescent knocker. ' + esc(D.giver) + ' left their secret rhythm. <em>Listen, then repeat it by tapping the knocker.</em>'),
+      [{ t: L('მოვუსმენ', 'Listen'), ghost: true, fn: function () { play(1); } }]);
+    setHint(L('ჯერ მოუსმინე, მერე კაკუნს იმავე რიტმით შეეხე.', 'Listen first, then tap the knocker in the same rhythm.'));
+    later(function () { play(1); }, 900);
+    function play(slow) {
+      if (playing || done) return; playing = true; taps = []; paintBeats(0);
+      pat.forEach(function (t, i) { later(function () { knock(); kn.classList.remove('hit'); void kn.offsetWidth; kn.classList.add('hit'); if (slow > 1) paintBeats(i + 1); }, 300 + t * slow); });
+      later(function () { playing = false; paintBeats(0); tapOn(kn, hit); }, 300 + pat[pat.length - 1] * slow + 500);
+    }
+    function paintBeats(n) { Array.prototype.forEach.call(beats.children, function (b, i) { b.className = i < n ? 'on' : ''; }); }
+    function hit() {
+      if (playing || done) return; knock(); kn.classList.remove('hit'); void kn.offsetWidth; kn.classList.add('hit');
+      taps.push(performance.now()); paintBeats(taps.length);
+      if (taps.length === pat.length) {
+        var tt = taps.map(function (t) { return t - taps[0]; }), span = tt[tt.length - 1] || 1, ps = pat[pat.length - 1];
+        var ok = tt.every(function (t, i) { return Math.abs(t / span - pat[i] / ps) < 0.14; });
+        if (ok) open(); else { tone(160, 0, 0.3, 0.06, 'triangle'); toast(L('კარი დუმს… ჯერ არა. კიდევ ერთხელ მოუსმინე.', 'The door stays silent… not yet. Listen once more.')); taps = []; later(function () { paintBeats(0); }, 500); }
+      }
+    }
+    var hr = dockHints({
+      lumina: function () { beats.classList.add('show'); play(1.6); },
+      revelia: function () { beats.classList.add('show', 'gaps'); },
+      owl: function () { tapOff(kn); playing = true; pat.forEach(function (t) { later(function () { knock(); kn.classList.remove('hit'); void kn.offsetWidth; kn.classList.add('hit'); }, 200 + t); }); later(open, 400 + pat[pat.length - 1]); },
+      magic: function () { open(); }
+    });
+    function open() {
+      if (done) return; done = true; tapOff(kn); hr.clear(); undock(); paintBeats(pat.length);
+      later(function () { op.className = 'obj in'; whoosh(1.4); chime(587); later(function () { chime(784); }, 250); }, 300);
+      talk(L('კარი ნელა იღება. მის მიღმა ვარსკვლავებისკენ მიმავალი კიბეა.', 'The door swings slowly open. Behind it, a staircase climbs toward the stars.'),
+        [{ t: L('ავალ', 'Climb up'), fn: function () { go('T05'); } }]);
+    }
+  };
+
+  // ---------- T05 · the observatory: every question from the past nights lights a star ----------
+  STEPS.T05 = function () {
+    scene('obs'); undock(); var sky = $('#sky'), pe = $('#obsPet'); pe.src = petImg(); pe.className = 'obj pet in';
+    var KEY = [[150, 262], [205, 178], [270, 228], [335, 165], [392, 258], [270, 330]];
+    var others = PETS[S.pet || 'otter'] ? (LANG === 'en' ? ['Pip', 'Ember', 'Lumi', 'Misty'] : ['ფიფქი', 'ნისლა', 'ლუმი', 'ჯუჯი']).filter(function (n) { return n !== S.petName; }).slice(0, 2) : ['A', 'B'];
+    var hs = ORDER.filter(function (h) { return h !== S.house; });
+    var Q = [
+      { q: L('რა სიტყვა შექმნა კროსვორდის ოქროსფერმა სვეტმა?', 'Which word did the golden column of the crossword spell?'), o: [XW.key, LANG === 'en' ? 'BRIDGE' : 'ხიდი', LANG === 'en' ? 'MIRROR' : 'სარკე'] },
+      { q: L('რა იყო ' + esc(kaGen(D.giver)) + ' რეცეპტის პირველი ინგრედიენტი?', 'What was the first ingredient in ' + esc(D.giver) + '’s recipe?'), o: [ING[RECIPE[0]].name, ING.mint.name === ING[RECIPE[0]].name ? ING.dew.name : ING.mint.name, ING.breeze.name] },
+      { q: L('რა ჰქვია შენს თანამგზავრს?', 'What is your companion called?'), o: [petName()].concat(others) },
+      { q: L('რომელ სახლში მოხვდი?', 'Which house did you join?'), o: [H[S.house || 'caeloris'].name, H[hs[0]].name, H[hs[1]].name] },
+      { q: L('რომელი იყო პირველი ღამის სიტყვა?', 'What was the word of the first night?'), o: [L('ვამჩნევ', 'I notice'), L('ვირჩევ', 'I choose'), L('ვცდი', 'I try')] },
+      { q: L('საიდან ჩნდება დილის ნამი?', 'Where does morning dew come from?'), o: [L('ორთქლი ცივ ზედაპირზე წვეთებად იქცევა', 'Vapour condenses on cool surfaces'), L('ფოთლები წყალს გამოყოფენ', 'Leaves sweat water'), L('მთვარე წყალს იზიდავს', 'The Moon pulls water up')] }
+    ];
+    var lit = (S.lit || []).slice(), done = false;
+    function draw() {
+      var h = '';
+      for (var i = 0; i < 34; i++) { var x = (i * 97) % 500 + 20, y = (i * 53) % 300 + 30; h += '<circle class="bg" cx="' + x + '" cy="' + y + '" r="' + (0.8 + (i % 3) * 0.5) + '" style="animation-delay:-' + (i % 7) * 0.4 + 's"/>'; }
+      var path = lit.slice().sort(function (a, b) { return a - b; });
+      for (var j = 1; j < path.length; j++) if (path[j] === path[j - 1] + 1) h += '<line x1="' + KEY[path[j - 1]][0] + '" y1="' + KEY[path[j - 1]][1] + '" x2="' + KEY[path[j]][0] + '" y2="' + KEY[path[j]][1] + '"/>';
+      if (lit.length === 6) h += '<line x1="' + KEY[5][0] + '" y1="' + KEY[5][1] + '" x2="' + KEY[0][0] + '" y2="' + KEY[0][1] + '"/><text x="270" y="252" text-anchor="middle">' + esc(D.guestInitial) + ' · ' + esc(D.giverInitial) + '</text>';
+      KEY.forEach(function (p, i) { h += '<g class="ks' + (lit.indexOf(i) >= 0 ? ' on' : '') + '" data-i="' + i + '"><circle cx="' + p[0] + '" cy="' + p[1] + '" r="22" class="hit"/><circle cx="' + p[0] + '" cy="' + p[1] + '" r="5.5" class="core"/></g>'; });
+      sky.innerHTML = h;
+      Array.prototype.forEach.call(sky.querySelectorAll('.ks'), function (g) { g.onclick = function () { ac(); var i = +g.dataset.i; if (lit.indexOf(i) < 0 && !done) ask(i); }; });
+    }
+    function ask(i) {
+      var q = Q[i], opts = shuffle(q.o.map(function (o, k) { return { t: o, ok: k === 0 }; }));
+      var h = '<div class="card quiz"><h3>' + L('ვარსკვლავის კითხვა', 'The star asks') + ' <small>' + (lit.length + 1) + '/6</small></h3><p class="qq">' + esc(q.q) + '</p><div class="qopts">';
+      opts.forEach(function (o, k) { h += '<button type="button" class="btn ghost qo" data-k="' + k + '">' + esc(o.t) + '</button>'; });
+      openSheet(h + '</div><p class="qfact"></p></div>');
+      Array.prototype.forEach.call(sheet.querySelectorAll('.qo'), function (b) {
+        b.onclick = function () {
+          ac(); var o = opts[+b.dataset.k];
+          if (!o.ok) { b.classList.add('nope', 'dim'); b.disabled = true; tone(180, 0, 0.2, 0.05, 'triangle'); sheet.querySelector('.qfact').textContent = L('ვარსკვლავი ციმციმებს… სხვა სცადე.', 'The star flickers… try another.'); return; }
+          b.classList.add('right'); chime(880); later(function () { closeSheet(); lit.push(i); S.lit = lit; save(); draw(); sparkle(); if (lit.length === 6) complete(); }, 700);
+        };
+      });
+    }
+    talk(L('ობსერვატორიაში ცა ახლოსაა. ექვსი ვარსკვლავი ჯერ ჩამქრალია: <em>შეეხე თითოეულს</em> და უპასუხე, რას ეკითხება. ყველაფერი, რაც უკვე იცი, აქ გამოგადგება.', 'In the observatory the sky feels close. Six stars are still dark: <em>tap each one</em> and answer its question. Everything you already know will help here.'));
+    setHint(L('შეეხე ჩამქრალ ვარსკვლავს ცაზე.', 'Tap a dark star in the sky.'));
+    var hr = dockHints({
+      lumina: function () { sky.classList.add('pulse'); },
+      revelia: function () { for (var i = 0; i < 6; i++) if (lit.indexOf(i) < 0) { lit.push(i); break; } S.lit = lit; save(); draw(); if (lit.length === 6) complete(); },
+      owl: function () { for (var k = 0; k < 2; k++) for (var i = 0; i < 6; i++) if (lit.indexOf(i) < 0) { lit.push(i); break; } S.lit = lit; save(); draw(); if (lit.length === 6) complete(); },
+      magic: function () { lit = [0, 1, 2, 3, 4, 5]; S.lit = lit; save(); draw(); complete(); }
+    }, 'mid');
+    draw(); if (lit.length === 6) complete();
+    function complete() {
+      if (done) return; done = true; hr.clear(); undock(); sky.classList.add('done'); chime(523); later(function () { chime(784); }, 300);
+      achieve('stars', 'Stargazer: საკუთარი თანავარსკვლავედი აანთე.', 'Stargazer: you lit your own constellation.');
+      later(function () { gainStar(7); }, 900);
+      talk(L('ვარსკვლავები ერთმანეთს შეუერთდა და ცაზე ორი ასო გამოჩნდა. ეს ' + esc(D.guest) + 'სა და ' + esc(kaGen(D.giver)) + ' თანავარსკვლავედია.', 'The stars join up, and two letters appear in the sky. This is ' + esc(D.guest) + ' and ' + esc(D.giver) + '’s constellation.'),
+        [{ t: L('გავაგრძელოთ', 'Go on'), fn: function () { go('T06'); } }]);
+    }
+  };
+
+  // ---------- T06 · the forgotten spell: guess the word (Wordle-style) ----------
+  STEPS.T06 = function () {
+    scene('obs'); var pe = $('#obsPet'); pe.src = petImg(); pe.className = 'obj pet in'; $('#sky').classList.add('done');
+    var WORD = Array.from(D.word || (LANG === 'en' ? 'LIGHT' : 'იმედი')), N = WORD.length, rows = [], cur2 = [], done = false, known = {}, abc = Array.from(XW.abc);
+    talk(L('ტელესკოპის ქვეშ ძველი წიგნი დევს. ერთ გვერდზე სიტყვა წაშლილა: დავიწყებული შელოცვის გასაღები. ' + esc(kaErg(D.giver)) + ' იცის, რომელია.', 'Under the telescope lies an old book. On one page a word has faded away: the key to the forgotten spell. ' + esc(D.giver) + ' knows which one it is.'),
+      [{ t: L('გამოვიცნობ', 'Guess it'), fn: open }]);
+    setHint(L('დააჭირე „გამოვიცნობ“.', 'Tap “Guess it”.'), open);
+    function open() {
+      openSheet('<div class="card wd"><h3>' + L('დავიწყებული შელოცვა', 'The forgotten spell') + '</h3><p class="xsub">' + L(N + '-ასოიანი სიტყვა, 6 ცდა. მწვანე: სწორ ადგილასაა. ოქროსფერი: სიტყვაშია, სხვა ადგილას.', N + ' letters, 6 tries. Green: right place. Gold: in the word, wrong place.') + '</p><div class="wgrid" style="--n:' + N + '"></div><div class="xkeys"></div><div class="xhelp"></div><div class="sheetActs" id="wActs"></div></div>');
+      modal.dataset.lock = '1';
+      var G = sheet.querySelector('.wgrid'), K = sheet.querySelector('.xkeys');
+      function paint() {
+        G.innerHTML = '';
+        for (var r = 0; r < 6; r++) for (var c = 0; c < N; c++) {
+          var cell = el('div', 'wc', G), row = rows[r];
+          if (row) { cell.textContent = row[c].ch; cell.classList.add(row[c].s); } else if (r === rows.length) { cell.textContent = cur2[c] || ''; if (cur2[c]) cell.classList.add('typed'); }
+        }
+        Array.prototype.forEach.call(K.querySelectorAll('.xk[data-c]'), function (b) { b.className = 'xk' + (known[b.dataset.c] ? ' ' + known[b.dataset.c] : ''); });
+      }
+      abc.forEach(function (ch) { var b = el('button', 'xk', K); b.type = 'button'; b.textContent = ch; b.dataset.c = ch; b.onclick = function () { ac(); type(ch); }; });
+      var bk = el('button', 'xk wide', K); bk.type = 'button'; bk.textContent = '⌫'; bk.onclick = function () { cur2.pop(); paint(); };
+      var en = el('button', 'xk wide ok', K); en.type = 'button'; en.textContent = '✓'; en.setAttribute('aria-label', L('შემოწმება', 'Check')); en.onclick = submit;
+      document.onkeydown = function (e) { var k = e.key.length === 1 ? e.key.toUpperCase() : e.key; if (abc.indexOf(k) >= 0) { e.preventDefault(); type(k); } else if (k === 'Backspace') { cur2.pop(); paint(); } else if (k === 'Enter') submit(); };
+      function type(ch) { if (done || cur2.length >= N || known[ch] === 'no') return; cur2.push(ch); tone(1100, 0, 0.05, 0.02); paint(); }
+      function submit() {
+        if (done || cur2.length < N) return;
+        var res = cur2.map(function (ch) { return { ch: ch, s: 'no' }; }), left = WORD.slice();
+        res.forEach(function (r, i) { if (r.ch === WORD[i]) { r.s = 'ok'; left[i] = null; } });
+        res.forEach(function (r) { if (r.s === 'ok') return; var j = left.indexOf(r.ch); if (j >= 0) { r.s = 'in'; left[j] = null; } });
+        res.forEach(function (r) { var rank = { ok: 3, in: 2, no: 1 }; if (!known[r.ch] || rank[r.s] > rank[known[r.ch]]) known[r.ch] = r.s; });
+        rows.push(res); cur2 = []; paint(); tone(600, 0, 0.12, 0.04);
+        if (res.every(function (r) { return r.s === 'ok'; })) win();
+        else if (rows.length >= 6) { toast(L('ცდები ამოიწურა, მაგრამ ჯადო დაგეხმარება.', 'Out of tries, but the magic will help.')); later(function () { reveal(); }, 900); }
+      }
+      function reveal() { rows.push(WORD.map(function (ch) { return { ch: ch, s: 'ok' }; })); if (rows.length > 6) rows = rows.slice(-6); cur2 = []; paint(); win(); }
+      var hr = hintRow(sheet.querySelector('.xhelp'), {
+        lumina: function () { toast(L('პირველი ასოა: ', 'The first letter is: ') + '<b>' + WORD[0] + '</b>'); known[WORD[0]] = known[WORD[0]] || 'in'; paint(); },
+        revelia: function () { abc.forEach(function (ch) { if (WORD.indexOf(ch) < 0 && Math.random() < 0.6) known[ch] = 'no'; }); paint(); },
+        owl: function () { later(function () { toast(L('ის, რაც სიბნელეშიც გაქვს, როცა სინათლე ჯერ არ ჩანს.', 'What fills the academy when every window wakes.')); }, 1500); },
+        magic: reveal
+      });
+      paint();
+      function win() {
+        if (done) return; done = true; hr.clear(); document.onkeydown = null; G.classList.add('win'); chime(659); later(sparkle, 200);
+        var b = el('button', 'btn small', $('#wActs')); b.type = 'button'; b.textContent = L('გავაგრძელოთ', 'Go on');
+        b.onclick = function () { ac(); delete modal.dataset.lock; closeSheet(); learn(L('დავიწყებული შელოცვის გასაღები სიტყვა: ', 'The key word of the forgotten spell: ') + WORD.join('')); go('T07'); };
+      }
+    }
+  };
+
+  // ---------- T07 · the shared seal: the giver drew one half, you draw the other ----------
+  STEPS.T07 = function () {
+    scene('obs'); $('#obsPet').src = petImg(); $('#obsPet').className = 'obj pet in'; $('#sky').classList.add('done');
+    talk(L('წიგნის ბოლოს ცარიელი ბეჭედია. მარცხენა ნახევარი ' + esc(kaErg(D.giver)) + ' უკვე დახატა. მარჯვენა შენია.', 'At the end of the book there is a blank seal. ' + esc(D.giver) + ' has already drawn the left half. The right half is yours.'),
+      [{ t: L('დავხატავ', 'Draw it'), fn: open }]);
+    setHint(L('დააჭირე „დავხატავ“.', 'Tap “Draw it”.'), open);
+    function open() {
+      openSheet('<div class="card sealC"><h3>' + L('საერთო ბეჭედი', 'Our shared seal') + '</h3><p class="xsub">' + L('დახატე მარჯვენა ნახევარი თითით: როგორც გინდა.', 'Draw the right half with your finger, any way you like.') + '</p><div class="sealBox"><img src="/academy/img/seal-blank.webp" alt=""><svg viewBox="0 0 200 200"><path class="half" d="M100 150 C 70 128, 48 108, 48 84 C 48 66, 62 54, 78 54 C 90 54, 97 61, 100 70"/><path class="full" d="M100 150 C 70 128, 48 108, 48 84 C 48 66, 62 54, 78 54 C 90 54, 97 61, 100 70 C 103 61, 110 54, 122 54 C 138 54, 152 66, 152 84 C 152 108, 130 128, 100 150 Z"/><text x="100" y="104" text-anchor="middle">' + esc(D.guestInitial) + '·' + esc(D.giverInitial) + '</text></svg><canvas></canvas></div><div class="xhelp"></div><div class="sheetActs" id="sActs"></div></div>');
+      modal.dataset.lock = '1';
+      var box = sheet.querySelector('.sealBox'), cv = box.querySelector('canvas'), x, len = 0, last = null, done = false;
+      requestAnimationFrame(function () { var r = box.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = r.width * dpr; cv.height = r.height * dpr; x = cv.getContext('2d'); x.scale(dpr, dpr); x.strokeStyle = '#f3d27e'; x.lineWidth = 4; x.lineCap = 'round'; x.shadowColor = 'rgba(255,215,140,.9)'; x.shadowBlur = 8; });
+      cv.onpointerdown = function (e) { if (done) return; e.preventDefault(); ac(); var r = cv.getBoundingClientRect(); last = [e.clientX - r.left, e.clientY - r.top]; try { cv.setPointerCapture(e.pointerId); } catch (z) {} };
+      cv.onpointermove = function (e) { if (!last || done) return; var r = cv.getBoundingClientRect(), p = [e.clientX - r.left, e.clientY - r.top]; if (p[0] < r.width * 0.47) p[0] = r.width * 0.47; x.beginPath(); x.moveTo(last[0], last[1]); x.lineTo(p[0], p[1]); x.stroke(); len += Math.hypot(p[0] - last[0], p[1] - last[1]); last = p; if (Math.random() < 0.15) tone(900 + Math.random() * 300, 0, 0.05, 0.015); if (len > r.width * 1.1) finish(); };
+      cv.onpointerup = cv.onpointercancel = function () { last = null; };
+      var hr = hintRow(sheet.querySelector('.xhelp'), { lumina: function () { box.classList.add('guide'); }, revelia: function () { box.classList.add('guide'); }, owl: finish, magic: finish });
+      function finish() {
+        if (done) return; done = true; hr.clear(); box.classList.add('sealed'); chime(587); later(function () { chime(880); }, 250); later(sparkle, 400);
+        var b = el('button', 'btn small', $('#sActs')); b.type = 'button'; b.textContent = L('ბეჭედი შეიკრა', 'The seal is whole');
+        b.onclick = function () { ac(); delete modal.dataset.lock; closeSheet(); addItem('seal'); gainStar(8); later(function () { go('T08'); }, 1500); };
+      }
+    }
+  };
+
+  // ---------- T08 · the spell only you can cast; the eight pieces become one star ----------
+  STEPS.T08 = function () {
+    scene('obs'); $('#obsPet').src = petImg(); $('#obsPet').className = 'obj pet in'; $('#sky').classList.add('done');
+    talk(L('ბოლო გვერდზე სამი შელოცვაა. მხოლოდ ერთი გახდება შენი.', 'On the last page there are three spells. Only one will become yours.'), [{ t: L('ავირჩევ', 'Choose'), fn: choose }]);
+    setHint(L('აირჩიე შელოცვა, რომელიც შენზეა.', 'Choose the spell that feels like you.'), choose);
+    function choose() {
+      openSheet('<div class="card"><h3>' + L('შელოცვა, რომელსაც მხოლოდ შენ ამბობ', 'The spell only you can cast') + '</h3><div class="meet">' + D.spells.map(function (s, i) { return '<button type="button" class="btn ghost meetB spell" data-i="' + i + '">' + esc(s) + '</button>'; }).join('') + '</div></div>');
+      Array.prototype.forEach.call(sheet.querySelectorAll('.meetB'), function (b) { b.onclick = function () { ac(); S.spell = +b.dataset.i; save(); closeSheet(); cast(); }; });
+    }
+    function cast() {
+      talk('<em>' + qt(esc(D.spells[S.spell])) + '</em><br>' + L('თქვი ხმამაღლა, ან დაადე თითი ღილაკს და გააჩერე.', 'Say it out loud, or press and hold the button.'), [{ t: L('✦ შელოცვა', '✦ Cast the spell'), fn: function () {} }]);
+      var b = $('#acts').querySelector('button'), t0 = 0, raf = 0, ok = false;
+      b.classList.add('holdBtn');
+      b.onpointerdown = function (e) { e.preventDefault(); ac(); t0 = performance.now(); b.classList.add('holding'); raf = requestAnimationFrame(tick); };
+      b.onpointerup = b.onpointercancel = b.onpointerleave = function () { b.classList.remove('holding'); cancelAnimationFrame(raf); b.style.setProperty('--h', 0); };
+      b.onclick = null;
+      function tick(now) { var p = Math.min(1, (now - t0) / 1500); b.style.setProperty('--h', p); if (p >= 1) { if (!ok) { ok = true; unite(); } return; } raf = requestAnimationFrame(tick); }
+      setHint(L('დაადე თითი ღილაკს და გააჩერე, სანამ შეივსება.', 'Press and hold the button until it fills.'), function () { if (!ok) { ok = true; unite(); } });
+    }
+    function unite() {
+      talk(''); setHint(''); whoosh(1.6); chime(523);
+      var h = '<div class="unite">';
+      for (var k = 0; k < 8; k++) {
+        var a = (k * 45 - 90) * Math.PI / 180, a1 = a - Math.PI / 8, a2 = a + Math.PI / 8, r = 21, R = 50;
+        var pt = function (an, rr) { return (50 + rr * Math.cos(an)).toFixed(1) + '% ' + (50 + rr * Math.sin(an)).toFixed(1) + '%'; };
+        h += '<img src="/academy/img/crystal-star.webp" alt="" style="clip-path:polygon(50% 50%,' + pt(a1, r) + ',' + pt(a, R) + ',' + pt(a2, r) + ');--dx:' + (Math.cos(a) * 160).toFixed(0) + 'px;--dy:' + (Math.sin(a) * 160).toFixed(0) + 'px;animation-delay:' + (k * 0.12).toFixed(2) + 's">';
+      }
+      openSheet(h + '<p>' + L('რვა ნაწილი ერთ ვარსკვლავად იკვრება…', 'The eight pieces become one star…') + '</p></div>'); modal.dataset.lock = '1'; sheet.classList.add('bare');
+      later(function () { sheet.querySelector('.unite').classList.add('whole'); chime(784); sparkle(); }, 1900);
+      later(function () { delete modal.dataset.lock; sheet.classList.remove('bare'); closeSheet(); go('T09'); }, 3600);
+    }
+  };
+
+  // ---------- T09 · the star opens the great doors ----------
+  STEPS.T09 = function () {
+    scene('stardoors'); var st = $('#sdStar'), op = $('#sdOpen'); op.className = 'obj'; st.className = 'obj';
+    talk(L('ვარსკვლავი თავისით მიფრინავს დიდი კარისკენ: მის შუაგულში სწორედ მისი ფორმის ჩაღრმავებაა.', 'The star floats by itself toward the great doors: at their heart is a hollow of exactly its shape.'));
+    later(function () { st.className = 'obj in'; whoosh(1); }, 400);
+    later(function () { st.className = 'obj in set'; tone(300, 0, 0.3, 0.2, 'square'); chime(659); }, 1900);
+    later(function () { op.className = 'obj in'; st.className = 'obj'; whoosh(1.6); chime(784); later(sparkle, 300); }, 2900);
+    later(function () { talk(L('კარი ფართოდ გაიღო და აკადემიაში რაღაც შეიცვალა…', 'The doors swing wide, and something changes across the academy…'), [{ t: L('ვნახოთ', 'Let’s see'), fn: function () { go('T10'); } }]); }, 4200);
+  };
+
+  // ---------- T10 · the whole academy lights up ----------
+  STEPS.T10 = function () {
+    scene('academy'); var lit = $('#acLit'); lit.classList.remove('on'); talk('');
+    later(function () { lit.classList.add('on'); [523, 659, 784, 1047].forEach(function (f, i) { later(function () { chime(f); }, i * 450); }); }, 600);
+    later(function () {
+      talk(L('ყველა ფანჯარა ერთად აინთო. ტბაში ოქროსფერი შუქი ირეკლება. მთელი აკადემია ამ წამს შენთვის ანათებს, ' + esc(D.guest) + '.', 'Every window lights at once. Golden light shimmers on the lake. The whole academy is shining for you right now, ' + esc(D.guest) + '.'),
+        [{ t: L('საიდუმლო ოთახში', 'Into the secret room'), fn: function () { go('T11'); } }]);
+    }, 3200);
+  };
+
+  // ---------- T11 · the secret room: the giver's real gift, the passport, the full spell ----------
+  STEPS.T11 = function () {
+    scene('chamber'); var g = $('#gift'); g.className = 'obj';
+    talk(L('ოთახის შუაგულში, კვარცხლბეკზე, ყუთი დგას. ზედ ' + esc(kaGen(D.giver)) + ' ხელწერაა.', 'In the middle of the room, on a pedestal, stands a box. It bears ' + esc(D.giver) + '’s handwriting.'));
+    setHint(L('შეეხე ყუთს.', 'Tap the box.'), openBox);
+    later(function () { tapOn(g, openBox); g.classList.add('glowpulse'); }, 600);
+    function openBox() {
+      tapOff(g); g.classList.remove('glowpulse'); g.classList.add('open'); whoosh(1); chime(659); later(sparkle, 300);
+      later(function () {
+        openSheet('<div class="paper"><div class="ink"><h3>' + L('ამბის ბოლო ნაწილი', 'The last part of the story') + '</h3><p>' + L('„', '“') + esc(D.part3) + L('“', '”') + '</p><h3>' + L('და ეს შენთვისაა', 'And this is for you') + '</h3><p>' + esc(D.gift) + '</p><p class="sig">— ' + esc(D.giver) + '</p></div></div><div class="sheetActs"><button class="btn small" type="button" data-x>' + L('შემდეგ', 'Next') + '</button></div>');
+        sheet.querySelector('[data-x]').onclick = function () { closeSheet(); passport(); };
+      }, 1000);
+    }
+    function passport() {
+      var x = H[S.house || 'caeloris'], d = new Date();
+      openSheet('<div class="pass"><img class="pbg" src="/academy/img/passport.webp" alt=""><div class="pin"><img class="pcrest" src="/academy/img/crest-' + (S.house || 'caeloris') + '.webp" alt="">' +
+        '<b class="pname">' + esc(D.guest) + '</b><span>' + L('მუნჰოლოუს სტუდენტი', 'Student of Moonhollow') + '</span>' +
+        '<dl><dt>' + L('სახლი', 'House') + '</dt><dd>' + x.name + '</dd><dt>' + L('თანამგზავრი', 'Companion') + '</dt><dd>' + esc(petName()) + '</dd><dt>' + L('დავიწყებული შელოცვა', 'The forgotten spell') + '</dt><dd>' + L('ვამჩნევ · ვცდი · ვიხსენებ · ვირჩევ', 'I notice · I try · I remember · I choose') + '</dd><dt>' + L('შენი შელოცვა', 'Your spell') + '</dt><dd>' + qt(esc(D.spells[S.spell || 0])) + '</dd></dl>' +
+        '<small>' + (LANG === 'en' ? d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : d.getDate() + ' ' + ['იანვარი','თებერვალი','მარტი','აპრილი','მაისი','ივნისი','ივლისი','აგვისტო','სექტემბერი','ოქტომბერი','ნოემბერი','დეკემბერი'][d.getMonth()] + ', ' + d.getFullYear()) + ' · ' + L('მოიწვია', 'Invited by') + ' ' + esc(D.giver) + '</small></div></div><div class="sheetActs"><button class="btn small" type="button" data-x>' + L('ჩანთაში ჩავდებ', 'Keep it') + '</button></div>');
+      sheet.classList.add('wide');
+      sheet.querySelector('[data-x]').onclick = function () { closeSheet(); addItem('passport'); end(); };
+    }
+    function end() {
+      setHint(L('ეს სამი ღამის ბოლოა.', 'This is the end of the three nights.'));
+      talk(L('დღეს შენ ' + esc(kaGen(D.giver)) + ' მოგონებები გააცოცხლე და შენი შელოცვა აირჩიე. ამას ერთი სიტყვა ჰქვია:<span class="big">ვირჩევ</span>ახლა მთელი შელოცვა შენია: <em>ვამჩნევ. ვცდი. ვიხსენებ. ვირჩევ.</em>',
+        'Today you brought ' + esc(D.giver) + '’s memories to life and chose your own spell. There’s a word for that:<span class="big">I choose</span>Now the whole spell is yours: <em>I notice. I try. I remember. I choose.</em>'),
+        [{ t: L('ორი პატარა მისია', 'Two small missions'), ghost: true, fn: missions }, { t: L('დასასრული', 'The end'), fn: fin3 }]);
+    }
+    function missions() {
+      openSheet('<div class="card"><h3>' + L('მისიები ნამდვილ ცხოვრებაში', 'Missions in real life') + '</h3><p>1. ' + L('გაუგზავნე ' + esc(D.giver) + 'ს ერთი რამ, რისთვისაც მისი მადლიერი ხარ.', 'Send ' + esc(D.giver) + ' one thing you are grateful for.') + '</p><textarea id="m1" rows="2"></textarea><p>2. ' + L('დაწერე ერთი სურვილი საკუთარი მომავლისთვის. ის კონვერტში დაიმალება.', 'Write one wish for your future self. It will be sealed in an envelope.') + '</p><textarea id="m2" rows="2"></textarea>' +
+        '<p style="opacity:.75;font-size:14px">' + L('ეს დემოა: აქედან ჯერ არაფერი იგზავნება.', 'This is a demo: nothing is sent from here yet.') + '</p><div class="sheetActs"><button class="btn small" type="button" data-x>' + L('დალუქვა', 'Seal it') + '</button></div></div>');
+      sheet.querySelector('[data-x]').onclick = function () { closeSheet(); whoosh(1.2); toast(L('ბუმ წერილი წაიღო. (დემო: არაფერი გაგზავნილა.)', 'The owl carried it off. (Demo: nothing was sent.)')); };
+    }
+    function fin3() {
+      S.done3 = true; save(); setHint('');
+      talk('<small>' + L('დასასრული', 'The end') + '</small>' + L('დაკარგული ვარსკვლავი ისევ ანათებს, ' + esc(D.guest) + '. ' + esc(D.giver) + ' გელოდება: ბოლო რიგში, ლურჯ სკამთან.', 'The lost star shines again, ' + esc(D.guest) + '. ' + esc(D.giver) + ' is waiting for you: in the last row, by the blue chair.'),
         [{ t: L('დემო თავიდან', 'Restart the demo'), ghost: true, fn: restart }]);
     }
   };
@@ -1304,7 +1987,13 @@
   if (/[?&]night=2\b/.test(location.search) && S.step.charAt(0) !== 'N') {
     if (!S.house) S.house = 'caeloris';
     ['frag1', 'crest', 'key'].forEach(function (k) { if (S.items.indexOf(k) < 0) S.items.push(k); });
-    S.stars = Math.max(S.stars || 0, 2); S.done1 = true; S.step = 'N00'; save(); paintBag(false); houseVars();
+    S.stars = Math.max(S.stars || 0, 3); S.done1 = true; S.step = 'N00'; save(); paintBag(false); houseVars();
+  }
+  if (/[?&]night=3\b/.test(location.search) && S.step.charAt(0) !== 'T') {
+    if (!S.house) S.house = 'caeloris';
+    ['frag1', 'crest', 'key', 'pet', 'flask', 'map'].forEach(function (k) { if (S.items.indexOf(k) < 0) S.items.push(k); });
+    if (!S.pet) { S.pet = 'otter'; S.petName = LANG === 'en' ? 'Lumi' : 'ლუმი'; }
+    S.stars = Math.max(S.stars || 0, 5); S.done1 = S.done2 = true; S.step = 'T00'; save(); paintBag(false); houseVars();
   }
   if (S.step === 'N04' && !S.petPos) S.step = 'N03';
   if (!STEPS[S.step]) S.step = 'R00';
